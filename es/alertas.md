@@ -4,6 +4,7 @@ Todas las alertas publicadas en el semáforo, por fecha. Cada vulnerabilidad apa
 
 | Fecha | Nivel | Alerta | CVE |
 |---|---|---|---|
+| [29/11/2026](ediciones/2026/11/2026-11-29.md) | Atención | WP Rocket para WordPress: fallo crítico que permite tomar la web sin contraseña, ya explotado | CVE-2026-125812 |
 | [28/11/2026](ediciones/2026/11/2026-11-28.md) | Crítico | Xen Orchestra: un token vacío da acceso de administrador, ya explotado | CVE-2026-133469 |
 | [28/11/2026](ediciones/2026/11/2026-11-28.md) | Atención | GeoServer: dos fallos de una cadena que permite tomar el servidor, ya explotados | CVE-2026-120705, CVE-2026-129243 |
 | [28/11/2026](ediciones/2026/11/2026-11-28.md) | Atención | 1Password confirma un robo de datos de clientes; tus contraseñas guardadas no están afectadas |  |

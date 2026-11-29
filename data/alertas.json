@@ -1408,5 +1408,37 @@
         "url": "https://1password.com/blog/update-on-nov-2026-security-incident"
       }
     ]
+  },
+  {
+    "id": "2026-11-29-wp-rocket",
+    "fecha": "2026-11-29",
+    "nivel": "amarillo",
+    "cves": [
+      "CVE-2026-125812"
+    ],
+    "dispositivos": [
+      "servidor"
+    ],
+    "es": {
+      "titulo": "WP Rocket para WordPress: fallo crítico que permite tomar la web sin contraseña, ya explotado",
+      "afecta": "Webs de WordPress con el plugin de caché **WP Rocket** anterior a la **3.24.2** que tengan activada *LazyLoad para imágenes de fondo CSS* o *Alojar fuentes localmente*. Ambas opciones vienen desactivadas de serie.",
+      "accion": "Si tienes una web con WP Rocket, **actualiza a la 3.24.2 o posterior**. Si no puedes ahora, desactiva esas dos opciones. Actualizar no borra lo que ya se haya colado: busca archivos PHP extraños en `wp-content/`, `wp-content/uploads/` y `wp-content/wp-rocket-config/`.",
+      "detalle": "Patchstack, que publicó el aviso el 27/11, explica que un punto de entrada público del plugin no valida bien las direcciones que recibe, de modo que una petición manipulada hace que la web descargue código de un servidor del atacante y lo guarde como archivo PHP ejecutable. No requiere iniciar sesión y tiene una gravedad de 9,8 sobre 10. Patchstack detectó el primer intento de ataque el 25/11 y decenas de miles de intentos bloqueados el 26/11. Si no gestionas ninguna web, no tienes que hacer nada."
+    },
+    "en": {
+      "titulo": "WP Rocket for WordPress: critical flaw lets attackers take over sites without a password, already exploited",
+      "afecta": "WordPress sites running the **WP Rocket** caching plugin before **3.24.2** with *LazyLoad for CSS background images* or *Host Fonts Locally* turned on. Both options are off by default.",
+      "accion": "If you run a site with WP Rocket, **update to 3.24.2 or later**. If you can't right now, turn off both options. Updating doesn't remove anything already planted: look for unfamiliar PHP files in `wp-content/`, `wp-content/uploads/`, and `wp-content/wp-rocket-config/`.",
+      "detalle": "Patchstack, which published the advisory on November 27, explains that a public plugin endpoint doesn't properly validate the URLs it receives, so a crafted request makes the site download code from an attacker's server and save it as an executable PHP file. No login is required, and it's rated 9.8 out of 10. Patchstack saw the first exploitation attempt on November 25 and tens of thousands of blocked attempts on November 26. If you don't manage a website, there's nothing to do."
+    },
+    "fuentes": [
+      {
+        "titulo": {
+          "es": "Patchstack: fallo crítico de ejecución remota en WP Rocket bajo ataque activo (en inglés)",
+          "en": "Patchstack: Critical WP Rocket RCE (CVE-2026-125812) under active attack"
+        },
+        "url": "https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/"
+      }
+    ]
   }
 ]

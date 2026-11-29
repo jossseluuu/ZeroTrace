@@ -1,0 +1,318 @@
+{
+  "fecha": "2026-11-29",
+  "idioma": "en",
+  "foco": "wearables",
+  "concepto": "workout-routes-that-reveal-your-home",
+  "titulo": "Your running and cycling routes map out where you live",
+  "subtitulo": "Your watch logs every workout with GPS, and your fitness app publishes it with a map. Why the start and end of your routes point to your front door, what Strava hides by default (not much), and the two settings that fix it in two minutes.",
+  "dispositivos": [
+    "wearable",
+    "smartphone"
+  ],
+  "lectura": {
+    "basico": 3,
+    "fondo": 10
+  },
+  "semaforo": {
+    "nivel": "amarillo",
+    "alertas": [
+      "2026-11-29-wp-rocket"
+    ]
+  },
+  "basico": {
+    "parrafos": [
+      "When you run or ride with your watch, it records your route with GPS and uploads it to your fitness app. On Strava, the most popular one, **activities on a new adult account are visible to everyone**, map included.",
+      "Almost everyone leaves from home and comes back home. If you've posted several routes, **they all start and end at the same spot**, and that spot is your front door. If you also head out at the same time each day, they show when you're away.",
+      "By default, Strava hides only the **first and last 200 meters** (about 650 feet). That helps, but across many routes that gap points straight at your block. The fix isn't to stop sharing: it's to **hide a wide area around your home** and choose who sees your activities."
+    ],
+    "esencial": [
+      "Add your address under **Map Visibility**: Strava will hide anything within 1 mile, including your older routes.",
+      "Set your activities to **Followers** if you don't know everyone who follows you.",
+      "Review who you've approved as a follower.",
+      "If you use another app (Garmin Connect, Polar, Suunto…), look in its privacy settings for a way to hide the map or an area around your home."
+    ]
+  },
+  "riesgo": {
+    "probabilidad": {
+      "nivel": "bajo",
+      "texto": "For most people, someone using their routes against them is uncommon. The odds go up if you show off an expensive bike or gear, if someone is stalking you, or if your job is sensitive."
+    },
+    "impacto": {
+      "nivel": "alto",
+      "texto": "Your address and your schedule, together and public. That's exactly what someone needs to break into your home or garage, steal your bike, or follow you."
+    }
+  },
+  "fondo": [
+    {
+      "titulo": "What an activity actually publishes",
+      "parrafos": [
+        "An activity is more than a line on a map. It includes the **start time**, duration, pace, sometimes heart rate, any photos you attach, and the [[segment|segments]] you pass through. Your first and last name, bio, and follower counts are always visible to any member.",
+        "According to Strava, a new adult account has profile, activities, and group activities set to *Everyone* by default. Users under 18 get different defaults. Changing your default later **doesn't change older activities**: you update those one by one or with the bulk-edit tool."
+      ]
+    },
+    {
+      "titulo": "Why 200 meters isn't enough",
+      "parrafos": [
+        "Strava's built-in trim removes the first and last 200 meters. On a single route, that leaves the line a block or two from your home. With ten routes heading off in different directions, **all the lines converge on the same point**, and the gap in the middle is about the size of a block.",
+        "That's why the **address** option is the useful one: you enter an address and Strava hides any part of an activity within 1 mile of it. It's the only option that also applies to activities you've already posted, except ones you edited individually. The other two (hiding the start and end of all activities, or hiding the entire map) only apply to new activities."
+      ]
+    },
+    {
+      "titulo": "Activity visibility and map visibility are different things",
+      "parrafos": [
+        "**Activity visibility** controls who sees it: *Everyone*, *Followers*, or *Only You*. **Map visibility** controls how much of the route is shown to those who can see it. They work independently: a followers-only activity with the full map still shows your front door to all your followers.",
+        "Setting activities to *Followers* or *Only You* also removes them from public leaderboards. If your profile is set to *Followers*, you'll have to approve everyone who wants to follow you."
+      ]
+    },
+    {
+      "titulo": "The heatmap and the 2018 lesson",
+      "parrafos": [
+        "Strava publishes a global [[heatmap|heatmap]] built from activities by huge numbers of users. In January 2018, an Australian student noticed that in places with very few users, such as Afghanistan and Syria, soldiers running with their watches **traced the outlines of military bases**. The Pentagon reviewed its policies afterward.",
+        "Today, according to Strava, the heatmap uses aggregated, de-identified data, is updated monthly, and shows no heat in an area until several people have passed through it in the past year. It excludes activities not set to *Everyone* and portions hidden with map visibility. For an ordinary person in a city, the risk is their profile, not the heatmap."
+      ]
+    }
+  ],
+  "ataque": [
+    {
+      "titulo": "Finding your profile",
+      "texto": "Someone looking for you finds you by name, through a local club, or by checking who shows up on a segment leaderboard near where the people they're interested in live or train."
+    },
+    {
+      "titulo": "Checking where the routes start",
+      "texto": "They open a few public activities. If almost all of them begin on the same street, they already have an approximate address. If only the default 200 meters are trimmed, the point where the lines converge gives it away."
+    },
+    {
+      "titulo": "Working out your routine",
+      "texto": "Start time and duration tell them when you leave and how long you're gone: Tuesdays and Thursdays at 7 a.m., out for an hour."
+    },
+    {
+      "titulo": "Adding a motive",
+      "texto": "Photos, the bike or gear name on the activity, and ride distances tell them whether it's worth it: a road bike worth several thousand dollars stored at home is a tempting target."
+    },
+    {
+      "titulo": "Acting on it",
+      "texto": "With an address, a schedule, and a target, the rest isn't technical anymore: a garage break-in while you're out, or someone showing up on your usual route."
+    }
+  ],
+  "atacante": {
+    "puede": [
+      "See your name, bio, and follower counts, even if your profile is set to *Followers*.",
+      "See the map, time, and stats of your public activities, including older ones if you didn't use the address option.",
+      "Infer a small hidden area from many routes, or from other data: Strava warns that hidden portions can be deduced from other information.",
+      "Follow you if you approve requests without looking, and then see whatever you share with followers."
+    ],
+    "no_puede": [
+      "See activities set to *Only You*.",
+      "See the hidden portions of your map: they aren't sent to third-party apps you've authorized either.",
+      "Know where you are right now from your posted activities, which upload after you finish.",
+      "Get into your watch or your account just by viewing your routes."
+    ]
+  },
+  "medidas": [
+    {
+      "titulo": "Hide an area around your home",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "2 min",
+      "para": "todos",
+      "texto": "This setting protects you the most, and it's the only one that also applies to your older routes. Repeat it for work or a relative's home if you often start from there.",
+      "pasos": {
+        "Strava app": [
+          "**You** tab > settings icon (top right) > **Privacy Controls** > **Map Visibility**.",
+          "Choose to hide around an address and enter your home address. Strava will hide anything within 1 mile."
+        ],
+        "Strava website": [
+          "Profile picture (top right) > **Settings** > **Privacy Controls** > **Map Visibility**."
+        ]
+      }
+    },
+    {
+      "titulo": "Choose who sees your activities",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "2 min",
+      "para": "todos",
+      "texto": "If you train for yourself and your friends, *Followers* is enough. If you also set your profile to *Followers*, nobody can follow you without your approval.",
+      "pasos": {
+        "Strava app or website": [
+          "In **Privacy Controls**, set **Activities** to *Followers* (or *Only You*).",
+          "Set your **profile** to *Followers* too, so you approve each request.",
+          "The change applies to new activities: for older ones, use the bulk visibility edit or update them one by one."
+        ]
+      }
+    },
+    {
+      "titulo": "Review your followers",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "3 min",
+      "para": "todos",
+      "texto": "Anything set to *Followers* is only private if you know your followers. Remove anyone you can't place.",
+      "pasos": {
+        "Always": [
+          "Open your followers list and remove or block accounts you don't recognize.",
+          "Don't approve requests from profiles with no photo and no activity."
+        ]
+      }
+    },
+    {
+      "titulo": "Hide the start time and sensitive stats",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "1 min",
+      "para": "avanzado",
+      "texto": "People who don't follow you already can't see the start time, but your followers can. If your routine is very predictable, you can hide it on each activity.",
+      "pasos": {
+        "Strava app or website": [
+          "When editing an activity, under **Hidden Details**, hide the start time and, if you like, heart rate, pace, or calories."
+        ]
+      }
+    },
+    {
+      "titulo": "Don't use your exact address as the center",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "2 min",
+      "para": "avanzado",
+      "texto": "The hidden area is a circle centered on the address you enter. With many routes, the points where they cross the edge let someone calculate the center. Use an address a few hundred yards from home: with a 1-mile radius, your door stays inside.",
+      "pasos": {
+        "Always": [
+          "Pick a nearby intersection or a neighbor's street number instead of your own.",
+          "Check an old activity to confirm the line no longer reaches your street."
+        ]
+      }
+    },
+    {
+      "titulo": "Hidden map for everything that starts at home",
+      "impacto": "alto",
+      "esfuerzo": "medio",
+      "tiempo": "habit",
+      "para": "paranoico",
+      "texto": "If someone is stalking you or your job calls for discretion, don't post maps that start at home.",
+      "pasos": {
+        "Strava app or website": [
+          "Under **Map Visibility**, turn on hiding the entire map for new activities.",
+          "For older ones: the activity's three-dot menu > **Edit Map Visibility** > hide the entire map, or switch them to *Only You*."
+        ]
+      }
+    }
+  ],
+  "comprobar": [
+    {
+      "titulo": "View your profile as a stranger would",
+      "texto": "Log out, or open your profile on the phone of someone who doesn't follow you. What you see there is what anyone sees."
+    },
+    {
+      "titulo": "Open an old activity",
+      "texto": "After adding your address, open a months-old route that started at home: the line should begin more than half a mile from your door. You still see the full map; others don't."
+    },
+    {
+      "titulo": "Check connected apps",
+      "texto": "If your watch syncs with several apps (Garmin Connect, Strava, Komoot…), each has its own privacy settings. Hiding the map in one doesn't hide it in the others."
+    }
+  ],
+  "innecesario": [
+    {
+      "titulo": "Giving up your watch or the app",
+      "texto": "Sharing workouts with friends is fine. With a hidden area and activities set to *Followers*, the risk drops sharply and you keep everything you enjoy."
+    },
+    {
+      "titulo": "Turning off GPS on your watch",
+      "texto": "The problem isn't that your watch records the route; it's who sees it afterward. Without GPS you lose distance and pace and gain nothing."
+    },
+    {
+      "titulo": "Setting everything to \"Only You\" by default",
+      "texto": "That only makes sense in specific cases (stalking, sensitive jobs). For most people, *Followers* plus a hidden area is enough."
+    },
+    {
+      "titulo": "Worrying about the heatmap",
+      "texto": "It's aggregated, needs several people per area, and excludes private and hidden data. In a city, your activity blends in with thousands of others."
+    }
+  ],
+  "mito": {
+    "mito": "\"The app already hides my home.\"",
+    "realidad": "By default, Strava hides only the **first and last 200 meters** of each activity. Across several routes, that gap points to your street. To truly hide a wide area, you need to enter your address under **Map Visibility**, and even then Strava warns that hidden portions can be deduced from other information.",
+    "fuente": {
+      "titulo": "Strava: How do I edit my map visibility on Strava?",
+      "url": "https://support.strava.com/en-us/articles/15402012-how-do-i-edit-my-map-visibility-on-strava"
+    }
+  },
+  "tecnico": [
+    {
+      "titulo": "Three points are enough to find a circle's center",
+      "parrafos": [
+        "A fixed circular privacy zone is a simple geometry problem: every route that enters or leaves the hidden area leaves a point on its edge. Three non-collinear points give you the circle, and therefore its center. If the center is your front door, the zone doesn't protect your address; it only hides it from anyone who doesn't bother to do the math.",
+        "The defenses are to shift the center (use a nearby address, not yours), use a large radius, and, if the risk justifies it, hide the entire map. A random radius per activity would help, but it isn't something users can configure on Strava."
+      ]
+    },
+    {
+      "titulo": "The metadata that stays off the map",
+      "parrafos": [
+        "Hiding a portion doesn't remove everything: Strava still matches you to segments you cross inside the hidden area, although your times don't show on their leaderboards. Geotagged photos taken near a hidden portion aren't shown on the map, but the rest of the stats (duration, distance, elevation) remain and can help estimate where a known route ends.",
+        "*Flyby* (seeing who crossed paths with you) is off by default and only works with activities set to *Everyone*; a fully hidden map makes the activity ineligible."
+      ]
+    },
+    {
+      "titulo": "The GPX file has the whole route",
+      "parrafos": [
+        "Map visibility is a presentation layer: you still see the full route and your watch stores all of it. If you export the [[gpx|GPX]] or FIT file and share it in a forum or a chat, it carries the exact start and end.",
+        "Strava says hidden portions aren't passed to authorized third-party services. But if your watch syncs directly with several platforms, each gets the original from the manufacturer and applies its own privacy settings."
+      ]
+    },
+    {
+      "titulo": "From the 2018 story to today's design",
+      "parrafos": [
+        "The heatmap case showed that data that's harmless on its own becomes sensitive when aggregated where few people are present. Strava's response was to add thresholds: requiring several people per area in the past year, updating monthly, and excluding private and hidden data.",
+        "It's the same principle as [[kanon|k-anonymity]]: don't publish an aggregate if it represents too few people. It's a useful reminder for any developer publishing location statistics about their users."
+      ]
+    }
+  ],
+  "glosario": {
+    "segment": [
+      "Segment",
+      "A stretch of road, climb, or trail defined on Strava, with its own leaderboard of times."
+    ],
+    "heatmap": [
+      "Heatmap",
+      "A map that shows more intense color where more activities from many users pass through."
+    ],
+    "gpx": [
+      "GPX / FIT",
+      "File formats that store a recorded route point by point (coordinates and time). The original always includes the start and end."
+    ],
+    "kanon": [
+      "k-anonymity",
+      "A rule requiring each published data point to match at least k people, so it can't single anyone out."
+    ]
+  },
+  "fuentes": [
+    {
+      "titulo": "Strava: How do I edit my map visibility on Strava?",
+      "url": "https://support.strava.com/en-us/articles/15402012-how-do-i-edit-my-map-visibility-on-strava"
+    },
+    {
+      "titulo": "Strava: Privacy Controls",
+      "url": "https://support.strava.com/en-us/articles/15401951-privacy-controls"
+    },
+    {
+      "titulo": "Strava: What are my privacy defaults when I create a Strava account?",
+      "url": "https://support.strava.com/en-us/articles/15401763-what-are-my-privacy-defaults-when-i-create-a-strava-account"
+    },
+    {
+      "titulo": "Strava: What privacy settings should I consider for my Strava activities?",
+      "url": "https://support.strava.com/en-us/articles/15401698-what-privacy-settings-should-i-consider-for-my-strava-activities"
+    },
+    {
+      "titulo": "Strava: Privacy Controls FAQ",
+      "url": "https://support.strava.com/en-us/articles/15401776-strava-s-privacy-controls-faq"
+    },
+    {
+      "titulo": "Strava: The Global Heatmap and Strava Metro",
+      "url": "https://support.strava.com/en-us/articles/15401880-the-global-heatmap-and-strava-metro"
+    },
+    {
+      "titulo": "NPR: Pentagon reviews GPS policies after soldiers' Strava tracks are seemingly exposed",
+      "url": "https://www.npr.org/sections/thetwo-way/2018/01/29/581597949/pentagon-reviews-gps-data-after-soldiers-strava-tracks-are-seemingly-exposed"
+    }
+  ]
+}

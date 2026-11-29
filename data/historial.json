@@ -1,14 +1,14 @@
 {
-  "actualizado": "2026-11-28T11:15:48+01:00",
+  "actualizado": "2026-11-29T09:43:39+01:00",
   "regla": "El foco de cada día se elige al azar entre los que no aparezcan en las 7 ediciones anteriores.",
   "focos_recientes": [
+    "wearables",
     "identidad",
     "ingenieria",
     "tablets",
     "sobremesa",
     "habitos",
-    "portatiles",
-    "router"
+    "portatiles"
   ],
   "conceptos_por_foco": {
     "smart-tv": [
@@ -135,6 +135,10 @@
       {
         "fecha": "2026-11-19",
         "concepto": "reloj-sin-codigo"
+      },
+      {
+        "fecha": "2026-11-29",
+        "concepto": "rutas-deportivas-que-revelan-tu-casa"
       }
     ],
     "router": [
@@ -145,6 +149,15 @@
     ]
   },
   "ediciones": [
+    {
+      "fecha": "2026-11-29",
+      "foco": "wearables",
+      "concepto": "rutas-deportivas-que-revelan-tu-casa",
+      "semaforo": "amarillo",
+      "alertas": [
+        "2026-11-29-wp-rocket"
+      ]
+    },
     {
       "fecha": "2026-11-28",
       "foco": "identidad",

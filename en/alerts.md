@@ -4,6 +4,7 @@ Every alert published in the daily status, by date. Each vulnerability appears o
 
 | Date | Level | Alert | CVE |
 |---|---|---|---|
+| [11/29/2026](editions/2026/11/2026-11-29.md) | Heads-up | WP Rocket for WordPress: critical flaw lets attackers take over sites without a password, already exploited | CVE-2026-125812 |
 | [11/28/2026](editions/2026/11/2026-11-28.md) | Critical | Xen Orchestra: an empty token grants admin access, already exploited | CVE-2026-133469 |
 | [11/28/2026](editions/2026/11/2026-11-28.md) | Heads-up | GeoServer: two flaws in a chain that leads to server takeover, already exploited | CVE-2026-120705, CVE-2026-129243 |
 | [11/28/2026](editions/2026/11/2026-11-28.md) | Heads-up | 1Password confirms customer data theft; your saved passwords aren't affected |  |

@@ -1,0 +1,326 @@
+{
+  "fecha": "2026-11-29",
+  "idioma": "es",
+  "foco": "wearables",
+  "concepto": "rutas-deportivas-que-revelan-tu-casa",
+  "titulo": "Tus rutas de running o bici dibujan dónde vives",
+  "subtitulo": "El reloj guarda cada salida con GPS y la app de deporte la publica con mapa. Por qué el inicio y el final de tus rutas señalan tu portal, qué oculta Strava por defecto (poco) y los dos ajustes que lo arreglan en dos minutos.",
+  "dispositivos": [
+    "wearable",
+    "smartphone"
+  ],
+  "lectura": {
+    "basico": 3,
+    "fondo": 10
+  },
+  "semaforo": {
+    "nivel": "amarillo",
+    "alertas": [
+      "2026-11-29-wp-rocket"
+    ]
+  },
+  "basico": {
+    "parrafos": [
+      "Cuando sales a correr o en bici con el reloj, este graba tu recorrido con GPS y lo sube a la app de deporte. En Strava, la más popular, **las actividades de una cuenta adulta nueva son visibles para todo el mundo**, con su mapa.",
+      "Casi todo el mundo sale y vuelve a casa. Si tienes varias rutas publicadas, **todas empiezan y acaban en el mismo punto**, y ese punto es tu portal. Si además salen a la misma hora, también enseñan cuándo no estás.",
+      "Strava oculta de serie solo los **primeros y últimos 200 metros**. Ayuda, pero con muchas rutas ese hueco apunta a tu manzana. La solución no es dejar de compartir: es **esconder una zona amplia alrededor de casa** y decidir quién ve tus actividades."
+    ],
+    "esencial": [
+      "Pon tu dirección en **Visibilidad del mapa**: Strava ocultará todo lo que pase a menos de 1,6 km, también en tus rutas antiguas.",
+      "Deja tus actividades en **Seguidores** si no conoces a quien te sigue.",
+      "Revisa a quién has aceptado como seguidor.",
+      "Si usas otra app (Garmin Connect, Polar, Suunto…), busca en su privacidad cómo ocultar el mapa o una zona alrededor de casa."
+    ]
+  },
+  "riesgo": {
+    "probabilidad": {
+      "nivel": "bajo",
+      "texto": "Que alguien use tus rutas contra ti es poco frecuente para la mayoría. Sube si tienes una bici o equipo caro a la vista, si alguien te acosa o si tu trabajo es sensible."
+    },
+    "impacto": {
+      "nivel": "alto",
+      "texto": "Tu dirección y tus horarios, juntos y públicos. Es justo lo que necesita quien quiere robarte en casa, la bici del trastero o seguirte."
+    }
+  },
+  "fondo": [
+    {
+      "titulo": "Qué publica de verdad una actividad",
+      "parrafos": [
+        "Una actividad no es solo una línea en el mapa. Lleva la **hora de inicio**, la duración, el ritmo, a veces el pulso, las fotos que adjuntas y los [[segmento|segmentos]] por los que pasas. Tu nombre y apellidos, tu biografía y tu número de seguidores son siempre visibles para cualquier miembro.",
+        "Según Strava, en una cuenta adulta nueva el perfil, las actividades y las actividades en grupo están en *Todos* por defecto. Los menores de 18 años tienen valores por defecto distintos. Lo que cambies después en el valor por defecto **no modifica las actividades antiguas**: esas se cambian una a una o con la herramienta de cambio masivo."
+      ]
+    },
+    {
+      "titulo": "Por qué 200 metros no bastan",
+      "parrafos": [
+        "El recorte que Strava aplica de serie quita los primeros y últimos 200 metros. En una sola ruta, eso deja la línea a una o dos calles de tu casa. Con diez rutas que salen en direcciones distintas, **todas las líneas convergen hacia el mismo punto**, y el hueco del centro tiene el tamaño de una manzana.",
+        "Por eso lo útil es la opción de **dirección**: introduces una y Strava oculta cualquier parte de una actividad que pase a menos de una milla (1,6 km). Es la única opción que se aplica también a actividades ya publicadas, salvo las que hayas editado a mano. Las otras dos (ocultar el inicio y el final de todas, u ocultar el mapa entero) solo afectan a las actividades nuevas."
+      ]
+    },
+    {
+      "titulo": "Visibilidad de la actividad y visibilidad del mapa son cosas distintas",
+      "parrafos": [
+        "La **visibilidad de la actividad** decide quién la ve: *Todos*, *Seguidores* o *Solo tú*. La **visibilidad del mapa** decide qué trozo del recorrido se muestra a quien sí la ve. Funcionan por separado: una actividad para seguidores con el mapa entero sigue enseñando tu portal a todos tus seguidores.",
+        "Poner las actividades en *Seguidores* o *Solo tú* también las saca de las clasificaciones públicas. Si el perfil está en *Seguidores*, tendrás que aprobar a cada persona que quiera seguirte."
+      ]
+    },
+    {
+      "titulo": "El mapa de calor y la lección de 2018",
+      "parrafos": [
+        "Strava publica un [[mapacalor|mapa de calor]] global con las actividades de muchísimos usuarios. En enero de 2018, un estudiante australiano se dio cuenta de que en zonas casi sin usuarios, como Afganistán o Siria, las rutas de los soldados que corrían con reloj **dibujaban el contorno de bases militares**. El Pentágono revisó sus normas tras el caso.",
+        "Hoy, según Strava, el mapa usa datos agregados y sin identificar, se actualiza cada mes y no muestra calor en una zona hasta que varias personas han pasado por ella en el último año. Excluye las actividades que no están en *Todos* y los tramos ocultos con la visibilidad del mapa. Para una persona corriente en una ciudad, el riesgo está en su perfil, no en el mapa de calor."
+      ]
+    }
+  ],
+  "ataque": [
+    {
+      "titulo": "Encontrar tu perfil",
+      "texto": "Quien busca te encuentra por tu nombre, por un club local o mirando quién aparece en la clasificación de un segmento cerca de donde vive o entrena la gente que le interesa."
+    },
+    {
+      "titulo": "Mirar dónde empiezan las rutas",
+      "texto": "Abre unas cuantas actividades públicas. Si casi todas arrancan en la misma calle, ya tiene una dirección aproximada. Si solo están recortados los 200 metros de serie, el punto donde convergen las líneas la delata."
+    },
+    {
+      "titulo": "Sacar la rutina",
+      "texto": "Con la hora de inicio y la duración sabe cuándo sales y cuánto tardas en volver: martes y jueves a las 7:00, una hora fuera."
+    },
+    {
+      "titulo": "Añadir el motivo",
+      "texto": "Las fotos, el nombre de la bici o del equipo en la actividad y la distancia de las salidas le dicen si merece la pena: una bici de carretera de varios miles de euros guardada en casa es un buen botín."
+    },
+    {
+      "titulo": "Actuar",
+      "texto": "Con dirección, horario y objetivo, el resto ya no es informático: un robo en el trastero mientras estás fuera, o alguien que se presenta en tu ruta habitual."
+    }
+  ],
+  "atacante": {
+    "puede": [
+      "Ver tu nombre, tu biografía y tu número de seguidores, aunque tu perfil esté en *Seguidores*.",
+      "Ver el mapa, la hora y los datos de tus actividades públicas, incluidas las antiguas si no aplicaste la opción de dirección.",
+      "Deducir una zona oculta pequeña a partir de muchas rutas, o a partir de otros datos: Strava advierte de que los tramos ocultos pueden inferirse con otra información.",
+      "Seguirte si aceptas solicitudes sin mirar, y ver entonces lo que compartes con seguidores."
+    ],
+    "no_puede": [
+      "Ver las actividades que tengas en *Solo tú*.",
+      "Ver los tramos ocultos de tu mapa: tampoco se envían a las apps de terceros que hayas autorizado.",
+      "Saber dónde estás ahora mismo por tus actividades publicadas, que se suben al terminar.",
+      "Entrar en tu reloj o en tu cuenta solo por ver tus rutas."
+    ]
+  },
+  "medidas": [
+    {
+      "titulo": "Esconde una zona alrededor de casa",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "2 min",
+      "para": "todos",
+      "texto": "Es el ajuste que más protege y el único que se aplica también a tus rutas antiguas. Repítelo con el trabajo o la casa de tu familia si sueles salir desde allí.",
+      "pasos": {
+        "App de Strava": [
+          "Pestaña **Tú** > icono de ajustes (arriba a la derecha) > **Controles de privacidad** > **Visibilidad del mapa**.",
+          "Elige ocultar alrededor de una dirección y escribe la de casa. Strava ocultará todo lo que pase a menos de 1,6 km."
+        ],
+        "Web de Strava": [
+          "Foto de perfil (arriba a la derecha) > **Ajustes** > **Controles de privacidad** > **Visibilidad del mapa**."
+        ]
+      }
+    },
+    {
+      "titulo": "Decide quién ve tus actividades",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "2 min",
+      "para": "todos",
+      "texto": "Si entrenas para ti y tus amigos, *Seguidores* basta. Si además pones el perfil en *Seguidores*, nadie te seguirá sin tu permiso.",
+      "pasos": {
+        "App o web de Strava": [
+          "En **Controles de privacidad**, pon **Actividades** en *Seguidores* (o *Solo tú*).",
+          "Pon también el **perfil** en *Seguidores* para aprobar cada solicitud.",
+          "Recuerda que el cambio vale para las actividades nuevas: para las antiguas, usa el cambio masivo de visibilidad o edítalas una a una."
+        ]
+      }
+    },
+    {
+      "titulo": "Revisa tus seguidores",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "3 min",
+      "para": "todos",
+      "texto": "Lo que pones en *Seguidores* solo es privado si conoces a tus seguidores. Quita a quien no sepas quién es.",
+      "pasos": {
+        "Siempre": [
+          "Abre tu lista de seguidores y elimina o bloquea las cuentas que no reconozcas.",
+          "No aceptes solicitudes de perfiles sin foto ni actividad."
+        ]
+      }
+    },
+    {
+      "titulo": "Oculta la hora y los datos sensibles",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "1 min",
+      "para": "avanzado",
+      "texto": "La hora de inicio ya no la ven quienes no te siguen, pero tus seguidores sí. Si tu rutina es muy fija, puedes ocultarla en cada actividad.",
+      "pasos": {
+        "App o web de Strava": [
+          "Al editar una actividad, en **Detalles ocultos**, oculta la hora de inicio y, si quieres, el pulso, el ritmo o las calorías."
+        ]
+      }
+    },
+    {
+      "titulo": "No pongas la dirección exacta como centro",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "2 min",
+      "para": "avanzado",
+      "texto": "La zona oculta es un círculo centrado en la dirección que escribes. Con muchas rutas, los puntos donde entran y salen del círculo permiten calcular su centro. Usa una dirección a unos cientos de metros de casa: con 1,6 km de radio, tu portal sigue dentro.",
+      "pasos": {
+        "Siempre": [
+          "Elige un cruce o un portal cercano en lugar del tuyo.",
+          "Comprueba en una actividad vieja que la línea ya no llega a tu calle."
+        ]
+      }
+    },
+    {
+      "titulo": "Mapa oculto para todo lo que salga de casa",
+      "impacto": "alto",
+      "esfuerzo": "medio",
+      "tiempo": "hábito",
+      "para": "paranoico",
+      "texto": "Si alguien te acosa o tu trabajo exige discreción, no publiques mapas que salgan de casa.",
+      "pasos": {
+        "App o web de Strava": [
+          "En **Visibilidad del mapa**, activa ocultar el mapa entero para las actividades nuevas.",
+          "Para las antiguas: menú de tres puntos de la actividad > **Editar visibilidad del mapa** > ocultar el mapa entero, o pásalas a *Solo tú*."
+        ]
+      }
+    }
+  ],
+  "comprobar": [
+    {
+      "titulo": "Mira tu perfil como lo ve un desconocido",
+      "texto": "Cierra sesión o abre tu perfil desde el móvil de otra persona que no te siga. Lo que veas ahí es lo que ve cualquiera."
+    },
+    {
+      "titulo": "Abre una actividad antigua",
+      "texto": "Después de poner tu dirección, abre una ruta de hace meses que saliera de casa: la línea debe empezar a más de un kilómetro de tu portal. Tú sigues viendo el mapa completo; los demás, no."
+    },
+    {
+      "titulo": "Revisa las apps conectadas",
+      "texto": "Si sincronizas el reloj con varias apps (Garmin Connect, Strava, Komoot…), cada una tiene su propia privacidad. Ocultar el mapa en una no lo oculta en las demás."
+    }
+  ],
+  "innecesario": [
+    {
+      "titulo": "Dejar de usar el reloj o la app",
+      "texto": "Compartir entrenamientos con amigos está bien. Con la zona oculta y las actividades en *Seguidores*, el riesgo baja muchísimo sin perder nada de lo que te gusta."
+    },
+    {
+      "titulo": "Apagar el GPS del reloj",
+      "texto": "El problema no es que el reloj grabe la ruta, sino quién la ve después. Sin GPS pierdes distancia y ritmo y no ganas nada."
+    },
+    {
+      "titulo": "Ponerlo todo en «Solo tú» por sistema",
+      "texto": "Solo tiene sentido en casos concretos (acoso, trabajos sensibles). Para la mayoría, *Seguidores* y una zona oculta bastan."
+    },
+    {
+      "titulo": "Preocuparte por el mapa de calor",
+      "texto": "Es agregado, necesita varias personas por zona y excluye lo privado y lo oculto. En una ciudad, tu actividad se diluye entre miles."
+    }
+  ],
+  "mito": {
+    "mito": "«La app ya esconde mi casa sola.»",
+    "realidad": "Strava oculta por defecto solo los **primeros y últimos 200 metros** de cada actividad. Con varias rutas, ese hueco señala tu calle. Para ocultar de verdad una zona amplia tienes que introducir tu dirección en **Visibilidad del mapa**, y aun así Strava advierte de que los tramos ocultos pueden deducirse con otra información.",
+    "fuente": {
+      "titulo": "Strava: ¿cómo puedo editar la visibilidad del mapa?",
+      "url": "https://support.strava.com/en-us/articles/15402012-how-do-i-edit-my-map-visibility-on-strava"
+    }
+  },
+  "tecnico": [
+    {
+      "titulo": "Tres puntos bastan para encontrar el centro de un círculo",
+      "parrafos": [
+        "Una zona de privacidad circular y fija es un problema geométrico sencillo: cada ruta que entra o sale del área oculta deja un punto en el borde. Con tres puntos no alineados se obtiene la circunferencia y, por tanto, su centro. Si el centro es tu portal, la zona no protege tu dirección; solo la esconde a quien no se moleste en calcular.",
+        "Las defensas son desplazar el centro (usar una dirección cercana, no la tuya), usar radios grandes y, si el riesgo lo justifica, ocultar el mapa entero. Un radio aleatorio por actividad ayudaría, pero no es algo que el usuario pueda configurar en Strava."
+      ]
+    },
+    {
+      "titulo": "Los metadatos que quedan fuera del mapa",
+      "parrafos": [
+        "Ocultar un tramo no elimina toda la información: Strava sigue asociándote a los segmentos que cruzas dentro de la zona oculta, aunque tus tiempos no aparecen en su clasificación. Las fotos con ubicación tomadas cerca de un tramo oculto no se muestran en el mapa, pero el resto de datos (duración, distancia, desnivel) sigue ahí y permite estimar dónde acaba una ruta conocida.",
+        "*Flyby* (ver quién coincidió contigo en una ruta) está desactivado de serie y solo funciona con actividades en *Todos*; un mapa oculto por completo deja la actividad fuera."
+      ]
+    },
+    {
+      "titulo": "El archivo GPX tiene la ruta entera",
+      "parrafos": [
+        "La visibilidad del mapa es una capa de presentación: tú sigues viendo la ruta completa y el reloj la guarda entera. Si exportas el [[gpx|archivo GPX]] o el FIT y lo compartes en un foro o por mensajería, va con el inicio y el final exactos.",
+        "Strava indica que los tramos ocultos no se envían a los servicios de terceros autorizados. Pero si el reloj sincroniza directamente con varias plataformas, cada una recibe el original desde el fabricante y aplica su propia privacidad."
+      ]
+    },
+    {
+      "titulo": "De la anécdota de 2018 al diseño actual",
+      "parrafos": [
+        "El caso del mapa de calor mostró que unos datos inocuos por separado se vuelven sensibles al agregarse donde hay pocas personas. La respuesta de Strava fue sumar umbrales: exigir varias personas por zona en el último año, actualizar cada mes y excluir lo privado y lo oculto.",
+        "Es el mismo principio que la [[kanon|k-anonimidad]]: no publicar un dato agregado si representa a muy pocas personas. Sirve como recordatorio para cualquier desarrollador que publique estadísticas de ubicación de sus usuarios."
+      ]
+    }
+  ],
+  "glosario": {
+    "segmento": [
+      "Segmento",
+      "Tramo de calle, subida o camino definido en Strava con su propia clasificación de tiempos."
+    ],
+    "mapacalor": [
+      "Mapa de calor",
+      "Mapa que pinta con más intensidad las zonas por donde pasan más actividades de muchos usuarios a la vez."
+    ],
+    "gpx": [
+      "GPX / FIT",
+      "Formatos de archivo con la ruta grabada punto por punto (coordenadas y hora). El original siempre incluye el inicio y el final."
+    ],
+    "kanon": [
+      "k-anonimidad",
+      "Criterio que exige que cada dato publicado corresponda al menos a k personas, para que no pueda señalar a nadie en concreto."
+    ]
+  },
+  "fuentes": [
+    {
+      "titulo": "Strava: ¿cómo puedo editar la visibilidad del mapa?",
+      "url": "https://support.strava.com/en-us/articles/15402012-how-do-i-edit-my-map-visibility-on-strava"
+    },
+    {
+      "titulo": "Strava: controles de privacidad",
+      "url": "https://support.strava.com/en-us/articles/15401951-privacy-controls"
+    },
+    {
+      "titulo": "Strava: valores de privacidad por defecto al crear una cuenta",
+      "url": "https://support.strava.com/en-us/articles/15401763-what-are-my-privacy-defaults-when-i-create-a-strava-account"
+    },
+    {
+      "titulo": "Strava: qué ajustes de privacidad conviene revisar en tus actividades",
+      "url": "https://support.strava.com/en-us/articles/15401698-what-privacy-settings-should-i-consider-for-my-strava-activities"
+    },
+    {
+      "titulo": "Strava: preguntas frecuentes sobre los controles de privacidad",
+      "url": "https://support.strava.com/en-us/articles/15401776-strava-s-privacy-controls-faq"
+    },
+    {
+      "titulo": "Strava: el mapa de calor global y Strava Metro",
+      "url": "https://support.strava.com/en-us/articles/15401880-the-global-heatmap-and-strava-metro"
+    },
+    {
+      "titulo": "INCIBE: equipado y vulnerable, los riesgos de los dispositivos wearables",
+      "url": "https://www.incibe.es/ciudadania/blog/equipado-y-vulnerable-los-riesgos-de-los-dispositivos-wearables"
+    },
+    {
+      "titulo": "AEPD: la época de los «regalos inteligentes»",
+      "url": "https://www.aepd.es/prensa-y-comunicacion/blog/la-epoca-de-los-regalos-inteligentes"
+    },
+    {
+      "titulo": "NPR: el Pentágono revisa sus normas tras exponerse rutas de soldados en Strava (en inglés)",
+      "url": "https://www.npr.org/sections/thetwo-way/2018/01/29/581597949/pentagon-reviews-gps-data-after-soldiers-strava-tracks-are-seemingly-exposed"
+    }
+  ]
+}

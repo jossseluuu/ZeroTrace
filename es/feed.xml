@@ -6,7 +6,15 @@
   <atom:link href="https://jossseluuu.github.io/ZeroTrace/es/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Newsletter diaria de ciberseguridad: un concepto concreto cada día, para principiantes y para quien quiera profundizar.</description>
   <language>es-ES</language>
-  <lastBuildDate>Sat, 28 Nov 2026 11:15:48 +0100</lastBuildDate>
+  <lastBuildDate>Sun, 29 Nov 2026 09:43:39 +0100</lastBuildDate>
+  <item>
+    <title>Tus rutas de running o bici dibujan dónde vives</title>
+    <link>https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/11/2026-11-29.html</link>
+    <guid isPermaLink="true">https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/11/2026-11-29.html</guid>
+    <pubDate>Sun, 29 Nov 2026 07:40:00 +0100</pubDate>
+    <category>Relojes y wearables</category>
+    <description>El reloj guarda cada salida con GPS y la app de deporte la publica con mapa. Por qué el inicio y el final de tus rutas señalan tu portal, qué oculta Strava por defecto (poco) y los dos ajustes que lo arreglan en dos minutos. — Atención: WP Rocket para WordPress: fallo crítico que permite tomar la web sin contraseña, ya explotado</description>
+  </item>
   <item>
     <title>La app a la que diste permiso con tu cuenta de Google sigue entrando aunque ya no la uses</title>
     <link>https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/11/2026-11-28.html</link>
