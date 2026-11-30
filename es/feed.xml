@@ -6,7 +6,15 @@
   <atom:link href="https://jossseluuu.github.io/ZeroTrace/es/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Newsletter diaria de ciberseguridad: un concepto concreto cada día, para principiantes y para quien quiera profundizar.</description>
   <language>es-ES</language>
-  <lastBuildDate>Sun, 29 Nov 2026 09:43:39 +0100</lastBuildDate>
+  <lastBuildDate>Mon, 30 Nov 2026 10:06:14 +0100</lastBuildDate>
+  <item>
+    <title>Las visitas y los aparatos baratos, a la red de invitados del router</title>
+    <link>https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/11/2026-11-30.html</link>
+    <guid isPermaLink="true">https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/11/2026-11-30.html</guid>
+    <pubDate>Mon, 30 Nov 2026 07:40:00 +0100</pubDate>
+    <category>Router y red doméstica</category>
+    <description>Qué separa de verdad la red de invitados, por qué el móvil de una visita o un enchufe inteligente no deberían compartir red con tu ordenador, cómo activarla en cinco minutos y qué aparatos conviene dejar donde están. — Atención: Q-Dir y DesktopOK: sus instaladores oficiales y actualizaciones repartían un troyano</description>
+  </item>
   <item>
     <title>Tus rutas de running o bici dibujan dónde vives</title>
     <link>https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/11/2026-11-29.html</link>

@@ -1440,5 +1440,43 @@
         "url": "https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/"
       }
     ]
+  },
+  {
+    "id": "2026-11-30-softwareok-q-dir",
+    "fecha": "2026-11-30",
+    "nivel": "amarillo",
+    "cves": [],
+    "dispositivos": [
+      "portatil",
+      "sobremesa"
+    ],
+    "es": {
+      "titulo": "Q-Dir y DesktopOK: sus instaladores oficiales y actualizaciones repartían un troyano",
+      "afecta": "Quien haya instalado o actualizado en Windows en las últimas semanas Q-Dir o DesktopOK, de SoftwareOK. AhnLab confirmó copias manipuladas de Q-Dir 12.83, 12.84 y 12.85 y de DesktopOK 12.82 y 12.85, y avisa de que otras versiones también pueden estar afectadas.",
+      "accion": "Si usas alguno, abre el Programador de tareas y busca una tarea llamada `MicrosoftEdge_dcntel` (dentro de la carpeta `UPnp`), y comprueba si existe `C:\\ProgramData\\Microsoft\\DeviceSync\\b2`. Si aparece, desinstalar el programa no basta: desconecta el equipo de la red, pasa un análisis completo y cambia tus contraseñas desde otro dispositivo. Antes de reinstalar, compara el SHA-256 del archivo con el que publica la web oficial.",
+      "detalle": "El centro de análisis de AhnLab (ASEC) informó el 26/11 de que los instaladores descargados de la web oficial de SoftwareOK, y también la actualización de copias legítimas ya instaladas, generaban archivos maliciosos: un troyano de acceso remoto escrito en Python que se queda en una tarea programada y permite ejecutar órdenes, subir y bajar archivos, hacer capturas de pantalla y listar los antivirus del equipo. No se sabe cómo se sustituyeron los archivos ni desde cuándo, y la web del desarrollador no menciona el incidente."
+    },
+    "en": {
+      "titulo": "Q-Dir and DesktopOK: official installers and updates delivered a trojan",
+      "afecta": "Anyone who installed or updated SoftwareOK's Q-Dir or DesktopOK on Windows in recent weeks. AhnLab confirmed tampered copies of Q-Dir 12.83, 12.84, and 12.85 and DesktopOK 12.82 and 12.85, and warns that other versions may also be affected.",
+      "accion": "If you use either one, open Task Scheduler and look for a task named `MicrosoftEdge_dcntel` (inside the `UPnp` folder), and check whether `C:\\ProgramData\\Microsoft\\DeviceSync\\b2` exists. If it does, uninstalling the program isn't enough: disconnect the computer from the network, run a full scan, and change your passwords from another device. Before reinstalling, compare the file's SHA-256 hash with the one on the official website.",
+      "detalle": "AhnLab's security center (ASEC) reported on November 26 that installers downloaded from SoftwareOK's official website, as well as updates to legitimate copies already installed, dropped malicious files: a Python remote access trojan that persists through a scheduled task and can run commands, upload and download files, take screenshots, and list the computer's security software. How the files were replaced, and since when, is unknown, and the developer's website doesn't mention the incident."
+    },
+    "fuentes": [
+      {
+        "titulo": {
+          "es": "ASEC (AhnLab): ataque a la cadena de suministro a través de la web oficial de SoftwareOK (en inglés)",
+          "en": "ASEC (AhnLab): Software supply chain attack via the official SoftwareOK website"
+        },
+        "url": "https://asec.ahnlab.com/en/96827/"
+      },
+      {
+        "titulo": {
+          "es": "BleepingComputer: Q-Dir y DesktopOK, comprometidos para instalar un troyano en Python (en inglés)",
+          "en": "BleepingComputer: Q-Dir and DesktopOK Windows utilities compromised to push Python RAT"
+        },
+        "url": "https://www.bleepingcomputer.com/news/security/q-dir-and-desktopok-windows-utilities-compromised-to-push-python-rat/"
+      }
+    ]
   }
 ]

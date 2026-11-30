@@ -1,0 +1,346 @@
+{
+  "fecha": "2026-11-30",
+  "idioma": "en",
+  "foco": "router",
+  "concepto": "guest-network-for-visitors-and-gadgets",
+  "titulo": "Put visitors and cheap gadgets on your router's guest network",
+  "subtitulo": "What a guest network really keeps apart, why a visitor's phone or a smart plug shouldn't share a network with your computer, how to turn it on in five minutes, and which devices should stay where they are.",
+  "dispositivos": [
+    "router",
+    "iot",
+    "tv",
+    "smartphone"
+  ],
+  "lectura": {
+    "basico": 3,
+    "fondo": 10
+  },
+  "semaforo": {
+    "nivel": "amarillo",
+    "alertas": [
+      "2026-11-30-softwareok-q-dir"
+    ]
+  },
+  "basico": {
+    "parrafos": [
+      "When you give a visitor your Wi-Fi password, you're not just giving them internet access: their phone joins **the same network as your computer, your network drive, your printer, and your cameras**. The same goes for the $20 bulb, plug, or streaming box you plugged in last month.",
+      "Almost every router has a second Wi-Fi network built for this: the **[[guest|guest network]]**. It gets you online, but the router keeps whatever connects to it from seeing your devices. As the FTC puts it, if a guest's device has malware, it won't get onto your primary network and your devices.",
+      "This isn't about distrusting your friends. It's about **not mixing what you don't control with what you care about**. An infected phone or a buggy cheap gadget stays on its own side. And your main password stops getting passed around."
+    ],
+    "esencial": [
+      "Turn on your router's guest network with WPA2/WPA3 encryption and a password that's different from your main one.",
+      "Make sure access to your local network is turned off.",
+      "Give visitors that password, not your main Wi-Fi password.",
+      "Move cheap or unknown gadgets there: plugs, bulbs, no-name streaming boxes.",
+      "Keep on your main network anything your phone talks to every day, like your TV or Chromecast."
+    ]
+  },
+  "riesgo": {
+    "probabilidad": {
+      "nivel": "bajo",
+      "texto": "A visitor's phone or a smart plug attacking your devices isn't common. The odds go up with no-name or never-updated gadgets, lots of different visitors (roommates, short-term rentals), and if you have a network drive or shared folders."
+    },
+    "impacto": {
+      "nivel": "medio",
+      "texto": "From inside your network, a compromised device can reach your shared folders, network drive, printer, or cameras, which are usually far less protected against the local network than against the internet."
+    }
+  },
+  "fondo": [
+    {
+      "titulo": "What a guest network actually does",
+      "parrafos": [
+        "It's a second Wi-Fi network with its own name ([[ssid|SSID]]) and password. What makes it useful isn't the name but a rule in the router: **whatever connects to it can reach the internet but not your [[lan|local network]]**.",
+        "On ASUS routers, for example, the setting is called *Access Intranet* and it's **off by default**: guest devices can't access other devices or services on your private network, such as a NAS or a computer's shared folders. On TP-Link, there are two checkboxes: *Allow guests to access my local network* and *Allow guests to see each other*.",
+        "That's why creating \"another Wi-Fi network\" isn't enough: you have to check that the separation is turned on. A guest network with access to your local network is, in practice, a second door into the same house."
+      ]
+    },
+    {
+      "titulo": "Why cheap gadgets belong there",
+      "parrafos": [
+        "Bulbs, plugs, LED strips, and no-name streaming boxes tend to get few updates, and some ship with flaws. In our November 10 edition, we covered the FBI's 2025 warning about streaming boxes and projectors that came infected from the factory and use home connections for criminal activity.",
+        "On the guest network, if one of those gadgets misbehaves, **it can still use your internet but can't snoop on your computer or your network drive**. Many of them only need internet access: they're controlled through the manufacturer's cloud, so they keep working the same way from the app."
+      ]
+    },
+    {
+      "titulo": "What stops working (and why)",
+      "parrafos": [
+        "The separation has a cost: devices on one network don't \"see\" devices on the other. Google explains it in its Chromecast help: if you connect through a guest network with [[isolation|client isolation]], you won't be able to set up the device, because your phone needs to discover it on the same Wi-Fi network.",
+        "The same goes for AirPlay, printers, and gadgets that are controlled only locally. So the rule isn't \"everything on guest.\" It's **guest for anything that doesn't need to talk to your devices**: visitors and gadgets that work through the cloud."
+      ]
+    },
+    {
+      "titulo": "What the experts recommend",
+      "parrafos": [
+        "The FTC recommends setting up a guest network so fewer people know your main password and a guest's malware stays off your primary network. It also says to use WPA3 Personal or WPA2 Personal. Apple warns that turning off security is a risk even temporarily or for a guest network.",
+        "If your router supports WPA3, use it. If you have older devices, use WPA2/WPA3 transitional mode."
+      ]
+    }
+  ],
+  "ataque": [
+    {
+      "titulo": "The way in",
+      "texto": "A device in your home gets compromised: a visitor's phone with a malicious app, or a cheap streaming box that came infected from the factory. It's connected to your main Wi-Fi."
+    },
+    {
+      "titulo": "It looks around",
+      "texto": "From inside the network, it can see what other devices are connected and what services they offer: shared folders, a network drive, the printer, a camera's web panel."
+    },
+    {
+      "titulo": "It tries the inside doors",
+      "texto": "Many of those services trust the local network: default passwords, shared folders with no password, or unpatched flaws that can't be seen from the internet."
+    },
+    {
+      "titulo": "The result",
+      "texto": "It copies or encrypts what it finds on the network drive, watches the cameras, or installs itself on another device to stick around."
+    },
+    {
+      "titulo": "With a guest network",
+      "texto": "The same device, on the guest network, only sees the internet and the router. Your devices don't show up, and the search ends there."
+    }
+  ],
+  "atacante": {
+    "puede": [
+      "Use your internet connection from the guest network, for example as a [[proxy|residential proxy]] or to send spam.",
+      "See other guests on the network, if the router allows guests to see each other.",
+      "Try to log in to the router's admin panel, which is still reachable because it's what connects guests to the internet.",
+      "Reach your local network if local network access is turned on, or if the router doesn't separate networks in the mode you're using it in."
+    ],
+    "no_puede": [
+      "See or open your shared folders, network drive, or printer if the separation is on.",
+      "Read the traffic from devices on your main network.",
+      "Learn your main Wi-Fi password, because it doesn't need it.",
+      "Get around the separation from an ordinary device: the router enforces the rule, not the device."
+    ]
+  },
+  "medidas": [
+    {
+      "titulo": "Turn on the guest network",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "5 min",
+      "para": "todos",
+      "texto": "Give it a name that sets it apart and a long password that's different from your main one. Never leave it open, not even \"just for this afternoon.\"",
+      "pasos": {
+        "Your ISP's router": [
+          "Open your internet provider's app or the router's admin page (the address and login are usually on the label).",
+          "Look for **Wi-Fi > Guest network** (the exact name varies by model).",
+          "Choose **WPA2/WPA3 Personal** security (or WPA2 if WPA3 isn't offered) and a new password."
+        ],
+        "TP-Link": [
+          "Web interface > **Advanced > Guest Network** (or **Settings > Guest Network**).",
+          "Turn on the network, set a name and password, and save."
+        ],
+        "ASUS": [
+          "Web interface > **Guest Network**.",
+          "Choose the band and click the box to turn it on and configure it."
+        ]
+      }
+    },
+    {
+      "titulo": "Make sure it can't reach your network",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "1 min",
+      "para": "todos",
+      "texto": "This is the setting that makes everything else work. If it's on, the guest network sees your devices just like the main one.",
+      "pasos": {
+        "TP-Link": [
+          "On the guest network, leave *Allow guests to access my local network* **unchecked**."
+        ],
+        "ASUS": [
+          "In the guest network settings, set *Access Intranet* to **Off** (the default)."
+        ],
+        "Other routers": [
+          "Look for settings like *local network access*, *intranet*, or *isolation*, and keep the guest network from accessing the local network."
+        ]
+      }
+    },
+    {
+      "titulo": "Move what you don't control",
+      "impacto": "medio",
+      "esfuerzo": "medio",
+      "tiempo": "15 min",
+      "para": "todos",
+      "texto": "Visitors, plugs, bulbs, LED strips, and no-name streaming boxes. If they're controlled through the cloud, they'll keep working from their app.",
+      "pasos": {
+        "Always": [
+          "Give visitors the guest password, not your main one.",
+          "Reconnect each gadget to the guest network from its app and check that it still responds.",
+          "If something stops working because it needs to talk to your phone locally, move it back to the main network."
+        ]
+      }
+    },
+    {
+      "titulo": "Keep guests from seeing each other",
+      "impacto": "bajo",
+      "esfuerzo": "bajo",
+      "tiempo": "1 min",
+      "para": "avanzado",
+      "texto": "Useful if the network is only for visitors or lots of different people use it, like roommates or a short-term rental. If you put gadgets there that need to see each other, leave it as is.",
+      "pasos": {
+        "TP-Link": [
+          "Leave *Allow guests to see each other* unchecked."
+        ],
+        "Other routers": [
+          "Look for *client isolation* or *AP isolation* on the guest network."
+        ]
+      }
+    },
+    {
+      "titulo": "A network just for your smart home",
+      "impacto": "medio",
+      "esfuerzo": "alto",
+      "tiempo": "1 hr",
+      "para": "paranoico",
+      "texto": "If your router or mesh system allows it, split visitors, smart home gadgets, and your work devices into separate networks, each with its own rules.",
+      "pasos": {
+        "Advanced router": [
+          "Create one network or [[vlan|VLAN]] for smart home gadgets, another for visitors, and keep the main one for your devices.",
+          "Block traffic from those networks to the main one and allow only what you need."
+        ]
+      }
+    }
+  ],
+  "comprobar": [
+    {
+      "titulo": "From a phone on the guest network",
+      "texto": "Connect it to the guest network and try to open a shared folder, the network drive, or the printer. **They shouldn't show up.** If they do, check the local network access setting."
+    },
+    {
+      "titulo": "Your router's device list",
+      "texto": "The router's app or admin page usually shows what's connected to each network. That way you can see if the streaming box or the plugs are still on the main one."
+    },
+    {
+      "titulo": "The guest network's encryption",
+      "texto": "It should be **WPA2 Personal**, **WPA2/WPA3**, or **WPA3 Personal**, never *Open* or *None*."
+    },
+    {
+      "titulo": "If your router is in access point mode",
+      "texto": "If your router is in access point mode (behind your ISP's router) or you use extenders, check that the separation still works: ASUS notes that its setting only works in wireless router mode."
+    }
+  ],
+  "innecesario": [
+    {
+      "titulo": "Moving everything to the guest network",
+      "texto": "The TV, Chromecast, printer, or speaker you use from your phone every day need to be on the same network as your phone. Moving them will only cause headaches."
+    },
+    {
+      "titulo": "Buying a new router",
+      "texto": "Almost every home and ISP router already has one. Check yours before spending money."
+    },
+    {
+      "titulo": "MAC filtering or schedules",
+      "texto": "Your router may offer them, but they're a hassle to maintain and add little compared with a separate password and the separation turned on."
+    },
+    {
+      "titulo": "Changing your main password after every visit",
+      "texto": "With a guest network, your main password never leaves home. Change the guest password now and then, or if someone who shouldn't have it still does."
+    }
+  ],
+  "mito": {
+    "mito": "\"If I give a visitor my Wi-Fi, I'm only giving them internet access.\"",
+    "realidad": "On your main Wi-Fi, their phone ends up on the same network as your devices, and your main password starts circulating. The FTC recommends a guest network for exactly that reason: fewer people know your main password, and if a guest's device has malware, **it won't get onto your primary network and your devices**.",
+    "fuente": {
+      "titulo": "FTC: How To Secure Your Home Wi-Fi Network",
+      "url": "https://consumer.ftc.gov/articles/how-secure-your-home-wi-fi-network"
+    }
+  },
+  "tecnico": [
+    {
+      "titulo": "How the router separates the two networks",
+      "parrafos": [
+        "Typically, the guest network uses a different [[subnet|subnet]] (another address range with its own DHCP server), and the router's firewall blocks traffic from that subnet to the main network. More capable gear does it with [[vlan|VLANs]] and explicit rules between them.",
+        "[[isolation|Client isolation]] is a separate layer: the access point won't forward frames between two clients on the same Wi-Fi network. Separating networks protects your main network; isolating clients protects guests from each other."
+      ]
+    },
+    {
+      "titulo": "Why discovery breaks",
+      "parrafos": [
+        "Chromecast, AirPlay, printers, and many smart home gadgets announce themselves with [[mdns|multicast]] protocols like mDNS or SSDP/UPnP, which don't cross from one subnet to another or get through when isolation is on. To set up its devices, Google asks you to turn off isolation and have UPnP and multicast enabled on the network they're on.",
+        "Some routers offer mDNS reflectors or rules that let only that traffic through. That's the right approach if you need to cross networks, rather than reopening full local network access."
+      ]
+    },
+    {
+      "titulo": "The router is still reachable",
+      "parrafos": [
+        "From the guest network, the router is the gateway and the DNS server, so it's reachable. Some models block access to their admin panel from guests and others don't: check whether yours does, and either way, make sure the admin password isn't the factory default (we covered that on November 22)."
+      ]
+    },
+    {
+      "titulo": "Access point mode, mesh, and extenders",
+      "parrafos": [
+        "When a router runs as an access point behind another router, it stops acting as the gateway and can't enforce rules between subnets the same way. ASUS states that *Access Intranet* only works in wireless router mode. With mesh systems and extenders, check that the guest network is extended with the separation in place, not as a simple bridge to the main network."
+      ]
+    },
+    {
+      "titulo": "Don't forget IPv6",
+      "parrafos": [
+        "If your connection has IPv6, the separation has to apply to that traffic too. That's the manufacturer's job, but the test under \"How to check\" is the practical way to confirm the guest network can't reach your devices."
+      ]
+    }
+  ],
+  "glosario": {
+    "guest": [
+      "Guest network",
+      "A second Wi-Fi network on your router that gets devices online but, when set up correctly, keeps them from reaching devices on your main network."
+    ],
+    "ssid": [
+      "SSID",
+      "A Wi-Fi network's name, the one you see in the list when you search for networks."
+    ],
+    "lan": [
+      "Local network (LAN)",
+      "The devices connected to your router at home, which can see and talk to each other."
+    ],
+    "isolation": [
+      "Client isolation",
+      "An access point setting that keeps devices on the same Wi-Fi network from communicating with each other."
+    ],
+    "proxy": [
+      "Residential proxy",
+      "Using a home's internet connection so others can browse or attack through it, hiding where they really are."
+    ],
+    "vlan": [
+      "VLAN",
+      "Virtual LAN: a way to split the same equipment into separate networks with rules between them."
+    ],
+    "subnet": [
+      "Subnet",
+      "A range of IP addresses that groups a set of devices. The router decides what traffic passes from one subnet to another."
+    ],
+    "mdns": [
+      "Multicast (mDNS, SSDP)",
+      "Messages a device sends to the whole local network to announce itself, the way a Chromecast or printer shows up on your phone."
+    ]
+  },
+  "fuentes": [
+    {
+      "titulo": "FTC: How To Secure Your Home Wi-Fi Network",
+      "url": "https://consumer.ftc.gov/articles/how-secure-your-home-wi-fi-network"
+    },
+    {
+      "titulo": "FBI IC3: Home Internet Connected Devices Facilitate Criminal Activity",
+      "url": "https://www.ic3.gov/PSA/2025/PSA250605"
+    },
+    {
+      "titulo": "Apple: Recommended settings for Wi-Fi routers and access points",
+      "url": "https://support.apple.com/en-us/102766"
+    },
+    {
+      "titulo": "TP-Link: How to create a network for guests",
+      "url": "https://www.tp-link.com/us/support/faq/2798"
+    },
+    {
+      "titulo": "TP-Link: Archer A9 user guide, Guest Network",
+      "url": "https://www.tp-link.com/us/user-guides/archer-a9_v6/chapter-7-guest-network"
+    },
+    {
+      "titulo": "ASUS: How to set up a guest network",
+      "url": "https://www.asus.com/support/faq/1042732/"
+    },
+    {
+      "titulo": "Google: Trouble setting up a device that works with Google Cast",
+      "url": "https://support.google.com/chromecastbuiltin/answer/7300656?hl=en"
+    }
+  ]
+}

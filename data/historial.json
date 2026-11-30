@@ -1,14 +1,14 @@
 {
-  "actualizado": "2026-11-29T09:43:39+01:00",
+  "actualizado": "2026-11-30T10:06:14+01:00",
   "regla": "El foco de cada día se elige al azar entre los que no aparezcan en las 7 ediciones anteriores.",
   "focos_recientes": [
+    "router",
     "wearables",
     "identidad",
     "ingenieria",
     "tablets",
     "sobremesa",
-    "habitos",
-    "portatiles"
+    "habitos"
   ],
   "conceptos_por_foco": {
     "smart-tv": [
@@ -145,10 +145,23 @@
       {
         "fecha": "2026-11-22",
         "concepto": "panel-del-router-cerrado-a-internet"
+      },
+      {
+        "fecha": "2026-11-30",
+        "concepto": "red-de-invitados-para-visitas-y-aparatos"
       }
     ]
   },
   "ediciones": [
+    {
+      "fecha": "2026-11-30",
+      "foco": "router",
+      "concepto": "red-de-invitados-para-visitas-y-aparatos",
+      "semaforo": "amarillo",
+      "alertas": [
+        "2026-11-30-softwareok-q-dir"
+      ]
+    },
     {
       "fecha": "2026-11-29",
       "foco": "wearables",

@@ -1,0 +1,346 @@
+{
+  "fecha": "2026-11-30",
+  "idioma": "es",
+  "foco": "router",
+  "concepto": "red-de-invitados-para-visitas-y-aparatos",
+  "titulo": "Las visitas y los aparatos baratos, a la red de invitados del router",
+  "subtitulo": "Qué separa de verdad la red de invitados, por qué el móvil de una visita o un enchufe inteligente no deberían compartir red con tu ordenador, cómo activarla en cinco minutos y qué aparatos conviene dejar donde están.",
+  "dispositivos": [
+    "router",
+    "iot",
+    "tv",
+    "smartphone"
+  ],
+  "lectura": {
+    "basico": 3,
+    "fondo": 10
+  },
+  "semaforo": {
+    "nivel": "amarillo",
+    "alertas": [
+      "2026-11-30-softwareok-q-dir"
+    ]
+  },
+  "basico": {
+    "parrafos": [
+      "Cuando le das a una visita la contraseña de tu wifi, no le das solo internet: su móvil entra en **la misma red que tu ordenador, tu disco de red, tu impresora y tus cámaras**. Lo mismo pasa con la bombilla, el enchufe o la caja de tele de 20 € que conectaste el mes pasado.",
+      "Casi todos los routers tienen una segunda wifi pensada para esto: la **[[invitados|red de invitados]]**. Da salida a internet, pero el router impide que lo que se conecta a ella vea tus equipos. La FTC estadounidense lo resume así: si el dispositivo de un invitado tiene malware, no llegará a tu red principal ni a tus aparatos.",
+      "No se trata de desconfiar de tus amigos, sino de **no mezclar lo que no controlas con lo que te importa**. Un móvil ajeno infectado o un aparato barato con fallos se quedan en su lado. Y tu contraseña principal deja de ir de mano en mano."
+    ],
+    "esencial": [
+      "Activa la red de invitados del router con cifrado WPA2/WPA3 y una contraseña distinta de la principal.",
+      "Comprueba que tiene desactivado el acceso a tu red local.",
+      "Da esa contraseña a las visitas, no la de tu wifi principal.",
+      "Pasa a ella los aparatos baratos o que no controlas: enchufes, bombillas, cajas de tele sin marca.",
+      "Deja en la principal lo que tiene que hablar con tu móvil a diario, como la tele o el Chromecast."
+    ]
+  },
+  "riesgo": {
+    "probabilidad": {
+      "nivel": "bajo",
+      "texto": "Que el móvil de una visita o un enchufe inteligente ataque a tus equipos no es lo habitual. Aumenta con aparatos sin marca o sin actualizaciones, con muchas visitas distintas (pisos compartidos, alquiler vacacional) y si tienes un disco de red o carpetas compartidas."
+    },
+    "impacto": {
+      "nivel": "medio",
+      "texto": "Desde dentro de tu red, un aparato comprometido puede llegar a tus carpetas compartidas, tu disco de red, tu impresora o tus cámaras, que suelen estar mucho menos protegidos frente a la red local que frente a internet."
+    }
+  },
+  "fondo": [
+    {
+      "titulo": "Qué hace de verdad la red de invitados",
+      "parrafos": [
+        "Es una segunda wifi con su propio nombre ([[ssid|SSID]]) y su propia contraseña. Lo que la hace útil no es el nombre, sino una regla del router: **lo que se conecta a ella puede salir a internet, pero no llegar a tu [[lan|red local]]**.",
+        "En los routers ASUS, por ejemplo, la opción se llama *Acceder a la Intranet* y viene **desactivada de serie**: el dispositivo invitado no puede acceder a otros dispositivos o servicios de tu red privada, como un NAS o las carpetas compartidas de un ordenador. En TP-Link son dos casillas: *Permitir que los invitados accedan a mi red local* y *Permitir que los invitados se vean entre sí*.",
+        "Por eso no basta con crear «otra wifi»: hay que comprobar que esa separación está activa. Una red de invitados con acceso a la red local es, a efectos prácticos, una segunda puerta a la misma casa."
+      ]
+    },
+    {
+      "titulo": "Por qué los aparatos baratos van mejor ahí",
+      "parrafos": [
+        "Bombillas, enchufes, tiras LED o cajas de tele sin marca suelen recibir pocas actualizaciones, y algunos llegan con fallos de fábrica. En la edición del 10/11 vimos que el FBI avisó en 2025 de cajas de tele y proyectores infectados de serie que usan la conexión de casa para actividades delictivas.",
+        "En la red de invitados, si uno de esos aparatos se comporta mal, **puede seguir usando tu internet, pero no curiosear en tu ordenador ni en tu disco de red**. Muchos de ellos solo necesitan internet: se controlan a través de la nube del fabricante, así que siguen funcionando igual desde la app."
+      ]
+    },
+    {
+      "titulo": "Lo que deja de funcionar (y por qué)",
+      "parrafos": [
+        "La separación tiene un precio: los aparatos de una red no «ven» a los de la otra. Google lo explica en su ayuda de Chromecast: si conectas el aparato a una red de invitados con [[aislamiento|aislamiento de clientes]], no podrás configurarlo, porque el móvil necesita descubrirlo en la misma red wifi.",
+        "Lo mismo pasa con AirPlay, las impresoras o los aparatos que se controlan solo en local. Por eso la regla no es «todo a invitados», sino **a invitados lo que no tiene que hablar con tus equipos**: las visitas y los aparatos que funcionan por la nube."
+      ]
+    },
+    {
+      "titulo": "Lo que recomiendan aquí",
+      "parrafos": [
+        "INCIBE recomienda crear una red de invitados si el router lo permite, con nombre y contraseña propios y cifrado WPA2, y cambiar esa contraseña de cara a futuras visitas. La FTC y Apple añaden que nunca debe quedar abierta: Apple advierte de que quitar la seguridad es un riesgo aunque sea temporalmente o para una red de invitados.",
+        "Si tu router admite WPA3, úsalo; si tienes aparatos antiguos, el modo de transición WPA2/WPA3."
+      ]
+    }
+  ],
+  "ataque": [
+    {
+      "titulo": "El punto de entrada",
+      "texto": "Un aparato de la casa queda comprometido: el móvil de una visita con una app maliciosa, o una caja de tele barata que ya venía infectada de fábrica. Está conectado a tu wifi principal."
+    },
+    {
+      "titulo": "Mira a su alrededor",
+      "texto": "Desde dentro de la red puede ver qué otros equipos hay conectados y qué servicios ofrecen: carpetas compartidas, un disco de red, la impresora, el panel de una cámara."
+    },
+    {
+      "titulo": "Prueba las puertas de dentro",
+      "texto": "Muchos de esos servicios confían en la red local: contraseñas por defecto, carpetas compartidas sin contraseña o fallos sin parchear que no se ven desde internet."
+    },
+    {
+      "titulo": "El resultado",
+      "texto": "Copia o cifra lo que encuentra en el disco de red, mira las cámaras o se instala en otro equipo para quedarse."
+    },
+    {
+      "titulo": "Con red de invitados",
+      "texto": "El mismo aparato, conectado a la red de invitados, solo ve internet y el router. Tus equipos no aparecen y la búsqueda termina ahí."
+    }
+  ],
+  "atacante": {
+    "puede": [
+      "Usar tu conexión a internet desde la red de invitados, por ejemplo como [[proxy|proxy residencial]] o para enviar spam.",
+      "Ver a otros invitados conectados, si el router permite que los invitados se vean entre sí.",
+      "Intentar entrar en el panel del router, que sigue siendo accesible porque es quien da salida a internet.",
+      "Llegar a tu red local si la opción de acceso a la red local está activada o si el router no separa las redes en el modo en que lo usas."
+    ],
+    "no_puede": [
+      "Ver ni abrir tus carpetas compartidas, tu disco de red o tu impresora si la separación está activa.",
+      "Leer el tráfico de tus equipos de la red principal.",
+      "Conocer la contraseña de tu wifi principal, porque no la necesita.",
+      "Saltarse la separación desde un aparato normal: la regla la aplica el router, no el dispositivo."
+    ]
+  },
+  "medidas": [
+    {
+      "titulo": "Activa la red de invitados",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "5 min",
+      "para": "todos",
+      "texto": "Ponle un nombre que la distinga y una contraseña larga distinta de la principal. Nunca la dejes abierta, ni siquiera «solo para esta tarde».",
+      "pasos": {
+        "Router de tu operadora": [
+          "Entra en la app de tu operadora o en el panel del router (la dirección y los datos de acceso suelen estar en la pegatina).",
+          "Busca **Wi-Fi > Red de invitados** (el nombre exacto cambia según el modelo).",
+          "Elige seguridad **WPA2/WPA3 Personal** (o WPA2 si no aparece WPA3) y una contraseña nueva."
+        ],
+        "TP-Link": [
+          "Panel web > **Avanzado > Red de invitados** (o **Configuración > Red de invitados**).",
+          "Activa la red, ponle nombre y contraseña y guarda."
+        ],
+        "ASUS": [
+          "Panel web > **Red de invitados**.",
+          "Elige la banda y pulsa el cuadro para activarla y configurarla."
+        ]
+      }
+    },
+    {
+      "titulo": "Comprueba que no llega a tu red",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "1 min",
+      "para": "todos",
+      "texto": "Es la casilla que hace útil todo lo demás. Si está activada, la red de invitados ve tus equipos como si fuera la principal.",
+      "pasos": {
+        "TP-Link": [
+          "En la red de invitados, deja **desmarcada** la opción *Permitir que los invitados accedan a mi red local*."
+        ],
+        "ASUS": [
+          "En la configuración de la red de invitados, *Acceder a la Intranet*: **Desactivado** (es el valor predeterminado)."
+        ],
+        "Otros routers": [
+          "Busca opciones como *acceso a la red local*, *intranet* o *aislamiento* y deja la red de invitados sin acceso a la red local."
+        ]
+      }
+    },
+    {
+      "titulo": "Pasa ahí lo que no controlas",
+      "impacto": "medio",
+      "esfuerzo": "medio",
+      "tiempo": "15 min",
+      "para": "todos",
+      "texto": "Visitas, enchufes, bombillas, tiras LED y cajas de tele sin marca. Si se controlan por la nube, seguirán funcionando desde su app.",
+      "pasos": {
+        "Siempre": [
+          "Da la contraseña de invitados a las visitas, no la principal.",
+          "Reconecta cada aparato a la red de invitados desde su app y comprueba que sigue respondiendo.",
+          "Si algo deja de funcionar porque necesita hablar con tu móvil en local, devuélvelo a la principal."
+        ]
+      }
+    },
+    {
+      "titulo": "Que los invitados no se vean entre sí",
+      "impacto": "bajo",
+      "esfuerzo": "bajo",
+      "tiempo": "1 min",
+      "para": "avanzado",
+      "texto": "Útil si la red es solo para visitas o la usan muchas personas distintas, como en un piso compartido o un alquiler vacacional. Si conectas ahí aparatos que tienen que verse entre ellos, déjala como está.",
+      "pasos": {
+        "TP-Link": [
+          "Deja desmarcada *Permitir que los invitados se vean entre sí*."
+        ],
+        "Otros routers": [
+          "Busca *aislamiento de clientes* o *aislamiento del punto de acceso* en la red de invitados."
+        ]
+      }
+    },
+    {
+      "titulo": "Una red solo para los aparatos de casa",
+      "impacto": "medio",
+      "esfuerzo": "alto",
+      "tiempo": "1 h",
+      "para": "paranoico",
+      "texto": "Si tu router o tu sistema mesh lo permiten, separa en redes distintas visitas, aparatos domésticos y tus equipos de trabajo, cada una con sus reglas.",
+      "pasos": {
+        "Router avanzado": [
+          "Crea una red o [[vlan|VLAN]] para el hogar conectado, otra para visitas y deja la principal para tus equipos.",
+          "Bloquea el tráfico de esas redes hacia la principal y permite solo lo que necesites."
+        ]
+      }
+    }
+  ],
+  "comprobar": [
+    {
+      "titulo": "Desde un móvil en la red de invitados",
+      "texto": "Conéctalo a la red de invitados e intenta abrir una carpeta compartida, el disco de red o la impresora. **No deberían aparecer.** Si aparecen, revisa la opción de acceso a la red local."
+    },
+    {
+      "titulo": "La lista de dispositivos del router",
+      "texto": "La app o el panel del router suelen mostrar qué está conectado a cada red. Así ves si la caja de tele o los enchufes siguen en la principal."
+    },
+    {
+      "titulo": "El cifrado de la red de invitados",
+      "texto": "Debe ser **WPA2 Personal**, **WPA2/WPA3** o **WPA3 Personal**, nunca *Abierta* ni *Ninguna*."
+    },
+    {
+      "titulo": "Si usas el router como punto de acceso",
+      "texto": "Si tu router está en modo punto de acceso (detrás del de la operadora) o usas repetidores, comprueba que la separación sigue funcionando: ASUS avisa de que su opción solo funciona en modo router inalámbrico."
+    }
+  ],
+  "innecesario": [
+    {
+      "titulo": "Pasarlo todo a la red de invitados",
+      "texto": "La tele, el Chromecast, la impresora o el altavoz que usas desde el móvil a diario tienen que estar en la misma red que él. Moverlos solo te dará problemas."
+    },
+    {
+      "titulo": "Comprar un router nuevo",
+      "texto": "Casi todos los routers de operadora y domésticos ya la incluyen. Revisa el tuyo antes de gastar."
+    },
+    {
+      "titulo": "Filtrar por MAC o poner temporizadores",
+      "texto": "Son opciones que da el router, pero cuestan mantenerlas y aportan poco frente a una contraseña propia y la separación activada."
+    },
+    {
+      "titulo": "Cambiar la contraseña principal tras cada visita",
+      "texto": "Con la red de invitados, tu contraseña principal no sale de casa. Cambia la de invitados de vez en cuando o si la ha tenido alguien que ya no debería."
+    }
+  ],
+  "mito": {
+    "mito": "«Si le doy mi wifi a una visita, solo le estoy dando internet.»",
+    "realidad": "En la wifi principal, su móvil queda en la misma red que tus equipos, y tu contraseña principal pasa a circular. La FTC recomienda una red de invitados precisamente por eso: menos gente conoce la contraseña principal y, si el dispositivo de un invitado tiene malware, **no llega a tu red principal ni a tus aparatos**.",
+    "fuente": {
+      "titulo": "FTC: cómo proteger la red wifi de su casa",
+      "url": "https://consumidor.ftc.gov/como-proteger-la-red-wi-fi-de-su-casa"
+    }
+  },
+  "tecnico": [
+    {
+      "titulo": "Cómo separa el router las dos redes",
+      "parrafos": [
+        "Lo habitual es que la red de invitados use una [[subred|subred]] distinta (otro rango de direcciones con su propio servidor DHCP) y que el cortafuegos del router bloquee el tráfico de esa subred hacia la red principal. En equipos más completos se implementa con [[vlan|VLAN]] y reglas explícitas entre ellas.",
+        "El [[aislamiento|aislamiento de clientes]] es otra capa: el punto de acceso no reenvía tramas entre dos clientes de la misma wifi. Separar redes protege tu red principal; aislar clientes protege a los invitados entre sí."
+      ]
+    },
+    {
+      "titulo": "Por qué se rompe el descubrimiento",
+      "parrafos": [
+        "Chromecast, AirPlay, impresoras o muchos aparatos domésticos se anuncian con protocolos de [[mdns|multidifusión]] como mDNS o SSDP/UPnP, que no cruzan de una subred a otra ni pasan con el aislamiento activo. Google pide, para configurar sus aparatos, desactivar el aislamiento y tener activados UPnP y la multidifusión en la red donde están.",
+        "Hay routers que ofrecen reflectores mDNS o reglas para dejar pasar solo ese tráfico. Es la vía correcta si necesitas cruzar redes, mejor que reabrir el acceso completo a la red local."
+      ]
+    },
+    {
+      "titulo": "El router sigue siendo alcanzable",
+      "parrafos": [
+        "Desde la red de invitados, el router es la puerta de enlace y el servidor DNS, así que es accesible. Algunos modelos bloquean el acceso a su panel desde invitados y otros no: comprueba si el tuyo lo permite y, en cualquier caso, que la contraseña del panel no sea la de fábrica (lo vimos el 22/11)."
+      ]
+    },
+    {
+      "titulo": "Modo punto de acceso, mesh y repetidores",
+      "parrafos": [
+        "Cuando un router funciona como punto de acceso detrás de otro, deja de hacer de puerta de enlace y no puede aplicar las reglas entre subredes de la misma forma. ASUS indica que *Acceder a la Intranet* solo funciona en modo router inalámbrico. En sistemas mesh y repetidores, comprueba que la red de invitados se extiende con la separación activa y no como un simple puente a la red principal."
+      ]
+    },
+    {
+      "titulo": "Mira también IPv6",
+      "parrafos": [
+        "Si tu conexión tiene IPv6, la separación debe aplicarse también a ese tráfico. Es parte del trabajo del fabricante, pero la prueba de la sección «Cómo comprobarlo» es la forma práctica de verificar que la red de invitados no alcanza tus equipos."
+      ]
+    }
+  ],
+  "glosario": {
+    "invitados": [
+      "Red de invitados",
+      "Segunda wifi del router que da salida a internet pero, bien configurada, no deja acceder a los equipos de tu red principal."
+    ],
+    "ssid": [
+      "SSID",
+      "El nombre de una red wifi, el que ves en la lista al buscar redes."
+    ],
+    "lan": [
+      "Red local (LAN)",
+      "Los equipos conectados a tu router en casa, que pueden verse y comunicarse entre sí."
+    ],
+    "aislamiento": [
+      "Aislamiento de clientes",
+      "Opción del punto de acceso que impide que los dispositivos conectados a la misma wifi se comuniquen entre sí."
+    ],
+    "proxy": [
+      "Proxy residencial",
+      "Uso de la conexión de un hogar para que otros naveguen o ataquen a través de ella, ocultando su origen real."
+    ],
+    "vlan": [
+      "VLAN",
+      "Red virtual: permite dividir una misma infraestructura en redes separadas con reglas entre ellas."
+    ],
+    "subred": [
+      "Subred",
+      "Rango de direcciones IP que agrupa a un conjunto de dispositivos. El router decide qué tráfico pasa de una subred a otra."
+    ],
+    "mdns": [
+      "Multidifusión (mDNS, SSDP)",
+      "Mensajes que un aparato envía a toda la red local para anunciarse, como hace un Chromecast o una impresora para aparecer en tu móvil."
+    ]
+  },
+  "fuentes": [
+    {
+      "titulo": "INCIBE: compartir wifi, ¿sí o no?",
+      "url": "https://www.incibe.es/ciudadania/blog/compartir-wifi-si-o-no"
+    },
+    {
+      "titulo": "FTC: cómo proteger la red wifi de su casa",
+      "url": "https://consumidor.ftc.gov/como-proteger-la-red-wi-fi-de-su-casa"
+    },
+    {
+      "titulo": "Apple: ajustes recomendados para routers y puntos de acceso Wi-Fi",
+      "url": "https://support.apple.com/es-es/102766"
+    },
+    {
+      "titulo": "TP-Link: cómo crear una red para invitados",
+      "url": "https://www.tp-link.com/es/support/faq/2798/"
+    },
+    {
+      "titulo": "ASUS: cómo configurar una red de invitados",
+      "url": "https://www.asus.com/mx/support/FAQ/1042732"
+    },
+    {
+      "titulo": "Google: problemas al configurar un aparato compatible con Google Cast",
+      "url": "https://support.google.com/chromecastbuiltin/answer/7300656?hl=es"
+    },
+    {
+      "titulo": "FBI: dispositivos domésticos conectados que facilitan actividades delictivas (en inglés)",
+      "url": "https://www.ic3.gov/PSA/2025/PSA250605"
+    }
+  ]
+}
