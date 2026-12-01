@@ -4,6 +4,8 @@ Todas las alertas publicadas en el semáforo, por fecha. Cada vulnerabilidad apa
 
 | Fecha | Nivel | Alerta | CVE |
 |---|---|---|---|
+| [01/12/2026](ediciones/2026/12/2026-12-01.md) | Crítico | Rejetto HFS: fallo crítico que permite falsificar la sesión de administrador, ya explotado | CVE-2026-61500 |
+| [01/12/2026](ediciones/2026/12/2026-12-01.md) | Atención | TYPO3: fallo en los formularios con subida de archivos, ya explotado | CVE-2026-125160 |
 | [30/11/2026](ediciones/2026/11/2026-11-30.md) | Atención | Q-Dir y DesktopOK: sus instaladores oficiales y actualizaciones repartían un troyano |  |
 | [29/11/2026](ediciones/2026/11/2026-11-29.md) | Atención | WP Rocket para WordPress: fallo crítico que permite tomar la web sin contraseña, ya explotado | CVE-2026-125812 |
 | [28/11/2026](ediciones/2026/11/2026-11-28.md) | Crítico | Xen Orchestra: un token vacío da acceso de administrador, ya explotado | CVE-2026-133469 |

@@ -1,0 +1,205 @@
+{
+  "fecha": "2026-12-01",
+  "idioma": "en",
+  "foco": "transito",
+  "concepto": "what-a-vpn-does-and-doesnt",
+  "titulo": "A VPN doesn't make you invisible: what it's really for",
+  "subtitulo": "What a VPN hides and from whom, what it can't do for you no matter what the ad says, when it's worth turning on, and why an unknown free VPN can be worse than none at all.",
+  "dispositivos": ["smartphone", "tablet", "portatil", "sobremesa"],
+  "lectura": {"basico": 3, "fondo": 10},
+  "semaforo": {
+    "nivel": "amarillo",
+    "alertas": ["2026-12-01-rejetto-hfs", "2026-12-01-typo3-form"]
+  },
+  "basico": {
+    "parrafos": [
+      "A [[vpn|VPN]] creates an encrypted tunnel between your device and a server run by the company that provides it. The hotel Wi-Fi, the coffee shop network, or your internet provider **only see that you're talking to that server**; the websites you visit see the server's [[ip|IP address]], not yours.",
+      "What it doesn't do is make you anonymous or protect you from everything. If you fall for a fake message, install a malicious app, or sign in with your account, **the VPN changes nothing**. And it doesn't make anyone who can see your traffic disappear: **it hands that view to the VPN company**, which can now see what the network used to see.",
+      "So the question isn't \"do I have a VPN?\" but **\"who do I want to hide from, and who do I trust more?\"** Today almost every website and app already encrypts what you send with HTTPS, so at home or on cellular data a VPN adds little to your security. It makes sense on networks you don't control, for work, or for specific privacy needs."
+    ],
+    "esencial": [
+      "A VPN hides your traffic from the local network and your IP from websites, but it doesn't protect you from phishing or malware.",
+      "Whoever runs the VPN can see what your network used to see: pick a provider you trust.",
+      "Be wary of unknown free VPNs: their business is usually ads or your data.",
+      "If you don't use a VPN, uninstall it and remove its configuration from your phone."
+    ]
+  },
+  "riesgo": {
+    "probabilidad": {"nivel": "medio", "texto": "Many people install a free VPN because of an ad or to stream content from another country without checking who's behind it, or count on the VPN to protect them from scams it can't stop."},
+    "impacto": {"nivel": "medio", "texto": "An untrustworthy VPN app has permission to route all your traffic through its servers: it can log which services you connect to, sell that data, or inject ads. HTTPS traffic stays encrypted, but your history of destinations already reveals a lot."}
+  },
+  "fondo": [
+    {
+      "titulo": "Who sees what, with and without a VPN",
+      "parrafos": [
+        "Without a VPN, the network you're on (public Wi-Fi, your router, your internet provider) can see **which IP addresses you connect to**, usually **the domain names** you visit, and how much traffic you move. If a site uses HTTPS, the content (what you type, what you read, your passwords) is encrypted and the network can't read it.",
+        "With a VPN, the local network only sees an encrypted stream to the VPN server. **But the VPN server sees what the network used to see**: which IPs and domains you connect to, and the content of anything that doesn't use HTTPS. The destination site, in turn, sees the VPN server's IP.",
+        "In other words, a VPN doesn't remove an observer: **it moves it**. That's worth it if you trust the VPN provider more than the network you're on, as with airport Wi-Fi. On your home broadband, swapping your usual provider for an unknown company in another country isn't always an upgrade."
+      ]
+    },
+    {
+      "titulo": "What a VPN can't do",
+      "parrafos": [
+        "It doesn't make you anonymous. If you sign in to Google, Amazon, or a social network, **they know who you are** even if you arrive from a different IP. Cookies, browser fingerprinting, and the information you share yourself keep working the same way.",
+        "It doesn't protect you from [[phishing|phishing]]. If a fake site asks for your password and you type it in, the VPN carries it, encrypted, straight to the scammer's site.",
+        "It doesn't stop malware or malicious apps. Some VPNs bundle blocking of dangerous sites or ads; that's an extra feature, not something a VPN does by itself.",
+        "And it doesn't replace the basics: an up-to-date system, a unique password for each service, and two-step verification protect you more than any VPN."
+      ]
+    },
+    {
+      "titulo": "When it does make sense",
+      "parrafos": [
+        "**Networks you don't control** when you're about to sign in or do something sensitive: hotel, train, or conference Wi-Fi. The FTC notes that most websites now use encryption and that public Wi-Fi is usually safe, so using your phone's cellular data is often just as good and simpler.",
+        "**Remote work**: your employer's VPN is the intended way into its systems. It's a different tool with a different purpose: it connects your computer to the company network, it doesn't hide you from anyone.",
+        "**Networks that block or monitor**: countries with censorship, networks that cut off certain services, or situations where you don't want your provider or network to know what you connect to.",
+        "**Streaming content from another country**: it's the most advertised use, but it's a catalog issue, not a security one, and it may break the service's terms."
+      ]
+    },
+    {
+      "titulo": "The trouble with free VPNs",
+      "parrafos": [
+        "Running servers around the world costs money. If you're not paying, someone else is: the FTC warns that some VPN apps **share your information with third parties** and that many free ones **sell advertising**.",
+        "The FTC puts it plainly: when you install a VPN app, **you're giving it permission to intercept all of your internet traffic**, and not all VPN apps actually encrypt your information. So before you install one, find out who's behind it and read its privacy policy.",
+        "There are reasonable exceptions: well-known providers with a limited free plan and a clear privacy policy, or the VPN that comes with some phones and paid services you already use."
+      ]
+    }
+  ],
+  "ataque": [
+    {"titulo": "The bait", "texto": "An ad or a video tells you \"your phone is exposed\" or promises free shows from another country. It leads you to a free VPN from a company you've never heard of."},
+    {"titulo": "The permission", "texto": "When you turn it on, the system warns you that the app will be able to see your network traffic. You accept, because that's what every VPN does."},
+    {"titulo": "The collection", "texto": "Everything goes through its servers. HTTPS traffic stays encrypted, but the app can log which services you connect to, when, and from where, and tie it to your device's identifier."},
+    {"titulo": "The business", "texto": "That history is sold to third parties or used to target you with ads. In the worst cases, the app includes code to swap the ads on sites that don't use HTTPS or to install other apps."},
+    {"titulo": "False confidence", "texto": "Meanwhile, you think you're protected and let your guard down around suspicious links and messages, which the VPN doesn't stop."}
+  ],
+  "atacante": {
+    "puede": [
+      "If it runs the VPN, see which IPs and domains you connect to and when, just as your network would.",
+      "Read and modify the content of sites or apps that don't use HTTPS.",
+      "If it controls the Wi-Fi you're on and your system accepts certain network routes, pull some of your traffic outside the tunnel (see \"Technical deep dive\").",
+      "Trick you with a fake site or fraudulent message, VPN or no VPN."
+    ],
+    "no_puede": [
+      "Read what you send over HTTPS, like your banking or email, even if it runs the VPN.",
+      "Read your WhatsApp, Signal, or iMessage chats, which are end-to-end encrypted.",
+      "See your traffic from public Wi-Fi if the VPN is trustworthy and working properly.",
+      "Get into accounts protected by passkeys or two-step verification just by watching your traffic."
+    ]
+  },
+  "medidas": [
+    {
+      "titulo": "Decide what you need it for before installing anything",
+      "impacto": "alto", "esfuerzo": "bajo", "tiempo": "2 min", "para": "todos",
+      "texto": "If it's for hotel Wi-Fi, your cellular data may be enough. If it's for work, use the one your employer provides. If you don't have a specific reason, you probably don't need one.",
+      "pasos": {
+        "Always": ["Ask yourself who you want to hide from: the Wi-Fi you're on, your internet provider, the websites?", "If the answer is \"scammers,\" a VPN isn't the tool: updates, passkeys or two-step verification, and skepticism about links are."]
+      }
+    },
+    {
+      "titulo": "If you get one, choose carefully",
+      "impacto": "alto", "esfuerzo": "medio", "tiempo": "15 min", "para": "todos",
+      "texto": "The FTC recommends researching the app, checking that it encrypts your data, and reading its terms and privacy policy. A well-known paid provider beats a nameless free app.",
+      "pasos": {
+        "Before installing": ["Find out who's behind it, what country it's based in, and whether it has a clear **no-logs** ([[no-logs|no-logs]]) policy.", "Check that it uses current protocols: **WireGuard**, **OpenVPN**, or **IKEv2/IPsec**.", "Read what data the app collects and what permissions it asks for beyond VPN access.", "Be wary of apps that scare you with \"virus\" or \"phone exposed\" alerts to get you to install them."]
+      }
+    },
+    {
+      "titulo": "Remove VPNs you no longer use",
+      "impacto": "medio", "esfuerzo": "bajo", "tiempo": "3 min", "para": "todos",
+      "texto": "A forgotten VPN still has permission to route your traffic through its servers whenever it turns on. Uninstall the app and make sure its configuration is gone.",
+      "pasos": {
+        "iPhone / iPad": ["Open **Settings**, swipe down, and search for \"VPN\" or \"profile.\"", "Tap any configuration or profile you don't recognize or use and confirm you want to delete it.", "Uninstall that VPN's app too."],
+        "Android": ["**Settings > Network & internet > VPN**.", "Tap the gear next to any VPN you don't use and remove it; then uninstall its app."]
+      }
+    },
+    {
+      "titulo": "On networks you don't control, use your phone's hotspot",
+      "impacto": "medio", "esfuerzo": "bajo", "tiempo": "1 min", "para": "todos",
+      "texto": "For a laptop at a hotel or a train station, your phone's password-protected hotspot keeps you off the public network entirely, without relying on any VPN provider.",
+      "pasos": {
+        "Phone": ["Search Settings for \"hotspot\" or \"tethering\" and turn it on.", "Give it a **long password** and turn it off when you're done."]
+      }
+    },
+    {
+      "titulo": "Don't let the VPN drop silently",
+      "impacto": "medio", "esfuerzo": "bajo", "tiempo": "2 min", "para": "avanzado",
+      "texto": "If you really need all your traffic to go through the VPN, make it start when your phone boots and cut off internet if the VPN drops, instead of carrying on unprotected.",
+      "pasos": {
+        "Android": ["**Settings > Network & internet > VPN** > gear next to your VPN.", "Turn on **Always-on VPN** and, if shown, **Block connections without VPN**.", "If you set up the VPN through an app, look for the equivalent option (often called a *kill switch*) inside the app itself."],
+        "Computer": ["In your VPN app, turn on **blocking traffic if the connection drops** ([[kill-switch|kill switch]])."]
+      }
+    }
+  ],
+  "comprobar": [
+    {"titulo": "Do you have VPNs installed without knowing it?", "texto": "On iPhone, search Settings for \"VPN\"; on Android, go to **Settings > Network & internet > VPN**. If you see one you don't recognize or don't use, remove it."},
+    {"titulo": "Is it connected right now?", "texto": "When a VPN is active, your phone shows a **VPN** icon or a key in the status bar. On Android you'll also see a persistent notification from the app."},
+    {"titulo": "What does your app collect?", "texto": "On the store listing, check the privacy section (*App Privacy* on the App Store, *Data safety* on Google Play). If it says it shares data with third parties for advertising, now you know how it makes money."}
+  ],
+  "innecesario": [
+    {"titulo": "Keeping the VPN on all the time at home", "texto": "On your own network with a known provider it adds little to your security, drains battery, and can cause trouble with devices on your network, like the printer or the TV."},
+    {"titulo": "Paying for a VPN \"to be safe online\"", "texto": "HTTPS already encrypts what you send to most sites and apps. If your goal is avoiding scams, that money doesn't buy what you need."},
+    {"titulo": "Chaining several VPNs or hunting for the \"fastest in the world\"", "texto": "For everyday use you gain nothing: one trustworthy, well-configured VPN is enough."},
+    {"titulo": "Distrusting public Wi-Fi for everything", "texto": "Reading news or watching videos over HTTPS on coffee shop Wi-Fi is reasonably safe. Be careful when signing in or paying, and don't accept downloads or certificates the network offers you."}
+  ],
+  "mito": {
+    "mito": "\"With a VPN, I'm anonymous online.\"",
+    "realidad": "A VPN changes the IP you arrive at websites with and hides your traffic from the local network, but **it doesn't make you anonymous**: sites still recognize you by your account, your cookies, and the information you share, and the VPN company can see what you connect to. The FTC says it plainly: a VPN app generally isn't going to make you entirely anonymous.",
+    "fuente": {"titulo": "FTC: Shopping for a VPN app? Read this.", "url": "https://www.consumer.ftc.gov/blog/2018/02/shopping-vpn-app-read"}
+  },
+  "tecnico": [
+    {
+      "titulo": "Routing-based VPNs: the tunnel depends on the route table",
+      "parrafos": [
+        "Most consumer VPNs work by adding a virtual interface and routes that send traffic through it. If someone manages to add **more specific** routes than the VPN's, the system prefers them and that traffic leaves through the physical interface, outside the tunnel.",
+        "That's what **TunnelVision** (CVE-2024-3661, Leviathan Security, 2024) demonstrated: a rogue [[dhcp|DHCP]] server on the same network uses **option 121** (classless static routes) to push routes to the client. The VPN's control channel stays up, so the app still says \"connected\" and the kill switch never trips."
+      ]
+    },
+    {
+      "titulo": "Who's affected and how to mitigate it",
+      "parrafos": [
+        "According to the researchers, it affects systems whose DHCP client implements option 121, including **Windows, Linux, macOS, and iOS**. **Android doesn't implement it**, so it was left out.",
+        "Mitigations they propose: firewall rules that drop traffic not going through the VPN interface (with a residual side channel), **network namespaces** on Linux to isolate the physical interface, or simply avoiding the untrusted network by using your phone's hotspot. Ignoring option 121 fixes it but can break connectivity on legitimate networks."
+      ]
+    },
+    {
+      "titulo": "Lockdown on Android",
+      "parrafos": [
+        "Android has offered **always-on VPN** since Android 7.0 (API 24): the system starts the VPN service at boot and keeps it running. In lockdown mode the system **blocks any network traffic that doesn't use the VPN**; apps that aren't allowed lose their connection while the VPN is down.",
+        "It's the system-level version of a kill switch, more reliable than many apps' versions because Android itself enforces it."
+      ]
+    },
+    {
+      "titulo": "Split tunneling and DNS",
+      "parrafos": [
+        "With [[split|split tunneling]], some traffic (certain apps or network ranges) leaves outside the VPN on purpose. It's handy for your home printer or your company intranet, but you should know what's left out.",
+        "Also check who resolves your DNS: if queries go outside the tunnel, the local network still sees the domains you visit. Good VPNs force their own DNS inside the tunnel."
+      ]
+    },
+    {
+      "titulo": "iCloud Private Relay isn't a VPN",
+      "parrafos": [
+        "Apple designs it with **two independent relays**: the first, run by Apple, sees your IP but not which site you visit; the second, run by a third party, sees the site but assigns you a temporary IP. That way neither one sees both at once.",
+        "It covers browsing in Safari (and DNS), not all of the device's traffic, and requires iCloud+. Turn it on in Settings > [your name] > iCloud > Private Relay."
+      ]
+    }
+  ],
+  "glosario": {
+    "vpn": ["VPN", "Virtual private network: an encrypted tunnel between your device and a server, so the local network only sees encrypted traffic to that server."],
+    "ip": ["IP address", "The number that identifies your connection on the internet. Websites see it, and it reveals roughly where you're connecting from."],
+    "phishing": ["Phishing", "A trick to get you to hand over passwords or data on a site, email, or message that impersonates a real service."],
+    "no-logs": ["No-logs policy", "A VPN provider's commitment not to keep records of your activity. It's only as good as your trust in the company or an independent audit."],
+    "kill-switch": ["Kill switch", "A feature that cuts internet access if the VPN disconnects, so traffic doesn't go out unprotected."],
+    "dhcp": ["DHCP", "The protocol a network uses to automatically give your device an IP address, gateway, and other options when you connect."],
+    "split": ["Split tunneling", "A setup where only part of your traffic goes through the VPN and the rest goes directly over your connection."],
+    "kev": ["KEV", "The Known Exploited Vulnerabilities catalog maintained by CISA, the U.S. cybersecurity agency. If a flaw is listed there, real attacks are happening."]
+  },
+  "fuentes": [
+    {"titulo": "FTC: Shopping for a VPN app? Read this.", "url": "https://www.consumer.ftc.gov/blog/2018/02/shopping-vpn-app-read"},
+    {"titulo": "FTC: Are public Wi-Fi networks safe? What you need to know", "url": "https://consumer.ftc.gov/articles/are-public-wi-fi-networks-safe-what-you-need-know"},
+    {"titulo": "Google: Connect to a virtual private network (VPN) on Android", "url": "https://support.google.com/android/answer/9089766?hl=en"},
+    {"titulo": "Android Developers: always-on VPN and blocked connections", "url": "https://developer.android.com/develop/connectivity/vpn"},
+    {"titulo": "Apple: check whether your device has a VPN or other security software", "url": "https://support.apple.com/en-us/102281"},
+    {"titulo": "Apple: protect your web browsing with iCloud Private Relay on iPhone", "url": "https://support.apple.com/en-us/guide/iphone/iph499d287c2/ios"},
+    {"titulo": "Apple: About iCloud Private Relay", "url": "https://support.apple.com/en-us/102602"},
+    {"titulo": "Leviathan Security: TunnelVision, CVE-2024-3661", "url": "https://www.leviathansecurity.com/blog/tunnelvision"}
+  ]
+}

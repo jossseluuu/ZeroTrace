@@ -4,6 +4,8 @@ Every alert published in the daily status, by date. Each vulnerability appears o
 
 | Date | Level | Alert | CVE |
 |---|---|---|---|
+| [12/01/2026](editions/2026/12/2026-12-01.md) | Critical | Rejetto HFS: critical flaw lets attackers forge an admin session, already exploited | CVE-2026-61500 |
+| [12/01/2026](editions/2026/12/2026-12-01.md) | Heads-up | TYPO3: flaw in file-upload forms, already exploited | CVE-2026-125160 |
 | [11/30/2026](editions/2026/11/2026-11-30.md) | Heads-up | Q-Dir and DesktopOK: official installers and updates delivered a trojan |  |
 | [11/29/2026](editions/2026/11/2026-11-29.md) | Heads-up | WP Rocket for WordPress: critical flaw lets attackers take over sites without a password, already exploited | CVE-2026-125812 |
 | [11/28/2026](editions/2026/11/2026-11-28.md) | Critical | Xen Orchestra: an empty token grants admin access, already exploited | CVE-2026-133469 |

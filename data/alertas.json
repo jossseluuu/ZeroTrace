@@ -1478,5 +1478,92 @@
         "url": "https://www.bleepingcomputer.com/news/security/q-dir-and-desktopok-windows-utilities-compromised-to-push-python-rat/"
       }
     ]
+  },
+  {
+    "id": "2026-12-01-rejetto-hfs",
+    "fecha": "2026-12-01",
+    "nivel": "rojo",
+    "cves": [
+      "CVE-2026-61500"
+    ],
+    "dispositivos": [
+      "servidor",
+      "sobremesa"
+    ],
+    "es": {
+      "titulo": "Rejetto HFS: fallo crítico que permite falsificar la sesión de administrador, ya explotado",
+      "afecta": "Quien comparta archivos con el servidor **Rejetto HFS** (HTTP File Server) de la **3.0.0 a la 3.2.0**, sobre todo si es accesible desde internet. Si no sabes qué es HFS, no te afecta.",
+      "accion": "Actualiza a **HFS 3.2.1** o, mejor, a la última versión estable. Si no puedes hacerlo ya, deja de exponerlo a internet. Como el fallo permite ejecutar código, si estuvo publicado sin parchear revisa el equipo y cambia la contraseña de administrador.",
+      "detalle": "HFS genera la clave que firma las cookies de sesión con `Math.random()`, un generador no criptográfico. Un atacante remoto sin credenciales puede recoger unas pocas respuestas de inicio de sesión, recuperar la clave, fabricar una cookie de administrador y ejecutar código con la función de configuración *server_code* (CVSS 4.0: 9,3). Se corrigió en julio; VulnCheck detectó sondeos en octubre y, según GreyNoise, un grupo usó un HFS comprometido como relé para atacar servidores de gestión de Check Point. CISA lo añadió a su catálogo de vulnerabilidades explotadas el 30/11."
+    },
+    "en": {
+      "titulo": "Rejetto HFS: critical flaw lets attackers forge an admin session, already exploited",
+      "afecta": "Anyone sharing files with the **Rejetto HFS** (HTTP File Server) server, versions **3.0.0 through 3.2.0**, especially if it's reachable from the internet. If you don't know what HFS is, you're not affected.",
+      "accion": "Update to **HFS 3.2.1** or, better yet, the latest stable release. If you can't do it right away, stop exposing it to the internet. Since the flaw allows code execution, if it was online unpatched, check the computer and change the admin password.",
+      "detalle": "HFS derives the key that signs session cookies from `Math.random()`, a non-cryptographic generator. An unauthenticated remote attacker can collect a few login responses, recover the key, forge an admin cookie, and run code through the *server_code* configuration feature (CVSS 4.0: 9.3). It was fixed in July; VulnCheck spotted probing in October and, according to GreyNoise, one group used a compromised HFS server as a relay to attack Check Point management servers. CISA added it to its Known Exploited Vulnerabilities catalog on November 30."
+    },
+    "fuentes": [
+      {
+        "titulo": {
+          "es": "CISA: añade dos vulnerabilidades explotadas a su catálogo (en inglés)",
+          "en": "CISA Adds Two Known Exploited Vulnerabilities to Catalog"
+        },
+        "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+      },
+      {
+        "titulo": {
+          "es": "INCIBE-CERT: CVE-2026-61500",
+          "en": "INCIBE-CERT: CVE-2026-61500"
+        },
+        "url": "https://www.incibe.es/incibe-cert/alerta-temprana/vulnerabilidades/cve-2026-61500"
+      },
+      {
+        "titulo": {
+          "es": "Rejetto HFS: versión 3.2.1 en GitHub (en inglés)",
+          "en": "Rejetto HFS: release 3.2.1 on GitHub"
+        },
+        "url": "https://github.com/rejetto/hfs/releases/tag/v3.2.1"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-01-typo3-form",
+    "fecha": "2026-12-01",
+    "nivel": "amarillo",
+    "cves": [
+      "CVE-2026-125160"
+    ],
+    "dispositivos": [
+      "servidor",
+      "empresa"
+    ],
+    "es": {
+      "titulo": "TYPO3: fallo en los formularios con subida de archivos, ya explotado",
+      "afecta": "Webs hechas con **TYPO3** (de la 10 a la 14) que usen formularios con subida de archivos del *Form Framework*. Versiones afectadas: hasta la 10.4.62, 11.5.56, 12.4.51, 13.4.39 y 14.3.11.",
+      "accion": "Actualiza a **13.4.40 LTS o 14.3.12 LTS** (o a 10.4.63, 11.5.57 y 12.4.52 si tienes soporte ELTS). Además, sirve la carpeta donde se guardan las subidas con una *Content-Security-Policy* restrictiva: el `.htaccess` de serie lo hace en Apache, pero en nginx y otros servidores hay que configurarlo a mano.",
+      "detalle": "Cuando fallaba el guardado de un archivo subido (por ejemplo, por un nombre demasiado largo), el mensaje de error revelaba la ruta de almacenamiento, incluida la subcarpeta que debía ser imposible de adivinar. Así un atacante puede conocer la dirección pública de lo que sube y, si sube HTML, lograr un XSS donde la carpeta no tenga CSP. TYPO3 lo publicó el 17/11 (TYPO3-CORE-SA-2026-029, gravedad media) e indica que se está explotando; CISA lo añadió a su catálogo el 30/11."
+    },
+    "en": {
+      "titulo": "TYPO3: flaw in file-upload forms, already exploited",
+      "afecta": "Websites built with **TYPO3** (versions 10 through 14) that use file-upload forms from the *Form Framework*. Affected versions: up to 10.4.62, 11.5.56, 12.4.51, 13.4.39, and 14.3.11.",
+      "accion": "Update to **13.4.40 LTS or 14.3.12 LTS** (or 10.4.63, 11.5.57, and 12.4.52 if you have ELTS support). Also serve the upload folder with a restrictive *Content-Security-Policy*: the bundled `.htaccess` does this on Apache, but nginx and other servers must be configured manually.",
+      "detalle": "When saving an uploaded file failed (for example, because the file name was too long), the error message revealed the storage path, including the subfolder that was supposed to be unguessable. That lets an attacker learn the public URL of their uploads and, by uploading HTML, achieve XSS where the folder has no CSP. TYPO3 published it on November 17 (TYPO3-CORE-SA-2026-029, medium severity) and says it is actively exploited; CISA added it to its catalog on November 30."
+    },
+    "fuentes": [
+      {
+        "titulo": {
+          "es": "TYPO3: TYPO3-CORE-SA-2026-029 (en inglés)",
+          "en": "TYPO3: TYPO3-CORE-SA-2026-029"
+        },
+        "url": "https://typo3.org/security/advisory/typo3-core-sa-2026-029"
+      },
+      {
+        "titulo": {
+          "es": "CISA: añade dos vulnerabilidades explotadas a su catálogo (en inglés)",
+          "en": "CISA Adds Two Known Exploited Vulnerabilities to Catalog"
+        },
+        "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+      }
+    ]
   }
 ]
