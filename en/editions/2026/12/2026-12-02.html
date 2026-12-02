@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-fZdrHzD+3EXvMvYRCy3F7Uswl8Pn/SJBLml3OJDHNQM='; script-src 'sha256-oxRmiRzC5fbd4cIYwolb1oCJ0HBxeyts7gXYEEf06dw='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="An open, unlocked laptop in the library, the office, or a coffee shop hands over your email and every signed-in account in seconds. A keyboard shortcut and two settings prevent it; what you don&#x27;t need is to stay glued to it.">
+<title>Stepping away from your laptop? Lock it first (and let it lock itself when you forget) · ZeroTrace</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%279%27 width=%2714%27 height=%2732%27 rx=%277%27 fill=%27%231a2233%27/%3E%3Ccircle cx=%2716%27 cy=%277%27 r=%274%27 fill=%27%23e0402f%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%274%27 fill=%27%23f0a817%27/%3E%3Ccircle cx=%2716%27 cy=%2725%27 r=%274%27 fill=%27%232fbf78%27/%3E%3C/svg%3E">
+<link rel="alternate" hreflang="es" href="../../../../es/ediciones/2026/12/2026-12-02.html">
+<link rel="alternate" type="application/rss+xml" title="ZeroTrace" href="../../../feed.xml">
+<style>
+:root{--paper:#f2f4f7;--surface:#fff;--sunken:#e8ecf2;--ink:#1a2233;--muted:#5a6578;--line:#d9dee6;
+--accent:#2445c8;--accent-soft:#e3e8fb;--rojo:#c33b2e;--rojo-soft:#fae6e3;--amarillo:#a86d00;--amarillo-soft:#fbefd6;
+--verde:#23855a;--verde-soft:#ddf1e6;--lamp-off:#2b3446;--housing:#1a2233;
+--serif:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;
+--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+--mono:ui-monospace,"SF Mono","Cascadia Mono",Consolas,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0f1626;--surface:#172036;--sunken:#1d2740;
+--ink:#e7ebf3;--muted:#9aa6bc;--line:#2a3552;--accent:#93a8ff;--accent-soft:#1f2b52;--rojo:#ff8577;--rojo-soft:#3b1c22;
+--amarillo:#f2be4e;--amarillo-soft:#3a2d14;--verde:#5fd39a;--verde-soft:#123327;--lamp-off:#243049;--housing:#0a0f1b;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0f1626;--surface:#172036;--sunken:#1d2740;--ink:#e7ebf3;--muted:#9aa6bc;--line:#2a3552;
+--accent:#93a8ff;--accent-soft:#1f2b52;--rojo:#ff8577;--rojo-soft:#3b1c22;--amarillo:#f2be4e;--amarillo-soft:#3a2d14;
+--verde:#5fd39a;--verde-soft:#123327;--lamp-off:#243049;--housing:#0a0f1b;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans)}
+a{color:var(--accent);text-underline-offset:3px}
+code{font:.86em var(--mono);background:var(--sunken);padding:.12em .38em;border-radius:4px;white-space:nowrap}
+strong{font-weight:650}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.measure{max-width:44rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* barra superior */
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 90%,transparent);
+backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:10px;min-height:56px;flex-wrap:wrap;padding-block:6px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.03em;font-size:1.08rem;color:var(--ink);text-decoration:none;margin-right:auto}
+.brand i{display:inline-grid;grid-auto-flow:row;gap:2px;padding:3px;border-radius:5px;background:var(--housing)}
+.brand i b{width:5px;height:5px;border-radius:50%;background:var(--lamp-off)}
+.brand i b.on{background:var(--amarillo)}
+.nav{display:flex;gap:14px;font-size:.88rem;margin-right:6px}
+.nav a{color:var(--muted);text-decoration:none}.nav a:hover,.nav a[aria-current]{color:var(--ink)}
+.controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--surface)}
+.seg button{border:0;background:none;color:var(--muted);font:600 .8rem var(--sans);padding:5px 10px;border-radius:6px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 .8rem var(--sans);
+padding:6px 10px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+
+/* cabecera de la edición */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center;padding:48px 0 28px}
+.hero .date{color:var(--muted);font-size:.92rem;margin:0}
+.hero h1{font-size:clamp(2rem,5.2vw,3.3rem);line-height:1.05;letter-spacing:-.035em;font-weight:800;margin:12px 0 14px;text-wrap:balance}
+.hero .sub{font:1.2rem/1.5 var(--serif);color:var(--muted);margin:0 0 18px;max-width:38rem;text-wrap:pretty}
+.facts{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-size:.88rem;margin:0;padding:0;list-style:none}
+.facts li{display:flex;gap:6px;align-items:center}
+
+/* el semáforo: la pieza característica */
+.light{display:flex;flex-direction:column;align-items:center;gap:12px}
+.housing{background:var(--housing);border-radius:28px;padding:14px;display:grid;gap:12px;
+box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 18px 40px -18px rgba(10,20,40,.55)}
+.lamp{width:46px;height:46px;border-radius:50%;background:var(--lamp-off)}
+.lamp.on.rojo{background:radial-gradient(circle at 35% 35%,#ffb3a8,#e0402f 60%,#a5281c);box-shadow:0 0 22px 4px rgba(224,64,47,.55)}
+.lamp.on.amarillo{background:radial-gradient(circle at 35% 35%,#ffe7a6,#f0a817 60%,#b97800);box-shadow:0 0 22px 4px rgba(240,168,23,.5)}
+.lamp.on.verde{background:radial-gradient(circle at 35% 35%,#b7f5d2,#2fbf78 60%,#1a8150);box-shadow:0 0 22px 4px rgba(47,191,120,.45)}
+.light .label{font-weight:700;font-size:.95rem;text-align:center}
+
+/* secciones */
+main section{padding:30px 0;border-top:1px solid var(--line)}
+main section:first-of-type{border-top:0}
+h2{font-size:1.4rem;letter-spacing:-.02em;line-height:1.2;margin:0 0 6px;font-weight:750}
+.lede{color:var(--muted);margin:0 0 18px;max-width:44rem}
+h3{font-size:1.08rem;letter-spacing:-.01em;margin:24px 0 6px;font-weight:700}
+.prose p{font:1.075rem/1.72 var(--serif);margin:0 0 14px;max-width:44rem;text-wrap:pretty}
+.deep-tag{display:inline-block;font:600 .72rem var(--sans);color:var(--accent);background:var(--accent-soft);
+border-radius:4px;padding:2px 7px;margin-left:8px;vertical-align:3px}
+[data-level="basic"] .deep{display:none!important}
+
+/* alertas */
+.alertas{display:grid;gap:12px}
+.alerta{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:6px 12px 12px 6px;padding:16px 20px}
+.alerta.rojo{border-left-color:var(--rojo)}.alerta.amarillo{border-left-color:var(--amarillo)}.alerta.verde{border-left-color:var(--verde)}
+.alerta header{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;margin-bottom:8px}
+.alerta h3{margin:0;font-size:1.05rem}
+.pill{font:700 .72rem var(--sans);padding:2px 8px;border-radius:99px}
+.pill.rojo{background:var(--rojo-soft);color:var(--rojo)}.pill.amarillo{background:var(--amarillo-soft);color:var(--amarillo)}
+.pill.verde{background:var(--verde-soft);color:var(--verde)}
+.alerta dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0;font-size:.95rem}
+.alerta dt{color:var(--muted)}.alerta dd{margin:0}
+.cves{display:flex;flex-wrap:wrap;gap:4px}
+.src{font-size:.84rem;color:var(--muted);margin:10px 0 0}
+.src a{color:var(--muted)}
+.calma{background:var(--verde-soft);border-radius:12px;padding:18px 20px}
+.calma p{margin:4px 0}
+.nota{font-size:.85rem;color:var(--muted);margin:14px 0 0}
+
+/* en pocas palabras */
+.resumen{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:start}
+.esencial{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.esencial h3{margin:0 0 10px}
+.esencial ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.esencial li{padding-left:28px;position:relative;font-weight:600;line-height:1.45}
+.esencial li::before{content:"";position:absolute;left:0;top:.2em;width:16px;height:16px;border-radius:50%;
+background:var(--verde-soft);box-shadow:inset 0 0 0 5px var(--verde)}
+.riesgo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:22px}
+.medidor{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.medidor .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:700}
+.barras{display:grid;grid-template-columns:repeat(3,22px);gap:3px}
+.barras i{height:8px;border-radius:2px;background:var(--sunken)}
+.barras.bajo i:nth-child(-n+1),.barras.medio i:nth-child(-n+2),.barras.alto i{background:var(--ink)}
+.medidor p{margin:0;font-size:.93rem;color:var(--muted)}
+
+/* ataque paso a paso (es una secuencia real) */
+.pasos-ataque{list-style:none;margin:0;padding:0;counter-reset:p;max-width:44rem}
+.pasos-ataque li{counter-increment:p;position:relative;padding:0 0 20px 52px}
+.pasos-ataque li::before{content:counter(p);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;
+display:grid;place-items:center;font-weight:800;background:var(--surface);border:2px solid var(--rojo);color:var(--rojo)}
+.pasos-ataque li:not(:last-child)::after{content:"";position:absolute;left:15px;top:34px;bottom:2px;width:2px;background:var(--line)}
+.pasos-ataque strong{display:block;margin-bottom:2px}
+.pasos-ataque p{margin:0;font:1rem/1.65 var(--serif)}
+
+.puede{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.puede > div{border-radius:12px;padding:16px 20px}
+.puede .si{background:var(--rojo-soft)}.puede .no{background:var(--verde-soft)}
+.puede h3{margin:0 0 8px}
+.puede ul{margin:0;padding-left:18px;display:grid;gap:6px}
+
+/* medidas */
+.medidas{display:grid;gap:14px}
+.medida{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.medida h3{margin:0 0 6px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:0;list-style:none}
+.badges li{font-size:.78rem;border-radius:4px;padding:2px 8px;background:var(--sunken);color:var(--muted)}
+.badges li.alto{background:var(--accent-soft);color:var(--accent);font-weight:650}
+.medida > p{margin:0 0 12px;max-width:44rem}
+.plataformas{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.plataforma{background:var(--sunken);border-radius:8px;padding:10px 14px}
+.plataforma h4{margin:0 0 4px;font-size:.84rem;color:var(--muted)}
+.plataforma ol{margin:0;padding-left:20px;font-size:.94rem;display:grid;gap:3px}
+
+.filas{display:grid;gap:0;max-width:52rem}
+.fila{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--line)}
+.fila:last-child{border-bottom:0}
+.fila h3{margin:0;font-size:1rem}.fila p{margin:0}
+
+.mito{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.mito > div{border-radius:12px;padding:16px 20px;background:var(--surface);border:1px solid var(--line)}
+.mito h3{margin:0 0 6px;font-size:.9rem;color:var(--muted);font-weight:600}
+.mito .creencia p{font:italic 1.15rem/1.5 var(--serif);margin:0}
+.mito .hecho{border-color:var(--verde)}
+
+.tecnico{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-top:6px}
+.tecnico h3:first-child{margin-top:0}
+
+/* glosario */
+.term{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:help;border-bottom:1.5px dotted var(--accent);line-height:inherit}
+[popover].gl-pop{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;
+padding:16px 18px;max-width:min(360px,calc(100vw - 32px));box-shadow:0 18px 50px rgba(0,0,0,.3);font-size:.96rem;line-height:1.5}
+[popover].gl-pop::backdrop{background:rgba(10,15,27,.2)}
+.gl-pop strong{display:block;margin-bottom:4px}
+dl.glos{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:10px 18px;margin:0;max-width:52rem}
+dl.glos dt{font-weight:700}dl.glos dd{margin:0;color:var(--muted)}
+.fuentes{padding-left:20px;font-size:.93rem;display:grid;gap:4px}
+
+footer{border-top:1px solid var(--line);margin-top:24px;padding:24px 0 44px;font-size:.84rem;color:var(--muted)}
+footer p{margin:4px 0}
+
+/* archivo y registro */
+.page-head{padding:44px 0 18px}
+.page-head h1{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.035em;line-height:1.05;margin:0 0 10px;font-weight:800}
+.page-head p{color:var(--muted);margin:0;max-width:40rem;font:1.1rem/1.5 var(--serif)}
+.contadores{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.contadores li{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:5px 12px 5px 6px;font-size:.88rem}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.dot.rojo{background:var(--rojo)}.dot.amarillo{background:var(--amarillo)}.dot.verde{background:var(--verde)}
+.filters{display:grid;gap:10px;margin:18px 0 8px;grid-template-columns:minmax(0,1fr) auto}
+.filters input,.filters select{width:100%;font:inherit;font-size:.95rem;padding:10px 14px;border-radius:10px;
+border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;grid-column:1/-1}
+.chips button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:99px;
+padding:5px 12px;font:600 .82rem var(--sans);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.lista{display:grid;gap:12px;padding:0;margin:14px 0;list-style:none}
+.lista a.entrada{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;text-decoration:none;color:var(--ink);
+background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.lista a.entrada:hover{border-color:var(--accent)}
+.mini{background:var(--housing);border-radius:10px;padding:5px;display:grid;gap:4px}
+.mini b{width:12px;height:12px;border-radius:50%;background:var(--lamp-off)}
+.mini b.on.rojo{background:#e0402f}.mini b.on.amarillo{background:#f0a817}.mini b.on.verde{background:#2fbf78}
+.lista h2{font-size:1.15rem;margin:2px 0 4px}
+.lista p{margin:0;color:var(--muted);font-size:.94rem}
+.lista .meta{font-size:.84rem;color:var(--muted);display:flex;gap:6px 14px;flex-wrap:wrap}
+.grupo{margin:22px 0 0}
+.grupo > h2{font-size:1rem;color:var(--muted);font-weight:650;margin:0 0 10px}
+.vacio{color:var(--muted);padding:30px 0}
+.langs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:24px 0 40px}
+.langs a{display:block;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.langs a:hover{border-color:var(--accent)}
+.langs strong{font-size:1.5rem;display:block}.langs span{color:var(--muted)}
+
+@media (max-width:760px){.hero{grid-template-columns:1fr;gap:22px;padding-top:28px}
+.light{flex-direction:row;justify-content:flex-start}.housing{grid-auto-flow:column;border-radius:22px;padding:10px}
+.lamp{width:30px;height:30px}.resumen{grid-template-columns:1fr}.fila{grid-template-columns:1fr;gap:4px}
+dl.glos{grid-template-columns:1fr;gap:2px}dl.glos dd{margin-bottom:10px}.filters{grid-template-columns:1fr}
+.nav{order:3;width:100%}.controls{flex-wrap:nowrap;gap:4px;width:100%}.seg button{padding:5px 8px}.btn{padding:6px 8px}.alerta dl{grid-template-columns:1fr}.alerta dd{margin-bottom:6px}}
+@media print{.topbar,.controls,.no-print,[popover],.filters{display:none!important}
+:root{--paper:#fff;--surface:#fff;--sunken:#f1f1f1}body{font-size:10.5pt;color:#000}
+[data-level="basic"] .deep{display:block!important}
+.medida,.alerta,.esencial,.medidor,.puede > div,.mito > div,.tecnico{break-inside:avoid;box-shadow:none}
+.lamp.on{box-shadow:none}a{color:#000}.fuentes a::after,.src a::after{content:" (" attr(href) ")";font-size:8.5pt;word-break:break-all}
+.term{border:0}main section{padding:14px 0}}
+</style>
+</head>
+<body data-level="basic">
+<div class="topbar"><div class="wrap">
+<a class="brand" href="../../../index.html"><i aria-hidden="true"><b></b><b class="on"></b><b></b></i>ZeroTrace</a>
+<nav class="nav" aria-label="ZeroTrace"><a href="../../../index.html">Editions</a>
+<a href="../../../alerts.html">Alert log</a></nav>
+<div class="controls"><div class="seg" role="group" aria-label="Reading level"><button type="button" data-level-btn="basic" aria-pressed="true">Basic</button><button type="button" data-level-btn="deep" aria-pressed="false">Deep dive</button></div>
+<div class="seg" role="group" aria-label="Theme">
+<button type="button" data-theme-btn="auto" aria-pressed="true" title="Automatic">A<span class="sr"> Automatic</span></button>
+<button type="button" data-theme-btn="light" aria-pressed="false" title="Light">☀︎<span class="sr"> Light</span></button>
+<button type="button" data-theme-btn="dark" aria-pressed="false" title="Dark">☾<span class="sr"> Dark</span></button></div>
+<button type="button" class="btn" data-print title="Print">⎙<span class="sr"> Print</span></button>
+<a class="btn" href="../../../../es/ediciones/2026/12/2026-12-02.html" hreflang="es">Español</a>
+</div></div></div>
+<main class="wrap">
+<header class="hero">
+<div><p class="date">Wednesday, December 2, 2026 · 💻 Laptops</p>
+<h1>Stepping away from your laptop? Lock it first (and let it lock itself when you forget)</h1><p class="sub">An open, unlocked laptop in the library, the office, or a coffee shop hands over your email and every signed-in account in seconds. A keyboard shortcut and two settings prevent it; what you don't need is to stay glued to it.</p>
+<ul class="facts"><li>Reading time: 3 min · Deep dive: 10 min</li><li>💻 Laptop</li><li>🖥️ Desktop</li></ul></div>
+<div class="light" role="img" aria-label="Today's status: Heads-up day"><div class="housing"><div class="lamp rojo"></div><div class="lamp amarillo on"></div><div class="lamp verde"></div></div>
+<div class="label">Heads-up day</div></div>
+</header>
+
+<section aria-labelledby="s-sem"><h2 id="s-sem">Today's status</h2><div class="alertas"><article class="alerta amarillo" id="2026-12-02-chrome-158-0-8127-107">
+<header><span class="pill amarillo">Heads-up</span><h3>Chrome 158.0.8127.107 fixes 229 flaws, 21 of them critical</h3></header>
+<dl><dt>Who it affects</dt><dd>Anyone using Google Chrome on Windows, Mac, or Linux.</dd>
+<dt>What to do</dt><dd>Update to <strong>Chrome 158.0.8127.107</strong> or later (.108 also counts on Windows and Mac) from <strong>Help &gt; About Google Chrome</strong> and <strong>relaunch the browser</strong>: the update doesn't apply until you do. If your organization uses <em>Extended Stable</em>, the new version is <strong>156.0.8078.129</strong>.</dd>
+<dt class="deep">Details</dt><dd class="deep">Google shipped the release on December 1, rolling out over the coming days or weeks. Of the 229 flaws fixed, 21 are critical and 182 high severity; the critical ones include use-after-free and buffer overflow bugs in Writing Assistance, Web Authentication (passkeys and security keys), ANGLE, GPU, and Blink (for example, CVE-2026-141751, CVE-2026-141857, CVE-2026-141729, CVE-2026-141885, CVE-2026-141809, and CVE-2026-141764). Google hasn't said any of them is being exploited, but with this many critical flaws it's not worth waiting.<div class="cves"><code>CVE-2026-141751</code><code>CVE-2026-141857</code><code>CVE-2026-141729</code><code>CVE-2026-141885</code><code>CVE-2026-141809</code><code>CVE-2026-141764</code></div></dd></dl>
+<p class="src"><a href="https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html" rel="noopener noreferrer">Google: Stable Channel Update for Desktop, Chrome 158 (Dec 1)</a> · <a href="https://chromereleases.googleblog.com/2026/12/extended-stable-update-for-desktop.html" rel="noopener noreferrer">Google: Extended Stable Update for Desktop (Dec 1)</a></p></article><article class="alerta amarillo" id="2026-12-02-movable-type">
+<header><span class="pill amarillo">Heads-up</span><h3>Movable Type: critical flaw in the setup wizard lets attackers take over the server, already exploited</h3></header>
+<dl><dt>Who it affects</dt><dd>Self-hosted websites and blogs running <strong>Movable Type</strong> or <strong>Movable Type Premium</strong>: 9.3.1 and earlier, 9.0.11 and earlier, 8.8.7 and earlier, and Premium 2.19 and earlier. All end-of-life versions from 3.3 onward are affected too.</dd>
+<dt>What to do</dt><dd>Update to <strong>Movable Type 9.3.2, 9.0.12, or 8.8.8</strong> (or Premium 9.3.2, 9.0.12, or 2.20). If you can't do it right away, <strong>delete the <code>mt-wizard.cgi</code> file</strong> and check your access logs for suspicious requests to it. The cloud edition is already fixed.</dd>
+<dt class="deep">Details</dt><dd class="deep">The setup wizard (<code>mt-wizard.cgi</code>) lets an unauthenticated attacker run operating system commands with a crafted request (CVSS 4.0: 9.3). Six Apart published it on December 1 and says it has already observed attacks exploiting it; JPCERT/CC and IPA's JVN#73624238 advisory covers it the same day. Because end-of-life versions are affected too, anyone still on one should migrate or, at minimum, remove the wizard.<div class="cves"><code>CVE-2026-125615</code></div></dd></dl>
+<p class="src"><a href="https://www.sixapart.jp/movabletype/news/2026/12/01-1100.html" rel="noopener noreferrer">Six Apart: Movable Type security advisory (Dec 1, in Japanese)</a> · <a href="https://jvn.jp/en/jp/JVN73624238/" rel="noopener noreferrer">JVN#73624238: Movable Type vulnerable to OS command injection</a></p></article></div><p class="nota">The day's color reflects the impact on the general public. Each alert has its own color for the people it affects. <a href="../../../alerts.html">See every alert we've issued</a>.</p></section>
+
+<section aria-labelledby="s-b"><h2 id="s-b">In a nutshell</h2>
+<div class="resumen"><div class="prose"><p>You get up for a coffee, the restroom, or a quick chat and leave your laptop open. Until you're back, anyone walking by <strong>has your signed-in session right in front of them</strong>: your email, desktop messaging apps, your bank if it was open, and every site you were already logged in to. They don't need a single password.</p><p>What stops this is <strong>locking the screen</strong> every time you step away: <strong>Windows logo key + L</strong> on Windows and <strong>Control + Command + Q</strong> on a Mac. It takes a second, closes nothing you had open, and when you return you get back in with your PIN, fingerprint, or face.</p><p>Since everyone forgets now and then, your laptop should also <strong>lock itself</strong> shortly after you stop using it: a few minutes of inactivity, and it asks for your PIN or password when you come back. The FTC's laptop advice is just as simple: use a strong passcode, and lock it when you're not using it.</p></div>
+<aside class="esencial"><h3>The essentials</h3><ul><li>When you get up, lock it: Windows key + L on Windows, Control + Command + Q on a Mac.</li><li>Set the screen to turn off and the device to lock on its own after a few idle minutes.</li><li>Make sure it asks for a PIN or password when it wakes from sleep and doesn't sign in automatically at startup.</li><li>Locking doesn't replace keeping an eye on it: in public, take it with you or leave it with someone you trust.</li></ul></aside></div>
+<h3>Real-world risk</h3><div class="riesgo"><div class="medidor"><div class="top"><span>Likelihood: medium</span>
+<span class="barras medio" aria-hidden="true"><i></i><i></i><i></i></span></div><p>Leaving a laptop open for a few minutes is completely normal at the office, in class, or at a coffee shop. It's rare for someone to take advantage, but all it takes is a curious coworker, an opportunistic stranger, or someone at home who wants to snoop.</p></div><div class="medidor"><div class="top"><span>Impact: high</span>
+<span class="barras alto" aria-hidden="true"><i></i><i></i><i></i></span></div><p>With your session open, someone can read and send email as you, reset the passwords of other services through your inbox, copy files, or install a remote-access program. All in a couple of minutes, with no obvious trace.</p></div></div></section>
+
+<section class="deep" aria-labelledby="s-c"><h2 id="s-c">How it works</h2><div class="prose"><h3>Why an open session is worth more than your password</h3><p>Almost everything you use stays signed in: email in the browser, social media, cloud storage, even your password manager if it doesn't have its own lock. Whoever sits down at your unlocked laptop <strong>inherits all of that access</strong> without facing any two-step verification, because you already passed it.</p><p>And email is the key to everything else: it's where "forgot my password" links land for almost every service. That's why a two-minute slip can end up affecting accounts that have nothing to do with the laptop.</p><h3>Lock, sleep, hibernate, and shut down are not the same</h3><p><strong>Locking</strong> keeps everything open and asks for your PIN or password to get back in. It's what you need when you step away for five minutes.</p><p><strong><button type="button" class="term" popovertarget="g-suspension">Sleep</button></strong> (usually what happens when you close the lid) turns off the screen and keeps your work in memory. If the device requires sign-in on wake, it works like a lock; if it doesn't, anyone who opens the lid walks right in.</p><p><strong><button type="button" class="term" popovertarget="g-hibernacion">Hibernate</button></strong> and <strong>shut down</strong> save or close everything and clear memory. If your drive is encrypted (<button type="button" class="term" popovertarget="g-cifrado">BitLocker or FileVault</button>), this is the state in which a thief has the hardest time getting at your data. It makes sense when the laptop stays in a hotel room or the car, not every time you go to the restroom.</p><h3>Automatic locking, your safety net</h3><p>The shortcut depends on you remembering. Automatic locking doesn't: if you don't touch the device for a few minutes, the screen turns off, the device sleeps or the screen saver starts, and <strong>you have to sign in when you return</strong>.</p><p>Windows 11 already suggests short defaults (on many laptops, screen off and sleep after 3 minutes on battery and 5 plugged in). On a Mac, the key setting is requiring your password after the display turns off, ideally "immediately."</p><p>Depending on your device, there's extra help: Windows <strong><button type="button" class="term" popovertarget="g-bloqueo-dinamico">Dynamic lock</button></strong> locks the laptop when your Bluetooth-paired phone moves away, and some laptops have a <strong><button type="button" class="term" popovertarget="g-sensor-presencia">presence sensor</button></strong> that turns off the screen when you leave.</p><h3>At home, the right amount</h3><p>At home, if you live alone, leaving your laptop open is low risk and you don't need to lock it every time you get up: automatic locking is enough.</p><p>If you live with other people, have kids, or share an apartment, the lock shortcut makes sense again, not out of distrust but so nobody accidentally sends a message from your account or sees something that isn't theirs.</p></div></section>
+
+<section class="deep" aria-labelledby="s-a"><h2 id="s-a">What an attack looks like</h2><ol class="pasos-ataque"><li><strong>The opportunity</strong><p>In a library or shared office, someone notices you get up and leave your laptop open and signed in.</p></li><li><strong>The two minutes</strong><p>They casually sit down or lean over. They open your email, already open in the browser, and search for invoices, documents, or passwords you emailed to yourself.</p></li><li><strong>The back door</strong><p>From your inbox they request a password reset for another service, or create a rule that forwards your messages to them. If they know what they're doing, they install a remote-control program or plug in a USB device.</p></li><li><strong>No obvious trace</strong><p>They delete the reset email and leave the screen as it was. You come back, keep working, and notice nothing until days later.</p></li></ol></section>
+
+<section class="deep" aria-labelledby="s-p"><h2 id="s-p">What an attacker can and can't do</h2>
+<div class="puede"><div class="si"><h3>Can</h3><ul><li>Use every session you have open: email, social media, cloud storage, desktop messaging.</li><li>Reset passwords for other services through your email.</li><li>Copy files to a USB drive or email them out.</li><li>Install a remote-access program or create forwarding rules to keep spying on you later.</li></ul></div><div class="no"><h3>Can't</h3><ul><li>Get in if the screen is locked and they don't know your PIN or password.</li><li>Read the drive of an encrypted laptop that's shut down, even if they take it.</li><li>Use your fingerprint or face when you're not there.</li><li>Pass two-step verification for services you weren't signed in to, if the code goes to a phone you have with you.</li></ul></div></div></section>
+
+<section aria-labelledby="s-m"><h2 id="s-m">What to do</h2><div class="medidas"><article class="medida"><h3>Learn the lock shortcut and use it when you get up</h3>
+<ul class="badges"><li class="alto">Impact: high</li><li>Effort: low</li>
+<li>⏱ 1 min</li><li>For: everyone</li></ul>
+<p>It's the measure that protects most and costs least. Locking closes nothing: when you return, everything is just as you left it.</p><div class="plataformas"><div class="plataforma"><h4>Windows</h4><ol><li>Press <strong>Windows logo key + L</strong>.</li><li>To get back in, use your PIN, fingerprint, or face (Windows Hello) or your password.</li></ol></div><div class="plataforma"><h4>Mac</h4><ol><li>Press <strong>Control + Command + Q</strong>.</li><li>On keyboards with Touch ID, you can also press the Touch ID button to lock the screen.</li></ol></div></div></article><article class="medida"><h3>Have it lock itself soon after you stop using it</h3>
+<ul class="badges"><li class="alto">Impact: high</li><li>Effort: low</li>
+<li>⏱ 3 min</li><li>For: everyone</li></ul>
+<p>A few idle minutes and the screen turns off and asks you to sign in. Pick a time you can live with: 3 to 5 minutes on battery is a good balance.</p><div class="plataformas"><div class="plataforma"><h4>Windows 11</h4><ol><li><strong>Settings &gt; System &gt; Power &amp; battery &gt; Screen, sleep, &amp; hibernate timeouts</strong>.</li><li>Set <strong>Turn my screen off after</strong> and <strong>Make my device sleep after</strong>, on battery and plugged in.</li><li>In <strong>Settings &gt; Accounts &gt; Sign-in options</strong>, make sure Windows requires you to sign in when the PC wakes from sleep.</li></ol></div><div class="plataforma"><h4>Mac</h4><ol><li><strong>Apple menu &gt; System Settings &gt; Lock Screen</strong>.</li><li>Set <strong>Turn display off on battery when inactive</strong> (and the matching option on power adapter).</li><li>For <strong>Require password after screen saver begins or display is turned off</strong>, choose <strong>Immediately</strong> or a short delay.</li></ol></div></div></article><article class="medida"><h3>Turn off automatic sign-in</h3>
+<ul class="badges"><li class="medio">Impact: medium</li><li>Effort: low</li>
+<li>⏱ 2 min</li><li>For: everyone</li></ul>
+<p>If your laptop signs in to your account by itself at startup, anyone who turns it on is in.</p><div class="plataformas"><div class="plataforma"><h4>Windows</h4><ol><li>Open the Start menu, type <code>netplwiz</code>, and open it.</li><li>Check <strong>Users must enter a user name and password to use this computer</strong> and apply the changes.</li></ol></div><div class="plataforma"><h4>Mac</h4><ol><li><strong>Apple menu &gt; System Settings &gt; Users &amp; Groups</strong>.</li><li>Set <strong>Automatically log in as</strong> to <strong>Off</strong>. If FileVault is turned on, the Mac doesn't allow automatic login anyway.</li></ol></div></div></article><article class="medida"><h3>Dynamic lock with your phone</h3>
+<ul class="badges"><li class="medio">Impact: medium</li><li>Effort: low</li>
+<li>⏱ 3 min</li><li>For: everyone</li></ul>
+<p>If you forget to lock, Windows does it for you when your Bluetooth-paired phone moves away. It isn't instant (it can take up to a minute), so it complements the shortcut rather than replacing it.</p><div class="plataformas"><div class="plataforma"><h4>Windows</h4><ol><li>Pair your phone with the laptop over Bluetooth.</li><li><strong>Settings &gt; Accounts &gt; Sign-in options</strong>.</li><li>Under <strong>Additional settings</strong>, turn on <strong>Dynamic lock</strong>.</li></ol></div></div></article><article class="medida"><h3>If your laptop has a presence sensor, use it</h3>
+<ul class="badges"><li class="medio">Impact: medium</li><li>Effort: low</li>
+<li>⏱ 2 min</li><li>For: everyone</li></ul>
+<p>Some Windows 11 laptops can tell when you walk away and turn off the screen on their own. If you don't see these options, your device has no sensor, and that's fine.</p><div class="plataformas"><div class="plataforma"><h4>Windows 11</h4><ol><li><strong>Settings &gt; System &gt; Power &amp; battery &gt; Screen and sleep</strong>.</li><li>Turn on <strong>Automatically turn off my screen when I leave</strong> and, under <strong>More options</strong>, adjust the distance and timeout.</li></ol></div></div></article><article class="medida deep"><h3>Away from home, shut it down or hibernate when you leave it<span class="deep-tag">Deep-dive level</span></h3>
+<ul class="badges"><li class="medio">Impact: medium</li><li>Effort: low</li>
+<li>⏱ 1 min</li><li>For: advanced</li></ul>
+<p>If the laptop stays in a hotel, the car, or a locker and the drive is encrypted, shutting down or hibernating beats leaving it asleep: Microsoft recommends this against attackers with lengthy physical access, because the keys don't stay in memory.</p><div class="plataformas"><div class="plataforma"><h4>Windows</h4><ol><li>Use <strong>Start &gt; Shut down</strong> or, if available, <strong>Hibernate</strong>.</li><li>For more protection, add a BitLocker startup PIN (see "Technical deep dive").</li></ol></div><div class="plataforma"><h4>Mac</h4><ol><li><strong>Apple menu &gt; Shut Down</strong>. With FileVault on, the Mac asks for your password to unlock the disk at startup.</li></ol></div></div></article></div></section>
+
+<section aria-labelledby="s-v"><h2 id="s-v">Check it yourself</h2><div class="filas"><div class="fila"><h3>Does it lock on its own?</h3><p>Leave the laptop untouched for the time you set and come back: it should ask for your PIN, fingerprint, or password. If it lets you straight in, check your lock screen or sign-in settings.</p></div><div class="fila"><h3>Does it ask for a password when you open the lid?</h3><p>Close the lid, wait a few seconds, and open it. If you land on your desktop without signing in, anyone else could too.</p></div><div class="fila"><h3>Does it sign in by itself at startup?</h3><p>Restart it. If you reach the desktop without typing anything, automatic sign-in is on.</p></div></div></section>
+
+<section class="innecesario" aria-labelledby="s-n"><h2 id="s-n">What you don't need to do</h2><div class="filas"><div class="fila"><h3>Locking it every time you get up at home, if you live alone</h3><p>The risk there is minimal: automatic locking is enough.</p></div><div class="fila"><h3>Setting automatic lock to 30 seconds</h3><p>If it annoys you so much that you end up turning it off, you've lost. A few minutes protects almost as well without interrupting your reading.</p></div><div class="fila"><h3>Buying cable locks or "anti-spy" sleeves</h3><p>They have their place in open offices or at trade shows, but for everyday use they matter less than the habit of locking it and keeping it in sight.</p></div><div class="fila"><h3>Shutting it down completely every time you step away</h3><p>For a few minutes, locking is enough. Save shutting down or hibernating for when it's left alone for a long time away from home.</p></div></div></section>
+
+<section aria-labelledby="s-mi"><h2 id="s-mi">Myth and reality</h2>
+<div class="mito"><div class="creencia"><h3>What people think</h3><p>"If I close the lid, it's protected."</p></div>
+<div class="hecho"><h3>What actually happens</h3><p>Closing the lid usually puts the laptop to <strong>sleep</strong>, but whether it asks for a password when you open it depends on your settings. If Windows isn't set to require sign-in on wake, or your Mac doesn't have <strong>Require password after screen saver begins or display is turned off</strong> turned on, whoever opens the lid gets straight in. Apple notes that you may need to enter your password when the Mac wakes, and that this behavior is set in Lock Screen settings.</p><p class="src"><a href="https://support.apple.com/en-us/102316" rel="noopener noreferrer">Apple: How to log in automatically to a Mac user account</a></p></div></div></section>
+
+<section class="deep" aria-labelledby="s-t"><h2 id="s-t">For technical readers</h2><div class="tecnico prose"><h3>Managed inactivity lock: InactivityTimeoutSecs</h3><p>On Windows Pro, Enterprise, and Education, the local security policy <strong>Interactive logon: Machine inactivity limit</strong> (under Security Options) locks the session once a set idle time is exceeded, regardless of the user's own settings. It's stored in <code>HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\InactivityTimeoutSecs</code> (seconds; 0 disables it).</p><p>Microsoft's Intune security baseline sets it to <strong>900 seconds</strong> (15 minutes). Through MDM it's applied with the <code>LocalPoliciesSecurityOptions/InteractiveLogon_MachineInactivityLimit</code> CSP.</p><h3>Sleep and encryption keys in memory</h3><p>While the device sleeps, your work and the encryption keys stay in RAM, and on wake <strong>the BitLocker startup PIN isn't requested again</strong>. Microsoft notes that in sleep mode the computer is vulnerable to direct memory access (<button type="button" class="term" popovertarget="g-dma">DMA</button>) attacks, and that in hibernation the drive is locked.</p><p>Against a skilled attacker with lengthy physical access, Microsoft recommends a <strong>TPM + PIN</strong> startup protector, disabling standby states (S1-S3), and shutting down or hibernating the device before it leaves its owner's control. For home use, the default TPM-only mode is enough against an opportunistic thief.</p><h3>DMA ports and the locked screen</h3><p>Thunderbolt, USB4, and CFexpress let a peripheral read and write memory directly. Microsoft describes <em>drive-by DMA</em> attacks: someone plugs in a device while the owner is on a break and can bypass the lock screen.</p><p>Windows <strong>Kernel DMA Protection</strong> uses the IOMMU to block peripherals whose drivers don't support memory isolation from starting <strong>while the screen is locked</strong> or before sign-in. It requires UEFI firmware support; you can see whether it's on in System Information (<code>msinfo32</code>). It's one more reason to lock: with the session unlocked, that barrier doesn't apply.</p><h3>Dynamic lock: what to expect</h3><p>Dynamic lock relies on the Bluetooth signal strength of your paired phone: when it drops below a threshold, Windows locks the device <strong>within a minute</strong>. It doesn't help if you leave your phone next to the laptop or during that window, so treat it as a safety net, not your main control.</p></div></section>
+
+<section class="deep" id="glosario" aria-labelledby="s-g"><h2 id="s-g">Glossary</h2><dl class="glos"><dt>Sleep</dt><dd>Low-power state in which the device turns off the screen and keeps what you had open in memory so you can resume instantly.</dd><dt>Hibernate</dt><dd>State in which the device saves what was in memory to disk and powers off. When you turn it on, your session comes back.</dd><dt>Disk encryption (BitLocker, FileVault)</dt><dd>Protection that makes the drive&#x27;s contents unreadable without the key. BitLocker is the Windows version and FileVault the Mac version.</dd><dt>Dynamic lock</dt><dd>Windows feature that locks the device when your Bluetooth-paired phone moves away.</dd><dt>Presence sensor</dt><dd>Sensor built into some laptops that detects whether someone is in front of the screen and turns the display off or on accordingly.</dd><dt>DMA (direct memory access)</dt><dd>Mechanism that lets certain peripherals read and write the computer&#x27;s memory without going through the processor. Great for performance, dangerous if the peripheral is malicious.</dd></dl></section>
+
+<section aria-labelledby="s-s"><h2 id="s-s">Sources</h2><ol class="fuentes"><li><a href="https://www.bulkorder.ftc.gov/sites/bulkorder.ftc.gov/files/publications/721a_laptop-security-bookmark-july2023_508.pdf" rel="noopener noreferrer">FTC: Laptop security (bookmark, PDF)</a></li><li><a href="https://support.microsoft.com/en-us/accessibility/windows/keyboard-shortcuts-in-windows" rel="noopener noreferrer">Microsoft: Keyboard shortcuts in Windows</a></li><li><a href="https://support.microsoft.com/en-us/windows/lock-your-windows-pc-automatically-when-you-step-away-from-it-d0a5f536-74ac-0859-820a-4140dac9fcaf" rel="noopener noreferrer">Microsoft: Sign-in options in Windows (Dynamic lock)</a></li><li><a href="https://support.microsoft.com/en-us/windows/experience/power-battery/power-settings-in-windows-11" rel="noopener noreferrer">Microsoft: Power settings in Windows 11</a></li><li><a href="https://support.microsoft.com/en-us/windows/privacy/managing-presence-sensing-settings-in-windows-11" rel="noopener noreferrer">Microsoft: Managing presence sensing settings in Windows 11</a></li><li><a href="https://support.apple.com/guide/mac-help/change-lock-screen-settings-on-mac-mh11784/mac" rel="noopener noreferrer">Apple: Change Lock Screen settings on Mac</a></li><li><a href="https://support.apple.com/en-us/102650" rel="noopener noreferrer">Apple: Mac keyboard shortcuts</a></li><li><a href="https://support.apple.com/en-us/102316" rel="noopener noreferrer">Apple: How to log in automatically to a Mac user account</a></li><li><a href="https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/countermeasures" rel="noopener noreferrer">Microsoft Learn: BitLocker countermeasures</a></li><li><a href="https://learn.microsoft.com/en-us/windows/security/hardware-security/kernel-dma-protection-for-thunderbolt" rel="noopener noreferrer">Microsoft Learn: Kernel DMA Protection</a></li><li><a href="https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-localpoliciessecurityoptions" rel="noopener noreferrer">Microsoft Learn: Policy CSP LocalPoliciesSecurityOptions, machine inactivity limit</a></li></ol></section>
+</main>
+<footer><div class="wrap"><p>ZeroTrace · <a href="../../../index.html">Editions</a> · <a href="../../../alerts.html">Alert log</a> · <a href="../../../feed.xml">RSS</a></p><p>Content under CC BY 4.0. Code under MIT. No cookies, no trackers, and no third-party resources.</p></div></footer>
+<div popover id="g-suspension" class="gl-pop"><strong>Sleep</strong>Low-power state in which the device turns off the screen and keeps what you had open in memory so you can resume instantly.</div><div popover id="g-hibernacion" class="gl-pop"><strong>Hibernate</strong>State in which the device saves what was in memory to disk and powers off. When you turn it on, your session comes back.</div><div popover id="g-cifrado" class="gl-pop"><strong>Disk encryption (BitLocker, FileVault)</strong>Protection that makes the drive&#x27;s contents unreadable without the key. BitLocker is the Windows version and FileVault the Mac version.</div><div popover id="g-bloqueo-dinamico" class="gl-pop"><strong>Dynamic lock</strong>Windows feature that locks the device when your Bluetooth-paired phone moves away.</div><div popover id="g-sensor-presencia" class="gl-pop"><strong>Presence sensor</strong>Sensor built into some laptops that detects whether someone is in front of the screen and turns the display off or on accordingly.</div><div popover id="g-dma" class="gl-pop"><strong>DMA (direct memory access)</strong>Mechanism that lets certain peripherals read and write the computer&#x27;s memory without going through the processor. Great for performance, dangerous if the peripheral is malicious.</div>
+<script>
+(function(){
+  var d=document.documentElement;
+  function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function tema(t){if(t==="light"||t==="dark"){d.setAttribute("data-theme",t)}else{d.removeAttribute("data-theme")}
+    document.querySelectorAll("[data-theme-btn]").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-theme-btn")===(t||"auto")))})}
+  tema(get("zt-theme")||"auto");
+  document.querySelectorAll("[data-theme-btn]").forEach(function(b){b.addEventListener("click",function(){
+    var t=b.getAttribute("data-theme-btn");set("zt-theme",t);tema(t)})});
+  document.querySelectorAll("[data-print]").forEach(function(b){b.addEventListener("click",function(){window.print()})});
+  window.ZT={get:get,set:set};
+})();
+
+(function(){
+  var b=document.body;
+  function nivel(n){b.setAttribute("data-level",n);
+    document.querySelectorAll("[data-level-btn]").forEach(function(x){x.setAttribute("aria-pressed",String(x.getAttribute("data-level-btn")===n))})}
+  nivel(window.ZT.get("zt-level")==="deep"?"deep":"basic");
+  document.querySelectorAll("[data-level-btn]").forEach(function(x){x.addEventListener("click",function(){
+    var n=x.getAttribute("data-level-btn");window.ZT.set("zt-level",n);nivel(n)})});
+  if(!HTMLElement.prototype.hasOwnProperty("popover")){document.querySelectorAll(".term").forEach(function(t){
+    t.addEventListener("click",function(){nivel("deep");var g=document.getElementById("glosario");if(g)g.scrollIntoView()})})}
+})();
+</script>
+</body>
+</html>

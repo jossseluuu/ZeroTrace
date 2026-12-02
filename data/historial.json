@@ -1,14 +1,14 @@
 {
-  "actualizado": "2026-12-01T09:21:48+01:00",
+  "actualizado": "2026-12-02T09:11:28+01:00",
   "regla": "El foco de cada día se elige al azar entre los que no aparezcan en las 7 ediciones anteriores.",
   "focos_recientes": [
+    "portatiles",
     "transito",
     "router",
     "wearables",
     "identidad",
     "ingenieria",
-    "tablets",
-    "sobremesa"
+    "tablets"
   ],
   "conceptos_por_foco": {
     "smart-tv": [
@@ -29,6 +29,10 @@
       {
         "fecha": "2026-11-23",
         "concepto": "permisos-de-camara-y-microfono"
+      },
+      {
+        "fecha": "2026-12-02",
+        "concepto": "bloquear-el-portatil-al-levantarte"
       }
     ],
     "transito": [
@@ -157,6 +161,16 @@
     ]
   },
   "ediciones": [
+    {
+      "fecha": "2026-12-02",
+      "foco": "portatiles",
+      "concepto": "bloquear-el-portatil-al-levantarte",
+      "semaforo": "amarillo",
+      "alertas": [
+        "2026-12-02-chrome-158-0-8127-107",
+        "2026-12-02-movable-type"
+      ]
+    },
     {
       "fecha": "2026-12-01",
       "foco": "transito",

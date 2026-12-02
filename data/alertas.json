@@ -1565,5 +1565,90 @@
         "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog"
       }
     ]
+  },
+  {
+    "id": "2026-12-02-chrome-158-0-8127-107",
+    "fecha": "2026-12-02",
+    "nivel": "amarillo",
+    "cves": [
+      "CVE-2026-141751",
+      "CVE-2026-141857",
+      "CVE-2026-141729",
+      "CVE-2026-141885",
+      "CVE-2026-141809",
+      "CVE-2026-141764"
+    ],
+    "dispositivos": [
+      "sobremesa",
+      "portatil"
+    ],
+    "es": {
+      "titulo": "Chrome 158.0.8127.107 corrige 229 fallos, 21 de ellos críticos",
+      "afecta": "Cualquiera que use Google Chrome en Windows, Mac o Linux.",
+      "accion": "Actualiza a **Chrome 158.0.8127.107** o superior (en Windows y Mac también vale la .108) desde **Ayuda > Información de Google Chrome** y **reinicia el navegador**: la actualización no se aplica hasta que lo cierras. Si tu empresa usa *Extended Stable*, la nueva versión es la **156.0.8078.129**.",
+      "detalle": "Google publicó la versión el 01/12 y se distribuye de forma escalonada durante días o semanas. De los 229 fallos corregidos, 21 son críticos y 182 de gravedad alta; entre los críticos hay usos de memoria liberada y desbordamientos en Writing Assistance, la autenticación web (passkeys y llaves de seguridad), ANGLE, GPU y Blink (por ejemplo, CVE-2026-141751, CVE-2026-141857, CVE-2026-141729, CVE-2026-141885, CVE-2026-141809 y CVE-2026-141764). Google no ha indicado que se esté explotando ninguno, pero con tantos críticos conviene no esperar."
+    },
+    "en": {
+      "titulo": "Chrome 158.0.8127.107 fixes 229 flaws, 21 of them critical",
+      "afecta": "Anyone using Google Chrome on Windows, Mac, or Linux.",
+      "accion": "Update to **Chrome 158.0.8127.107** or later (.108 also counts on Windows and Mac) from **Help > About Google Chrome** and **relaunch the browser**: the update doesn't apply until you do. If your organization uses *Extended Stable*, the new version is **156.0.8078.129**.",
+      "detalle": "Google shipped the release on December 1, rolling out over the coming days or weeks. Of the 229 flaws fixed, 21 are critical and 182 high severity; the critical ones include use-after-free and buffer overflow bugs in Writing Assistance, Web Authentication (passkeys and security keys), ANGLE, GPU, and Blink (for example, CVE-2026-141751, CVE-2026-141857, CVE-2026-141729, CVE-2026-141885, CVE-2026-141809, and CVE-2026-141764). Google hasn't said any of them is being exploited, but with this many critical flaws it's not worth waiting."
+    },
+    "fuentes": [
+      {
+        "titulo": {
+          "es": "Google: Stable Channel Update for Desktop, Chrome 158 (01/12, en inglés)",
+          "en": "Google: Stable Channel Update for Desktop, Chrome 158 (Dec 1)"
+        },
+        "url": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html"
+      },
+      {
+        "titulo": {
+          "es": "Google: Extended Stable Update for Desktop (01/12, en inglés)",
+          "en": "Google: Extended Stable Update for Desktop (Dec 1)"
+        },
+        "url": "https://chromereleases.googleblog.com/2026/12/extended-stable-update-for-desktop.html"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-02-movable-type",
+    "fecha": "2026-12-02",
+    "nivel": "amarillo",
+    "cves": [
+      "CVE-2026-125615"
+    ],
+    "dispositivos": [
+      "servidor",
+      "empresa"
+    ],
+    "es": {
+      "titulo": "Movable Type: fallo crítico en el asistente de instalación que permite tomar el servidor, ya explotado",
+      "afecta": "Webs y blogs con **Movable Type** o **Movable Type Premium** instalados en servidor propio: 9.3.1 y anteriores, 9.0.11 y anteriores, 8.8.7 y anteriores, y Premium 2.19 y anteriores. También todas las versiones sin soporte desde la 3.3.",
+      "accion": "Actualiza a **Movable Type 9.3.2, 9.0.12 u 8.8.8** (o Premium 9.3.2, 9.0.12 o 2.20). Si no puedes hacerlo ya, **borra el archivo `mt-wizard.cgi`** y revisa los registros de acceso en busca de peticiones sospechosas a ese archivo. La versión en la nube ya está corregida.",
+      "detalle": "El asistente de instalación (`mt-wizard.cgi`) permite ejecutar comandos del sistema sin iniciar sesión con una petición manipulada (CVSS 4.0: 9,3). Six Apart lo publicó el 01/12 e indica que ya ha observado ataques que lo aprovechan; el aviso JVN#73624238 de JPCERT/CC e IPA lo recoge el mismo día. Como también afecta a versiones sin soporte, quien siga en una de ellas debe migrar o, como mínimo, eliminar el asistente."
+    },
+    "en": {
+      "titulo": "Movable Type: critical flaw in the setup wizard lets attackers take over the server, already exploited",
+      "afecta": "Self-hosted websites and blogs running **Movable Type** or **Movable Type Premium**: 9.3.1 and earlier, 9.0.11 and earlier, 8.8.7 and earlier, and Premium 2.19 and earlier. All end-of-life versions from 3.3 onward are affected too.",
+      "accion": "Update to **Movable Type 9.3.2, 9.0.12, or 8.8.8** (or Premium 9.3.2, 9.0.12, or 2.20). If you can't do it right away, **delete the `mt-wizard.cgi` file** and check your access logs for suspicious requests to it. The cloud edition is already fixed.",
+      "detalle": "The setup wizard (`mt-wizard.cgi`) lets an unauthenticated attacker run operating system commands with a crafted request (CVSS 4.0: 9.3). Six Apart published it on December 1 and says it has already observed attacks exploiting it; JPCERT/CC and IPA's JVN#73624238 advisory covers it the same day. Because end-of-life versions are affected too, anyone still on one should migrate or, at minimum, remove the wizard."
+    },
+    "fuentes": [
+      {
+        "titulo": {
+          "es": "Six Apart: aviso de seguridad de Movable Type (01/12, en japonés)",
+          "en": "Six Apart: Movable Type security advisory (Dec 1, in Japanese)"
+        },
+        "url": "https://www.sixapart.jp/movabletype/news/2026/12/01-1100.html"
+      },
+      {
+        "titulo": {
+          "es": "JVN#73624238: Movable Type vulnerable a inyección de comandos (en inglés)",
+          "en": "JVN#73624238: Movable Type vulnerable to OS command injection"
+        },
+        "url": "https://jvn.jp/en/jp/JVN73624238/"
+      }
+    ]
   }
 ]

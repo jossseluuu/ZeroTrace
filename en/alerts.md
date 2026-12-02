@@ -4,6 +4,8 @@ Every alert published in the daily status, by date. Each vulnerability appears o
 
 | Date | Level | Alert | CVE |
 |---|---|---|---|
+| [12/02/2026](editions/2026/12/2026-12-02.md) | Heads-up | Chrome 158.0.8127.107 fixes 229 flaws, 21 of them critical | CVE-2026-141751, CVE-2026-141857, CVE-2026-141729, CVE-2026-141885, CVE-2026-141809, CVE-2026-141764 |
+| [12/02/2026](editions/2026/12/2026-12-02.md) | Heads-up | Movable Type: critical flaw in the setup wizard lets attackers take over the server, already exploited | CVE-2026-125615 |
 | [12/01/2026](editions/2026/12/2026-12-01.md) | Critical | Rejetto HFS: critical flaw lets attackers forge an admin session, already exploited | CVE-2026-61500 |
 | [12/01/2026](editions/2026/12/2026-12-01.md) | Heads-up | TYPO3: flaw in file-upload forms, already exploited | CVE-2026-125160 |
 | [11/30/2026](editions/2026/11/2026-11-30.md) | Heads-up | Q-Dir and DesktopOK: official installers and updates delivered a trojan |  |

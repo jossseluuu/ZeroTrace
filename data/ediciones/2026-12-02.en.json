@@ -1,0 +1,203 @@
+{
+  "fecha": "2026-12-02",
+  "idioma": "en",
+  "foco": "portatiles",
+  "concepto": "lock-your-laptop-when-you-step-away",
+  "titulo": "Stepping away from your laptop? Lock it first (and let it lock itself when you forget)",
+  "subtitulo": "An open, unlocked laptop in the library, the office, or a coffee shop hands over your email and every signed-in account in seconds. A keyboard shortcut and two settings prevent it; what you don't need is to stay glued to it.",
+  "dispositivos": ["portatil", "sobremesa"],
+  "lectura": {"basico": 3, "fondo": 10},
+  "semaforo": {
+    "nivel": "amarillo",
+    "alertas": ["2026-12-02-chrome-158-0-8127-107", "2026-12-02-movable-type"]
+  },
+  "basico": {
+    "parrafos": [
+      "You get up for a coffee, the restroom, or a quick chat and leave your laptop open. Until you're back, anyone walking by **has your signed-in session right in front of them**: your email, desktop messaging apps, your bank if it was open, and every site you were already logged in to. They don't need a single password.",
+      "What stops this is **locking the screen** every time you step away: **Windows logo key + L** on Windows and **Control + Command + Q** on a Mac. It takes a second, closes nothing you had open, and when you return you get back in with your PIN, fingerprint, or face.",
+      "Since everyone forgets now and then, your laptop should also **lock itself** shortly after you stop using it: a few minutes of inactivity, and it asks for your PIN or password when you come back. The FTC's laptop advice is just as simple: use a strong passcode, and lock it when you're not using it."
+    ],
+    "esencial": [
+      "When you get up, lock it: Windows key + L on Windows, Control + Command + Q on a Mac.",
+      "Set the screen to turn off and the device to lock on its own after a few idle minutes.",
+      "Make sure it asks for a PIN or password when it wakes from sleep and doesn't sign in automatically at startup.",
+      "Locking doesn't replace keeping an eye on it: in public, take it with you or leave it with someone you trust."
+    ]
+  },
+  "riesgo": {
+    "probabilidad": {"nivel": "medio", "texto": "Leaving a laptop open for a few minutes is completely normal at the office, in class, or at a coffee shop. It's rare for someone to take advantage, but all it takes is a curious coworker, an opportunistic stranger, or someone at home who wants to snoop."},
+    "impacto": {"nivel": "alto", "texto": "With your session open, someone can read and send email as you, reset the passwords of other services through your inbox, copy files, or install a remote-access program. All in a couple of minutes, with no obvious trace."}
+  },
+  "fondo": [
+    {
+      "titulo": "Why an open session is worth more than your password",
+      "parrafos": [
+        "Almost everything you use stays signed in: email in the browser, social media, cloud storage, even your password manager if it doesn't have its own lock. Whoever sits down at your unlocked laptop **inherits all of that access** without facing any two-step verification, because you already passed it.",
+        "And email is the key to everything else: it's where \"forgot my password\" links land for almost every service. That's why a two-minute slip can end up affecting accounts that have nothing to do with the laptop."
+      ]
+    },
+    {
+      "titulo": "Lock, sleep, hibernate, and shut down are not the same",
+      "parrafos": [
+        "**Locking** keeps everything open and asks for your PIN or password to get back in. It's what you need when you step away for five minutes.",
+        "**[[suspension|Sleep]]** (usually what happens when you close the lid) turns off the screen and keeps your work in memory. If the device requires sign-in on wake, it works like a lock; if it doesn't, anyone who opens the lid walks right in.",
+        "**[[hibernacion|Hibernate]]** and **shut down** save or close everything and clear memory. If your drive is encrypted ([[cifrado|BitLocker or FileVault]]), this is the state in which a thief has the hardest time getting at your data. It makes sense when the laptop stays in a hotel room or the car, not every time you go to the restroom."
+      ]
+    },
+    {
+      "titulo": "Automatic locking, your safety net",
+      "parrafos": [
+        "The shortcut depends on you remembering. Automatic locking doesn't: if you don't touch the device for a few minutes, the screen turns off, the device sleeps or the screen saver starts, and **you have to sign in when you return**.",
+        "Windows 11 already suggests short defaults (on many laptops, screen off and sleep after 3 minutes on battery and 5 plugged in). On a Mac, the key setting is requiring your password after the display turns off, ideally \"immediately.\"",
+        "Depending on your device, there's extra help: Windows **[[bloqueo-dinamico|Dynamic lock]]** locks the laptop when your Bluetooth-paired phone moves away, and some laptops have a **[[sensor-presencia|presence sensor]]** that turns off the screen when you leave."
+      ]
+    },
+    {
+      "titulo": "At home, the right amount",
+      "parrafos": [
+        "At home, if you live alone, leaving your laptop open is low risk and you don't need to lock it every time you get up: automatic locking is enough.",
+        "If you live with other people, have kids, or share an apartment, the lock shortcut makes sense again, not out of distrust but so nobody accidentally sends a message from your account or sees something that isn't theirs."
+      ]
+    }
+  ],
+  "ataque": [
+    {"titulo": "The opportunity", "texto": "In a library or shared office, someone notices you get up and leave your laptop open and signed in."},
+    {"titulo": "The two minutes", "texto": "They casually sit down or lean over. They open your email, already open in the browser, and search for invoices, documents, or passwords you emailed to yourself."},
+    {"titulo": "The back door", "texto": "From your inbox they request a password reset for another service, or create a rule that forwards your messages to them. If they know what they're doing, they install a remote-control program or plug in a USB device."},
+    {"titulo": "No obvious trace", "texto": "They delete the reset email and leave the screen as it was. You come back, keep working, and notice nothing until days later."}
+  ],
+  "atacante": {
+    "puede": [
+      "Use every session you have open: email, social media, cloud storage, desktop messaging.",
+      "Reset passwords for other services through your email.",
+      "Copy files to a USB drive or email them out.",
+      "Install a remote-access program or create forwarding rules to keep spying on you later."
+    ],
+    "no_puede": [
+      "Get in if the screen is locked and they don't know your PIN or password.",
+      "Read the drive of an encrypted laptop that's shut down, even if they take it.",
+      "Use your fingerprint or face when you're not there.",
+      "Pass two-step verification for services you weren't signed in to, if the code goes to a phone you have with you."
+    ]
+  },
+  "medidas": [
+    {
+      "titulo": "Learn the lock shortcut and use it when you get up",
+      "impacto": "alto", "esfuerzo": "bajo", "tiempo": "1 min", "para": "todos",
+      "texto": "It's the measure that protects most and costs least. Locking closes nothing: when you return, everything is just as you left it.",
+      "pasos": {
+        "Windows": ["Press **Windows logo key + L**.", "To get back in, use your PIN, fingerprint, or face (Windows Hello) or your password."],
+        "Mac": ["Press **Control + Command + Q**.", "On keyboards with Touch ID, you can also press the Touch ID button to lock the screen."]
+      }
+    },
+    {
+      "titulo": "Have it lock itself soon after you stop using it",
+      "impacto": "alto", "esfuerzo": "bajo", "tiempo": "3 min", "para": "todos",
+      "texto": "A few idle minutes and the screen turns off and asks you to sign in. Pick a time you can live with: 3 to 5 minutes on battery is a good balance.",
+      "pasos": {
+        "Windows 11": ["**Settings > System > Power & battery > Screen, sleep, & hibernate timeouts**.", "Set **Turn my screen off after** and **Make my device sleep after**, on battery and plugged in.", "In **Settings > Accounts > Sign-in options**, make sure Windows requires you to sign in when the PC wakes from sleep."],
+        "Mac": ["**Apple menu > System Settings > Lock Screen**.", "Set **Turn display off on battery when inactive** (and the matching option on power adapter).", "For **Require password after screen saver begins or display is turned off**, choose **Immediately** or a short delay."]
+      }
+    },
+    {
+      "titulo": "Turn off automatic sign-in",
+      "impacto": "medio", "esfuerzo": "bajo", "tiempo": "2 min", "para": "todos",
+      "texto": "If your laptop signs in to your account by itself at startup, anyone who turns it on is in.",
+      "pasos": {
+        "Windows": ["Open the Start menu, type `netplwiz`, and open it.", "Check **Users must enter a user name and password to use this computer** and apply the changes."],
+        "Mac": ["**Apple menu > System Settings > Users & Groups**.", "Set **Automatically log in as** to **Off**. If FileVault is turned on, the Mac doesn't allow automatic login anyway."]
+      }
+    },
+    {
+      "titulo": "Dynamic lock with your phone",
+      "impacto": "medio", "esfuerzo": "bajo", "tiempo": "3 min", "para": "todos",
+      "texto": "If you forget to lock, Windows does it for you when your Bluetooth-paired phone moves away. It isn't instant (it can take up to a minute), so it complements the shortcut rather than replacing it.",
+      "pasos": {
+        "Windows": ["Pair your phone with the laptop over Bluetooth.", "**Settings > Accounts > Sign-in options**.", "Under **Additional settings**, turn on **Dynamic lock**."]
+      }
+    },
+    {
+      "titulo": "If your laptop has a presence sensor, use it",
+      "impacto": "medio", "esfuerzo": "bajo", "tiempo": "2 min", "para": "todos",
+      "texto": "Some Windows 11 laptops can tell when you walk away and turn off the screen on their own. If you don't see these options, your device has no sensor, and that's fine.",
+      "pasos": {
+        "Windows 11": ["**Settings > System > Power & battery > Screen and sleep**.", "Turn on **Automatically turn off my screen when I leave** and, under **More options**, adjust the distance and timeout."]
+      }
+    },
+    {
+      "titulo": "Away from home, shut it down or hibernate when you leave it",
+      "impacto": "medio", "esfuerzo": "bajo", "tiempo": "1 min", "para": "avanzado",
+      "texto": "If the laptop stays in a hotel, the car, or a locker and the drive is encrypted, shutting down or hibernating beats leaving it asleep: Microsoft recommends this against attackers with lengthy physical access, because the keys don't stay in memory.",
+      "pasos": {
+        "Windows": ["Use **Start > Shut down** or, if available, **Hibernate**.", "For more protection, add a BitLocker startup PIN (see \"For technical readers\")."],
+        "Mac": ["**Apple menu > Shut Down**. With FileVault on, the Mac asks for your password to unlock the disk at startup."]
+      }
+    }
+  ],
+  "comprobar": [
+    {"titulo": "Does it lock on its own?", "texto": "Leave the laptop untouched for the time you set and come back: it should ask for your PIN, fingerprint, or password. If it lets you straight in, check your lock screen or sign-in settings."},
+    {"titulo": "Does it ask for a password when you open the lid?", "texto": "Close the lid, wait a few seconds, and open it. If you land on your desktop without signing in, anyone else could too."},
+    {"titulo": "Does it sign in by itself at startup?", "texto": "Restart it. If you reach the desktop without typing anything, automatic sign-in is on."}
+  ],
+  "innecesario": [
+    {"titulo": "Locking it every time you get up at home, if you live alone", "texto": "The risk there is minimal: automatic locking is enough."},
+    {"titulo": "Setting automatic lock to 30 seconds", "texto": "If it annoys you so much that you end up turning it off, you've lost. A few minutes protects almost as well without interrupting your reading."},
+    {"titulo": "Buying cable locks or \"anti-spy\" sleeves", "texto": "They have their place in open offices or at trade shows, but for everyday use they matter less than the habit of locking it and keeping it in sight."},
+    {"titulo": "Shutting it down completely every time you step away", "texto": "For a few minutes, locking is enough. Save shutting down or hibernating for when it's left alone for a long time away from home."}
+  ],
+  "mito": {
+    "mito": "\"If I close the lid, it's protected.\"",
+    "realidad": "Closing the lid usually puts the laptop to **sleep**, but whether it asks for a password when you open it depends on your settings. If Windows isn't set to require sign-in on wake, or your Mac doesn't have **Require password after screen saver begins or display is turned off** turned on, whoever opens the lid gets straight in. Apple notes that you may need to enter your password when the Mac wakes, and that this behavior is set in Lock Screen settings.",
+    "fuente": {"titulo": "Apple: How to log in automatically to a Mac user account", "url": "https://support.apple.com/en-us/102316"}
+  },
+  "tecnico": [
+    {
+      "titulo": "Managed inactivity lock: InactivityTimeoutSecs",
+      "parrafos": [
+        "On Windows Pro, Enterprise, and Education, the local security policy **Interactive logon: Machine inactivity limit** (under Security Options) locks the session once a set idle time is exceeded, regardless of the user's own settings. It's stored in `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\\InactivityTimeoutSecs` (seconds; 0 disables it).",
+        "Microsoft's Intune security baseline sets it to **900 seconds** (15 minutes). Through MDM it's applied with the `LocalPoliciesSecurityOptions/InteractiveLogon_MachineInactivityLimit` CSP."
+      ]
+    },
+    {
+      "titulo": "Sleep and encryption keys in memory",
+      "parrafos": [
+        "While the device sleeps, your work and the encryption keys stay in RAM, and on wake **the BitLocker startup PIN isn't requested again**. Microsoft notes that in sleep mode the computer is vulnerable to direct memory access ([[dma|DMA]]) attacks, and that in hibernation the drive is locked.",
+        "Against a skilled attacker with lengthy physical access, Microsoft recommends a **TPM + PIN** startup protector, disabling standby states (S1-S3), and shutting down or hibernating the device before it leaves its owner's control. For home use, the default TPM-only mode is enough against an opportunistic thief."
+      ]
+    },
+    {
+      "titulo": "DMA ports and the locked screen",
+      "parrafos": [
+        "Thunderbolt, USB4, and CFexpress let a peripheral read and write memory directly. Microsoft describes *drive-by DMA* attacks: someone plugs in a device while the owner is on a break and can bypass the lock screen.",
+        "Windows **Kernel DMA Protection** uses the IOMMU to block peripherals whose drivers don't support memory isolation from starting **while the screen is locked** or before sign-in. It requires UEFI firmware support; you can see whether it's on in System Information (`msinfo32`). It's one more reason to lock: with the session unlocked, that barrier doesn't apply."
+      ]
+    },
+    {
+      "titulo": "Dynamic lock: what to expect",
+      "parrafos": [
+        "Dynamic lock relies on the Bluetooth signal strength of your paired phone: when it drops below a threshold, Windows locks the device **within a minute**. It doesn't help if you leave your phone next to the laptop or during that window, so treat it as a safety net, not your main control."
+      ]
+    }
+  ],
+  "glosario": {
+    "suspension": ["Sleep", "Low-power state in which the device turns off the screen and keeps what you had open in memory so you can resume instantly."],
+    "hibernacion": ["Hibernate", "State in which the device saves what was in memory to disk and powers off. When you turn it on, your session comes back."],
+    "cifrado": ["Disk encryption (BitLocker, FileVault)", "Protection that makes the drive's contents unreadable without the key. BitLocker is the Windows version and FileVault the Mac version."],
+    "bloqueo-dinamico": ["Dynamic lock", "Windows feature that locks the device when your Bluetooth-paired phone moves away."],
+    "sensor-presencia": ["Presence sensor", "Sensor built into some laptops that detects whether someone is in front of the screen and turns the display off or on accordingly."],
+    "dma": ["DMA (direct memory access)", "Mechanism that lets certain peripherals read and write the computer's memory without going through the processor. Great for performance, dangerous if the peripheral is malicious."]
+  },
+  "fuentes": [
+    {"titulo": "FTC: Laptop security (bookmark, PDF)", "url": "https://www.bulkorder.ftc.gov/sites/bulkorder.ftc.gov/files/publications/721a_laptop-security-bookmark-july2023_508.pdf"},
+    {"titulo": "Microsoft: Keyboard shortcuts in Windows", "url": "https://support.microsoft.com/en-us/accessibility/windows/keyboard-shortcuts-in-windows"},
+    {"titulo": "Microsoft: Sign-in options in Windows (Dynamic lock)", "url": "https://support.microsoft.com/en-us/windows/lock-your-windows-pc-automatically-when-you-step-away-from-it-d0a5f536-74ac-0859-820a-4140dac9fcaf"},
+    {"titulo": "Microsoft: Power settings in Windows 11", "url": "https://support.microsoft.com/en-us/windows/experience/power-battery/power-settings-in-windows-11"},
+    {"titulo": "Microsoft: Managing presence sensing settings in Windows 11", "url": "https://support.microsoft.com/en-us/windows/privacy/managing-presence-sensing-settings-in-windows-11"},
+    {"titulo": "Apple: Change Lock Screen settings on Mac", "url": "https://support.apple.com/guide/mac-help/change-lock-screen-settings-on-mac-mh11784/mac"},
+    {"titulo": "Apple: Mac keyboard shortcuts", "url": "https://support.apple.com/en-us/102650"},
+    {"titulo": "Apple: How to log in automatically to a Mac user account", "url": "https://support.apple.com/en-us/102316"},
+    {"titulo": "Microsoft Learn: BitLocker countermeasures", "url": "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/countermeasures"},
+    {"titulo": "Microsoft Learn: Kernel DMA Protection", "url": "https://learn.microsoft.com/en-us/windows/security/hardware-security/kernel-dma-protection-for-thunderbolt"},
+    {"titulo": "Microsoft Learn: Policy CSP LocalPoliciesSecurityOptions, machine inactivity limit", "url": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-localpoliciessecurityoptions"}
+  ]
+}

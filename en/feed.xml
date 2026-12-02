@@ -6,7 +6,15 @@
   <atom:link href="https://jossseluuu.github.io/ZeroTrace/en/feed.xml" rel="self" type="application/rss+xml"/>
   <description>A daily cybersecurity newsletter: one concrete concept a day, for beginners and for those who want to go deeper.</description>
   <language>en-US</language>
-  <lastBuildDate>Tue, 01 Dec 2026 09:21:48 +0100</lastBuildDate>
+  <lastBuildDate>Wed, 02 Dec 2026 09:11:28 +0100</lastBuildDate>
+  <item>
+    <title>Stepping away from your laptop? Lock it first (and let it lock itself when you forget)</title>
+    <link>https://jossseluuu.github.io/ZeroTrace/en/editions/2026/12/2026-12-02.html</link>
+    <guid isPermaLink="true">https://jossseluuu.github.io/ZeroTrace/en/editions/2026/12/2026-12-02.html</guid>
+    <pubDate>Wed, 02 Dec 2026 07:40:00 +0100</pubDate>
+    <category>Laptops</category>
+    <description>An open, unlocked laptop in the library, the office, or a coffee shop hands over your email and every signed-in account in seconds. A keyboard shortcut and two settings prevent it; what you don&#x27;t need is to stay glued to it. — Heads-up: Chrome 158.0.8127.107 fixes 229 flaws, 21 of them critical | Heads-up: Movable Type: critical flaw in the setup wizard lets attackers take over the server, already exploited</description>
+  </item>
   <item>
     <title>A VPN doesn&#x27;t make you invisible: what it&#x27;s really for</title>
     <link>https://jossseluuu.github.io/ZeroTrace/en/editions/2026/12/2026-12-01.html</link>

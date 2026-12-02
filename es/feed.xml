@@ -6,7 +6,15 @@
   <atom:link href="https://jossseluuu.github.io/ZeroTrace/es/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Newsletter diaria de ciberseguridad: un concepto concreto cada día, para principiantes y para quien quiera profundizar.</description>
   <language>es-ES</language>
-  <lastBuildDate>Tue, 01 Dec 2026 09:21:48 +0100</lastBuildDate>
+  <lastBuildDate>Wed, 02 Dec 2026 09:11:28 +0100</lastBuildDate>
+  <item>
+    <title>Si te levantas del portátil, bloquéalo antes (y que se bloquee solo si se te olvida)</title>
+    <link>https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/12/2026-12-02.html</link>
+    <guid isPermaLink="true">https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/12/2026-12-02.html</guid>
+    <pubDate>Wed, 02 Dec 2026 07:40:00 +0100</pubDate>
+    <category>Portátiles</category>
+    <description>Un portátil abierto y sin bloquear en la biblioteca, la oficina o la cafetería da acceso a tu correo y a todas tus sesiones en segundos. Un atajo de teclado y dos ajustes lo evitan; lo que no hace falta es vivir pegado a él. — Atención: Chrome 158.0.8127.107 corrige 229 fallos, 21 de ellos críticos | Atención: Movable Type: fallo crítico en el asistente de instalación que permite tomar el servidor, ya explotado</description>
+  </item>
   <item>
     <title>Una VPN no te hace invisible: para qué sirve de verdad</title>
     <link>https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/12/2026-12-01.html</link>

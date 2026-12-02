@@ -1,0 +1,204 @@
+{
+  "fecha": "2026-12-02",
+  "idioma": "es",
+  "foco": "portatiles",
+  "concepto": "bloquear-el-portatil-al-levantarte",
+  "titulo": "Si te levantas del portátil, bloquéalo antes (y que se bloquee solo si se te olvida)",
+  "subtitulo": "Un portátil abierto y sin bloquear en la biblioteca, la oficina o la cafetería da acceso a tu correo y a todas tus sesiones en segundos. Un atajo de teclado y dos ajustes lo evitan; lo que no hace falta es vivir pegado a él.",
+  "dispositivos": ["portatil", "sobremesa"],
+  "lectura": {"basico": 3, "fondo": 10},
+  "semaforo": {
+    "nivel": "amarillo",
+    "alertas": ["2026-12-02-chrome-158-0-8127-107", "2026-12-02-movable-type"]
+  },
+  "basico": {
+    "parrafos": [
+      "Te levantas a por un café, al baño o a hablar con alguien y dejas el portátil abierto. Mientras vuelves, cualquiera que pase **tiene delante tu sesión ya iniciada**: el correo, el WhatsApp de escritorio, la banca si la tenías abierta y todas las webs en las que ya habías entrado. No necesita saber ninguna contraseña.",
+      "Lo que lo evita es **bloquear la pantalla** cada vez que te alejas: **tecla Windows + L** en Windows y **Control + Comando + Q** en Mac. Tarda un segundo, no cierra nada de lo que tenías abierto y al volver entras con tu PIN, tu huella o tu cara.",
+      "Como a todo el mundo se le olvida alguna vez, conviene que además **el portátil se bloquee solo** al poco de no tocarlo: unos minutos de inactividad y pide tu PIN o tu contraseña al volver. INCIBE lo recomienda así: bloqueo automático cuando te ausentas o el equipo entra en reposo, y contraseña siempre al reactivarlo."
+    ],
+    "esencial": [
+      "Al levantarte, bloquea: Windows + L en Windows, Control + Comando + Q en Mac.",
+      "Haz que la pantalla se apague y el equipo se bloquee solo tras unos minutos sin uso.",
+      "Comprueba que pide PIN o contraseña al volver del reposo y que no inicia sesión automáticamente al encenderlo.",
+      "Bloquear no sustituye a no perderlo de vista: en sitios públicos, llévatelo o déjalo con alguien de confianza."
+    ]
+  },
+  "riesgo": {
+    "probabilidad": {"nivel": "medio", "texto": "Dejar el portátil abierto unos minutos es de lo más habitual en la oficina, en clase o en una cafetería. Lo raro es que alguien lo aproveche, pero basta con un compañero curioso, un desconocido oportunista o alguien de casa que quiera mirar."},
+    "impacto": {"nivel": "alto", "texto": "Con tu sesión abierta pueden leer y enviar correos en tu nombre, cambiar la contraseña de otros servicios usando tu correo, copiar archivos o instalar un programa de acceso remoto. Todo en un par de minutos y sin dejar señales evidentes."}
+  },
+  "fondo": [
+    {
+      "titulo": "Por qué una sesión abierta vale más que la contraseña",
+      "parrafos": [
+        "Casi todo lo que usas se queda con la sesión iniciada: el correo en el navegador, las redes sociales, la nube, el gestor de contraseñas si no le has puesto bloqueo propio. Quien se sienta delante de tu portátil desbloqueado **hereda todos esos accesos** sin pasar por ninguna verificación en dos pasos, porque ya la pasaste tú.",
+        "Y el correo es la llave del resto: desde él se puede pedir el «he olvidado mi contraseña» de casi cualquier servicio. Por eso un descuido de dos minutos puede acabar en cuentas que no tienen nada que ver con el portátil."
+      ]
+    },
+    {
+      "titulo": "Bloquear, suspender, hibernar y apagar no son lo mismo",
+      "parrafos": [
+        "**Bloquear** deja todo abierto y pide tu PIN o contraseña para volver. Es lo que necesitas para levantarte cinco minutos.",
+        "**[[suspension|Suspender]]** (cerrar la tapa, normalmente) apaga la pantalla y deja el trabajo en memoria. Si el equipo pide iniciar sesión al reactivarse, cuenta como un bloqueo; si no lo pide, cualquiera que abra la tapa entra directamente.",
+        "**[[hibernacion|Hibernar]]** y **apagar** guardan o cierran todo y vacían la memoria. Si tu disco está cifrado ([[cifrado|BitLocker o FileVault]]), es el estado en el que un ladrón lo tiene más difícil para sacar tus datos. Es lo razonable cuando el portátil se queda en la habitación del hotel o en el coche, no cada vez que vas al baño."
+      ]
+    },
+    {
+      "titulo": "El bloqueo automático, tu red de seguridad",
+      "parrafos": [
+        "El atajo depende de que te acuerdes. El bloqueo automático no: si no tocas el equipo durante unos minutos, la pantalla se apaga, el equipo se suspende o salta el salvapantallas y **al volver hay que identificarse**.",
+        "Windows 11 ya propone por defecto tiempos cortos (en muchos portátiles, apagar la pantalla y suspender a los 3 minutos con batería y a los 5 enchufado). En Mac, el ajuste clave es pedir la contraseña después de que se apague la pantalla, mejor «inmediatamente».",
+        "Hay ayudas extra según el equipo: el **[[bloqueo-dinamico|bloqueo dinámico]]** de Windows bloquea el portátil cuando tu móvil emparejado por Bluetooth se aleja, y algunos portátiles tienen un **[[sensor-presencia|sensor de presencia]]** que apaga la pantalla cuando te vas."
+      ]
+    },
+    {
+      "titulo": "En casa, la medida justa",
+      "parrafos": [
+        "En tu casa y si vives solo, el riesgo de dejar el portátil abierto es bajo y no hace falta que lo bloquees cada vez que te levantas: con el bloqueo automático basta.",
+        "Si convives con más gente, tienes niños o compartes piso, el atajo de bloqueo vuelve a tener sentido, no por desconfianza sino porque es la forma de que nadie envíe un mensaje sin querer desde tu cuenta o vea lo que no le corresponde."
+      ]
+    }
+  ],
+  "ataque": [
+    {"titulo": "La oportunidad", "texto": "En una biblioteca o una oficina compartida, alguien ve que te levantas y dejas el portátil abierto con la sesión iniciada."},
+    {"titulo": "Los dos minutos", "texto": "Se sienta o se acerca con naturalidad. Abre tu correo, que ya estaba abierto en el navegador, y busca facturas, documentos o contraseñas que te enviaste a ti mismo."},
+    {"titulo": "La puerta trasera", "texto": "Desde tu correo pide restablecer la contraseña de otro servicio, o crea una regla para reenviarse tus mensajes. Si sabe lo que hace, instala un programa de control remoto o conecta un dispositivo USB."},
+    {"titulo": "Sin rastro aparente", "texto": "Borra el correo de restablecimiento y deja la pantalla como estaba. Vuelves, sigues trabajando y no notas nada hasta días después."}
+  ],
+  "atacante": {
+    "puede": [
+      "Usar todas las sesiones que tengas abiertas: correo, redes, nube, mensajería de escritorio.",
+      "Restablecer contraseñas de otros servicios a través de tu correo.",
+      "Copiar archivos a un USB o enviarlos por correo.",
+      "Instalar un programa de acceso remoto o crear reglas de reenvío para seguir espiándote después."
+    ],
+    "no_puede": [
+      "Entrar si la pantalla está bloqueada y no conoce tu PIN o tu contraseña.",
+      "Leer el disco de un portátil cifrado y apagado aunque se lo lleve.",
+      "Usar tu huella o tu cara cuando no estás delante.",
+      "Pasar la verificación en dos pasos de servicios en los que no tenías la sesión abierta, si el código llega a un móvil que llevas encima."
+    ]
+  },
+  "medidas": [
+    {
+      "titulo": "Aprende el atajo de bloqueo y úsalo al levantarte",
+      "impacto": "alto", "esfuerzo": "bajo", "tiempo": "1 min", "para": "todos",
+      "texto": "Es la medida que más protege y la que menos cuesta. Bloquear no cierra nada: al volver, todo está como lo dejaste.",
+      "pasos": {
+        "Windows": ["Pulsa **tecla Windows + L**.", "Para volver, entra con tu PIN, huella o cara (Windows Hello) o tu contraseña."],
+        "Mac": ["Pulsa **Control + Comando + Q**.", "En los teclados con Touch ID, también puedes pulsar el botón de Touch ID para bloquear la pantalla."]
+      }
+    },
+    {
+      "titulo": "Que se bloquee solo al poco de no usarlo",
+      "impacto": "alto", "esfuerzo": "bajo", "tiempo": "3 min", "para": "todos",
+      "texto": "Unos minutos sin tocarlo y la pantalla se apaga y pide identificarse. Elige un tiempo con el que puedas vivir: 3 a 5 minutos con batería es un buen equilibrio.",
+      "pasos": {
+        "Windows 11": ["**Configuración > Sistema > Energía y batería** (en algunas versiones, «Alimentación y batería») y abre los tiempos de espera de pantalla y suspensión.", "Elige cuándo apagar la pantalla y cuándo suspender el equipo, con batería y enchufado.", "En **Configuración > Cuentas > Opciones de inicio de sesión**, comprueba que Windows te pide iniciar sesión al reactivarse del modo de suspensión."],
+        "Mac": ["**Menú Apple > Ajustes del Sistema > Pantalla de bloqueo**.", "Ajusta **Apagar la pantalla cuando el ordenador use la batería y permanezca inactivo** (y la opción equivalente con corriente).", "En **Solicitar la contraseña después de que se inicie el salvapantallas o se apague la pantalla**, elige **Inmediatamente** o un tiempo corto."]
+      }
+    },
+    {
+      "titulo": "Quita el inicio de sesión automático",
+      "impacto": "medio", "esfuerzo": "bajo", "tiempo": "2 min", "para": "todos",
+      "texto": "Si el portátil entra solo en tu cuenta al encenderlo, cualquiera que lo encienda está dentro. INCIBE recomienda desactivarlo.",
+      "pasos": {
+        "Windows": ["Abre el menú Inicio, escribe `netplwiz` y ábrelo.", "Marca **Los usuarios deben escribir su nombre y contraseña para usar el equipo** y aplica los cambios."],
+        "Mac": ["**Menú Apple > Ajustes del Sistema > Usuarios y Grupos**.", "En **Iniciar Sesión Automáticamente como**, elige **Desactivado**. Si FileVault está activado, el Mac ya no permite el inicio automático."]
+      }
+    },
+    {
+      "titulo": "Bloqueo dinámico con tu móvil",
+      "impacto": "medio", "esfuerzo": "bajo", "tiempo": "3 min", "para": "todos",
+      "texto": "Si se te olvida bloquear, Windows lo hace por ti cuando tu móvil emparejado por Bluetooth se aleja. No es instantáneo (puede tardar hasta un minuto), así que es un complemento del atajo, no un sustituto.",
+      "pasos": {
+        "Windows": ["Empareja el móvil con el portátil por Bluetooth.", "**Configuración > Cuentas > Opciones de inicio de sesión**.", "En **Configuración adicional**, activa **Bloqueo dinámico**."]
+      }
+    },
+    {
+      "titulo": "Si tu portátil tiene sensor de presencia, aprovéchalo",
+      "impacto": "medio", "esfuerzo": "bajo", "tiempo": "2 min", "para": "todos",
+      "texto": "Algunos portátiles con Windows 11 detectan cuándo te alejas y apagan la pantalla solos. Si no ves estas opciones, tu equipo no tiene el sensor y no pasa nada.",
+      "pasos": {
+        "Windows 11": ["**Configuración > Sistema > Energía y batería > Pantalla y suspensión**.", "Activa **Desactivar automáticamente la pantalla cuando me vaya** y, en **Más opciones**, ajusta la distancia y el tiempo de espera."]
+      }
+    },
+    {
+      "titulo": "Fuera de casa, apágalo o hibérnalo cuando lo dejes solo",
+      "impacto": "medio", "esfuerzo": "bajo", "tiempo": "1 min", "para": "avanzado",
+      "texto": "Si el portátil se queda en el hotel, en el coche o en la taquilla, y el disco está cifrado, apagarlo o hibernarlo es mejor que dejarlo suspendido: Microsoft lo recomienda frente a ataques con acceso físico prolongado, porque así las claves no quedan en memoria.",
+      "pasos": {
+        "Windows": ["Usa **Inicio > Apagar** o, si lo tienes, **Hibernar**.", "Si quieres más protección, añade un PIN de arranque a BitLocker (ver «Para perfiles técnicos»)."],
+        "Mac": ["**Menú Apple > Apagar**. Con FileVault activado, el Mac pedirá tu contraseña para desbloquear el disco al encenderlo."]
+      }
+    }
+  ],
+  "comprobar": [
+    {"titulo": "¿Se bloquea solo?", "texto": "Deja el portátil sin tocar el tiempo que hayas configurado y vuelve: debería pedirte PIN, huella o contraseña. Si te deja entrar directamente, revisa los ajustes de pantalla de bloqueo o de inicio de sesión."},
+    {"titulo": "¿Pide contraseña al abrir la tapa?", "texto": "Cierra la tapa, espera unos segundos y ábrela. Si vuelves a tu escritorio sin identificarte, cualquiera podría hacer lo mismo."},
+    {"titulo": "¿Entra solo al encenderlo?", "texto": "Reinícialo. Si llegas al escritorio sin escribir nada, tienes activado el inicio de sesión automático."}
+  ],
+  "innecesario": [
+    {"titulo": "Bloquearlo cada vez que te levantas en tu casa, si vives solo", "texto": "Ahí el riesgo es mínimo: con el bloqueo automático es suficiente."},
+    {"titulo": "Poner el bloqueo automático a 30 segundos", "texto": "Si te molesta tanto que acabas desactivándolo, has perdido. Unos minutos protegen casi igual y no te interrumpen al leer."},
+    {"titulo": "Comprar candados de cable o fundas «antiespía»", "texto": "Tienen su sitio en oficinas abiertas o ferias, pero para el uso normal pesan más que el hábito de bloquear y no perderlo de vista."},
+    {"titulo": "Apagarlo del todo cada vez que te alejas", "texto": "Para unos minutos basta con bloquear. Apagar o hibernar se reserva para cuando se queda solo mucho rato fuera de casa."}
+  ],
+  "mito": {
+    "mito": "«Si cierro la tapa, ya está protegido.»",
+    "realidad": "Cerrar la tapa normalmente **suspende** el portátil, pero que pida contraseña al abrirlo depende de tus ajustes. Si en Windows no tienes activado el inicio de sesión al reactivarse, o en Mac no está activado **Solicitar la contraseña después de que se inicie el salvapantallas o se apague la pantalla**, quien abra la tapa entra directamente. INCIBE recomienda forzar que pida la contraseña siempre tras el reposo.",
+    "fuente": {"titulo": "INCIBE: 10 consejos para proteger tu nuevo ordenador", "url": "https://www.incibe.es/ciudadania/blog/10-consejos-para-proteger-tu-nuevo-ordenador"}
+  },
+  "tecnico": [
+    {
+      "titulo": "Bloqueo por inactividad gestionado: InactivityTimeoutSecs",
+      "parrafos": [
+        "En Windows Pro, Enterprise y Education, la directiva de seguridad local *Interactive logon: Machine inactivity limit* (límite de inactividad del equipo, en Opciones de seguridad) bloquea la sesión cuando se supera un tiempo sin actividad, independientemente de lo que el usuario configure. Se guarda en `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\\InactivityTimeoutSecs` (segundos; 0 la desactiva).",
+        "La línea base de seguridad de Microsoft para Intune la fija en **900 segundos** (15 minutos). Por MDM se aplica con el CSP `LocalPoliciesSecurityOptions/InteractiveLogon_MachineInactivityLimit`."
+      ]
+    },
+    {
+      "titulo": "Suspensión y claves de cifrado en memoria",
+      "parrafos": [
+        "Con el equipo suspendido, el trabajo y las claves del cifrado siguen en RAM, y al reactivarse **no se vuelve a pedir el PIN de arranque** de BitLocker. Microsoft indica que, en suspensión, el equipo es vulnerable a ataques de acceso directo a memoria ([[dma|DMA]]), y que en hibernación la unidad queda bloqueada.",
+        "Para un atacante con habilidad y acceso físico prolongado, Microsoft recomienda **TPM + PIN** de arranque, desactivar los estados de espera (S1-S3) y apagar o hibernar el equipo antes de que salga del control de su dueño. Para el uso doméstico, el modo solo-TPM por defecto es suficiente frente al ladrón oportunista."
+      ]
+    },
+    {
+      "titulo": "Puertos con DMA y pantalla bloqueada",
+      "parrafos": [
+        "Thunderbolt, USB4 y CFexpress permiten a un periférico leer y escribir memoria directamente. Microsoft describe los ataques *drive-by DMA*: alguien conecta un dispositivo mientras el dueño está en un descanso y puede saltarse la pantalla de bloqueo.",
+        "La **protección de DMA de kernel** de Windows usa la IOMMU para impedir que arranquen los periféricos cuyos controladores no admiten aislamiento de memoria **mientras la pantalla está bloqueada** o antes de iniciar sesión. Requiere soporte en el firmware UEFI; puedes ver si está activa en Información del sistema (`msinfo32`). Es otra razón para bloquear: con la sesión desbloqueada, esa barrera no se aplica."
+      ]
+    },
+    {
+      "titulo": "Bloqueo dinámico: qué esperar",
+      "parrafos": [
+        "El bloqueo dinámico se basa en la intensidad de la señal Bluetooth del móvil emparejado: cuando cae por debajo de un umbral, Windows bloquea el equipo **en un minuto** como máximo. No protege si dejas el móvil junto al portátil ni durante ese margen, así que sirve de red de seguridad, no de control principal."
+      ]
+    }
+  ],
+  "glosario": {
+    "suspension": ["Suspensión (reposo)", "Estado de bajo consumo en el que el equipo apaga la pantalla y mantiene en memoria lo que tenías abierto para volver al instante."],
+    "hibernacion": ["Hibernación", "Estado en el que el equipo guarda en el disco lo que había en memoria y se apaga. Al encenderlo, recupera tu sesión."],
+    "cifrado": ["Cifrado de disco (BitLocker, FileVault)", "Protección que hace ilegible el contenido del disco sin la clave. BitLocker es el de Windows y FileVault el de Mac."],
+    "bloqueo-dinamico": ["Bloqueo dinámico", "Función de Windows que bloquea el equipo cuando el móvil emparejado por Bluetooth se aleja."],
+    "sensor-presencia": ["Sensor de presencia", "Sensor que llevan algunos portátiles para detectar si hay alguien delante y apagar o encender la pantalla en consecuencia."],
+    "dma": ["DMA (acceso directo a memoria)", "Mecanismo que permite a ciertos periféricos leer y escribir en la memoria del equipo sin pasar por el procesador. Útil para el rendimiento y peligroso si el periférico es malicioso."]
+  },
+  "fuentes": [
+    {"titulo": "INCIBE: 10 consejos para proteger tu nuevo ordenador", "url": "https://www.incibe.es/ciudadania/blog/10-consejos-para-proteger-tu-nuevo-ordenador"},
+    {"titulo": "INCIBE: protecciones físicas que pueden evitar riesgos de ciberseguridad", "url": "https://www.incibe.es/ciudadania/blog/protecciones-fisicas-evitar-riesgos-ciberseguridad"},
+    {"titulo": "Microsoft: métodos abreviados de teclado de Windows", "url": "https://support.microsoft.com/es-es/accessibility/windows/keyboard-shortcuts-in-windows"},
+    {"titulo": "Microsoft: opciones de inicio de sesión en Windows (bloqueo dinámico)", "url": "https://support.microsoft.com/es-es/accounts-billing/security/sign-in-options-in-windows"},
+    {"titulo": "Microsoft: configuración de energía en Windows 11", "url": "https://support.microsoft.com/es-es/windows/experience/power-battery/power-settings-in-windows-11"},
+    {"titulo": "Microsoft: administrar la configuración de detección de presencia en Windows 11", "url": "https://support.microsoft.com/es-es/windows/privacy/managing-presence-sensing-settings-in-windows-11"},
+    {"titulo": "Apple: cambiar los ajustes de pantalla de bloqueo del Mac", "url": "https://support.apple.com/es-es/guide/mac-help/mh11784/mac"},
+    {"titulo": "Apple: atajos de teclado del Mac", "url": "https://support.apple.com/es-es/102650"},
+    {"titulo": "Apple: cómo iniciar sesión automáticamente en una cuenta de usuario de Mac", "url": "https://support.apple.com/es-es/102316"},
+    {"titulo": "Microsoft Learn: contramedidas de BitLocker (en inglés)", "url": "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/countermeasures"},
+    {"titulo": "Microsoft Learn: protección de DMA de kernel (en inglés)", "url": "https://learn.microsoft.com/en-us/windows/security/hardware-security/kernel-dma-protection-for-thunderbolt"},
+    {"titulo": "Microsoft Learn: Policy CSP LocalPoliciesSecurityOptions, límite de inactividad (en inglés)", "url": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-localpoliciessecurityoptions"}
+  ]
+}
