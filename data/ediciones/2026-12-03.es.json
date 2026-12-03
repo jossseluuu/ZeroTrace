@@ -1,0 +1,398 @@
+{
+  "fecha": "2026-12-03",
+  "idioma": "es",
+  "foco": "programacion",
+  "concepto": "secretos-fuera-del-repositorio",
+  "titulo": "La clave que subes a tu repositorio deja de ser secreta (aunque la borres después)",
+  "subtitulo": "Por qué una clave de API, una contraseña o un token escritos en el código acaban en manos ajenas, qué hacer si ya ha pasado y qué basta con cambiar para que no vuelva a ocurrir.",
+  "dispositivos": [
+    "portatil",
+    "sobremesa"
+  ],
+  "lectura": {
+    "basico": 3,
+    "fondo": 11
+  },
+  "semaforo": {
+    "nivel": "amarillo",
+    "alertas": [
+      "2026-12-03-whatsapp-ios-antiguo"
+    ]
+  },
+  "basico": {
+    "parrafos": [
+      "Cuando programas, es tentador pegar la clave de una API, la contraseña de la base de datos o un token directamente en el código «para probar». El problema llega con el `git push`: **esa clave viaja con el código** a GitHub, a cada copia del repositorio y a cada persona que lo descargue.",
+      "En los repositorios públicos las claves se buscan de forma automática: GitHub contó **más de 39 millones de secretos filtrados** en su plataforma solo en 2024. Y borrar la línea en el siguiente [[commit|commit]] no sirve: **la clave sigue en el historial**.",
+      "La buena noticia es que la solución es sencilla y casi gratis: los [[secreto|secretos]] van fuera de Git, en un archivo ignorado o en el gestor de secretos de tu plataforma. Y si alguno se escapa, **se anula y se cambia**; esconderlo no lo arregla."
+    ],
+    "esencial": [
+      "Ningún secreto en el código: léelo de un archivo `.env` incluido en `.gitignore` o del gestor de secretos de tu plataforma.",
+      "Si una clave llegó a subirse, anúlala y crea otra antes de nada: borrar el commit no basta.",
+      "Deja activada la protección de envíos de GitHub: bloquea el *push* si detecta una clave.",
+      "Una clave que va dentro de una web o de una app móvil no es secreta: limítala o pásala al servidor."
+    ]
+  },
+  "riesgo": {
+    "probabilidad": {
+      "nivel": "medio",
+      "texto": "Es un descuido muy común, sobre todo con prisas, en prácticas y en proyectos personales. En los repositorios públicos no hace falta que nadie conozca tu proyecto: las claves se rastrean de forma automatizada."
+    },
+    "impacto": {
+      "nivel": "alto",
+      "texto": "Depende de la clave: servidores o servicios de IA de pago a tu cargo, acceso a tu base de datos y a los datos de tus usuarios, o la publicación de una versión manipulada de tu paquete."
+    }
+  },
+  "fondo": [
+    {
+      "titulo": "Qué cuenta como secreto (y qué no)",
+      "parrafos": [
+        "Un secreto es cualquier dato que da acceso a algo: claves de API, contraseñas y cadenas de conexión de bases de datos, tokens de acceso personal, claves SSH privadas, certificados con su clave privada y tokens de registros de paquetes como npm o PyPI. MITRE lo cataloga como [[cwe798|CWE-798]]: credenciales incrustadas en el código.",
+        "No todo lo que se llama «clave» es secreto. Google indica que las claves de API restringidas a servicios de Firebase **no necesitan tratarse como secretos** y pueden ir en el código, porque lo que protege los datos son las reglas de seguridad y App Check. La excepción que la propia Google subraya: la clave de la API de Gemini nunca debe ir en el código."
+      ]
+    },
+    {
+      "titulo": "Por qué borrarla no la borra",
+      "parrafos": [
+        "Git guarda cada versión de cada archivo. Si subes una clave y en el commit siguiente la quitas, el commit anterior sigue ahí y cualquiera con acceso al repositorio puede verlo. INCIBE-CERT lo resume así: aunque se corrija en versiones posteriores, el dato puede seguir siendo visible para quien revise el historial.",
+        "Además, GitHub advierte de que **no puede eliminar los datos de los clones de otras personas**, que si el commit está en un [[fork|fork]] seguirá accesible allí, y que puede quedar visible por su identificador en vistas en caché o en las *pull requests* que lo mencionan. Pasar el repositorio a privado tampoco ayuda: la clave ya pudo copiarse.",
+        "Por eso GitHub y OWASP coinciden en el orden: primero **revocar o [[rotar|rotar]]** el secreto; después, si compensa, limpiar el historial."
+      ]
+    },
+    {
+      "titulo": "El .gitignore llega tarde si el archivo ya estaba subido",
+      "parrafos": [
+        "Un error clásico: creas el `.env`, haces el primer commit y luego añades `.env` al [[gitignore|.gitignore]]. La documentación de Git es clara: **los archivos que Git ya sigue no se ven afectados** por `.gitignore`.",
+        "Para dejar de seguirlo hay que quitarlo del índice con `git rm --cached .env` y hacer un commit. Eso evita que vuelva a entrar, pero la versión antigua sigue en el historial: si contenía claves reales, toca anularlas igualmente."
+      ]
+    },
+    {
+      "titulo": "Lo que va al navegador o a la app no es secreto",
+      "parrafos": [
+        "Todo lo que se descarga en el dispositivo del usuario (el JavaScript de tu web, el paquete de tu app móvil) puede inspeccionarse. Una clave escrita ahí es, a efectos prácticos, pública, aunque esté en un repositorio privado.",
+        "Google Cloud recomienda que las claves no estén en el código del cliente: que sea **tu servidor quien añada la clave** a las peticiones. Y para las que tengan que ir en el cliente, restringirlas a las APIs que usan y borrar las que ya no se usan, para que una clave filtrada sirva de poco."
+      ]
+    },
+    {
+      "titulo": "Lo que las plataformas ya hacen por ti",
+      "parrafos": [
+        "En los repositorios públicos, GitHub analiza gratis y de forma automática **todo el historial** en busca de credenciales. Si encuentra una clave de un proveedor asociado, avisa directamente a ese proveedor, que puede actuar sobre ella, por ejemplo revocándola. Además, la [[push|protección de envíos]] para usuarios viene activada por defecto y bloquea el *push* de secretos a repositorios públicos.",
+        "Algunos proveedores reaccionan solos. AWS aplica una política de cuarentena a las claves que detecta expuestas públicamente para limitar el fraude, pero **no desactiva la clave**: sigue siendo cosa tuya cambiarla. Estas redes de seguridad ayudan, pero no sustituyen a no subir el secreto."
+      ]
+    }
+  ],
+  "ataque": [
+    {
+      "titulo": "El descuido",
+      "texto": "Alguien sube un `config.js` con la clave de su cuenta en la nube, o un `.env` que entró en el primer commit antes de añadirlo a `.gitignore`."
+    },
+    {
+      "titulo": "La búsqueda automática",
+      "texto": "Hay herramientas que vigilan lo que se publica en los repositorios públicos y reconocen los formatos de claves de los servicios más conocidos. No hace falta que nadie conozca tu proyecto ni que sea popular."
+    },
+    {
+      "titulo": "El «arreglo» que no arregla",
+      "texto": "El desarrollador se da cuenta, borra la línea y hace otro commit. La clave sigue en el historial y en cualquier clon o fork que se haya hecho mientras tanto."
+    },
+    {
+      "titulo": "El uso",
+      "texto": "Con una clave de la nube, lo habitual es lanzar servidores o consumir servicios de IA de pago a tu cargo; con la de una base de datos, copiar los datos; con un token de npm o PyPI, publicar una versión manipulada de tu paquete."
+    },
+    {
+      "titulo": "Lo que lo corta",
+      "texto": "Anular la clave. En cuanto deja de ser válida, el atacante se queda sin nada, aunque siga escrita en el historial."
+    }
+  ],
+  "atacante": {
+    "puede": [
+      "Usar la clave con todos los permisos que tenga, desde cualquier lugar, hasta que la anules.",
+      "Encontrarla en el historial, en forks o en clones aunque ya no esté en la versión actual del código.",
+      "Generarte gastos en los servicios de pago asociados a esa clave.",
+      "Si es un token de un registro de paquetes, publicar versiones manipuladas de tu biblioteca para quien la use."
+    ],
+    "no_puede": [
+      "Usar una clave que ya has revocado o cambiado.",
+      "Hacer más de lo que permite esa clave: una clave limitada a una API o de solo lectura no abre todo tu proyecto.",
+      "Ver un `.env` que nunca entró en Git, salvo que tenga acceso a tu equipo o a tu servidor.",
+      "Leer los secretos guardados en el gestor de secretos de GitHub Actions o de tu nube solo por ver tu código."
+    ]
+  },
+  "medidas": [
+    {
+      "titulo": "Saca los secretos del código",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "10 min",
+      "para": "todos",
+      "texto": "El código puede ser público; las claves, nunca. Sepáralas desde el primer commit y no tendrás que preocuparte de quién ve el repositorio.",
+      "pasos": {
+        "En el proyecto": [
+          "Crea un archivo `.env` con tus claves y añade `.env` a `.gitignore` **antes** del primer commit.",
+          "Lee las claves desde variables de entorno: por ejemplo, `process.env.API_KEY` en Node.js u `os.environ[\"API_KEY\"]` en Python.",
+          "Sube un `.env.example` con los nombres de las variables y valores ficticios, para que otras personas sepan qué necesitan."
+        ],
+        "GitHub Actions": [
+          "Repositorio > **Settings** > **Secrets and variables** > **Actions** > pestaña *Secrets* > **New repository secret**.",
+          "En el flujo de trabajo, úsalo como `${{ secrets.NOMBRE }}`, mejor a través de una variable de entorno que escrito en el comando."
+        ]
+      }
+    },
+    {
+      "titulo": "Si ya se subió: anula y cambia primero",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "15 min",
+      "para": "todos",
+      "texto": "Es lo único que corta el problema de raíz. Todo lo demás (borrar, ocultar, reescribir) viene después y es opcional.",
+      "pasos": {
+        "Siempre": [
+          "Entra en el servicio de esa clave (tu nube, la API, GitHub) y **revócala o rótala**: crea una nueva y elimina la antigua.",
+          "Revisa en ese servicio si hubo uso que no reconoces: facturación, registros de acceso, recursos nuevos.",
+          "Mueve la nueva clave a `.env` o al gestor de secretos, nunca de vuelta al código.",
+          "Si además quieres limpiar el historial, GitHub recomienda `git-filter-repo` (versión 2.47 o posterior) con la opción `--sensitive-data-removal`, y avisar a quien tenga clones."
+        ]
+      }
+    },
+    {
+      "titulo": "Deja que GitHub te pare a tiempo",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "2 min",
+      "para": "todos",
+      "texto": "La protección de envíos rechaza el *push* si contiene una clave reconocible, antes de que llegue al repositorio. Comprueba que nadie la ha desactivado.",
+      "pasos": {
+        "Tu cuenta": [
+          "Foto de perfil > **Settings** > **Code security** > en *User*, *Push protection for yourself* debe estar activada (lo está por defecto)."
+        ],
+        "Tu repositorio": [
+          "**Settings** > **Advanced Security** > **Enable** en *Secret Protection* y después **Enable** en *Push protection*.",
+          "Es gratis en los repositorios públicos; en los privados requiere un plan de pago."
+        ]
+      }
+    },
+    {
+      "titulo": "Que el secreto no salga de tu equipo",
+      "impacto": "medio",
+      "esfuerzo": "medio",
+      "tiempo": "10 min",
+      "para": "avanzado",
+      "texto": "Un análisis antes de cada commit detecta la clave en tu propio equipo, también en repositorios privados o fuera de GitHub.",
+      "pasos": {
+        "pre-commit + gitleaks": [
+          "Instala `pre-commit` y crea `.pre-commit-config.yaml` con el repositorio `https://github.com/gitleaks/gitleaks` y el hook `gitleaks`.",
+          "Ejecuta `pre-commit install` y `pre-commit autoupdate` para usar la última versión.",
+          "Para revisar lo que ya hay en el historial: `gitleaks git -v` en la carpeta del repositorio."
+        ]
+      }
+    },
+    {
+      "titulo": "Limita lo que puede hacer cada clave",
+      "impacto": "alto",
+      "esfuerzo": "medio",
+      "tiempo": "20 min",
+      "para": "avanzado",
+      "texto": "Si una clave se filtra, el daño depende de sus permisos. Una clave pequeña es un problema pequeño.",
+      "pasos": {
+        "Siempre": [
+          "Usa una clave por proyecto y por entorno (desarrollo y producción), con los permisos mínimos.",
+          "Restringe las claves de API a las APIs que de verdad usan.",
+          "Pon fecha de caducidad a los tokens personales y borra las claves que ya no uses."
+        ]
+      }
+    },
+    {
+      "titulo": "Credenciales que caducan solas al desplegar",
+      "impacto": "medio",
+      "esfuerzo": "alto",
+      "tiempo": "1 h",
+      "para": "paranoico",
+      "texto": "La clave más segura es la que no existe: con OpenID Connect, cada ejecución recibe un permiso temporal y no hay claves de larga duración que robar.",
+      "pasos": {
+        "GitHub Actions": [
+          "Configura [[oidc|OpenID Connect]] entre GitHub Actions y tu nube (AWS, Azure, Google Cloud) siguiendo la guía de tu proveedor.",
+          "Cuando funcione, elimina las claves de larga duración que guardabas como secretos del repositorio."
+        ]
+      }
+    }
+  ],
+  "comprobar": [
+    {
+      "titulo": "Qué archivos sigue Git",
+      "texto": "`git ls-files` lista lo que está en el repositorio. Si aparece `.env`, `credentials.json` o un archivo `.pem`, está dentro aunque figure en `.gitignore`. `git check-ignore -v .env` te dice qué regla lo ignora, si alguna lo hace."
+    },
+    {
+      "titulo": "Busca en el historial",
+      "texto": "`git log -p -S 'texto'` muestra los commits en los que apareció o desapareció un texto, por ejemplo el comienzo de una clave. `gitleaks git -v` revisa todo el historial de una vez."
+    },
+    {
+      "titulo": "Las alertas de GitHub",
+      "texto": "En un repositorio con el análisis de secretos activo, la pestaña **Security** muestra las alertas de *secret scanning* si GitHub ha encontrado claves en cualquier punto del historial."
+    }
+  ],
+  "innecesario": [
+    {
+      "titulo": "Montar un gestor de secretos empresarial para un proyecto personal",
+      "texto": "Para un proyecto pequeño bastan un `.env` fuera de Git y los secretos de tu plataforma de despliegue. Las soluciones dedicadas tienen sentido con equipos, muchos servicios o rotación automática."
+    },
+    {
+      "titulo": "Esconder la configuración de Firebase de tu web",
+      "texto": "Google indica que las claves restringidas a Firebase pueden ir en el código. El esfuerzo va en las reglas de seguridad y App Check. Ojo: la clave de la API de Gemini sí es secreta."
+    },
+    {
+      "titulo": "Reescribir el historial por una clave ya anulada",
+      "texto": "Si la clave está revocada, ya no sirve para nada. GitHub señala que entonces reescribir el historial puede no compensar: obliga a todos a rehacer sus clones y no limpia forks ni copias."
+    },
+    {
+      "titulo": "Cambiar todas las claves cada mes por calendario",
+      "texto": "OWASP recomienda rotar según el riesgo, los permisos y la exposición, no por un calendario arbitrario. Lo que no admite espera es rotar en cuanto sospechas una filtración."
+    }
+  ],
+  "mito": {
+    "mito": "«Ya la he borrado en el siguiente commit, así que la clave ya no está.»",
+    "realidad": "Git guarda cada versión: la clave sigue en el historial, en los clones y en los forks. GitHub lo deja claro: si se ha filtrado un secreto, **como primer paso hay que revocarlo o rotarlo**. Una vez anulado, ya no da acceso a nada.",
+    "fuente": {
+      "titulo": "GitHub Docs: eliminación de datos confidenciales de un repositorio",
+      "url": "https://docs.github.com/es/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository"
+    }
+  },
+  "tecnico": [
+    {
+      "titulo": "Por qué el commit «borrado» sigue vivo en GitHub",
+      "parrafos": [
+        "Reescribir la rama no basta: GitHub indica que los commits pueden seguir siendo accesibles por su hash SHA-1 en vistas en caché y a través de las *pull requests* que los referencian. El soporte de GitHub puede retirar esas vistas, pero no puede hacer nada con los clones de terceros, y en los forks el commit seguirá disponible.",
+        "Para la limpieza, la guía oficial usa `git-filter-repo` a partir de la versión 2.47, con `--sensitive-data-removal`. Es una operación destructiva: cambia los identificadores de los commits y obliga a todos los colaboradores a sincronizarse de nuevo."
+      ]
+    },
+    {
+      "titulo": "Secretos en imágenes Docker y en la CI",
+      "parrafos": [
+        "Docker advierte de que los argumentos de compilación (`ARG`) y las variables de entorno (`ENV`) **no son adecuados para secretos**: quedan guardados en la imagen final. La alternativa es `docker build --secret id=aws,src=$HOME/.aws/credentials .` y, en el Dockerfile, `RUN --mount=type=secret,id=aws`, que expone el secreto solo durante esa instrucción en `/run/secrets/aws`.",
+        "OWASP añade un matiz sobre las variables de entorno en general: suelen ser accesibles para todos los procesos y pueden acabar en registros o volcados de memoria. Para un proyecto pequeño son un mal menor frente al código; en producción, mejor un gestor de secretos o archivos montados con permisos restringidos."
+      ]
+    },
+    {
+      "titulo": "Qué hace AWS cuando una clave suya aparece en público",
+      "parrafos": [
+        "AWS aplica la política gestionada `AWSCompromisedKeyQuarantineV3` cuando detecta que las credenciales de un usuario de IAM se han expuesto. Deniega acciones típicas del fraude: crear usuarios y claves, lanzar instancias EC2, invocar modelos de Bedrock, leer o borrar objetos de S3, entre otras. AWS pide no quitarla y seguir las instrucciones del caso de soporte que abre.",
+        "No es un interruptor de apagado: la clave sigue siendo válida para lo que la política no deniega. En una prueba controlada publicada por Unit 42 (Palo Alto Networks), la política se aplicó unos 10 segundos después de que la clave quedara expuesta en GitHub. La respuesta correcta sigue siendo rotarla."
+      ]
+    },
+    {
+      "titulo": "Sin claves de larga duración: OIDC en el despliegue",
+      "parrafos": [
+        "Con OpenID Connect, GitHub Actions presenta un token firmado y el proveedor de nube emite a cambio un token de acceso **válido solo para ese trabajo**, que caduca solo. No hay que copiar credenciales de la nube como secretos de GitHub.",
+        "GitHub documenta la integración con AWS, Azure, Google Cloud, HashiCorp Vault y PyPI, entre otros. En PyPI es la base de la publicación de confianza (*Trusted Publishing*), que sustituye los tokens de publicación de larga duración por otros que caducan a los 15 minutos."
+      ]
+    },
+    {
+      "titulo": "Detección: qué se escapa a los escáneres",
+      "parrafos": [
+        "Los escáneres reconocen bien los formatos de claves con prefijos y estructura conocidos. Las contraseñas genéricas, las cadenas de conexión propias o los secretos troceados son más difíciles. OWASP sugiere usar más de una herramienta y cruzar resultados.",
+        "En GitHub, los secretos de proveedores asociados se comunican directamente al proveedor y **no aparecen en tus alertas**: que la pestaña Security esté vacía no significa que nadie haya visto nada. Y si usas gitleaks, su autor indica que el proyecto está completo y solo recibe parches de seguridad."
+      ]
+    }
+  ],
+  "glosario": {
+    "secreto": [
+      "Secreto",
+      "Cualquier dato que da acceso a un sistema o a un servicio: claves de API, contraseñas, tokens, claves privadas o certificados."
+    ],
+    "commit": [
+      "Commit",
+      "Cada instantánea de los cambios que guardas en Git. El historial es la cadena de todos los commits."
+    ],
+    "gitignore": [
+      ".gitignore",
+      "Archivo que indica a Git qué archivos no debe empezar a seguir. No afecta a los que ya estaban en el repositorio."
+    ],
+    "fork": [
+      "Fork",
+      "Copia de un repositorio en otra cuenta, con todo su historial, que vive de forma independiente del original."
+    ],
+    "rotar": [
+      "Rotar una clave",
+      "Crear una clave nueva, pasar tus aplicaciones a ella y eliminar la antigua para que deje de funcionar."
+    ],
+    "push": [
+      "Protección de envíos (push protection)",
+      "Función de GitHub que analiza lo que vas a subir y bloquea el push si encuentra un secreto reconocible."
+    ],
+    "cwe798": [
+      "CWE-798",
+      "Entrada del catálogo de debilidades de software de MITRE para las credenciales incrustadas en el código, como contraseñas o claves."
+    ],
+    "oidc": [
+      "OpenID Connect (OIDC)",
+      "Estándar de identidad que permite a un servicio obtener permisos temporales de otro sin guardar una contraseña o clave fija."
+    ]
+  },
+  "fuentes": [
+    {
+      "titulo": "INCIBE-CERT: seguridad en el pipeline CI/CD",
+      "url": "https://www.incibe.es/incibe-cert/blog/seguridad-en-el-pipeline-cicd"
+    },
+    {
+      "titulo": "GitHub Docs: eliminación de datos confidenciales de un repositorio",
+      "url": "https://docs.github.com/es/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository"
+    },
+    {
+      "titulo": "GitHub Docs: protección contra el envío de cambios",
+      "url": "https://docs.github.com/es/code-security/secret-scanning/introduction/about-push-protection"
+    },
+    {
+      "titulo": "GitHub Docs: riesgos de pérdida de secretos",
+      "url": "https://docs.github.com/es/enterprise-server@3.18/code-security/concepts/secret-security/secret-leakage-risks"
+    },
+    {
+      "titulo": "GitHub Docs: acerca del análisis de secretos (en inglés)",
+      "url": "https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning"
+    },
+    {
+      "titulo": "GitHub: 39 millones de secretos filtrados en 2024 (en inglés)",
+      "url": "https://github.blog/security/application-security/next-evolution-github-advanced-security/"
+    },
+    {
+      "titulo": "Git: documentación de gitignore (en inglés)",
+      "url": "https://git-scm.com/docs/gitignore"
+    },
+    {
+      "titulo": "OWASP: Secrets Management Cheat Sheet (en inglés)",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+    },
+    {
+      "titulo": "MITRE: CWE-798, credenciales incrustadas (en inglés)",
+      "url": "https://cwe.mitre.org/data/definitions/798.html"
+    },
+    {
+      "titulo": "Google Cloud: prácticas recomendadas para las claves de API",
+      "url": "https://docs.cloud.google.com/docs/authentication/api-keys-best-practices"
+    },
+    {
+      "titulo": "Firebase: claves de API",
+      "url": "https://firebase.google.com/docs/projects/api-keys"
+    },
+    {
+      "titulo": "Docker: secretos en la compilación (en inglés)",
+      "url": "https://docs.docker.com/build/building/secrets/"
+    },
+    {
+      "titulo": "AWS: política AWSCompromisedKeyQuarantineV3 (en inglés)",
+      "url": "https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSCompromisedKeyQuarantineV3.html"
+    },
+    {
+      "titulo": "Unit 42: detección de credenciales de AWS expuestas (en inglés)",
+      "url": "https://unit42.paloaltonetworks.com/detecting-exposed-aws-iam-credentials/"
+    },
+    {
+      "titulo": "GitHub Docs: OpenID Connect en GitHub Actions (en inglés)",
+      "url": "https://docs.github.com/en/actions/concepts/security/openid-connect"
+    },
+    {
+      "titulo": "PyPI: publicadores de confianza (en inglés)",
+      "url": "https://docs.pypi.org/trusted-publishers/"
+    },
+    {
+      "titulo": "gitleaks (en inglés)",
+      "url": "https://github.com/gitleaks/gitleaks"
+    }
+  ]
+}

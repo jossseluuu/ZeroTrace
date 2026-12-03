@@ -4,6 +4,7 @@ Todas las alertas publicadas en el semáforo, por fecha. Cada vulnerabilidad apa
 
 | Fecha | Nivel | Alerta | CVE |
 |---|---|---|---|
+| [03/12/2026](ediciones/2026/12/2026-12-03.md) | Atención | WhatsApp avisa de ataques masivos a iPhone sin actualizar y obligará a actualizar iOS |  |
 | [02/12/2026](ediciones/2026/12/2026-12-02.md) | Atención | Chrome 158.0.8127.107 corrige 229 fallos, 21 de ellos críticos | CVE-2026-141751, CVE-2026-141857, CVE-2026-141729, CVE-2026-141885, CVE-2026-141809, CVE-2026-141764 |
 | [02/12/2026](ediciones/2026/12/2026-12-02.md) | Atención | Movable Type: fallo crítico en el asistente de instalación que permite tomar el servidor, ya explotado | CVE-2026-125615 |
 | [01/12/2026](ediciones/2026/12/2026-12-01.md) | Crítico | Rejetto HFS: fallo crítico que permite falsificar la sesión de administrador, ya explotado | CVE-2026-61500 |

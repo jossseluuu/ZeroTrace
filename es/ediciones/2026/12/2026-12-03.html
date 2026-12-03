@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="es-ES">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-fZdrHzD+3EXvMvYRCy3F7Uswl8Pn/SJBLml3OJDHNQM='; script-src 'sha256-oxRmiRzC5fbd4cIYwolb1oCJ0HBxeyts7gXYEEf06dw='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Por qué una clave de API, una contraseña o un token escritos en el código acaban en manos ajenas, qué hacer si ya ha pasado y qué basta con cambiar para que no vuelva a ocurrir.">
+<title>La clave que subes a tu repositorio deja de ser secreta (aunque la borres después) · ZeroTrace</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%279%27 width=%2714%27 height=%2732%27 rx=%277%27 fill=%27%231a2233%27/%3E%3Ccircle cx=%2716%27 cy=%277%27 r=%274%27 fill=%27%23e0402f%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%274%27 fill=%27%23f0a817%27/%3E%3Ccircle cx=%2716%27 cy=%2725%27 r=%274%27 fill=%27%232fbf78%27/%3E%3C/svg%3E">
+<link rel="alternate" hreflang="en" href="../../../../en/editions/2026/12/2026-12-03.html">
+<link rel="alternate" type="application/rss+xml" title="ZeroTrace" href="../../../feed.xml">
+<style>
+:root{--paper:#f2f4f7;--surface:#fff;--sunken:#e8ecf2;--ink:#1a2233;--muted:#5a6578;--line:#d9dee6;
+--accent:#2445c8;--accent-soft:#e3e8fb;--rojo:#c33b2e;--rojo-soft:#fae6e3;--amarillo:#a86d00;--amarillo-soft:#fbefd6;
+--verde:#23855a;--verde-soft:#ddf1e6;--lamp-off:#2b3446;--housing:#1a2233;
+--serif:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;
+--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+--mono:ui-monospace,"SF Mono","Cascadia Mono",Consolas,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0f1626;--surface:#172036;--sunken:#1d2740;
+--ink:#e7ebf3;--muted:#9aa6bc;--line:#2a3552;--accent:#93a8ff;--accent-soft:#1f2b52;--rojo:#ff8577;--rojo-soft:#3b1c22;
+--amarillo:#f2be4e;--amarillo-soft:#3a2d14;--verde:#5fd39a;--verde-soft:#123327;--lamp-off:#243049;--housing:#0a0f1b;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0f1626;--surface:#172036;--sunken:#1d2740;--ink:#e7ebf3;--muted:#9aa6bc;--line:#2a3552;
+--accent:#93a8ff;--accent-soft:#1f2b52;--rojo:#ff8577;--rojo-soft:#3b1c22;--amarillo:#f2be4e;--amarillo-soft:#3a2d14;
+--verde:#5fd39a;--verde-soft:#123327;--lamp-off:#243049;--housing:#0a0f1b;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans)}
+a{color:var(--accent);text-underline-offset:3px}
+code{font:.86em var(--mono);background:var(--sunken);padding:.12em .38em;border-radius:4px;white-space:nowrap}
+strong{font-weight:650}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.measure{max-width:44rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* barra superior */
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 90%,transparent);
+backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:10px;min-height:56px;flex-wrap:wrap;padding-block:6px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.03em;font-size:1.08rem;color:var(--ink);text-decoration:none;margin-right:auto}
+.brand i{display:inline-grid;grid-auto-flow:row;gap:2px;padding:3px;border-radius:5px;background:var(--housing)}
+.brand i b{width:5px;height:5px;border-radius:50%;background:var(--lamp-off)}
+.brand i b.on{background:var(--amarillo)}
+.nav{display:flex;gap:14px;font-size:.88rem;margin-right:6px}
+.nav a{color:var(--muted);text-decoration:none}.nav a:hover,.nav a[aria-current]{color:var(--ink)}
+.controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--surface)}
+.seg button{border:0;background:none;color:var(--muted);font:600 .8rem var(--sans);padding:5px 10px;border-radius:6px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 .8rem var(--sans);
+padding:6px 10px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+
+/* cabecera de la edición */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center;padding:48px 0 28px}
+.hero .date{color:var(--muted);font-size:.92rem;margin:0}
+.hero h1{font-size:clamp(2rem,5.2vw,3.3rem);line-height:1.05;letter-spacing:-.035em;font-weight:800;margin:12px 0 14px;text-wrap:balance}
+.hero .sub{font:1.2rem/1.5 var(--serif);color:var(--muted);margin:0 0 18px;max-width:38rem;text-wrap:pretty}
+.facts{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-size:.88rem;margin:0;padding:0;list-style:none}
+.facts li{display:flex;gap:6px;align-items:center}
+
+/* el semáforo: la pieza característica */
+.light{display:flex;flex-direction:column;align-items:center;gap:12px}
+.housing{background:var(--housing);border-radius:28px;padding:14px;display:grid;gap:12px;
+box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 18px 40px -18px rgba(10,20,40,.55)}
+.lamp{width:46px;height:46px;border-radius:50%;background:var(--lamp-off)}
+.lamp.on.rojo{background:radial-gradient(circle at 35% 35%,#ffb3a8,#e0402f 60%,#a5281c);box-shadow:0 0 22px 4px rgba(224,64,47,.55)}
+.lamp.on.amarillo{background:radial-gradient(circle at 35% 35%,#ffe7a6,#f0a817 60%,#b97800);box-shadow:0 0 22px 4px rgba(240,168,23,.5)}
+.lamp.on.verde{background:radial-gradient(circle at 35% 35%,#b7f5d2,#2fbf78 60%,#1a8150);box-shadow:0 0 22px 4px rgba(47,191,120,.45)}
+.light .label{font-weight:700;font-size:.95rem;text-align:center}
+
+/* secciones */
+main section{padding:30px 0;border-top:1px solid var(--line)}
+main section:first-of-type{border-top:0}
+h2{font-size:1.4rem;letter-spacing:-.02em;line-height:1.2;margin:0 0 6px;font-weight:750}
+.lede{color:var(--muted);margin:0 0 18px;max-width:44rem}
+h3{font-size:1.08rem;letter-spacing:-.01em;margin:24px 0 6px;font-weight:700}
+.prose p{font:1.075rem/1.72 var(--serif);margin:0 0 14px;max-width:44rem;text-wrap:pretty}
+.deep-tag{display:inline-block;font:600 .72rem var(--sans);color:var(--accent);background:var(--accent-soft);
+border-radius:4px;padding:2px 7px;margin-left:8px;vertical-align:3px}
+[data-level="basic"] .deep{display:none!important}
+
+/* alertas */
+.alertas{display:grid;gap:12px}
+.alerta{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:6px 12px 12px 6px;padding:16px 20px}
+.alerta.rojo{border-left-color:var(--rojo)}.alerta.amarillo{border-left-color:var(--amarillo)}.alerta.verde{border-left-color:var(--verde)}
+.alerta header{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;margin-bottom:8px}
+.alerta h3{margin:0;font-size:1.05rem}
+.pill{font:700 .72rem var(--sans);padding:2px 8px;border-radius:99px}
+.pill.rojo{background:var(--rojo-soft);color:var(--rojo)}.pill.amarillo{background:var(--amarillo-soft);color:var(--amarillo)}
+.pill.verde{background:var(--verde-soft);color:var(--verde)}
+.alerta dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0;font-size:.95rem}
+.alerta dt{color:var(--muted)}.alerta dd{margin:0}
+.cves{display:flex;flex-wrap:wrap;gap:4px}
+.src{font-size:.84rem;color:var(--muted);margin:10px 0 0}
+.src a{color:var(--muted)}
+.calma{background:var(--verde-soft);border-radius:12px;padding:18px 20px}
+.calma p{margin:4px 0}
+.nota{font-size:.85rem;color:var(--muted);margin:14px 0 0}
+
+/* en pocas palabras */
+.resumen{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:start}
+.esencial{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.esencial h3{margin:0 0 10px}
+.esencial ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.esencial li{padding-left:28px;position:relative;font-weight:600;line-height:1.45}
+.esencial li::before{content:"";position:absolute;left:0;top:.2em;width:16px;height:16px;border-radius:50%;
+background:var(--verde-soft);box-shadow:inset 0 0 0 5px var(--verde)}
+.riesgo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:22px}
+.medidor{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.medidor .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:700}
+.barras{display:grid;grid-template-columns:repeat(3,22px);gap:3px}
+.barras i{height:8px;border-radius:2px;background:var(--sunken)}
+.barras.bajo i:nth-child(-n+1),.barras.medio i:nth-child(-n+2),.barras.alto i{background:var(--ink)}
+.medidor p{margin:0;font-size:.93rem;color:var(--muted)}
+
+/* ataque paso a paso (es una secuencia real) */
+.pasos-ataque{list-style:none;margin:0;padding:0;counter-reset:p;max-width:44rem}
+.pasos-ataque li{counter-increment:p;position:relative;padding:0 0 20px 52px}
+.pasos-ataque li::before{content:counter(p);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;
+display:grid;place-items:center;font-weight:800;background:var(--surface);border:2px solid var(--rojo);color:var(--rojo)}
+.pasos-ataque li:not(:last-child)::after{content:"";position:absolute;left:15px;top:34px;bottom:2px;width:2px;background:var(--line)}
+.pasos-ataque strong{display:block;margin-bottom:2px}
+.pasos-ataque p{margin:0;font:1rem/1.65 var(--serif)}
+
+.puede{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.puede > div{border-radius:12px;padding:16px 20px}
+.puede .si{background:var(--rojo-soft)}.puede .no{background:var(--verde-soft)}
+.puede h3{margin:0 0 8px}
+.puede ul{margin:0;padding-left:18px;display:grid;gap:6px}
+
+/* medidas */
+.medidas{display:grid;gap:14px}
+.medida{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.medida h3{margin:0 0 6px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:0;list-style:none}
+.badges li{font-size:.78rem;border-radius:4px;padding:2px 8px;background:var(--sunken);color:var(--muted)}
+.badges li.alto{background:var(--accent-soft);color:var(--accent);font-weight:650}
+.medida > p{margin:0 0 12px;max-width:44rem}
+.plataformas{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.plataforma{background:var(--sunken);border-radius:8px;padding:10px 14px}
+.plataforma h4{margin:0 0 4px;font-size:.84rem;color:var(--muted)}
+.plataforma ol{margin:0;padding-left:20px;font-size:.94rem;display:grid;gap:3px}
+
+.filas{display:grid;gap:0;max-width:52rem}
+.fila{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--line)}
+.fila:last-child{border-bottom:0}
+.fila h3{margin:0;font-size:1rem}.fila p{margin:0}
+
+.mito{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.mito > div{border-radius:12px;padding:16px 20px;background:var(--surface);border:1px solid var(--line)}
+.mito h3{margin:0 0 6px;font-size:.9rem;color:var(--muted);font-weight:600}
+.mito .creencia p{font:italic 1.15rem/1.5 var(--serif);margin:0}
+.mito .hecho{border-color:var(--verde)}
+
+.tecnico{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-top:6px}
+.tecnico h3:first-child{margin-top:0}
+
+/* glosario */
+.term{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:help;border-bottom:1.5px dotted var(--accent);line-height:inherit}
+[popover].gl-pop{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;
+padding:16px 18px;max-width:min(360px,calc(100vw - 32px));box-shadow:0 18px 50px rgba(0,0,0,.3);font-size:.96rem;line-height:1.5}
+[popover].gl-pop::backdrop{background:rgba(10,15,27,.2)}
+.gl-pop strong{display:block;margin-bottom:4px}
+dl.glos{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:10px 18px;margin:0;max-width:52rem}
+dl.glos dt{font-weight:700}dl.glos dd{margin:0;color:var(--muted)}
+.fuentes{padding-left:20px;font-size:.93rem;display:grid;gap:4px}
+
+footer{border-top:1px solid var(--line);margin-top:24px;padding:24px 0 44px;font-size:.84rem;color:var(--muted)}
+footer p{margin:4px 0}
+
+/* archivo y registro */
+.page-head{padding:44px 0 18px}
+.page-head h1{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.035em;line-height:1.05;margin:0 0 10px;font-weight:800}
+.page-head p{color:var(--muted);margin:0;max-width:40rem;font:1.1rem/1.5 var(--serif)}
+.contadores{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.contadores li{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:5px 12px 5px 6px;font-size:.88rem}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.dot.rojo{background:var(--rojo)}.dot.amarillo{background:var(--amarillo)}.dot.verde{background:var(--verde)}
+.filters{display:grid;gap:10px;margin:18px 0 8px;grid-template-columns:minmax(0,1fr) auto}
+.filters input,.filters select{width:100%;font:inherit;font-size:.95rem;padding:10px 14px;border-radius:10px;
+border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;grid-column:1/-1}
+.chips button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:99px;
+padding:5px 12px;font:600 .82rem var(--sans);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.lista{display:grid;gap:12px;padding:0;margin:14px 0;list-style:none}
+.lista a.entrada{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;text-decoration:none;color:var(--ink);
+background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.lista a.entrada:hover{border-color:var(--accent)}
+.mini{background:var(--housing);border-radius:10px;padding:5px;display:grid;gap:4px}
+.mini b{width:12px;height:12px;border-radius:50%;background:var(--lamp-off)}
+.mini b.on.rojo{background:#e0402f}.mini b.on.amarillo{background:#f0a817}.mini b.on.verde{background:#2fbf78}
+.lista h2{font-size:1.15rem;margin:2px 0 4px}
+.lista p{margin:0;color:var(--muted);font-size:.94rem}
+.lista .meta{font-size:.84rem;color:var(--muted);display:flex;gap:6px 14px;flex-wrap:wrap}
+.grupo{margin:22px 0 0}
+.grupo > h2{font-size:1rem;color:var(--muted);font-weight:650;margin:0 0 10px}
+.vacio{color:var(--muted);padding:30px 0}
+.langs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:24px 0 40px}
+.langs a{display:block;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.langs a:hover{border-color:var(--accent)}
+.langs strong{font-size:1.5rem;display:block}.langs span{color:var(--muted)}
+
+@media (max-width:760px){.hero{grid-template-columns:1fr;gap:22px;padding-top:28px}
+.light{flex-direction:row;justify-content:flex-start}.housing{grid-auto-flow:column;border-radius:22px;padding:10px}
+.lamp{width:30px;height:30px}.resumen{grid-template-columns:1fr}.fila{grid-template-columns:1fr;gap:4px}
+dl.glos{grid-template-columns:1fr;gap:2px}dl.glos dd{margin-bottom:10px}.filters{grid-template-columns:1fr}
+.nav{order:3;width:100%}.controls{flex-wrap:nowrap;gap:4px;width:100%}.seg button{padding:5px 8px}.btn{padding:6px 8px}.alerta dl{grid-template-columns:1fr}.alerta dd{margin-bottom:6px}}
+@media print{.topbar,.controls,.no-print,[popover],.filters{display:none!important}
+:root{--paper:#fff;--surface:#fff;--sunken:#f1f1f1}body{font-size:10.5pt;color:#000}
+[data-level="basic"] .deep{display:block!important}
+.medida,.alerta,.esencial,.medidor,.puede > div,.mito > div,.tecnico{break-inside:avoid;box-shadow:none}
+.lamp.on{box-shadow:none}a{color:#000}.fuentes a::after,.src a::after{content:" (" attr(href) ")";font-size:8.5pt;word-break:break-all}
+.term{border:0}main section{padding:14px 0}}
+</style>
+</head>
+<body data-level="basic">
+<div class="topbar"><div class="wrap">
+<a class="brand" href="../../../index.html"><i aria-hidden="true"><b></b><b class="on"></b><b></b></i>ZeroTrace</a>
+<nav class="nav" aria-label="ZeroTrace"><a href="../../../index.html">Ediciones</a>
+<a href="../../../alertas.html">Registro de alertas</a></nav>
+<div class="controls"><div class="seg" role="group" aria-label="Nivel de lectura"><button type="button" data-level-btn="basic" aria-pressed="true">Básico</button><button type="button" data-level-btn="deep" aria-pressed="false">A fondo</button></div>
+<div class="seg" role="group" aria-label="Tema">
+<button type="button" data-theme-btn="auto" aria-pressed="true" title="Automático">A<span class="sr"> Automático</span></button>
+<button type="button" data-theme-btn="light" aria-pressed="false" title="Claro">☀︎<span class="sr"> Claro</span></button>
+<button type="button" data-theme-btn="dark" aria-pressed="false" title="Oscuro">☾<span class="sr"> Oscuro</span></button></div>
+<button type="button" class="btn" data-print title="Imprimir">⎙<span class="sr"> Imprimir</span></button>
+<a class="btn" href="../../../../en/editions/2026/12/2026-12-03.html" hreflang="en">English</a>
+</div></div></div>
+<main class="wrap">
+<header class="hero">
+<div><p class="date">Jueves, 3 de diciembre de 2026 · 👨‍💻 Programación segura</p>
+<h1>La clave que subes a tu repositorio deja de ser secreta (aunque la borres después)</h1><p class="sub">Por qué una clave de API, una contraseña o un token escritos en el código acaban en manos ajenas, qué hacer si ya ha pasado y qué basta con cambiar para que no vuelva a ocurrir.</p>
+<ul class="facts"><li>Lectura: 3 min · A fondo: 11 min</li><li>💻 Portátil</li><li>🖥️ Sobremesa</li></ul></div>
+<div class="light" role="img" aria-label="Semáforo del día: Día de atención"><div class="housing"><div class="lamp rojo"></div><div class="lamp amarillo on"></div><div class="lamp verde"></div></div>
+<div class="label">Día de atención</div></div>
+</header>
+
+<section aria-labelledby="s-sem"><h2 id="s-sem">Semáforo del día</h2><div class="alertas"><article class="alerta amarillo" id="2026-12-03-whatsapp-ios-antiguo">
+<header><span class="pill amarillo">Atención</span><h3>WhatsApp avisa de ataques masivos a iPhone sin actualizar y obligará a actualizar iOS</h3></header>
+<dl><dt>A quién afecta</dt><dd>iPhone y iPad con versiones antiguas de iOS. Si tienes instalada la última versión disponible para tu dispositivo, no te afecta.</dd>
+<dt>Qué hacer</dt><dd>Ve a <strong>Ajustes &gt; General &gt; Actualización de software</strong> e instala la versión más reciente que ofrezca tu iPhone (iOS 27.2.1, o iOS 26.7.3 / 18.7.12 en modelos que no admiten la última). Si WhatsApp cierra tu sesión, actualiza iOS antes de volver a entrar. Si tu iPhone ya no recibe actualizaciones, plantéate cambiarlo.</dd>
+<dt class="deep">Detalle</dt><dd class="deep">WhatsApp explica en su centro de ayuda que ha detectado malware que infecta iPhone con versiones antiguas de iOS <strong>con solo visitar una web</strong>, sin descargar nada, y que después puede hacerse con cualquier app del teléfono. En respuesta, cierra la sesión de las cuentas con indicios de riesgo, muestra un aviso a quien usa una versión vulnerable y, en las próximas semanas, exigirá actualizar a todos. No es un fallo de WhatsApp, sino de iOS antiguo. Además, desde el 30/11 WhatsApp solo funciona en iOS 15.5 o posterior. Según SecurityWeek, Telegram también muestra avisos para actualizar.<div class="cves"></div></dd></dl>
+<p class="src"><a href="https://faq.whatsapp.com/239772381906374/?cms_platform=iphone" rel="noopener noreferrer">WhatsApp: cómo proteger tu cuenta del malware (iOS)</a> · <a href="https://faq.whatsapp.com/1150261202542208" rel="noopener noreferrer">WhatsApp: sistemas operativos compatibles</a> · <a href="https://support.apple.com/en-us/100100" rel="noopener noreferrer">Apple: actualizaciones de seguridad (en inglés)</a> · <a href="https://www.securityweek.com/telegram-whatsapp-urge-users-to-immediately-update-older-iphones/" rel="noopener noreferrer">SecurityWeek: Telegram y WhatsApp piden actualizar los iPhone antiguos (en inglés)</a></p></article></div><p class="nota">El color del día refleja el impacto para el público general. Cada alerta lleva el suyo para las personas a las que afecta. <a href="../../../alertas.html">Ver todas las alertas notificadas</a>.</p></section>
+
+<section aria-labelledby="s-b"><h2 id="s-b">En pocas palabras</h2>
+<div class="resumen"><div class="prose"><p>Cuando programas, es tentador pegar la clave de una API, la contraseña de la base de datos o un token directamente en el código «para probar». El problema llega con el <code>git push</code>: <strong>esa clave viaja con el código</strong> a GitHub, a cada copia del repositorio y a cada persona que lo descargue.</p><p>En los repositorios públicos las claves se buscan de forma automática: GitHub contó <strong>más de 39 millones de secretos filtrados</strong> en su plataforma solo en 2024. Y borrar la línea en el siguiente <button type="button" class="term" popovertarget="g-commit">commit</button> no sirve: <strong>la clave sigue en el historial</strong>.</p><p>La buena noticia es que la solución es sencilla y casi gratis: los <button type="button" class="term" popovertarget="g-secreto">secretos</button> van fuera de Git, en un archivo ignorado o en el gestor de secretos de tu plataforma. Y si alguno se escapa, <strong>se anula y se cambia</strong>; esconderlo no lo arregla.</p></div>
+<aside class="esencial"><h3>Lo esencial</h3><ul><li>Ningún secreto en el código: léelo de un archivo <code>.env</code> incluido en <code>.gitignore</code> o del gestor de secretos de tu plataforma.</li><li>Si una clave llegó a subirse, anúlala y crea otra antes de nada: borrar el commit no basta.</li><li>Deja activada la protección de envíos de GitHub: bloquea el <em>push</em> si detecta una clave.</li><li>Una clave que va dentro de una web o de una app móvil no es secreta: limítala o pásala al servidor.</li></ul></aside></div>
+<h3>Riesgo real</h3><div class="riesgo"><div class="medidor"><div class="top"><span>Probabilidad: media</span>
+<span class="barras medio" aria-hidden="true"><i></i><i></i><i></i></span></div><p>Es un descuido muy común, sobre todo con prisas, en prácticas y en proyectos personales. En los repositorios públicos no hace falta que nadie conozca tu proyecto: las claves se rastrean de forma automatizada.</p></div><div class="medidor"><div class="top"><span>Impacto: alto</span>
+<span class="barras alto" aria-hidden="true"><i></i><i></i><i></i></span></div><p>Depende de la clave: servidores o servicios de IA de pago a tu cargo, acceso a tu base de datos y a los datos de tus usuarios, o la publicación de una versión manipulada de tu paquete.</p></div></div></section>
+
+<section class="deep" aria-labelledby="s-c"><h2 id="s-c">Cómo funciona</h2><div class="prose"><h3>Qué cuenta como secreto (y qué no)</h3><p>Un secreto es cualquier dato que da acceso a algo: claves de API, contraseñas y cadenas de conexión de bases de datos, tokens de acceso personal, claves SSH privadas, certificados con su clave privada y tokens de registros de paquetes como npm o PyPI. MITRE lo cataloga como <button type="button" class="term" popovertarget="g-cwe798">CWE-798</button>: credenciales incrustadas en el código.</p><p>No todo lo que se llama «clave» es secreto. Google indica que las claves de API restringidas a servicios de Firebase <strong>no necesitan tratarse como secretos</strong> y pueden ir en el código, porque lo que protege los datos son las reglas de seguridad y App Check. La excepción que la propia Google subraya: la clave de la API de Gemini nunca debe ir en el código.</p><h3>Por qué borrarla no la borra</h3><p>Git guarda cada versión de cada archivo. Si subes una clave y en el commit siguiente la quitas, el commit anterior sigue ahí y cualquiera con acceso al repositorio puede verlo. INCIBE-CERT lo resume así: aunque se corrija en versiones posteriores, el dato puede seguir siendo visible para quien revise el historial.</p><p>Además, GitHub advierte de que <strong>no puede eliminar los datos de los clones de otras personas</strong>, que si el commit está en un <button type="button" class="term" popovertarget="g-fork">fork</button> seguirá accesible allí, y que puede quedar visible por su identificador en vistas en caché o en las <em>pull requests</em> que lo mencionan. Pasar el repositorio a privado tampoco ayuda: la clave ya pudo copiarse.</p><p>Por eso GitHub y OWASP coinciden en el orden: primero <strong>revocar o <button type="button" class="term" popovertarget="g-rotar">rotar</button></strong> el secreto; después, si compensa, limpiar el historial.</p><h3>El .gitignore llega tarde si el archivo ya estaba subido</h3><p>Un error clásico: creas el <code>.env</code>, haces el primer commit y luego añades <code>.env</code> al <button type="button" class="term" popovertarget="g-gitignore">.gitignore</button>. La documentación de Git es clara: <strong>los archivos que Git ya sigue no se ven afectados</strong> por <code>.gitignore</code>.</p><p>Para dejar de seguirlo hay que quitarlo del índice con <code>git rm --cached .env</code> y hacer un commit. Eso evita que vuelva a entrar, pero la versión antigua sigue en el historial: si contenía claves reales, toca anularlas igualmente.</p><h3>Lo que va al navegador o a la app no es secreto</h3><p>Todo lo que se descarga en el dispositivo del usuario (el JavaScript de tu web, el paquete de tu app móvil) puede inspeccionarse. Una clave escrita ahí es, a efectos prácticos, pública, aunque esté en un repositorio privado.</p><p>Google Cloud recomienda que las claves no estén en el código del cliente: que sea <strong>tu servidor quien añada la clave</strong> a las peticiones. Y para las que tengan que ir en el cliente, restringirlas a las APIs que usan y borrar las que ya no se usan, para que una clave filtrada sirva de poco.</p><h3>Lo que las plataformas ya hacen por ti</h3><p>En los repositorios públicos, GitHub analiza gratis y de forma automática <strong>todo el historial</strong> en busca de credenciales. Si encuentra una clave de un proveedor asociado, avisa directamente a ese proveedor, que puede actuar sobre ella, por ejemplo revocándola. Además, la <button type="button" class="term" popovertarget="g-push">protección de envíos</button> para usuarios viene activada por defecto y bloquea el <em>push</em> de secretos a repositorios públicos.</p><p>Algunos proveedores reaccionan solos. AWS aplica una política de cuarentena a las claves que detecta expuestas públicamente para limitar el fraude, pero <strong>no desactiva la clave</strong>: sigue siendo cosa tuya cambiarla. Estas redes de seguridad ayudan, pero no sustituyen a no subir el secreto.</p></div></section>
+
+<section class="deep" aria-labelledby="s-a"><h2 id="s-a">Así sería un ataque</h2><ol class="pasos-ataque"><li><strong>El descuido</strong><p>Alguien sube un <code>config.js</code> con la clave de su cuenta en la nube, o un <code>.env</code> que entró en el primer commit antes de añadirlo a <code>.gitignore</code>.</p></li><li><strong>La búsqueda automática</strong><p>Hay herramientas que vigilan lo que se publica en los repositorios públicos y reconocen los formatos de claves de los servicios más conocidos. No hace falta que nadie conozca tu proyecto ni que sea popular.</p></li><li><strong>El «arreglo» que no arregla</strong><p>El desarrollador se da cuenta, borra la línea y hace otro commit. La clave sigue en el historial y en cualquier clon o fork que se haya hecho mientras tanto.</p></li><li><strong>El uso</strong><p>Con una clave de la nube, lo habitual es lanzar servidores o consumir servicios de IA de pago a tu cargo; con la de una base de datos, copiar los datos; con un token de npm o PyPI, publicar una versión manipulada de tu paquete.</p></li><li><strong>Lo que lo corta</strong><p>Anular la clave. En cuanto deja de ser válida, el atacante se queda sin nada, aunque siga escrita en el historial.</p></li></ol></section>
+
+<section class="deep" aria-labelledby="s-p"><h2 id="s-p">Qué puede y qué no puede hacer el atacante</h2>
+<div class="puede"><div class="si"><h3>Puede</h3><ul><li>Usar la clave con todos los permisos que tenga, desde cualquier lugar, hasta que la anules.</li><li>Encontrarla en el historial, en forks o en clones aunque ya no esté en la versión actual del código.</li><li>Generarte gastos en los servicios de pago asociados a esa clave.</li><li>Si es un token de un registro de paquetes, publicar versiones manipuladas de tu biblioteca para quien la use.</li></ul></div><div class="no"><h3>No puede</h3><ul><li>Usar una clave que ya has revocado o cambiado.</li><li>Hacer más de lo que permite esa clave: una clave limitada a una API o de solo lectura no abre todo tu proyecto.</li><li>Ver un <code>.env</code> que nunca entró en Git, salvo que tenga acceso a tu equipo o a tu servidor.</li><li>Leer los secretos guardados en el gestor de secretos de GitHub Actions o de tu nube solo por ver tu código.</li></ul></div></div></section>
+
+<section aria-labelledby="s-m"><h2 id="s-m">Qué hacer</h2><div class="medidas"><article class="medida"><h3>Saca los secretos del código</h3>
+<ul class="badges"><li class="alto">Impacto: alto</li><li>Esfuerzo: bajo</li>
+<li>⏱ 10 min</li><li>Para: todos</li></ul>
+<p>El código puede ser público; las claves, nunca. Sepáralas desde el primer commit y no tendrás que preocuparte de quién ve el repositorio.</p><div class="plataformas"><div class="plataforma"><h4>En el proyecto</h4><ol><li>Crea un archivo <code>.env</code> con tus claves y añade <code>.env</code> a <code>.gitignore</code> <strong>antes</strong> del primer commit.</li><li>Lee las claves desde variables de entorno: por ejemplo, <code>process.env.API_KEY</code> en Node.js u <code>os.environ["API_KEY"]</code> en Python.</li><li>Sube un <code>.env.example</code> con los nombres de las variables y valores ficticios, para que otras personas sepan qué necesitan.</li></ol></div><div class="plataforma"><h4>GitHub Actions</h4><ol><li>Repositorio &gt; <strong>Settings</strong> &gt; <strong>Secrets and variables</strong> &gt; <strong>Actions</strong> &gt; pestaña <em>Secrets</em> &gt; <strong>New repository secret</strong>.</li><li>En el flujo de trabajo, úsalo como <code>${{ secrets.NOMBRE }}</code>, mejor a través de una variable de entorno que escrito en el comando.</li></ol></div></div></article><article class="medida"><h3>Si ya se subió: anula y cambia primero</h3>
+<ul class="badges"><li class="alto">Impacto: alto</li><li>Esfuerzo: bajo</li>
+<li>⏱ 15 min</li><li>Para: todos</li></ul>
+<p>Es lo único que corta el problema de raíz. Todo lo demás (borrar, ocultar, reescribir) viene después y es opcional.</p><div class="plataformas"><div class="plataforma"><h4>Siempre</h4><ol><li>Entra en el servicio de esa clave (tu nube, la API, GitHub) y <strong>revócala o rótala</strong>: crea una nueva y elimina la antigua.</li><li>Revisa en ese servicio si hubo uso que no reconoces: facturación, registros de acceso, recursos nuevos.</li><li>Mueve la nueva clave a <code>.env</code> o al gestor de secretos, nunca de vuelta al código.</li><li>Si además quieres limpiar el historial, GitHub recomienda <code>git-filter-repo</code> (versión 2.47 o posterior) con la opción <code>--sensitive-data-removal</code>, y avisar a quien tenga clones.</li></ol></div></div></article><article class="medida"><h3>Deja que GitHub te pare a tiempo</h3>
+<ul class="badges"><li class="alto">Impacto: alto</li><li>Esfuerzo: bajo</li>
+<li>⏱ 2 min</li><li>Para: todos</li></ul>
+<p>La protección de envíos rechaza el <em>push</em> si contiene una clave reconocible, antes de que llegue al repositorio. Comprueba que nadie la ha desactivado.</p><div class="plataformas"><div class="plataforma"><h4>Tu cuenta</h4><ol><li>Foto de perfil &gt; <strong>Settings</strong> &gt; <strong>Code security</strong> &gt; en <em>User</em>, <em>Push protection for yourself</em> debe estar activada (lo está por defecto).</li></ol></div><div class="plataforma"><h4>Tu repositorio</h4><ol><li><strong>Settings</strong> &gt; <strong>Advanced Security</strong> &gt; <strong>Enable</strong> en <em>Secret Protection</em> y después <strong>Enable</strong> en <em>Push protection</em>.</li><li>Es gratis en los repositorios públicos; en los privados requiere un plan de pago.</li></ol></div></div></article><article class="medida deep"><h3>Que el secreto no salga de tu equipo<span class="deep-tag">Nivel a fondo</span></h3>
+<ul class="badges"><li class="medio">Impacto: medio</li><li>Esfuerzo: medio</li>
+<li>⏱ 10 min</li><li>Para: avanzado</li></ul>
+<p>Un análisis antes de cada commit detecta la clave en tu propio equipo, también en repositorios privados o fuera de GitHub.</p><div class="plataformas"><div class="plataforma"><h4>pre-commit + gitleaks</h4><ol><li>Instala <code>pre-commit</code> y crea <code>.pre-commit-config.yaml</code> con el repositorio <code>https://github.com/gitleaks/gitleaks</code> y el hook <code>gitleaks</code>.</li><li>Ejecuta <code>pre-commit install</code> y <code>pre-commit autoupdate</code> para usar la última versión.</li><li>Para revisar lo que ya hay en el historial: <code>gitleaks git -v</code> en la carpeta del repositorio.</li></ol></div></div></article><article class="medida deep"><h3>Limita lo que puede hacer cada clave<span class="deep-tag">Nivel a fondo</span></h3>
+<ul class="badges"><li class="alto">Impacto: alto</li><li>Esfuerzo: medio</li>
+<li>⏱ 20 min</li><li>Para: avanzado</li></ul>
+<p>Si una clave se filtra, el daño depende de sus permisos. Una clave pequeña es un problema pequeño.</p><div class="plataformas"><div class="plataforma"><h4>Siempre</h4><ol><li>Usa una clave por proyecto y por entorno (desarrollo y producción), con los permisos mínimos.</li><li>Restringe las claves de API a las APIs que de verdad usan.</li><li>Pon fecha de caducidad a los tokens personales y borra las claves que ya no uses.</li></ol></div></div></article><article class="medida deep"><h3>Credenciales que caducan solas al desplegar<span class="deep-tag">Nivel a fondo</span></h3>
+<ul class="badges"><li class="medio">Impacto: medio</li><li>Esfuerzo: alto</li>
+<li>⏱ 1 h</li><li>Para: paranoico</li></ul>
+<p>La clave más segura es la que no existe: con OpenID Connect, cada ejecución recibe un permiso temporal y no hay claves de larga duración que robar.</p><div class="plataformas"><div class="plataforma"><h4>GitHub Actions</h4><ol><li>Configura <button type="button" class="term" popovertarget="g-oidc">OpenID Connect</button> entre GitHub Actions y tu nube (AWS, Azure, Google Cloud) siguiendo la guía de tu proveedor.</li><li>Cuando funcione, elimina las claves de larga duración que guardabas como secretos del repositorio.</li></ol></div></div></article></div></section>
+
+<section aria-labelledby="s-v"><h2 id="s-v">Compruébalo tú</h2><div class="filas"><div class="fila"><h3>Qué archivos sigue Git</h3><p><code>git ls-files</code> lista lo que está en el repositorio. Si aparece <code>.env</code>, <code>credentials.json</code> o un archivo <code>.pem</code>, está dentro aunque figure en <code>.gitignore</code>. <code>git check-ignore -v .env</code> te dice qué regla lo ignora, si alguna lo hace.</p></div><div class="fila"><h3>Busca en el historial</h3><p><code>git log -p -S 'texto'</code> muestra los commits en los que apareció o desapareció un texto, por ejemplo el comienzo de una clave. <code>gitleaks git -v</code> revisa todo el historial de una vez.</p></div><div class="fila"><h3>Las alertas de GitHub</h3><p>En un repositorio con el análisis de secretos activo, la pestaña <strong>Security</strong> muestra las alertas de <em>secret scanning</em> si GitHub ha encontrado claves en cualquier punto del historial.</p></div></div></section>
+
+<section class="innecesario" aria-labelledby="s-n"><h2 id="s-n">Lo que no hace falta que hagas</h2><div class="filas"><div class="fila"><h3>Montar un gestor de secretos empresarial para un proyecto personal</h3><p>Para un proyecto pequeño bastan un <code>.env</code> fuera de Git y los secretos de tu plataforma de despliegue. Las soluciones dedicadas tienen sentido con equipos, muchos servicios o rotación automática.</p></div><div class="fila"><h3>Esconder la configuración de Firebase de tu web</h3><p>Google indica que las claves restringidas a Firebase pueden ir en el código. El esfuerzo va en las reglas de seguridad y App Check. Ojo: la clave de la API de Gemini sí es secreta.</p></div><div class="fila"><h3>Reescribir el historial por una clave ya anulada</h3><p>Si la clave está revocada, ya no sirve para nada. GitHub señala que entonces reescribir el historial puede no compensar: obliga a todos a rehacer sus clones y no limpia forks ni copias.</p></div><div class="fila"><h3>Cambiar todas las claves cada mes por calendario</h3><p>OWASP recomienda rotar según el riesgo, los permisos y la exposición, no por un calendario arbitrario. Lo que no admite espera es rotar en cuanto sospechas una filtración.</p></div></div></section>
+
+<section aria-labelledby="s-mi"><h2 id="s-mi">Mito y realidad</h2>
+<div class="mito"><div class="creencia"><h3>Lo que se cree</h3><p>«Ya la he borrado en el siguiente commit, así que la clave ya no está.»</p></div>
+<div class="hecho"><h3>Lo que ocurre</h3><p>Git guarda cada versión: la clave sigue en el historial, en los clones y en los forks. GitHub lo deja claro: si se ha filtrado un secreto, <strong>como primer paso hay que revocarlo o rotarlo</strong>. Una vez anulado, ya no da acceso a nada.</p><p class="src"><a href="https://docs.github.com/es/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository" rel="noopener noreferrer">GitHub Docs: eliminación de datos confidenciales de un repositorio</a></p></div></div></section>
+
+<section class="deep" aria-labelledby="s-t"><h2 id="s-t">Para perfiles técnicos</h2><div class="tecnico prose"><h3>Por qué el commit «borrado» sigue vivo en GitHub</h3><p>Reescribir la rama no basta: GitHub indica que los commits pueden seguir siendo accesibles por su hash SHA-1 en vistas en caché y a través de las <em>pull requests</em> que los referencian. El soporte de GitHub puede retirar esas vistas, pero no puede hacer nada con los clones de terceros, y en los forks el commit seguirá disponible.</p><p>Para la limpieza, la guía oficial usa <code>git-filter-repo</code> a partir de la versión 2.47, con <code>--sensitive-data-removal</code>. Es una operación destructiva: cambia los identificadores de los commits y obliga a todos los colaboradores a sincronizarse de nuevo.</p><h3>Secretos en imágenes Docker y en la CI</h3><p>Docker advierte de que los argumentos de compilación (<code>ARG</code>) y las variables de entorno (<code>ENV</code>) <strong>no son adecuados para secretos</strong>: quedan guardados en la imagen final. La alternativa es <code>docker build --secret id=aws,src=$HOME/.aws/credentials .</code> y, en el Dockerfile, <code>RUN --mount=type=secret,id=aws</code>, que expone el secreto solo durante esa instrucción en <code>/run/secrets/aws</code>.</p><p>OWASP añade un matiz sobre las variables de entorno en general: suelen ser accesibles para todos los procesos y pueden acabar en registros o volcados de memoria. Para un proyecto pequeño son un mal menor frente al código; en producción, mejor un gestor de secretos o archivos montados con permisos restringidos.</p><h3>Qué hace AWS cuando una clave suya aparece en público</h3><p>AWS aplica la política gestionada <code>AWSCompromisedKeyQuarantineV3</code> cuando detecta que las credenciales de un usuario de IAM se han expuesto. Deniega acciones típicas del fraude: crear usuarios y claves, lanzar instancias EC2, invocar modelos de Bedrock, leer o borrar objetos de S3, entre otras. AWS pide no quitarla y seguir las instrucciones del caso de soporte que abre.</p><p>No es un interruptor de apagado: la clave sigue siendo válida para lo que la política no deniega. En una prueba controlada publicada por Unit 42 (Palo Alto Networks), la política se aplicó unos 10 segundos después de que la clave quedara expuesta en GitHub. La respuesta correcta sigue siendo rotarla.</p><h3>Sin claves de larga duración: OIDC en el despliegue</h3><p>Con OpenID Connect, GitHub Actions presenta un token firmado y el proveedor de nube emite a cambio un token de acceso <strong>válido solo para ese trabajo</strong>, que caduca solo. No hay que copiar credenciales de la nube como secretos de GitHub.</p><p>GitHub documenta la integración con AWS, Azure, Google Cloud, HashiCorp Vault y PyPI, entre otros. En PyPI es la base de la publicación de confianza (<em>Trusted Publishing</em>), que sustituye los tokens de publicación de larga duración por otros que caducan a los 15 minutos.</p><h3>Detección: qué se escapa a los escáneres</h3><p>Los escáneres reconocen bien los formatos de claves con prefijos y estructura conocidos. Las contraseñas genéricas, las cadenas de conexión propias o los secretos troceados son más difíciles. OWASP sugiere usar más de una herramienta y cruzar resultados.</p><p>En GitHub, los secretos de proveedores asociados se comunican directamente al proveedor y <strong>no aparecen en tus alertas</strong>: que la pestaña Security esté vacía no significa que nadie haya visto nada. Y si usas gitleaks, su autor indica que el proyecto está completo y solo recibe parches de seguridad.</p></div></section>
+
+<section class="deep" id="glosario" aria-labelledby="s-g"><h2 id="s-g">Glosario</h2><dl class="glos"><dt>Secreto</dt><dd>Cualquier dato que da acceso a un sistema o a un servicio: claves de API, contraseñas, tokens, claves privadas o certificados.</dd><dt>Commit</dt><dd>Cada instantánea de los cambios que guardas en Git. El historial es la cadena de todos los commits.</dd><dt>.gitignore</dt><dd>Archivo que indica a Git qué archivos no debe empezar a seguir. No afecta a los que ya estaban en el repositorio.</dd><dt>Fork</dt><dd>Copia de un repositorio en otra cuenta, con todo su historial, que vive de forma independiente del original.</dd><dt>Rotar una clave</dt><dd>Crear una clave nueva, pasar tus aplicaciones a ella y eliminar la antigua para que deje de funcionar.</dd><dt>Protección de envíos (push protection)</dt><dd>Función de GitHub que analiza lo que vas a subir y bloquea el push si encuentra un secreto reconocible.</dd><dt>CWE-798</dt><dd>Entrada del catálogo de debilidades de software de MITRE para las credenciales incrustadas en el código, como contraseñas o claves.</dd><dt>OpenID Connect (OIDC)</dt><dd>Estándar de identidad que permite a un servicio obtener permisos temporales de otro sin guardar una contraseña o clave fija.</dd></dl></section>
+
+<section aria-labelledby="s-s"><h2 id="s-s">Fuentes</h2><ol class="fuentes"><li><a href="https://www.incibe.es/incibe-cert/blog/seguridad-en-el-pipeline-cicd" rel="noopener noreferrer">INCIBE-CERT: seguridad en el pipeline CI/CD</a></li><li><a href="https://docs.github.com/es/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository" rel="noopener noreferrer">GitHub Docs: eliminación de datos confidenciales de un repositorio</a></li><li><a href="https://docs.github.com/es/code-security/secret-scanning/introduction/about-push-protection" rel="noopener noreferrer">GitHub Docs: protección contra el envío de cambios</a></li><li><a href="https://docs.github.com/es/enterprise-server@3.18/code-security/concepts/secret-security/secret-leakage-risks" rel="noopener noreferrer">GitHub Docs: riesgos de pérdida de secretos</a></li><li><a href="https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning" rel="noopener noreferrer">GitHub Docs: acerca del análisis de secretos (en inglés)</a></li><li><a href="https://github.blog/security/application-security/next-evolution-github-advanced-security/" rel="noopener noreferrer">GitHub: 39 millones de secretos filtrados en 2024 (en inglés)</a></li><li><a href="https://git-scm.com/docs/gitignore" rel="noopener noreferrer">Git: documentación de gitignore (en inglés)</a></li><li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html" rel="noopener noreferrer">OWASP: Secrets Management Cheat Sheet (en inglés)</a></li><li><a href="https://cwe.mitre.org/data/definitions/798.html" rel="noopener noreferrer">MITRE: CWE-798, credenciales incrustadas (en inglés)</a></li><li><a href="https://docs.cloud.google.com/docs/authentication/api-keys-best-practices" rel="noopener noreferrer">Google Cloud: prácticas recomendadas para las claves de API</a></li><li><a href="https://firebase.google.com/docs/projects/api-keys" rel="noopener noreferrer">Firebase: claves de API</a></li><li><a href="https://docs.docker.com/build/building/secrets/" rel="noopener noreferrer">Docker: secretos en la compilación (en inglés)</a></li><li><a href="https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSCompromisedKeyQuarantineV3.html" rel="noopener noreferrer">AWS: política AWSCompromisedKeyQuarantineV3 (en inglés)</a></li><li><a href="https://unit42.paloaltonetworks.com/detecting-exposed-aws-iam-credentials/" rel="noopener noreferrer">Unit 42: detección de credenciales de AWS expuestas (en inglés)</a></li><li><a href="https://docs.github.com/en/actions/concepts/security/openid-connect" rel="noopener noreferrer">GitHub Docs: OpenID Connect en GitHub Actions (en inglés)</a></li><li><a href="https://docs.pypi.org/trusted-publishers/" rel="noopener noreferrer">PyPI: publicadores de confianza (en inglés)</a></li><li><a href="https://github.com/gitleaks/gitleaks" rel="noopener noreferrer">gitleaks (en inglés)</a></li></ol></section>
+</main>
+<footer><div class="wrap"><p>ZeroTrace · <a href="../../../index.html">Ediciones</a> · <a href="../../../alertas.html">Registro de alertas</a> · <a href="../../../feed.xml">RSS</a></p><p>Contenido bajo CC BY 4.0. Código bajo MIT. Sin cookies, sin rastreadores y sin recursos de terceros.</p></div></footer>
+<div popover id="g-secreto" class="gl-pop"><strong>Secreto</strong>Cualquier dato que da acceso a un sistema o a un servicio: claves de API, contraseñas, tokens, claves privadas o certificados.</div><div popover id="g-commit" class="gl-pop"><strong>Commit</strong>Cada instantánea de los cambios que guardas en Git. El historial es la cadena de todos los commits.</div><div popover id="g-gitignore" class="gl-pop"><strong>.gitignore</strong>Archivo que indica a Git qué archivos no debe empezar a seguir. No afecta a los que ya estaban en el repositorio.</div><div popover id="g-fork" class="gl-pop"><strong>Fork</strong>Copia de un repositorio en otra cuenta, con todo su historial, que vive de forma independiente del original.</div><div popover id="g-rotar" class="gl-pop"><strong>Rotar una clave</strong>Crear una clave nueva, pasar tus aplicaciones a ella y eliminar la antigua para que deje de funcionar.</div><div popover id="g-push" class="gl-pop"><strong>Protección de envíos (push protection)</strong>Función de GitHub que analiza lo que vas a subir y bloquea el push si encuentra un secreto reconocible.</div><div popover id="g-cwe798" class="gl-pop"><strong>CWE-798</strong>Entrada del catálogo de debilidades de software de MITRE para las credenciales incrustadas en el código, como contraseñas o claves.</div><div popover id="g-oidc" class="gl-pop"><strong>OpenID Connect (OIDC)</strong>Estándar de identidad que permite a un servicio obtener permisos temporales de otro sin guardar una contraseña o clave fija.</div>
+<script>
+(function(){
+  var d=document.documentElement;
+  function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function tema(t){if(t==="light"||t==="dark"){d.setAttribute("data-theme",t)}else{d.removeAttribute("data-theme")}
+    document.querySelectorAll("[data-theme-btn]").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-theme-btn")===(t||"auto")))})}
+  tema(get("zt-theme")||"auto");
+  document.querySelectorAll("[data-theme-btn]").forEach(function(b){b.addEventListener("click",function(){
+    var t=b.getAttribute("data-theme-btn");set("zt-theme",t);tema(t)})});
+  document.querySelectorAll("[data-print]").forEach(function(b){b.addEventListener("click",function(){window.print()})});
+  window.ZT={get:get,set:set};
+})();
+
+(function(){
+  var b=document.body;
+  function nivel(n){b.setAttribute("data-level",n);
+    document.querySelectorAll("[data-level-btn]").forEach(function(x){x.setAttribute("aria-pressed",String(x.getAttribute("data-level-btn")===n))})}
+  nivel(window.ZT.get("zt-level")==="deep"?"deep":"basic");
+  document.querySelectorAll("[data-level-btn]").forEach(function(x){x.addEventListener("click",function(){
+    var n=x.getAttribute("data-level-btn");window.ZT.set("zt-level",n);nivel(n)})});
+  if(!HTMLElement.prototype.hasOwnProperty("popover")){document.querySelectorAll(".term").forEach(function(t){
+    t.addEventListener("click",function(){nivel("deep");var g=document.getElementById("glosario");if(g)g.scrollIntoView()})})}
+})();
+</script>
+</body>
+</html>

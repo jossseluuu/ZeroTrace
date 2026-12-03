@@ -1,0 +1,394 @@
+{
+  "fecha": "2026-12-03",
+  "idioma": "en",
+  "foco": "programacion",
+  "concepto": "keep-secrets-out-of-your-repo",
+  "titulo": "The key you push to your repo stops being secret (even if you delete it later)",
+  "subtitulo": "Why an API key, password, or token written into your code ends up in someone else's hands, what to do if it already happened, and the simple changes that keep it from happening again.",
+  "dispositivos": [
+    "portatil",
+    "sobremesa"
+  ],
+  "lectura": {
+    "basico": 3,
+    "fondo": 11
+  },
+  "semaforo": {
+    "nivel": "amarillo",
+    "alertas": [
+      "2026-12-03-whatsapp-ios-antiguo"
+    ]
+  },
+  "basico": {
+    "parrafos": [
+      "When you're coding, it's tempting to paste an API key, a database password, or a token straight into the code \"just to test.\" The problem starts with `git push`: **that key travels with the code** to GitHub, to every copy of the repository, and to everyone who downloads it.",
+      "Public repositories are scanned for keys automatically: GitHub counted **more than 39 million leaked secrets** on its platform in 2024 alone. And deleting the line in the next [[commit|commit]] doesn't help: **the key is still in the history**.",
+      "The good news is that the fix is simple and nearly free: [[secreto|secrets]] live outside Git, in an ignored file or in your platform's secrets manager. And if one slips out, **you revoke it and replace it**; hiding it doesn't fix anything."
+    ],
+    "esencial": [
+      "No secrets in code: read them from a `.env` file listed in `.gitignore` or from your platform's secrets manager.",
+      "If a key was pushed, revoke it and create a new one before anything else: deleting the commit isn't enough.",
+      "Keep GitHub push protection turned on: it blocks the push if it detects a key.",
+      "A key shipped inside a website or a mobile app isn't secret: restrict it or move it to your server."
+    ]
+  },
+  "riesgo": {
+    "probabilidad": {
+      "nivel": "medio",
+      "texto": "It's a very common slip, especially under deadline pressure, in class projects, and in side projects. On public repositories nobody needs to know your project exists: keys are hunted automatically."
+    },
+    "impacto": {
+      "nivel": "alto",
+      "texto": "It depends on the key: servers or paid AI services billed to you, access to your database and your users' data, or a tampered release of your package."
+    }
+  },
+  "fondo": [
+    {
+      "titulo": "What counts as a secret (and what doesn't)",
+      "parrafos": [
+        "A secret is any piece of data that grants access to something: API keys, database passwords and connection strings, personal access tokens, private SSH keys, certificates with their private key, and package registry tokens for npm or PyPI. MITRE catalogs this as [[cwe798|CWE-798]]: hard-coded credentials.",
+        "Not everything called a \"key\" is secret. Google says API keys restricted to Firebase services **don't need to be treated as secrets** and are safe to include in code, because your data is protected by Security Rules and App Check. The exception Google itself calls out: a Gemini API key should never go in your code."
+      ]
+    },
+    {
+      "titulo": "Why deleting it doesn't delete it",
+      "parrafos": [
+        "Git keeps every version of every file. If you push a key and remove it in the next commit, the earlier commit is still there and anyone with access to the repository can see it.",
+        "GitHub also warns that it **can't remove data from other people's clones**, that a commit present in a [[fork|fork]] stays accessible there, and that it may remain reachable by its ID in cached views or through pull requests that reference it. Making the repository private doesn't help either: the key may already have been copied.",
+        "That's why GitHub and OWASP agree on the order: first **revoke or [[rotar|rotate]]** the secret; then, if it's worth it, clean up the history."
+      ]
+    },
+    {
+      "titulo": ".gitignore is too late if the file was already committed",
+      "parrafos": [
+        "A classic mistake: you create `.env`, make your first commit, and only then add `.env` to [[gitignore|.gitignore]]. Git's documentation is clear: **files already tracked by Git are not affected** by `.gitignore`.",
+        "To stop tracking it, remove it from the index with `git rm --cached .env` and commit. That keeps it from coming back, but the old version is still in the history: if it held real keys, you still need to revoke them."
+      ]
+    },
+    {
+      "titulo": "Anything sent to the browser or app isn't secret",
+      "parrafos": [
+        "Everything that gets downloaded to the user's device (your site's JavaScript, your mobile app package) can be inspected. A key written there is effectively public, even if the repository is private.",
+        "Google Cloud recommends keeping keys out of client code and having **your server attach the key** to requests. For keys that must live in the client, restrict them to the APIs they use and delete the ones you no longer need, so a leaked key is worth little."
+      ]
+    },
+    {
+      "titulo": "What platforms already do for you",
+      "parrafos": [
+        "On public repositories, GitHub scans **the entire history** for credentials for free and automatically. When it finds a key from a partner provider, it notifies that provider directly, which can act on it, for example by revoking it. [[push|Push protection]] for users is also on by default and blocks pushes containing secrets to public repositories.",
+        "Some providers react on their own. AWS applies a quarantine policy to keys it detects as publicly exposed to limit fraud, but **it doesn't disable the key**: replacing it is still up to you. These safety nets help, but they're no substitute for not pushing the secret in the first place."
+      ]
+    }
+  ],
+  "ataque": [
+    {
+      "titulo": "The slip",
+      "texto": "Someone pushes a `config.js` with their cloud account key, or a `.env` file that went into the first commit before it was added to `.gitignore`."
+    },
+    {
+      "titulo": "The automated search",
+      "texto": "There are tools that watch what gets published to public repositories and recognize the key formats of well-known services. Nobody needs to know your project, and it doesn't need to be popular."
+    },
+    {
+      "titulo": "The \"fix\" that doesn't fix it",
+      "texto": "The developer notices, deletes the line, and makes another commit. The key is still in the history and in any clone or fork made in the meantime."
+    },
+    {
+      "titulo": "The abuse",
+      "texto": "With a cloud key, the usual move is to spin up servers or use paid AI services on your bill; with a database key, to copy the data; with an npm or PyPI token, to publish a tampered version of your package."
+    },
+    {
+      "titulo": "What stops it",
+      "texto": "Revoking the key. The moment it's no longer valid, the attacker has nothing, even though it's still written in the history."
+    }
+  ],
+  "atacante": {
+    "puede": [
+      "Use the key with every permission it has, from anywhere, until you revoke it.",
+      "Find it in the history, in forks, or in clones even if it's no longer in the current version of the code.",
+      "Run up charges on the paid services tied to that key.",
+      "If it's a package registry token, publish tampered versions of your library to everyone who uses it."
+    ],
+    "no_puede": [
+      "Use a key you've already revoked or rotated.",
+      "Do more than that key allows: a read-only key or one restricted to a single API doesn't open up your whole project.",
+      "See a `.env` file that never went into Git, unless they have access to your computer or server.",
+      "Read the secrets stored in GitHub Actions or your cloud's secrets manager just by looking at your code."
+    ]
+  },
+  "medidas": [
+    {
+      "titulo": "Get secrets out of your code",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "10 min",
+      "para": "todos",
+      "texto": "Code can be public; keys never. Separate them from the first commit and you won't have to worry about who can see the repository.",
+      "pasos": {
+        "In your project": [
+          "Create a `.env` file with your keys and add `.env` to `.gitignore` **before** your first commit.",
+          "Read keys from environment variables: for example, `process.env.API_KEY` in Node.js or `os.environ[\"API_KEY\"]` in Python.",
+          "Commit a `.env.example` with the variable names and dummy values so others know what they need."
+        ],
+        "GitHub Actions": [
+          "Repository > **Settings** > **Secrets and variables** > **Actions** > *Secrets* tab > **New repository secret**.",
+          "In your workflow, reference it as `${{ secrets.NAME }}`, ideally through an environment variable rather than inline in the command."
+        ]
+      }
+    },
+    {
+      "titulo": "If it was pushed: revoke and replace first",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "15 min",
+      "para": "todos",
+      "texto": "It's the only thing that cuts the problem off at the root. Everything else (deleting, hiding, rewriting) comes after and is optional.",
+      "pasos": {
+        "Always": [
+          "Go to the service that issued the key (your cloud, the API, GitHub) and **revoke or rotate it**: create a new one and delete the old one.",
+          "Check that service for any activity you don't recognize: billing, access logs, new resources.",
+          "Put the new key in `.env` or your secrets manager, never back in the code.",
+          "If you also want to clean the history, GitHub recommends `git-filter-repo` (version 2.47 or later) with the `--sensitive-data-removal` flag, and letting anyone with a clone know."
+        ]
+      }
+    },
+    {
+      "titulo": "Let GitHub stop you in time",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "2 min",
+      "para": "todos",
+      "texto": "Push protection rejects a push that contains a recognizable key before it reaches the repository. Make sure nobody has turned it off.",
+      "pasos": {
+        "Your account": [
+          "Profile picture > **Settings** > **Code security** > under *User*, *Push protection for yourself* should be enabled (it is by default)."
+        ],
+        "Your repository": [
+          "**Settings** > **Advanced Security** > **Enable** next to *Secret Protection*, then **Enable** next to *Push protection*.",
+          "It's free for public repositories; private repositories need a paid plan."
+        ]
+      }
+    },
+    {
+      "titulo": "Keep the secret from leaving your machine",
+      "impacto": "medio",
+      "esfuerzo": "medio",
+      "tiempo": "10 min",
+      "para": "avanzado",
+      "texto": "A scan before every commit catches the key on your own computer, including in private repositories or outside GitHub.",
+      "pasos": {
+        "pre-commit + gitleaks": [
+          "Install `pre-commit` and create `.pre-commit-config.yaml` with the `https://github.com/gitleaks/gitleaks` repository and the `gitleaks` hook.",
+          "Run `pre-commit install` and `pre-commit autoupdate` to use the latest release.",
+          "To check what's already in the history: `gitleaks git -v` in the repository folder."
+        ]
+      }
+    },
+    {
+      "titulo": "Limit what each key can do",
+      "impacto": "alto",
+      "esfuerzo": "medio",
+      "tiempo": "20 min",
+      "para": "avanzado",
+      "texto": "If a key leaks, the damage depends on its permissions. A small key is a small problem.",
+      "pasos": {
+        "Always": [
+          "Use one key per project and per environment (development and production), with the least privilege it needs.",
+          "Restrict API keys to the APIs they actually use.",
+          "Set expiration dates on personal tokens and delete keys you no longer use."
+        ]
+      }
+    },
+    {
+      "titulo": "Credentials that expire on their own when you deploy",
+      "impacto": "medio",
+      "esfuerzo": "alto",
+      "tiempo": "1 h",
+      "para": "paranoico",
+      "texto": "The safest key is the one that doesn't exist: with OpenID Connect, each run gets temporary access and there are no long-lived keys to steal.",
+      "pasos": {
+        "GitHub Actions": [
+          "Set up [[oidc|OpenID Connect]] between GitHub Actions and your cloud (AWS, Azure, Google Cloud) using your provider's guide.",
+          "Once it works, delete the long-lived keys you were storing as repository secrets."
+        ]
+      }
+    }
+  ],
+  "comprobar": [
+    {
+      "titulo": "Which files Git is tracking",
+      "texto": "`git ls-files` lists what's in the repository. If you see `.env`, `credentials.json`, or a `.pem` file, it's in there even if it's listed in `.gitignore`. `git check-ignore -v .env` tells you which rule ignores it, if any."
+    },
+    {
+      "titulo": "Search the history",
+      "texto": "`git log -p -S 'text'` shows the commits where a string was added or removed, such as the start of a key. `gitleaks git -v` checks the whole history in one go."
+    },
+    {
+      "titulo": "GitHub's alerts",
+      "texto": "In a repository with secret scanning on, the **Security** tab shows *secret scanning* alerts if GitHub found keys anywhere in the history."
+    }
+  ],
+  "innecesario": [
+    {
+      "titulo": "Setting up an enterprise secrets manager for a side project",
+      "texto": "For a small project, a `.env` file outside Git plus your deployment platform's secrets are enough. Dedicated tools make sense with teams, many services, or automatic rotation."
+    },
+    {
+      "titulo": "Hiding your website's Firebase config",
+      "texto": "Google says keys restricted to Firebase are safe to include in code. Put the effort into Security Rules and App Check instead. Careful: a Gemini API key is secret."
+    },
+    {
+      "titulo": "Rewriting history for a key you already revoked",
+      "texto": "If the key is revoked, it's useless. GitHub notes that rewriting history may not be worth it then: everyone has to redo their clones, and it doesn't clean forks or copies."
+    },
+    {
+      "titulo": "Rotating every key monthly on a calendar",
+      "texto": "OWASP recommends rotating based on risk, privilege, and exposure rather than an arbitrary calendar. What can't wait is rotating as soon as you suspect a leak."
+    }
+  ],
+  "mito": {
+    "mito": "\"I deleted it in the next commit, so the key is gone.\"",
+    "realidad": "Git keeps every version: the key is still in the history, in clones, and in forks. GitHub is explicit: if a secret has leaked, **the first step is to revoke or rotate it**. Once it's revoked, it no longer grants access to anything.",
+    "fuente": {
+      "titulo": "GitHub Docs: Removing sensitive data from a repository",
+      "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository"
+    }
+  },
+  "tecnico": [
+    {
+      "titulo": "Why the \"deleted\" commit lives on at GitHub",
+      "parrafos": [
+        "Rewriting the branch isn't enough: GitHub says commits may still be reachable by their SHA-1 hash in cached views and through pull requests that reference them. GitHub Support can remove those views, but it can't do anything about third-party clones, and in forks the commit will remain available.",
+        "For the cleanup, the official guide uses `git-filter-repo` version 2.47 or later with `--sensitive-data-removal`. It's destructive: it changes commit IDs and forces every collaborator to resync."
+      ]
+    },
+    {
+      "titulo": "Secrets in Docker images and CI",
+      "parrafos": [
+        "Docker warns that build arguments (`ARG`) and environment variables (`ENV`) **are inappropriate for secrets**: they end up stored in the final image. The alternative is `docker build --secret id=aws,src=$HOME/.aws/credentials .` and, in the Dockerfile, `RUN --mount=type=secret,id=aws`, which exposes the secret only for that instruction at `/run/secrets/aws`.",
+        "OWASP adds a caveat about environment variables in general: they're usually accessible to all processes and may end up in logs or memory dumps. For a small project they're the lesser evil compared with code; in production, prefer a secrets manager or mounted files with tight permissions."
+      ]
+    },
+    {
+      "titulo": "What AWS does when one of its keys shows up in public",
+      "parrafos": [
+        "AWS applies the `AWSCompromisedKeyQuarantineV3` managed policy when it detects that an IAM user's credentials have been exposed. It denies actions typical of fraud: creating users and keys, launching EC2 instances, invoking Bedrock models, and reading or deleting S3 objects, among others. AWS says not to remove it and to follow the instructions in the support case it opens.",
+        "It's not a kill switch: the key stays valid for anything the policy doesn't deny. In a controlled test published by Unit 42 (Palo Alto Networks), the policy was applied about 10 seconds after the key was exposed on GitHub. The right response is still to rotate it."
+      ]
+    },
+    {
+      "titulo": "No long-lived keys: OIDC for deployments",
+      "parrafos": [
+        "With OpenID Connect, GitHub Actions presents a signed token and the cloud provider issues an access token **valid only for that job**, which expires on its own. You don't have to copy cloud credentials into GitHub secrets.",
+        "GitHub documents integrations with AWS, Azure, Google Cloud, HashiCorp Vault, and PyPI, among others. On PyPI it's the basis of Trusted Publishing, which replaces long-lived upload tokens with ones that expire after 15 minutes."
+      ]
+    },
+    {
+      "titulo": "Detection: what scanners miss",
+      "parrafos": [
+        "Scanners are good at key formats with known prefixes and structure. Generic passwords, custom connection strings, or secrets split into pieces are harder. OWASP suggests running more than one tool and correlating the results.",
+        "On GitHub, partner secrets are reported directly to the provider and **don't show up in your alerts**: an empty Security tab doesn't mean nobody saw anything. And if you use gitleaks, its author says the project is feature complete and only receives security patches."
+      ]
+    }
+  ],
+  "glosario": {
+    "secreto": [
+      "Secret",
+      "Any piece of data that grants access to a system or service: API keys, passwords, tokens, private keys, or certificates."
+    ],
+    "commit": [
+      "Commit",
+      "Each snapshot of changes you save in Git. The history is the chain of all commits."
+    ],
+    "gitignore": [
+      ".gitignore",
+      "A file that tells Git which files not to start tracking. It doesn't affect files already in the repository."
+    ],
+    "fork": [
+      "Fork",
+      "A copy of a repository under another account, with its full history, that lives independently of the original."
+    ],
+    "rotar": [
+      "Rotating a key",
+      "Creating a new key, switching your apps to it, and deleting the old one so it stops working."
+    ],
+    "push": [
+      "Push protection",
+      "A GitHub feature that scans what you're about to push and blocks it if it finds a recognizable secret."
+    ],
+    "cwe798": [
+      "CWE-798",
+      "MITRE's software weakness catalog entry for credentials hard-coded into code, such as passwords or keys."
+    ],
+    "oidc": [
+      "OpenID Connect (OIDC)",
+      "An identity standard that lets one service get temporary access to another without storing a fixed password or key."
+    ]
+  },
+  "fuentes": [
+    {
+      "titulo": "GitHub Docs: Removing sensitive data from a repository",
+      "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository"
+    },
+    {
+      "titulo": "GitHub Docs: About push protection",
+      "url": "https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection"
+    },
+    {
+      "titulo": "GitHub Docs: Push protection for users",
+      "url": "https://docs.github.com/en/code-security/secret-scanning/working-with-secret-scanning-and-push-protection/push-protection-for-users"
+    },
+    {
+      "titulo": "GitHub Docs: About secret scanning",
+      "url": "https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning"
+    },
+    {
+      "titulo": "GitHub: GitHub found 39M secret leaks in 2024",
+      "url": "https://github.blog/security/application-security/next-evolution-github-advanced-security/"
+    },
+    {
+      "titulo": "Git: gitignore documentation",
+      "url": "https://git-scm.com/docs/gitignore"
+    },
+    {
+      "titulo": "OWASP: Secrets Management Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+    },
+    {
+      "titulo": "MITRE: CWE-798, Use of Hard-coded Credentials",
+      "url": "https://cwe.mitre.org/data/definitions/798.html"
+    },
+    {
+      "titulo": "Google Cloud: Best practices for managing API keys",
+      "url": "https://docs.cloud.google.com/docs/authentication/api-keys-best-practices"
+    },
+    {
+      "titulo": "Firebase: Learn about using and managing API keys",
+      "url": "https://firebase.google.com/docs/projects/api-keys"
+    },
+    {
+      "titulo": "Docker: Build secrets",
+      "url": "https://docs.docker.com/build/building/secrets/"
+    },
+    {
+      "titulo": "AWS: AWSCompromisedKeyQuarantineV3 managed policy",
+      "url": "https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSCompromisedKeyQuarantineV3.html"
+    },
+    {
+      "titulo": "Unit 42: Detecting exposed AWS IAM credentials",
+      "url": "https://unit42.paloaltonetworks.com/detecting-exposed-aws-iam-credentials/"
+    },
+    {
+      "titulo": "GitHub Docs: OpenID Connect",
+      "url": "https://docs.github.com/en/actions/concepts/security/openid-connect"
+    },
+    {
+      "titulo": "PyPI: Trusted Publishers",
+      "url": "https://docs.pypi.org/trusted-publishers/"
+    },
+    {
+      "titulo": "gitleaks",
+      "url": "https://github.com/gitleaks/gitleaks"
+    }
+  ]
+}

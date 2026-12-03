@@ -1650,5 +1650,57 @@
         "url": "https://jvn.jp/en/jp/JVN73624238/"
       }
     ]
+  },
+  {
+    "id": "2026-12-03-whatsapp-ios-antiguo",
+    "fecha": "2026-12-03",
+    "nivel": "amarillo",
+    "cves": [],
+    "dispositivos": [
+      "smartphone",
+      "tablet"
+    ],
+    "es": {
+      "titulo": "WhatsApp avisa de ataques masivos a iPhone sin actualizar y obligará a actualizar iOS",
+      "afecta": "iPhone y iPad con versiones antiguas de iOS. Si tienes instalada la última versión disponible para tu dispositivo, no te afecta.",
+      "accion": "Ve a **Ajustes > General > Actualización de software** e instala la versión más reciente que ofrezca tu iPhone (iOS 27.2.1, o iOS 26.7.3 / 18.7.12 en modelos que no admiten la última). Si WhatsApp cierra tu sesión, actualiza iOS antes de volver a entrar. Si tu iPhone ya no recibe actualizaciones, plantéate cambiarlo.",
+      "detalle": "WhatsApp explica en su centro de ayuda que ha detectado malware que infecta iPhone con versiones antiguas de iOS **con solo visitar una web**, sin descargar nada, y que después puede hacerse con cualquier app del teléfono. En respuesta, cierra la sesión de las cuentas con indicios de riesgo, muestra un aviso a quien usa una versión vulnerable y, en las próximas semanas, exigirá actualizar a todos. No es un fallo de WhatsApp, sino de iOS antiguo. Además, desde el 30/11 WhatsApp solo funciona en iOS 15.5 o posterior. Según SecurityWeek, Telegram también muestra avisos para actualizar."
+    },
+    "en": {
+      "titulo": "WhatsApp warns of mass attacks on out-of-date iPhones and will require an iOS update",
+      "afecta": "iPhones and iPads running older versions of iOS. If you have the latest version available for your device, you're not affected.",
+      "accion": "Go to **Settings > General > Software Update** and install the newest version your iPhone offers (iOS 27.2.1, or iOS 26.7.3 / 18.7.12 on models that can't run the latest). If WhatsApp signs you out, update iOS before signing back in. If your iPhone no longer gets updates, consider replacing it.",
+      "detalle": "WhatsApp says in its Help Center that it has detected malware that infects iPhones running older iOS versions **just by visiting a website**, with no download, and can then take over any app on the phone. In response, it's signing out accounts that show signs of risk, showing a warning to people on a vulnerable version and, in the coming weeks, will require everyone to update. It's not a WhatsApp flaw but an older-iOS one. Also, since November 30 WhatsApp only works on iOS 15.5 or later. According to SecurityWeek, Telegram is also showing update warnings."
+    },
+    "fuentes": [
+      {
+        "titulo": {
+          "es": "WhatsApp: cómo proteger tu cuenta del malware (iOS)",
+          "en": "WhatsApp: How to protect your account from malware (iOS)"
+        },
+        "url": "https://faq.whatsapp.com/239772381906374/?cms_platform=iphone"
+      },
+      {
+        "titulo": {
+          "es": "WhatsApp: sistemas operativos compatibles",
+          "en": "WhatsApp: About supported operating systems"
+        },
+        "url": "https://faq.whatsapp.com/1150261202542208"
+      },
+      {
+        "titulo": {
+          "es": "Apple: actualizaciones de seguridad (en inglés)",
+          "en": "Apple security releases"
+        },
+        "url": "https://support.apple.com/en-us/100100"
+      },
+      {
+        "titulo": {
+          "es": "SecurityWeek: Telegram y WhatsApp piden actualizar los iPhone antiguos (en inglés)",
+          "en": "SecurityWeek: Telegram, WhatsApp urge users to immediately update older iPhones"
+        },
+        "url": "https://www.securityweek.com/telegram-whatsapp-urge-users-to-immediately-update-older-iphones/"
+      }
+    ]
   }
 ]

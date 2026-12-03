@@ -1,14 +1,14 @@
 {
-  "actualizado": "2026-12-02T09:11:28+01:00",
+  "actualizado": "2026-12-03T08:37:27+01:00",
   "regla": "El foco de cada día se elige al azar entre los que no aparezcan en las 7 ediciones anteriores.",
   "focos_recientes": [
+    "programacion",
     "portatiles",
     "transito",
     "router",
     "wearables",
     "identidad",
-    "ingenieria",
-    "tablets"
+    "ingenieria"
   ],
   "conceptos_por_foco": {
     "smart-tv": [
@@ -137,6 +137,10 @@
       {
         "fecha": "2026-11-18",
         "concepto": "scripts-de-terceros-en-tu-web"
+      },
+      {
+        "fecha": "2026-12-03",
+        "concepto": "secretos-fuera-del-repositorio"
       }
     ],
     "wearables": [
@@ -161,6 +165,15 @@
     ]
   },
   "ediciones": [
+    {
+      "fecha": "2026-12-03",
+      "foco": "programacion",
+      "concepto": "secretos-fuera-del-repositorio",
+      "semaforo": "amarillo",
+      "alertas": [
+        "2026-12-03-whatsapp-ios-antiguo"
+      ]
+    },
     {
       "fecha": "2026-12-02",
       "foco": "portatiles",

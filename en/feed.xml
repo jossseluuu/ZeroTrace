@@ -6,7 +6,15 @@
   <atom:link href="https://jossseluuu.github.io/ZeroTrace/en/feed.xml" rel="self" type="application/rss+xml"/>
   <description>A daily cybersecurity newsletter: one concrete concept a day, for beginners and for those who want to go deeper.</description>
   <language>en-US</language>
-  <lastBuildDate>Wed, 02 Dec 2026 09:11:28 +0100</lastBuildDate>
+  <lastBuildDate>Thu, 03 Dec 2026 08:37:27 +0100</lastBuildDate>
+  <item>
+    <title>The key you push to your repo stops being secret (even if you delete it later)</title>
+    <link>https://jossseluuu.github.io/ZeroTrace/en/editions/2026/12/2026-12-03.html</link>
+    <guid isPermaLink="true">https://jossseluuu.github.io/ZeroTrace/en/editions/2026/12/2026-12-03.html</guid>
+    <pubDate>Thu, 03 Dec 2026 07:40:00 +0100</pubDate>
+    <category>Secure coding</category>
+    <description>Why an API key, password, or token written into your code ends up in someone else&#x27;s hands, what to do if it already happened, and the simple changes that keep it from happening again. — Heads-up: WhatsApp warns of mass attacks on out-of-date iPhones and will require an iOS update</description>
+  </item>
   <item>
     <title>Stepping away from your laptop? Lock it first (and let it lock itself when you forget)</title>
     <link>https://jossseluuu.github.io/ZeroTrace/en/editions/2026/12/2026-12-02.html</link>
@@ -238,14 +246,6 @@
     <pubDate>Wed, 04 Nov 2026 07:40:00 +0100</pubDate>
     <category>Laptops</category>
     <description>Windows and macOS encrypt your drive with barely a prompt. That protects you if it&#x27;s stolen, but if it ever asks for the recovery key and you don&#x27;t have it, your files are gone. — Critical: WordPress: update-process flaw now under attack</description>
-  </item>
-  <item>
-    <title>Your TV knows what you&#x27;re watching</title>
-    <link>https://jossseluuu.github.io/ZeroTrace/en/editions/2026/11/2026-11-03.html</link>
-    <guid isPermaLink="true">https://jossseluuu.github.io/ZeroTrace/en/editions/2026/11/2026-11-03.html</guid>
-    <pubDate>Tue, 03 Nov 2026 07:40:00 +0100</pubDate>
-    <category>Smart TVs</category>
-    <description>What automatic content recognition is, why it works even with your console or laptop plugged in over HDMI, and how to turn it off in five minutes. — Critical: Ivanti Connect Secure: corporate VPN hit by chained flaws | Critical: PHP2Shell: two critical PHP flaws added to the exploited list | Heads-up: Android: November patch fixes a critical zero-click flaw</description>
   </item>
 </channel>
 </rss>
