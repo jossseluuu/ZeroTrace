@@ -1702,5 +1702,78 @@
         "url": "https://www.securityweek.com/telegram-whatsapp-urge-users-to-immediately-update-older-iphones/"
       }
     ]
+  },
+  {
+    "id": "2026-12-04-acronis-backup-cpanel",
+    "fecha": "2026-12-04",
+    "nivel": "amarillo",
+    "cves": [
+      "CVE-2026-87887"
+    ],
+    "dispositivos": [
+      "servidor",
+      "empresa"
+    ],
+    "es": {
+      "titulo": "Acronis Backup para cPanel y Plesk: fallo que expone datos del servidor, ya explotado",
+      "afecta": "Servidores de alojamiento Linux con el **plugin Acronis Backup para cPanel & WHM** anterior a la compilación 1.9.3.1031 o de la rama 1.9.4 hasta la 1.9.4.1022, y con la **extensión Acronis Backup para Plesk** anterior a la 1.8.12.659.",
+      "accion": "Actualiza a la compilación **1.9.3.1031** (cPanel & WHM) o **1.8.12.659** (Plesk). Si usas la rama 1.9.4, vuelve a la 1.9.3 mientras no haya corrección para ella. Revisa después que los planes de copia no tengan cambios que no hayas hecho tú.",
+      "detalle": "Es un fallo de autorización (CWE-863) que permite a un atacante remoto, sin credenciales ni interacción, acceder a información sensible del servidor (CVSS 3.0: 7,5). CISA lo añadió el 03/12 a su catálogo KEV de vulnerabilidades explotadas, con plazo hasta el 17/12 para las agencias federales de EE. UU. Afecta a empresas de hosting y a quien gestione su propio servidor con estos paneles; no a usuarios de Acronis en ordenadores personales."
+    },
+    "en": {
+      "titulo": "Acronis Backup for cPanel and Plesk: flaw exposes server data, already exploited",
+      "afecta": "Linux hosting servers running the **Acronis Backup plugin for cPanel & WHM** before build 1.9.3.1031 or on the 1.9.4 branch up to 1.9.4.1022, and the **Acronis Backup extension for Plesk** before 1.8.12.659.",
+      "accion": "Update to build **1.9.3.1031** (cPanel & WHM) or **1.8.12.659** (Plesk). If you're on the 1.9.4 branch, roll back to 1.9.3 until a fix is available for it. Afterward, check that your backup plans have no changes you didn't make.",
+      "detalle": "It's an authorization flaw (CWE-863) that lets a remote attacker with no credentials or user interaction access sensitive information on the server (CVSS 3.0: 7.5). CISA added it to its KEV catalog of exploited vulnerabilities on December 3, with a December 17 deadline for U.S. federal agencies. It affects hosting providers and anyone running their own server with these control panels, not Acronis users on personal computers."
+    },
+    "fuentes": [
+      {
+        "titulo": {
+          "es": "Acronis: aviso SEC-12645 (en inglés)",
+          "en": "Acronis: advisory SEC-12645"
+        },
+        "url": "https://security-advisory.acronis.com/advisories/SEC-12645"
+      },
+      {
+        "titulo": {
+          "es": "CISA: catálogo KEV, CVE-2026-87887 (en inglés)",
+          "en": "CISA: KEV catalog, CVE-2026-87887"
+        },
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-87887"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-04-android-diciembre",
+    "fecha": "2026-12-04",
+    "nivel": "verde",
+    "cves": [
+      "CVE-2026-45530"
+    ],
+    "dispositivos": [
+      "smartphone",
+      "tablet"
+    ],
+    "es": {
+      "titulo": "Android: parche de diciembre con 85 fallos corregidos, ninguno explotado",
+      "afecta": "Móviles y tablets Android, a medida que cada fabricante distribuya la actualización.",
+      "accion": "Cuando te llegue, instala el nivel de parche de seguridad **2026-12-01 o posterior** desde la sección de actualizaciones de los ajustes (el nombre varía según el fabricante).",
+      "detalle": "El boletín, publicado el 01/12, corrige 85 fallos; el más grave es CVE-2026-45530, una elevación de privilegios crítica en el componente System. Google indica que no tiene constancia de que se esté explotando ninguno: es una actualización a instalar sin prisas, pero sin olvidarla."
+    },
+    "en": {
+      "titulo": "Android: December patch fixes 85 flaws, none exploited",
+      "afecta": "Android phones and tablets, as each manufacturer rolls out the update.",
+      "accion": "When it reaches you, install security patch level **2026-12-01 or later** from the update section of Settings (the name varies by manufacturer).",
+      "detalle": "The bulletin, published December 1, fixes 85 flaws; the most severe is CVE-2026-45530, a critical elevation of privilege in the System component. Google says it has no reports of any being exploited, so install it without rushing, but don't forget it."
+    },
+    "fuentes": [
+      {
+        "titulo": {
+          "es": "Android: boletín de seguridad de Android 17 QPR2, diciembre de 2026 (en inglés)",
+          "en": "Android Security Bulletin: Android 17 QPR2, December 2026"
+        },
+        "url": "https://source.android.com/docs/security/bulletin/android-17-qpr2"
+      }
+    ]
   }
 ]

@@ -6,7 +6,15 @@
   <atom:link href="https://jossseluuu.github.io/ZeroTrace/en/feed.xml" rel="self" type="application/rss+xml"/>
   <description>A daily cybersecurity newsletter: one concrete concept a day, for beginners and for those who want to go deeper.</description>
   <language>en-US</language>
-  <lastBuildDate>Thu, 03 Dec 2026 08:37:27 +0100</lastBuildDate>
+  <lastBuildDate>Fri, 04 Dec 2026 10:30:14 +0100</lastBuildDate>
+  <item>
+    <title>Windows updates itself. A lot of your other software doesn&#x27;t</title>
+    <link>https://jossseluuu.github.io/ZeroTrace/en/editions/2026/12/2026-12-04.html</link>
+    <guid isPermaLink="true">https://jossseluuu.github.io/ZeroTrace/en/editions/2026/12/2026-12-04.html</guid>
+    <pubDate>Fri, 04 Dec 2026 07:40:00 +0100</pubDate>
+    <category>Desktop computers</category>
+    <description>Why a file archiver or viewer you installed years ago can be the way into your PC, how attackers take advantage of it, and how to bring everything you have installed up to date in ten minutes. — Heads-up: Acronis Backup for cPanel and Plesk: flaw exposes server data, already exploited | For your information: Android: December patch fixes 85 flaws, none exploited</description>
+  </item>
   <item>
     <title>The key you push to your repo stops being secret (even if you delete it later)</title>
     <link>https://jossseluuu.github.io/ZeroTrace/en/editions/2026/12/2026-12-03.html</link>
@@ -238,14 +246,6 @@
     <pubDate>Thu, 05 Nov 2026 07:40:00 +0100</pubDate>
     <category>Data in transit</category>
     <description>What “Your connection is not private” means, how an attacker could exploit it, and what to check before you continue. — Heads-up: Firefox 159.0.1 fixes a high-impact security flaw</description>
-  </item>
-  <item>
-    <title>Your laptop is already encrypted. Do you know where the key is?</title>
-    <link>https://jossseluuu.github.io/ZeroTrace/en/editions/2026/11/2026-11-04.html</link>
-    <guid isPermaLink="true">https://jossseluuu.github.io/ZeroTrace/en/editions/2026/11/2026-11-04.html</guid>
-    <pubDate>Wed, 04 Nov 2026 07:40:00 +0100</pubDate>
-    <category>Laptops</category>
-    <description>Windows and macOS encrypt your drive with barely a prompt. That protects you if it&#x27;s stolen, but if it ever asks for the recovery key and you don&#x27;t have it, your files are gone. — Critical: WordPress: update-process flaw now under attack</description>
   </item>
 </channel>
 </rss>

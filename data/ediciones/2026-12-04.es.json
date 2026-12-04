@@ -1,0 +1,333 @@
+{
+  "fecha": "2026-12-04",
+  "idioma": "es",
+  "foco": "sobremesa",
+  "concepto": "programas-que-no-se-actualizan-solos",
+  "titulo": "Windows se actualiza solo; muchos de tus programas, no",
+  "subtitulo": "Por qué un compresor o un lector instalado hace años puede ser la puerta de entrada a tu PC, cómo lo aprovechan los atacantes y cómo poner al día todo lo que tienes instalado en diez minutos.",
+  "dispositivos": [
+    "sobremesa",
+    "portatil"
+  ],
+  "lectura": {
+    "basico": 3,
+    "fondo": 10
+  },
+  "semaforo": {
+    "nivel": "amarillo",
+    "alertas": [
+      "2026-12-04-acronis-backup-cpanel",
+      "2026-12-04-android-diciembre"
+    ]
+  },
+  "basico": {
+    "parrafos": [
+      "Windows Update parchea Windows y, si se lo pides, otros productos de Microsoft. Pero **no toca los programas que instalaste desde la web de cada fabricante**: el compresor de archivos, el lector de PDF, el reproductor de vídeo, la utilidad de la impresora…",
+      "Algunos de esos programas se actualizan solos; otros solo avisan, y otros no hacen nada. El resultado es un PC con Windows al día y un programa de 2023 esperando a que alguien le mande el archivo adecuado.",
+      "No es teoría: un fallo de **WinRAR** corregido en julio de 2025 se ha seguido usando meses después contra quien no actualizó, con archivos adjuntos que parecían un currículum o una reserva de hotel. **Abrir el archivo bastaba** para que se colara un programa malicioso que arrancaba con Windows."
+    ],
+    "esencial": [
+      "Desinstala los programas que ya no usas: lo que no está instalado no se puede atacar.",
+      "Activa las actualizaciones automáticas de la Microsoft Store y de «otros productos de Microsoft».",
+      "Una vez al mes, revisa a mano los programas que no se actualizan solos, sobre todo los que abren archivos que te llegan de fuera.",
+      "Descarga las versiones nuevas solo desde la web oficial del fabricante o desde la tienda del sistema."
+    ]
+  },
+  "riesgo": {
+    "probabilidad": {
+      "nivel": "medio",
+      "texto": "Hace falta que abras un archivo preparado, normalmente llegado por correo o descargado. Pero cuando un fallo así se hace público, el método se reutiliza en campañas masivas de fraude durante meses."
+    },
+    "impacto": {
+      "nivel": "alto",
+      "texto": "El programa malicioso se ejecuta con tu usuario: puede robar contraseñas guardadas en el navegador, sesiones abiertas y archivos, o dar acceso remoto a tu PC."
+    }
+  },
+  "fondo": [
+    {
+      "titulo": "Tres maneras de actualizarse",
+      "parrafos": [
+        "En un ordenador conviven programas que llegan por caminos distintos. Los de la **tienda del sistema** (Microsoft Store o App Store) se actualizan con la propia tienda. Los navegadores modernos y muchas aplicaciones grandes llevan **su propio actualizador** que trabaja en segundo plano.",
+        "El tercer grupo es el que da problemas: programas instalados con un `.exe` descargado de la web del fabricante que **no se actualizan solos** o que se limitan a mostrar un aviso que es fácil cerrar sin leer. Si no instalas tú la versión nueva, sigues con la vieja para siempre.",
+        "Microsoft lo advierte incluso dentro de su tienda: algunos fabricantes gestionan las actualizaciones desde su propia aplicación, así que el ajuste de la tienda no las cubre."
+      ]
+    },
+    {
+      "titulo": "Por qué los programas que abren archivos son los más delicados",
+      "parrafos": [
+        "Un compresor, un lector de PDF o un reproductor de vídeo tienen algo en común: **su trabajo es abrir archivos que vienen de fuera**, y a menudo de desconocidos. Si el programa tiene un fallo al interpretar ese archivo, el archivo se convierte en el arma.",
+        "Es el caso de [[cve|CVE-2025-8088]] en WinRAR para Windows: un archivo comprimido preparado podía escribir ficheros **fuera de la carpeta que elegiste para descomprimir**. Los atacantes lo usaban para dejar un acceso directo en la [[inicio|carpeta de inicio]] de Windows, de modo que su programa se ejecutaba en el siguiente inicio de sesión.",
+        "RARLAB lo corrigió en **WinRAR 7.13**, publicada el 30/07/2025. CISA lo incluyó en su catálogo [[kev|KEV]] de fallos explotados el 12/08/2025, y en enero de 2026 Google informó de que grupos de ciberdelincuentes seguían aprovechándolo contra equipos sin actualizar."
+      ]
+    },
+    {
+      "titulo": "El parche publicado también es una pista",
+      "parrafos": [
+        "Cuando un fabricante publica una corrección, el fallo deja de ser secreto: cualquiera puede comparar la versión vieja y la nueva para entender qué se arregló. A partir de ahí se convierte en un [[nday|fallo de día N]]: conocido, con parche disponible… y aprovechable en todos los equipos que no lo han instalado.",
+        "Google lo resume en su análisis de WinRAR: los atacantes cuentan con que la gente tarda en actualizar y lo usan a su favor. Por eso lo importante no es solo que exista el parche, sino **que llegue a tu PC**."
+      ]
+    },
+    {
+      "titulo": "Menos programas, menos puertas",
+      "parrafos": [
+        "Cada programa instalado es código que puede tener fallos. El que no usas desde hace dos años no te aporta nada y sigue ahí, con su versión antigua. **Desinstalarlo es la actualización más eficaz**: elimina el problema en vez de taparlo.",
+        "Esto vale también para los añadidos que traía el PC de fábrica o que se instalaron junto a otro programa: utilidades del fabricante que no usas, barras de herramientas, lectores duplicados."
+      ]
+    }
+  ],
+  "ataque": [
+    {
+      "titulo": "El cebo",
+      "texto": "Llega un correo creíble: un currículum para una oferta, la confirmación de una reserva de hotel, una factura. Adjunta un archivo comprimido (.rar) o un enlace para descargarlo."
+    },
+    {
+      "titulo": "Lo abres con el programa viejo",
+      "texto": "Haces doble clic y se abre con la versión de WinRAR que instalaste hace años. Ves un documento normal; a lo sumo, algún aviso confuso que cierras."
+    },
+    {
+      "titulo": "El archivo escondido",
+      "texto": "Dentro venía otro fichero oculto que, por el fallo, se escribe fuera de la carpeta elegida: en la carpeta de inicio de Windows o en una carpeta temporal de tu usuario."
+    },
+    {
+      "titulo": "Se activa al iniciar sesión",
+      "texto": "La próxima vez que entras en Windows, el acceso directo lanza el programa malicioso sin que hagas nada más."
+    },
+    {
+      "titulo": "Lo que busca",
+      "texto": "Un troyano de acceso remoto o un ladrón de datos: contraseñas guardadas, sesiones del navegador, cuentas bancarias. Google documentó incluso una extensión maliciosa para Chrome que mostraba páginas falsas de bancos."
+    }
+  ],
+  "atacante": {
+    "puede": [
+      "Ejecutar programas con los permisos de tu usuario si abres su archivo con una versión vulnerable.",
+      "Quedarse en tu PC para que su programa arranque cada vez que inicias sesión.",
+      "Robar contraseñas y sesiones guardadas en el navegador de ese usuario.",
+      "Reutilizar el mismo archivo contra miles de personas: una vez publicado el fallo, el método circula."
+    ],
+    "no_puede": [
+      "Hacer nada con solo enviarte el correo: tienes que abrir el archivo con el programa vulnerable.",
+      "Aprovechar este fallo si tienes WinRAR 7.13 o posterior, o si no lo tienes instalado.",
+      "Saltarse por sí mismo una cuenta estándar para cambiar la configuración de todo el sistema (ver la edición del 15/11).",
+      "Entrar en tus cuentas protegidas con llaves de acceso, aunque te robe contraseñas guardadas."
+    ]
+  },
+  "medidas": [
+    {
+      "titulo": "Desinstala lo que no usas",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "10 min",
+      "para": "todos",
+      "texto": "Repasa la lista de programas instalados con calma. Si no sabes qué es algo ni recuerdas haberlo usado en un año, probablemente sobra (sin tocar los controladores ni lo que lleve el nombre del fabricante del PC si no estás seguro).",
+      "pasos": {
+        "Windows 10 / 11": [
+          "Inicio > Configuración > Aplicaciones > **Aplicaciones instaladas**.",
+          "Junto al programa, pulsa **⋯** > **Desinstalar**.",
+          "Si no aparece ahí, Panel de control > Programas > **Programas y características**."
+        ],
+        "Mac": [
+          "Abre la carpeta **Aplicaciones** en el Finder y arrastra a la Papelera lo que no uses."
+        ]
+      }
+    },
+    {
+      "titulo": "Que la tienda y Windows Update hagan su parte",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "2 min",
+      "para": "todos",
+      "texto": "Todo lo que se pueda actualizar solo, que se actualice solo. Así tu revisión manual se queda en unos pocos programas.",
+      "pasos": {
+        "Windows 10 / 11": [
+          "Microsoft Store > tu foto de perfil > **Configuración** > activa **Actualizaciones de aplicaciones**.",
+          "Configuración > Windows Update > **Opciones avanzadas** > activa **Recibir actualizaciones para otros productos de Microsoft cuando actualice Windows**."
+        ],
+        "Mac": [
+          "App Store > **App Store > Ajustes** (en la barra de menús) > activa **Actualizaciones automáticas**."
+        ]
+      }
+    },
+    {
+      "titulo": "Revisa a mano los que van por libre",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "5 min al mes",
+      "para": "todos",
+      "texto": "Empieza por los que abren archivos de fuera: compresores, lectores de PDF, reproductores, editores de imagen. Mira qué versión tienes y compárala con la de la web oficial.",
+      "pasos": {
+        "En cada programa": [
+          "Busca en su menú **Ayuda** una opción como *Buscar actualizaciones* o *Acerca de*, que muestra la versión instalada.",
+          "Si hay una más nueva, descárgala **solo desde la web oficial** del fabricante, escribiendo tú la dirección.",
+          "WinRAR: abre el programa y mira la versión en **Ayuda > Acerca de WinRAR**; debe ser la **7.13 o posterior**."
+        ]
+      }
+    },
+    {
+      "titulo": "Actualiza muchos programas de una vez con winget",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "5 min",
+      "para": "avanzado",
+      "texto": "Windows 10 y 11 incluyen **winget**, el gestor de paquetes de Microsoft. Reconoce muchos programas aunque no los instalaras con él y te dice cuáles tienen versión nueva.",
+      "pasos": {
+        "Terminal de Windows": [
+          "Abre **Terminal** (o PowerShell) y escribe `winget upgrade` para ver la lista de programas con actualización disponible.",
+          "Revisa la lista y actualiza uno con `winget upgrade --id <identificador>` o todos con `winget upgrade --all`.",
+          "Los programas que winget no reconoce siguen dependiendo de la revisión manual."
+        ]
+      }
+    },
+    {
+      "titulo": "Vigila lo que arranca con Windows",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "3 min",
+      "para": "avanzado",
+      "texto": "Es justo donde intentan quedarse estos ataques. Una mirada de vez en cuando te permite ver algo que no reconoces.",
+      "pasos": {
+        "Windows 11": [
+          "Configuración > Aplicaciones > **Inicio**: revisa la lista y desactiva lo que no necesites.",
+          "Pulsa Windows + R, escribe `shell:startup` y comprueba que no hay accesos directos que no reconozcas."
+        ]
+      }
+    }
+  ],
+  "comprobar": [
+    {
+      "titulo": "La versión de tus programas",
+      "texto": "En el menú **Ayuda > Acerca de** de cada programa verás la versión instalada. Si la fecha de esa versión tiene años, es candidata a actualizar o a desinstalar."
+    },
+    {
+      "titulo": "Lo que winget sabe",
+      "texto": "En Terminal, `winget upgrade` (sin nada más) solo **muestra** los programas con versión nueva; no instala nada. Es una forma rápida de ver cuánto tienes atrasado."
+    },
+    {
+      "titulo": "La lista de instalados por fecha",
+      "texto": "En Configuración > Aplicaciones > Aplicaciones instaladas puedes ordenar por fecha de instalación. Lo que lleva años sin cambiar y no reconoces merece una segunda mirada."
+    }
+  ],
+  "innecesario": [
+    {
+      "titulo": "Instalar «actualizadores de programas» u «optimizadores»",
+      "texto": "Muchos son publicidad disfrazada o instalan más cosas de las que arreglan. Con la tienda, Windows Update, winget y una revisión mensual tienes de sobra."
+    },
+    {
+      "titulo": "Actualizar cada programa el mismo día que sale una versión",
+      "texto": "Para la mayoría basta con la revisión mensual. La excepción son las alertas de fallos ya explotados, como las del semáforo: esas, en cuanto puedas."
+    },
+    {
+      "titulo": "Formatear el PC «para empezar de cero»",
+      "texto": "No hace falta reinstalar Windows para tener los programas al día. Desinstalar lo que sobra y actualizar lo que queda consigue lo mismo en minutos."
+    },
+    {
+      "titulo": "Dejar de usar archivos comprimidos",
+      "texto": "Los ZIP y RAR son útiles y seguros con un programa al día. Lo que conviene evitar es abrir adjuntos inesperados, vengan como vengan."
+    }
+  ],
+  "mito": {
+    "mito": "«Windows Update dice que estoy al día, así que mi PC está al día.»",
+    "realidad": "Windows Update cubre Windows y, si lo activas, otros productos de Microsoft. Los programas que instalaste desde la web de cada fabricante **se actualizan por su cuenta o no se actualizan**, y Windows no te avisa de que van atrasados.",
+    "fuente": {
+      "titulo": "Microsoft: actualizar Office con Microsoft Update",
+      "url": "https://support.microsoft.com/es-es/office/lifecycle/update-office-with-microsoft-update"
+    }
+  },
+  "tecnico": [
+    {
+      "titulo": "CVE-2025-8088: recorrido de rutas con flujos alternativos de NTFS",
+      "parrafos": [
+        "Según ESET, el archivo RAR contenía un documento señuelo y varios [[ads|flujos de datos alternativos]] (ADS) cuyos nombres incluían secuencias `..\\`. Al extraerlos, WinRAR 7.12 y anteriores para Windows resolvían esas rutas fuera del directorio de destino ([[traversal|recorrido de rutas]]).",
+        "La carga típica era un `.lnk` en `%APPDATA%\\Microsoft\\Windows\\Start Menu\\Programs\\Startup` y una DLL o un ejecutable en `%TEMP%` o `%LOCALAPPDATA%`. Para disimular, los atacantes añadían flujos con rutas no válidas que generaban advertencias y escondían la ruta real entre ellas.",
+        "El fallo afectaba también a las versiones para Windows de UnRAR, UnRAR.dll y el código portable de UnRAR. Las versiones para Linux/Unix y RAR para Android no estaban afectadas."
+      ]
+    },
+    {
+      "titulo": "Las bibliotecas empaquetadas heredan el fallo",
+      "parrafos": [
+        "ESET advierte de que las aplicaciones de terceros que usan versiones públicas de UnRAR.dll o su código fuente también eran vulnerables si no actualizaban esa dependencia. Es un patrón general: un programa puede llevar dentro una biblioteca antigua aunque su número de versión parezca reciente.",
+        "Para un inventario serio no basta con la lista de programas instalados: hay que saber qué componentes lleva cada uno (lo que en desarrollo se llama SBOM)."
+      ]
+    },
+    {
+      "titulo": "Persistencia en la carpeta de inicio: qué vigilar",
+      "parrafos": [
+        "El análisis de Google sobre CVE-2025-8088 destaca que, pese a la variedad de grupos y cargas, el comportamiento posterior es muy constante: escritura en la carpeta de inicio del usuario. En entornos gestionados, una regla que alerte de archivos `.lnk`, `.bat`, `.cmd` o `.hta` nuevos en esa carpeta escritos por un proceso de descompresión detecta este patrón con pocos falsos positivos."
+      ]
+    },
+    {
+      "titulo": "winget: alcance y límites",
+      "parrafos": [
+        "`winget upgrade` compara lo instalado con los manifiestos de sus orígenes (por defecto, el repositorio comunitario y la Microsoft Store). Los programas que no informan de su versión se omiten salvo que añadas `--include-unknown`, y los fijados con `winget pin` se saltan en `--all` salvo con `--include-pinned`.",
+        "Para equipos gestionados, `winget export` e `import` permiten replicar un inventario, y la actualización periódica puede automatizarse con una tarea programada. Revisa antes la lista: algunos instaladores reinician servicios o piden cerrar el programa."
+      ]
+    }
+  ],
+  "glosario": {
+    "cve": [
+      "CVE",
+      "Identificador público de una vulnerabilidad concreta, con el formato CVE-año-número."
+    ],
+    "inicio": [
+      "Carpeta de inicio",
+      "Carpeta de Windows cuyo contenido se ejecuta automáticamente al iniciar sesión con tu usuario."
+    ],
+    "kev": [
+      "KEV",
+      "Catálogo de vulnerabilidades explotadas conocidas que mantiene CISA, la agencia de ciberseguridad de EE. UU. Si un fallo está ahí, hay ataques reales."
+    ],
+    "nday": [
+      "Fallo de día N (n-day)",
+      "Vulnerabilidad ya conocida y con parche publicado que sigue aprovechándose contra los equipos que no lo han instalado."
+    ],
+    "ads": [
+      "Flujo de datos alternativo (ADS)",
+      "Función del sistema de archivos NTFS de Windows que permite guardar datos ocultos asociados a un archivo, sin que se vean en el explorador."
+    ],
+    "traversal": [
+      "Recorrido de rutas (path traversal)",
+      "Fallo que permite, usando secuencias como «..\\», leer o escribir archivos fuera de la carpeta prevista."
+    ]
+  },
+  "fuentes": [
+    {
+      "titulo": "INCIBE: la importancia de las actualizaciones de seguridad",
+      "url": "https://www.incibe.es/ciudadania/tematicas/configuraciones-dispositivos/actualizaciones-de-seguridad"
+    },
+    {
+      "titulo": "INCIBE: aprende a mantener actualizados tus dispositivos, programas y aplicaciones",
+      "url": "https://www.incibe.es/ciudadania/blog/aprende-mantener-actualizados-tus-dispositivos-programas-y-aplicaciones"
+    },
+    {
+      "titulo": "RARLAB: WinRAR 7.13 publicado (corrige CVE-2025-8088, en inglés)",
+      "url": "https://www.win-rar.com/singlenewsview.html?&L=0&tx_ttnews%5Btt_news%5D=283"
+    },
+    {
+      "titulo": "ESET: vulnerabilidad zero-day en WinRAR explotada activamente",
+      "url": "https://www.eset.com/blog/es/investigaciones/vulnerabilidad-zero-day-winrar-explotada-activamente/"
+    },
+    {
+      "titulo": "Google Threat Intelligence: diversos grupos explotan CVE-2025-8088 de WinRAR (en inglés)",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/exploiting-critical-winrar-vulnerability"
+    },
+    {
+      "titulo": "CISA: alta de CVE-2025-8088 en el catálogo KEV, 12/08/2025 (en inglés)",
+      "url": "https://www.cisa.gov/news-events/alerts/2025/08/12/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "titulo": "Microsoft: activar las actualizaciones automáticas de aplicaciones",
+      "url": "https://support.microsoft.com/es-es/windows/activar-las-actualizaciones-autom%C3%A1ticas-de-aplicaciones-70634d32-4657-dc76-632b-66048978e51b"
+    },
+    {
+      "titulo": "Microsoft: desinstalar o quitar aplicaciones y programas en Windows",
+      "url": "https://support.microsoft.com/es-es/windows/desinstalar-o-quitar-aplicaciones-y-programas-en-windows-4b55f974-2cc6-2d2b-d092-5905080eaf98"
+    },
+    {
+      "titulo": "Microsoft Learn: comando upgrade de winget",
+      "url": "https://learn.microsoft.com/es-es/windows/package-manager/winget/upgrade"
+    },
+    {
+      "titulo": "Apple: usar el App Store para actualizar apps en el Mac",
+      "url": "https://support.apple.com/es-es/guide/app-store/fir9b01adda3/mac"
+    }
+  ]
+}

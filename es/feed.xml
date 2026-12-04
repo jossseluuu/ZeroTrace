@@ -6,7 +6,15 @@
   <atom:link href="https://jossseluuu.github.io/ZeroTrace/es/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Newsletter diaria de ciberseguridad: un concepto concreto cada día, para principiantes y para quien quiera profundizar.</description>
   <language>es-ES</language>
-  <lastBuildDate>Thu, 03 Dec 2026 08:37:27 +0100</lastBuildDate>
+  <lastBuildDate>Fri, 04 Dec 2026 10:30:14 +0100</lastBuildDate>
+  <item>
+    <title>Windows se actualiza solo; muchos de tus programas, no</title>
+    <link>https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/12/2026-12-04.html</link>
+    <guid isPermaLink="true">https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/12/2026-12-04.html</guid>
+    <pubDate>Fri, 04 Dec 2026 07:40:00 +0100</pubDate>
+    <category>Ordenadores de sobremesa</category>
+    <description>Por qué un compresor o un lector instalado hace años puede ser la puerta de entrada a tu PC, cómo lo aprovechan los atacantes y cómo poner al día todo lo que tienes instalado en diez minutos. — Atención: Acronis Backup para cPanel y Plesk: fallo que expone datos del servidor, ya explotado | Informativo: Android: parche de diciembre con 85 fallos corregidos, ninguno explotado</description>
+  </item>
   <item>
     <title>La clave que subes a tu repositorio deja de ser secreta (aunque la borres después)</title>
     <link>https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/12/2026-12-03.html</link>
@@ -238,14 +246,6 @@
     <pubDate>Thu, 05 Nov 2026 07:40:00 +0100</pubDate>
     <category>Datos en tránsito</category>
     <description>Qué significa «La conexión no es privada», cómo puede aprovecharlo un atacante y qué comprobar antes de seguir. — Atención: Firefox 159.0.1 corrige un fallo de seguridad de impacto alto</description>
-  </item>
-  <item>
-    <title>Tu portátil ya está cifrado: ¿sabes dónde está la llave?</title>
-    <link>https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/11/2026-11-04.html</link>
-    <guid isPermaLink="true">https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/11/2026-11-04.html</guid>
-    <pubDate>Wed, 04 Nov 2026 07:40:00 +0100</pubDate>
-    <category>Portátiles</category>
-    <description>Windows y macOS cifran el disco casi sin preguntarte. Eso te protege si te lo roban, pero si un día te pide la clave de recuperación y no la tienes, pierdes tus archivos. — Crítico: WordPress: fallo en el proceso de actualización, ya explotado</description>
   </item>
 </channel>
 </rss>

@@ -4,6 +4,8 @@ Every alert published in the daily status, by date. Each vulnerability appears o
 
 | Date | Level | Alert | CVE |
 |---|---|---|---|
+| [12/04/2026](editions/2026/12/2026-12-04.md) | Heads-up | Acronis Backup for cPanel and Plesk: flaw exposes server data, already exploited | CVE-2026-87887 |
+| [12/04/2026](editions/2026/12/2026-12-04.md) | For your information | Android: December patch fixes 85 flaws, none exploited | CVE-2026-45530 |
 | [12/03/2026](editions/2026/12/2026-12-03.md) | Heads-up | WhatsApp warns of mass attacks on out-of-date iPhones and will require an iOS update |  |
 | [12/02/2026](editions/2026/12/2026-12-02.md) | Heads-up | Chrome 158.0.8127.107 fixes 229 flaws, 21 of them critical | CVE-2026-141751, CVE-2026-141857, CVE-2026-141729, CVE-2026-141885, CVE-2026-141809, CVE-2026-141764 |
 | [12/02/2026](editions/2026/12/2026-12-02.md) | Heads-up | Movable Type: critical flaw in the setup wizard lets attackers take over the server, already exploited | CVE-2026-125615 |

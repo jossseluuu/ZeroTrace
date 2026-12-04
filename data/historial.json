@@ -1,14 +1,14 @@
 {
-  "actualizado": "2026-12-03T08:37:27+01:00",
+  "actualizado": "2026-12-04T10:30:14+01:00",
   "regla": "El foco de cada día se elige al azar entre los que no aparezcan en las 7 ediciones anteriores.",
   "focos_recientes": [
+    "sobremesa",
     "programacion",
     "portatiles",
     "transito",
     "router",
     "wearables",
-    "identidad",
-    "ingenieria"
+    "identidad"
   ],
   "conceptos_por_foco": {
     "smart-tv": [
@@ -61,6 +61,10 @@
       {
         "fecha": "2026-11-25",
         "concepto": "certificados-de-arranque-seguro"
+      },
+      {
+        "fecha": "2026-12-04",
+        "concepto": "programas-que-no-se-actualizan-solos"
       }
     ],
     "smartphones": [
@@ -165,6 +169,16 @@
     ]
   },
   "ediciones": [
+    {
+      "fecha": "2026-12-04",
+      "foco": "sobremesa",
+      "concepto": "programas-que-no-se-actualizan-solos",
+      "semaforo": "amarillo",
+      "alertas": [
+        "2026-12-04-acronis-backup-cpanel",
+        "2026-12-04-android-diciembre"
+      ]
+    },
     {
       "fecha": "2026-12-03",
       "foco": "programacion",

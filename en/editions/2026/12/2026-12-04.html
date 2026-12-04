@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-fZdrHzD+3EXvMvYRCy3F7Uswl8Pn/SJBLml3OJDHNQM='; script-src 'sha256-oxRmiRzC5fbd4cIYwolb1oCJ0HBxeyts7gXYEEf06dw='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Why a file archiver or viewer you installed years ago can be the way into your PC, how attackers take advantage of it, and how to bring everything you have installed up to date in ten minutes.">
+<title>Windows updates itself. A lot of your other software doesn&#x27;t · ZeroTrace</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%279%27 width=%2714%27 height=%2732%27 rx=%277%27 fill=%27%231a2233%27/%3E%3Ccircle cx=%2716%27 cy=%277%27 r=%274%27 fill=%27%23e0402f%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%274%27 fill=%27%23f0a817%27/%3E%3Ccircle cx=%2716%27 cy=%2725%27 r=%274%27 fill=%27%232fbf78%27/%3E%3C/svg%3E">
+<link rel="alternate" hreflang="es" href="../../../../es/ediciones/2026/12/2026-12-04.html">
+<link rel="alternate" type="application/rss+xml" title="ZeroTrace" href="../../../feed.xml">
+<style>
+:root{--paper:#f2f4f7;--surface:#fff;--sunken:#e8ecf2;--ink:#1a2233;--muted:#5a6578;--line:#d9dee6;
+--accent:#2445c8;--accent-soft:#e3e8fb;--rojo:#c33b2e;--rojo-soft:#fae6e3;--amarillo:#a86d00;--amarillo-soft:#fbefd6;
+--verde:#23855a;--verde-soft:#ddf1e6;--lamp-off:#2b3446;--housing:#1a2233;
+--serif:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;
+--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+--mono:ui-monospace,"SF Mono","Cascadia Mono",Consolas,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0f1626;--surface:#172036;--sunken:#1d2740;
+--ink:#e7ebf3;--muted:#9aa6bc;--line:#2a3552;--accent:#93a8ff;--accent-soft:#1f2b52;--rojo:#ff8577;--rojo-soft:#3b1c22;
+--amarillo:#f2be4e;--amarillo-soft:#3a2d14;--verde:#5fd39a;--verde-soft:#123327;--lamp-off:#243049;--housing:#0a0f1b;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0f1626;--surface:#172036;--sunken:#1d2740;--ink:#e7ebf3;--muted:#9aa6bc;--line:#2a3552;
+--accent:#93a8ff;--accent-soft:#1f2b52;--rojo:#ff8577;--rojo-soft:#3b1c22;--amarillo:#f2be4e;--amarillo-soft:#3a2d14;
+--verde:#5fd39a;--verde-soft:#123327;--lamp-off:#243049;--housing:#0a0f1b;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans)}
+a{color:var(--accent);text-underline-offset:3px}
+code{font:.86em var(--mono);background:var(--sunken);padding:.12em .38em;border-radius:4px;white-space:nowrap}
+strong{font-weight:650}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.measure{max-width:44rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* barra superior */
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 90%,transparent);
+backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:10px;min-height:56px;flex-wrap:wrap;padding-block:6px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.03em;font-size:1.08rem;color:var(--ink);text-decoration:none;margin-right:auto}
+.brand i{display:inline-grid;grid-auto-flow:row;gap:2px;padding:3px;border-radius:5px;background:var(--housing)}
+.brand i b{width:5px;height:5px;border-radius:50%;background:var(--lamp-off)}
+.brand i b.on{background:var(--amarillo)}
+.nav{display:flex;gap:14px;font-size:.88rem;margin-right:6px}
+.nav a{color:var(--muted);text-decoration:none}.nav a:hover,.nav a[aria-current]{color:var(--ink)}
+.controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--surface)}
+.seg button{border:0;background:none;color:var(--muted);font:600 .8rem var(--sans);padding:5px 10px;border-radius:6px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 .8rem var(--sans);
+padding:6px 10px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+
+/* cabecera de la edición */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center;padding:48px 0 28px}
+.hero .date{color:var(--muted);font-size:.92rem;margin:0}
+.hero h1{font-size:clamp(2rem,5.2vw,3.3rem);line-height:1.05;letter-spacing:-.035em;font-weight:800;margin:12px 0 14px;text-wrap:balance}
+.hero .sub{font:1.2rem/1.5 var(--serif);color:var(--muted);margin:0 0 18px;max-width:38rem;text-wrap:pretty}
+.facts{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-size:.88rem;margin:0;padding:0;list-style:none}
+.facts li{display:flex;gap:6px;align-items:center}
+
+/* el semáforo: la pieza característica */
+.light{display:flex;flex-direction:column;align-items:center;gap:12px}
+.housing{background:var(--housing);border-radius:28px;padding:14px;display:grid;gap:12px;
+box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 18px 40px -18px rgba(10,20,40,.55)}
+.lamp{width:46px;height:46px;border-radius:50%;background:var(--lamp-off)}
+.lamp.on.rojo{background:radial-gradient(circle at 35% 35%,#ffb3a8,#e0402f 60%,#a5281c);box-shadow:0 0 22px 4px rgba(224,64,47,.55)}
+.lamp.on.amarillo{background:radial-gradient(circle at 35% 35%,#ffe7a6,#f0a817 60%,#b97800);box-shadow:0 0 22px 4px rgba(240,168,23,.5)}
+.lamp.on.verde{background:radial-gradient(circle at 35% 35%,#b7f5d2,#2fbf78 60%,#1a8150);box-shadow:0 0 22px 4px rgba(47,191,120,.45)}
+.light .label{font-weight:700;font-size:.95rem;text-align:center}
+
+/* secciones */
+main section{padding:30px 0;border-top:1px solid var(--line)}
+main section:first-of-type{border-top:0}
+h2{font-size:1.4rem;letter-spacing:-.02em;line-height:1.2;margin:0 0 6px;font-weight:750}
+.lede{color:var(--muted);margin:0 0 18px;max-width:44rem}
+h3{font-size:1.08rem;letter-spacing:-.01em;margin:24px 0 6px;font-weight:700}
+.prose p{font:1.075rem/1.72 var(--serif);margin:0 0 14px;max-width:44rem;text-wrap:pretty}
+.deep-tag{display:inline-block;font:600 .72rem var(--sans);color:var(--accent);background:var(--accent-soft);
+border-radius:4px;padding:2px 7px;margin-left:8px;vertical-align:3px}
+[data-level="basic"] .deep{display:none!important}
+
+/* alertas */
+.alertas{display:grid;gap:12px}
+.alerta{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:6px 12px 12px 6px;padding:16px 20px}
+.alerta.rojo{border-left-color:var(--rojo)}.alerta.amarillo{border-left-color:var(--amarillo)}.alerta.verde{border-left-color:var(--verde)}
+.alerta header{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;margin-bottom:8px}
+.alerta h3{margin:0;font-size:1.05rem}
+.pill{font:700 .72rem var(--sans);padding:2px 8px;border-radius:99px}
+.pill.rojo{background:var(--rojo-soft);color:var(--rojo)}.pill.amarillo{background:var(--amarillo-soft);color:var(--amarillo)}
+.pill.verde{background:var(--verde-soft);color:var(--verde)}
+.alerta dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0;font-size:.95rem}
+.alerta dt{color:var(--muted)}.alerta dd{margin:0}
+.cves{display:flex;flex-wrap:wrap;gap:4px}
+.src{font-size:.84rem;color:var(--muted);margin:10px 0 0}
+.src a{color:var(--muted)}
+.calma{background:var(--verde-soft);border-radius:12px;padding:18px 20px}
+.calma p{margin:4px 0}
+.nota{font-size:.85rem;color:var(--muted);margin:14px 0 0}
+
+/* en pocas palabras */
+.resumen{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:start}
+.esencial{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.esencial h3{margin:0 0 10px}
+.esencial ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.esencial li{padding-left:28px;position:relative;font-weight:600;line-height:1.45}
+.esencial li::before{content:"";position:absolute;left:0;top:.2em;width:16px;height:16px;border-radius:50%;
+background:var(--verde-soft);box-shadow:inset 0 0 0 5px var(--verde)}
+.riesgo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:22px}
+.medidor{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.medidor .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:700}
+.barras{display:grid;grid-template-columns:repeat(3,22px);gap:3px}
+.barras i{height:8px;border-radius:2px;background:var(--sunken)}
+.barras.bajo i:nth-child(-n+1),.barras.medio i:nth-child(-n+2),.barras.alto i{background:var(--ink)}
+.medidor p{margin:0;font-size:.93rem;color:var(--muted)}
+
+/* ataque paso a paso (es una secuencia real) */
+.pasos-ataque{list-style:none;margin:0;padding:0;counter-reset:p;max-width:44rem}
+.pasos-ataque li{counter-increment:p;position:relative;padding:0 0 20px 52px}
+.pasos-ataque li::before{content:counter(p);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;
+display:grid;place-items:center;font-weight:800;background:var(--surface);border:2px solid var(--rojo);color:var(--rojo)}
+.pasos-ataque li:not(:last-child)::after{content:"";position:absolute;left:15px;top:34px;bottom:2px;width:2px;background:var(--line)}
+.pasos-ataque strong{display:block;margin-bottom:2px}
+.pasos-ataque p{margin:0;font:1rem/1.65 var(--serif)}
+
+.puede{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.puede > div{border-radius:12px;padding:16px 20px}
+.puede .si{background:var(--rojo-soft)}.puede .no{background:var(--verde-soft)}
+.puede h3{margin:0 0 8px}
+.puede ul{margin:0;padding-left:18px;display:grid;gap:6px}
+
+/* medidas */
+.medidas{display:grid;gap:14px}
+.medida{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.medida h3{margin:0 0 6px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:0;list-style:none}
+.badges li{font-size:.78rem;border-radius:4px;padding:2px 8px;background:var(--sunken);color:var(--muted)}
+.badges li.alto{background:var(--accent-soft);color:var(--accent);font-weight:650}
+.medida > p{margin:0 0 12px;max-width:44rem}
+.plataformas{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.plataforma{background:var(--sunken);border-radius:8px;padding:10px 14px}
+.plataforma h4{margin:0 0 4px;font-size:.84rem;color:var(--muted)}
+.plataforma ol{margin:0;padding-left:20px;font-size:.94rem;display:grid;gap:3px}
+
+.filas{display:grid;gap:0;max-width:52rem}
+.fila{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--line)}
+.fila:last-child{border-bottom:0}
+.fila h3{margin:0;font-size:1rem}.fila p{margin:0}
+
+.mito{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.mito > div{border-radius:12px;padding:16px 20px;background:var(--surface);border:1px solid var(--line)}
+.mito h3{margin:0 0 6px;font-size:.9rem;color:var(--muted);font-weight:600}
+.mito .creencia p{font:italic 1.15rem/1.5 var(--serif);margin:0}
+.mito .hecho{border-color:var(--verde)}
+
+.tecnico{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-top:6px}
+.tecnico h3:first-child{margin-top:0}
+
+/* glosario */
+.term{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:help;border-bottom:1.5px dotted var(--accent);line-height:inherit}
+[popover].gl-pop{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;
+padding:16px 18px;max-width:min(360px,calc(100vw - 32px));box-shadow:0 18px 50px rgba(0,0,0,.3);font-size:.96rem;line-height:1.5}
+[popover].gl-pop::backdrop{background:rgba(10,15,27,.2)}
+.gl-pop strong{display:block;margin-bottom:4px}
+dl.glos{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:10px 18px;margin:0;max-width:52rem}
+dl.glos dt{font-weight:700}dl.glos dd{margin:0;color:var(--muted)}
+.fuentes{padding-left:20px;font-size:.93rem;display:grid;gap:4px}
+
+footer{border-top:1px solid var(--line);margin-top:24px;padding:24px 0 44px;font-size:.84rem;color:var(--muted)}
+footer p{margin:4px 0}
+
+/* archivo y registro */
+.page-head{padding:44px 0 18px}
+.page-head h1{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.035em;line-height:1.05;margin:0 0 10px;font-weight:800}
+.page-head p{color:var(--muted);margin:0;max-width:40rem;font:1.1rem/1.5 var(--serif)}
+.contadores{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.contadores li{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:5px 12px 5px 6px;font-size:.88rem}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.dot.rojo{background:var(--rojo)}.dot.amarillo{background:var(--amarillo)}.dot.verde{background:var(--verde)}
+.filters{display:grid;gap:10px;margin:18px 0 8px;grid-template-columns:minmax(0,1fr) auto}
+.filters input,.filters select{width:100%;font:inherit;font-size:.95rem;padding:10px 14px;border-radius:10px;
+border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;grid-column:1/-1}
+.chips button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:99px;
+padding:5px 12px;font:600 .82rem var(--sans);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.lista{display:grid;gap:12px;padding:0;margin:14px 0;list-style:none}
+.lista a.entrada{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;text-decoration:none;color:var(--ink);
+background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.lista a.entrada:hover{border-color:var(--accent)}
+.mini{background:var(--housing);border-radius:10px;padding:5px;display:grid;gap:4px}
+.mini b{width:12px;height:12px;border-radius:50%;background:var(--lamp-off)}
+.mini b.on.rojo{background:#e0402f}.mini b.on.amarillo{background:#f0a817}.mini b.on.verde{background:#2fbf78}
+.lista h2{font-size:1.15rem;margin:2px 0 4px}
+.lista p{margin:0;color:var(--muted);font-size:.94rem}
+.lista .meta{font-size:.84rem;color:var(--muted);display:flex;gap:6px 14px;flex-wrap:wrap}
+.grupo{margin:22px 0 0}
+.grupo > h2{font-size:1rem;color:var(--muted);font-weight:650;margin:0 0 10px}
+.vacio{color:var(--muted);padding:30px 0}
+.langs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:24px 0 40px}
+.langs a{display:block;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.langs a:hover{border-color:var(--accent)}
+.langs strong{font-size:1.5rem;display:block}.langs span{color:var(--muted)}
+
+@media (max-width:760px){.hero{grid-template-columns:1fr;gap:22px;padding-top:28px}
+.light{flex-direction:row;justify-content:flex-start}.housing{grid-auto-flow:column;border-radius:22px;padding:10px}
+.lamp{width:30px;height:30px}.resumen{grid-template-columns:1fr}.fila{grid-template-columns:1fr;gap:4px}
+dl.glos{grid-template-columns:1fr;gap:2px}dl.glos dd{margin-bottom:10px}.filters{grid-template-columns:1fr}
+.nav{order:3;width:100%}.controls{flex-wrap:nowrap;gap:4px;width:100%}.seg button{padding:5px 8px}.btn{padding:6px 8px}.alerta dl{grid-template-columns:1fr}.alerta dd{margin-bottom:6px}}
+@media print{.topbar,.controls,.no-print,[popover],.filters{display:none!important}
+:root{--paper:#fff;--surface:#fff;--sunken:#f1f1f1}body{font-size:10.5pt;color:#000}
+[data-level="basic"] .deep{display:block!important}
+.medida,.alerta,.esencial,.medidor,.puede > div,.mito > div,.tecnico{break-inside:avoid;box-shadow:none}
+.lamp.on{box-shadow:none}a{color:#000}.fuentes a::after,.src a::after{content:" (" attr(href) ")";font-size:8.5pt;word-break:break-all}
+.term{border:0}main section{padding:14px 0}}
+</style>
+</head>
+<body data-level="basic">
+<div class="topbar"><div class="wrap">
+<a class="brand" href="../../../index.html"><i aria-hidden="true"><b></b><b class="on"></b><b></b></i>ZeroTrace</a>
+<nav class="nav" aria-label="ZeroTrace"><a href="../../../index.html">Editions</a>
+<a href="../../../alerts.html">Alert log</a></nav>
+<div class="controls"><div class="seg" role="group" aria-label="Reading level"><button type="button" data-level-btn="basic" aria-pressed="true">Basic</button><button type="button" data-level-btn="deep" aria-pressed="false">Deep dive</button></div>
+<div class="seg" role="group" aria-label="Theme">
+<button type="button" data-theme-btn="auto" aria-pressed="true" title="Automatic">A<span class="sr"> Automatic</span></button>
+<button type="button" data-theme-btn="light" aria-pressed="false" title="Light">☀︎<span class="sr"> Light</span></button>
+<button type="button" data-theme-btn="dark" aria-pressed="false" title="Dark">☾<span class="sr"> Dark</span></button></div>
+<button type="button" class="btn" data-print title="Print">⎙<span class="sr"> Print</span></button>
+<a class="btn" href="../../../../es/ediciones/2026/12/2026-12-04.html" hreflang="es">Español</a>
+</div></div></div>
+<main class="wrap">
+<header class="hero">
+<div><p class="date">Friday, December 4, 2026 · 🖥️ Desktop computers</p>
+<h1>Windows updates itself. A lot of your other software doesn't</h1><p class="sub">Why a file archiver or viewer you installed years ago can be the way into your PC, how attackers take advantage of it, and how to bring everything you have installed up to date in ten minutes.</p>
+<ul class="facts"><li>Reading time: 3 min · Deep dive: 10 min</li><li>🖥️ Desktop</li><li>💻 Laptop</li></ul></div>
+<div class="light" role="img" aria-label="Today's status: Heads-up day"><div class="housing"><div class="lamp rojo"></div><div class="lamp amarillo on"></div><div class="lamp verde"></div></div>
+<div class="label">Heads-up day</div></div>
+</header>
+
+<section aria-labelledby="s-sem"><h2 id="s-sem">Today's status</h2><div class="alertas"><article class="alerta amarillo" id="2026-12-04-acronis-backup-cpanel">
+<header><span class="pill amarillo">Heads-up</span><h3>Acronis Backup for cPanel and Plesk: flaw exposes server data, already exploited</h3></header>
+<dl><dt>Who it affects</dt><dd>Linux hosting servers running the <strong>Acronis Backup plugin for cPanel &amp; WHM</strong> before build 1.9.3.1031 or on the 1.9.4 branch up to 1.9.4.1022, and the <strong>Acronis Backup extension for Plesk</strong> before 1.8.12.659.</dd>
+<dt>What to do</dt><dd>Update to build <strong>1.9.3.1031</strong> (cPanel &amp; WHM) or <strong>1.8.12.659</strong> (Plesk). If you're on the 1.9.4 branch, roll back to 1.9.3 until a fix is available for it. Afterward, check that your backup plans have no changes you didn't make.</dd>
+<dt class="deep">Details</dt><dd class="deep">It's an authorization flaw (CWE-863) that lets a remote attacker with no credentials or user interaction access sensitive information on the server (CVSS 3.0: 7.5). CISA added it to its KEV catalog of exploited vulnerabilities on December 3, with a December 17 deadline for U.S. federal agencies. It affects hosting providers and anyone running their own server with these control panels, not Acronis users on personal computers.<div class="cves"><code>CVE-2026-87887</code></div></dd></dl>
+<p class="src"><a href="https://security-advisory.acronis.com/advisories/SEC-12645" rel="noopener noreferrer">Acronis: advisory SEC-12645</a> · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-87887" rel="noopener noreferrer">CISA: KEV catalog, CVE-2026-87887</a></p></article><article class="alerta verde" id="2026-12-04-android-diciembre">
+<header><span class="pill verde">For your information</span><h3>Android: December patch fixes 85 flaws, none exploited</h3></header>
+<dl><dt>Who it affects</dt><dd>Android phones and tablets, as each manufacturer rolls out the update.</dd>
+<dt>What to do</dt><dd>When it reaches you, install security patch level <strong>2026-12-01 or later</strong> from the update section of Settings (the name varies by manufacturer).</dd>
+<dt class="deep">Details</dt><dd class="deep">The bulletin, published December 1, fixes 85 flaws; the most severe is CVE-2026-45530, a critical elevation of privilege in the System component. Google says it has no reports of any being exploited, so install it without rushing, but don't forget it.<div class="cves"><code>CVE-2026-45530</code></div></dd></dl>
+<p class="src"><a href="https://source.android.com/docs/security/bulletin/android-17-qpr2" rel="noopener noreferrer">Android Security Bulletin: Android 17 QPR2, December 2026</a></p></article></div><p class="nota">The day's color reflects the impact on the general public. Each alert has its own color for the people it affects. <a href="../../../alerts.html">See every alert we've issued</a>.</p></section>
+
+<section aria-labelledby="s-b"><h2 id="s-b">In a nutshell</h2>
+<div class="resumen"><div class="prose"><p>Windows Update patches Windows and, if you ask it to, other Microsoft products. But <strong>it doesn't touch programs you installed from each developer's website</strong>: your file archiver, PDF reader, video player, printer utility…</p><p>Some of those programs update themselves; others just show a notice, and some do nothing at all. The result is a PC with Windows fully patched and a 2023 program waiting for someone to send it the right file.</p><p>This isn't theoretical: a <strong>WinRAR</strong> flaw fixed in July 2025 kept being used months later against people who hadn't updated, through attachments posing as a résumé or a hotel booking. <strong>Opening the file was enough</strong> to slip in malware that started up with Windows.</p></div>
+<aside class="esencial"><h3>The essentials</h3><ul><li>Uninstall programs you no longer use: what isn't installed can't be attacked.</li><li>Turn on automatic updates for the Microsoft Store and for "other Microsoft products."</li><li>Once a month, manually check the programs that don't update themselves, especially the ones that open files from outside.</li><li>Download new versions only from the developer's official website or your system's app store.</li></ul></aside></div>
+<h3>Real-world risk</h3><div class="riesgo"><div class="medidor"><div class="top"><span>Likelihood: medium</span>
+<span class="barras medio" aria-hidden="true"><i></i><i></i><i></i></span></div><p>You have to open a booby-trapped file, usually one that arrives by email or that you download. But once a flaw like this is public, the technique gets reused in mass fraud campaigns for months.</p></div><div class="medidor"><div class="top"><span>Impact: high</span>
+<span class="barras alto" aria-hidden="true"><i></i><i></i><i></i></span></div><p>The malware runs as your user: it can steal passwords saved in your browser, signed-in sessions, and files, or give someone remote access to your PC.</p></div></div></section>
+
+<section class="deep" aria-labelledby="s-c"><h2 id="s-c">How it works</h2><div class="prose"><h3>Three ways software stays current</h3><p>A computer runs programs that arrive by different routes. Apps from the <strong>system store</strong> (Microsoft Store or the App Store) are updated by the store itself. Modern browsers and many large apps include <strong>their own updater</strong> that works in the background.</p><p>The third group is the problem: programs installed with an <code>.exe</code> downloaded from the developer's site that <strong>don't update themselves</strong>, or that only show a notice that's easy to dismiss without reading. If you don't install the new version yourself, you stay on the old one indefinitely.</p><p>Microsoft points this out even for its own store: some publishers manage updates through their own app, so the store setting doesn't cover them.</p><h3>Why programs that open files are the touchiest</h3><p>File archivers, PDF readers, and video players have one thing in common: <strong>their job is to open files that come from outside</strong>, often from strangers. If the program mishandles one of those files, the file becomes the weapon.</p><p>That's what happened with <button type="button" class="term" popovertarget="g-cve">CVE-2025-8088</button> in WinRAR for Windows: a crafted archive could write files <strong>outside the folder you chose to extract to</strong>. Attackers used it to drop a shortcut into the Windows <button type="button" class="term" popovertarget="g-inicio">Startup folder</button>, so their program ran the next time you signed in.</p><p>RARLAB fixed it in <strong>WinRAR 7.13</strong>, released July 30, 2025. CISA added it to its <button type="button" class="term" popovertarget="g-kev">KEV</button> catalog of exploited flaws on August 12, 2025, and in January 2026 Google reported that cybercriminal groups were still using it against unpatched machines.</p><h3>A published patch is also a clue</h3><p>When a developer ships a fix, the flaw stops being a secret: anyone can compare the old and new versions to see what changed. From then on it's an <button type="button" class="term" popovertarget="g-nday">n-day</button>: known, patched… and usable against every machine that hasn't installed the fix.</p><p>Google sums it up in its WinRAR analysis: attackers count on slow patching and use it to their advantage. That's why what matters isn't just that a patch exists, but <strong>that it reaches your PC</strong>.</p><h3>Fewer programs, fewer doors</h3><p>Every installed program is code that can have bugs. The one you haven't used in two years does nothing for you and is still sitting there on its old version. <strong>Uninstalling it is the most effective update</strong>: it removes the problem instead of patching it.</p><p>The same goes for extras that came preinstalled or that rode along with another installer: manufacturer utilities you don't use, toolbars, duplicate viewers.</p></div></section>
+
+<section class="deep" aria-labelledby="s-a"><h2 id="s-a">What an attack looks like</h2><ol class="pasos-ataque"><li><strong>The bait</strong><p>A believable email arrives: a résumé for a job opening, a hotel booking confirmation, an invoice. It has a compressed file (.rar) attached, or a link to download one.</p></li><li><strong>You open it with the old program</strong><p>You double-click and it opens in the WinRAR version you installed years ago. You see an ordinary document, maybe a confusing warning you close.</p></li><li><strong>The hidden file</strong><p>Inside was another, hidden file that the flaw writes outside the folder you chose: into the Windows Startup folder or a temporary folder in your profile.</p></li><li><strong>It fires at sign-in</strong><p>The next time you sign in to Windows, the shortcut launches the malware without you doing anything else.</p></li><li><strong>What it's after</strong><p>A remote access trojan or an info-stealer: saved passwords, browser sessions, bank accounts. Google even documented a malicious Chrome extension that showed fake banking pages.</p></li></ol></section>
+
+<section class="deep" aria-labelledby="s-p"><h2 id="s-p">What an attacker can and can't do</h2>
+<div class="puede"><div class="si"><h3>Can</h3><ul><li>Run programs with your user's permissions if you open their file in a vulnerable version.</li><li>Stay on your PC so their program starts every time you sign in.</li><li>Steal passwords and sessions saved in that user's browser.</li><li>Reuse the same file against thousands of people: once a flaw is public, the technique spreads.</li></ul></div><div class="no"><h3>Can't</h3><ul><li>Do anything just by sending you the email: you have to open the file in the vulnerable program.</li><li>Use this flaw if you have WinRAR 7.13 or later, or don't have it installed.</li><li>Get past a standard account on its own to change system-wide settings (see our November 15 edition).</li><li>Get into accounts protected with passkeys, even if it steals saved passwords.</li></ul></div></div></section>
+
+<section aria-labelledby="s-m"><h2 id="s-m">What to do</h2><div class="medidas"><article class="medida"><h3>Uninstall what you don't use</h3>
+<ul class="badges"><li class="alto">Impact: high</li><li>Effort: low</li>
+<li>⏱ 10 min</li><li>For: everyone</li></ul>
+<p>Go through your list of installed programs calmly. If you don't know what something is and don't remember using it in a year, it probably doesn't need to be there (leave drivers and anything branded by your PC's manufacturer alone if you're not sure).</p><div class="plataformas"><div class="plataforma"><h4>Windows 10 / 11</h4><ol><li>Start &gt; Settings &gt; Apps &gt; <strong>Installed apps</strong>.</li><li>Next to the program, select <strong>⋯</strong> &gt; <strong>Uninstall</strong>.</li><li>If it isn't listed there, go to Control Panel &gt; Programs &gt; <strong>Programs and Features</strong>.</li></ol></div><div class="plataforma"><h4>Mac</h4><ol><li>Open the <strong>Applications</strong> folder in Finder and drag anything you don't use to the Trash.</li></ol></div></div></article><article class="medida"><h3>Let the store and Windows Update do their part</h3>
+<ul class="badges"><li class="alto">Impact: high</li><li>Effort: low</li>
+<li>⏱ 2 min</li><li>For: everyone</li></ul>
+<p>Anything that can update itself should. That keeps your manual check down to a handful of programs.</p><div class="plataformas"><div class="plataforma"><h4>Windows 10 / 11</h4><ol><li>Microsoft Store &gt; your profile picture &gt; <strong>Store Settings</strong> &gt; turn on <strong>App updates</strong>.</li><li>Settings &gt; Windows Update &gt; <strong>Advanced options</strong> &gt; turn on <strong>Receive updates for other Microsoft products when you update Windows</strong>.</li></ol></div><div class="plataforma"><h4>Mac</h4><ol><li>App Store &gt; <strong>App Store &gt; Settings</strong> (in the menu bar) &gt; turn on <strong>Automatic Updates</strong>.</li></ol></div></div></article><article class="medida"><h3>Manually check the ones on their own</h3>
+<ul class="badges"><li class="alto">Impact: high</li><li>Effort: low</li>
+<li>⏱ 5 min a month</li><li>For: everyone</li></ul>
+<p>Start with the ones that open outside files: archivers, PDF readers, media players, image editors. Check which version you have and compare it with the one on the official website.</p><div class="plataformas"><div class="plataforma"><h4>In each program</h4><ol><li>Look in its <strong>Help</strong> menu for something like <em>Check for updates</em> or <em>About</em>, which shows the installed version.</li><li>If there's a newer one, download it <strong>only from the developer's official website</strong>, typing the address yourself.</li><li>WinRAR: open the program and check the version under <strong>Help &gt; About WinRAR</strong>; it should be <strong>7.13 or later</strong>.</li></ol></div></div></article><article class="medida deep"><h3>Update lots of programs at once with winget<span class="deep-tag">Deep-dive level</span></h3>
+<ul class="badges"><li class="medio">Impact: medium</li><li>Effort: low</li>
+<li>⏱ 5 min</li><li>For: advanced</li></ul>
+<p>Windows 10 and 11 include <strong>winget</strong>, Microsoft's package manager. It recognizes many programs even if you didn't install them with it, and tells you which have a newer version.</p><div class="plataformas"><div class="plataforma"><h4>Windows Terminal</h4><ol><li>Open <strong>Terminal</strong> (or PowerShell) and type <code>winget upgrade</code> to list programs with an update available.</li><li>Review the list, then update one with <code>winget upgrade --id &lt;identifier&gt;</code> or all of them with <code>winget upgrade --all</code>.</li><li>Programs winget doesn't recognize still need the manual check.</li></ol></div></div></article><article class="medida deep"><h3>Keep an eye on what starts with Windows<span class="deep-tag">Deep-dive level</span></h3>
+<ul class="badges"><li class="medio">Impact: medium</li><li>Effort: low</li>
+<li>⏱ 3 min</li><li>For: advanced</li></ul>
+<p>That's exactly where these attacks try to hide. An occasional look lets you spot something you don't recognize.</p><div class="plataformas"><div class="plataforma"><h4>Windows 11</h4><ol><li>Settings &gt; Apps &gt; <strong>Startup</strong>: review the list and turn off what you don't need.</li><li>Press Windows + R, type <code>shell:startup</code>, and make sure there are no shortcuts you don't recognize.</li></ol></div></div></article></div></section>
+
+<section aria-labelledby="s-v"><h2 id="s-v">Check it yourself</h2><div class="filas"><div class="fila"><h3>Your programs' versions</h3><p>Each program's <strong>Help &gt; About</strong> menu shows the installed version. If that version is years old, it's a candidate to update or uninstall.</p></div><div class="fila"><h3>What winget knows</h3><p>In Terminal, <code>winget upgrade</code> on its own only <strong>lists</strong> programs with a newer version; it doesn't install anything. It's a quick way to see how far behind you are.</p></div><div class="fila"><h3>Installed apps by date</h3><p>In Settings &gt; Apps &gt; Installed apps you can sort by install date. Anything that hasn't changed in years and that you don't recognize deserves a second look.</p></div></div></section>
+
+<section class="innecesario" aria-labelledby="s-n"><h2 id="s-n">What you don't need to do</h2><div class="filas"><div class="fila"><h3>Installing "software updaters" or "PC optimizers"</h3><p>Many are disguised ads or install more than they fix. The store, Windows Update, winget, and a monthly check are plenty.</p></div><div class="fila"><h3>Updating every program the day a new version ships</h3><p>For most software, a monthly check is enough. The exception is alerts about flaws already being exploited, like the ones in today's status: install those as soon as you can.</p></div><div class="fila"><h3>Wiping your PC "to start fresh"</h3><p>You don't need to reinstall Windows to get your software up to date. Uninstalling what you don't need and updating the rest gets you there in minutes.</p></div><div class="fila"><h3>Giving up on compressed files</h3><p>ZIP and RAR files are useful and safe with up-to-date software. What's worth avoiding is opening unexpected attachments, whatever form they take.</p></div></div></section>
+
+<section aria-labelledby="s-mi"><h2 id="s-mi">Myth and reality</h2>
+<div class="mito"><div class="creencia"><h3>What people think</h3><p>"Windows Update says I'm up to date, so my PC is up to date."</p></div>
+<div class="hecho"><h3>What actually happens</h3><p>Windows Update covers Windows and, if you turn it on, other Microsoft products. Programs you installed from each developer's website <strong>update on their own or not at all</strong>, and Windows won't tell you they're out of date.</p><p class="src"><a href="https://support.microsoft.com/en-us/office/lifecycle/update-office-with-microsoft-update" rel="noopener noreferrer">Microsoft: Update Office with Microsoft Update</a></p></div></div></section>
+
+<section class="deep" aria-labelledby="s-t"><h2 id="s-t">For technical readers</h2><div class="tecnico prose"><h3>CVE-2025-8088: path traversal via NTFS alternate data streams</h3><p>According to ESET, the RAR archive contained a decoy document plus several <button type="button" class="term" popovertarget="g-ads">alternate data streams</button> (ADS) whose names included <code>..\</code> sequences. On extraction, WinRAR 7.12 and earlier for Windows resolved those paths outside the destination directory (<button type="button" class="term" popovertarget="g-traversal">path traversal</button>).</p><p>The typical payload was an <code>.lnk</code> file in <code>%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup</code> plus a DLL or executable in <code>%TEMP%</code> or <code>%LOCALAPPDATA%</code>. To cover their tracks, attackers added streams with invalid paths that triggered warnings and buried the real path among them.</p><p>The flaw also affected the Windows versions of UnRAR, UnRAR.dll, and the portable UnRAR source code. The Linux/Unix versions and RAR for Android were not affected.</p><h3>Bundled libraries inherit the flaw</h3><p>ESET warns that third-party applications using public versions of UnRAR.dll or its source code were also vulnerable if they hadn't updated that dependency. It's a general pattern: a program can carry an old library inside even when its own version number looks recent.</p><p>A serious inventory can't stop at the list of installed programs: you need to know which components each one ships with (what developers call an SBOM).</p><h3>Startup folder persistence: what to monitor</h3><p>Google's analysis of CVE-2025-8088 notes that despite the variety of groups and payloads, post-exploitation behavior is very consistent: writes to the user's Startup folder. In managed environments, a rule that flags new <code>.lnk</code>, <code>.bat</code>, <code>.cmd</code>, or <code>.hta</code> files in that folder written by an archiver process catches this pattern with few false positives.</p><h3>winget: scope and limits</h3><p><code>winget upgrade</code> compares what's installed against manifests from its sources (by default, the community repository and the Microsoft Store). Programs that don't report a version are skipped unless you add <code>--include-unknown</code>, and packages pinned with <code>winget pin</code> are skipped by <code>--all</code> unless you add <code>--include-pinned</code>.</p><p>For managed machines, <code>winget export</code> and <code>import</code> let you replicate an inventory, and recurring updates can be automated with a scheduled task. Review the list first: some installers restart services or ask you to close the program.</p></div></section>
+
+<section class="deep" id="glosario" aria-labelledby="s-g"><h2 id="s-g">Glossary</h2><dl class="glos"><dt>CVE</dt><dd>A public identifier for a specific vulnerability, in the format CVE-year-number.</dd><dt>Startup folder</dt><dd>A Windows folder whose contents run automatically when you sign in with your user account.</dd><dt>KEV</dt><dd>The Known Exploited Vulnerabilities catalog maintained by CISA, the U.S. cybersecurity agency. If a flaw is listed, there are real-world attacks.</dd><dt>N-day</dt><dd>A known vulnerability with a published patch that is still being exploited on machines that haven&#x27;t installed it.</dd><dt>Alternate data stream (ADS)</dt><dd>A feature of the Windows NTFS file system that lets hidden data be attached to a file without showing up in File Explorer.</dd><dt>Path traversal</dt><dd>A flaw that lets an attacker use sequences like &quot;..\&quot; to read or write files outside the intended folder.</dd></dl></section>
+
+<section aria-labelledby="s-s"><h2 id="s-s">Sources</h2><ol class="fuentes"><li><a href="https://www.cisa.gov/secure-our-world/update-software" rel="noopener noreferrer">CISA: Update Software (Secure Our World)</a></li><li><a href="https://www.cisa.gov/news-events/alerts/2025/08/12/cisa-adds-three-known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA: Adds CVE-2025-8088 to the KEV catalog, August 12, 2025</a></li><li><a href="https://www.win-rar.com/singlenewsview.html?&amp;L=0&amp;tx_ttnews%5Btt_news%5D=283" rel="noopener noreferrer">RARLAB: WinRAR 7.13 released (fixes CVE-2025-8088)</a></li><li><a href="https://www.eset.com/us/about/newsroom/research/eset-research-russian-romcom-group-exploits-new-vulnerability-targets-companies-in-europe-and-canada/" rel="noopener noreferrer">ESET: RomCom group exploits new WinRAR vulnerability</a></li><li><a href="https://cloud.google.com/blog/topics/threat-intelligence/exploiting-critical-winrar-vulnerability" rel="noopener noreferrer">Google Threat Intelligence: Diverse threat actors exploiting WinRAR CVE-2025-8088</a></li><li><a href="https://support.microsoft.com/en-us/windows/turn-on-automatic-app-updates-70634d32-4657-dc76-632b-66048978e51b" rel="noopener noreferrer">Microsoft: Turn on automatic app updates</a></li><li><a href="https://support.microsoft.com/en-us/windows/uninstall-or-remove-apps-and-programs-in-windows-4b55f974-2cc6-2d2b-d092-5905080eaf98" rel="noopener noreferrer">Microsoft: Uninstall or remove apps and programs in Windows</a></li><li><a href="https://learn.microsoft.com/en-us/windows/package-manager/winget/upgrade" rel="noopener noreferrer">Microsoft Learn: winget upgrade command</a></li><li><a href="https://support.apple.com/guide/app-store/update-purchased-apps-fir9b01adda3/mac" rel="noopener noreferrer">Apple: Use the App Store to update apps on Mac</a></li></ol></section>
+</main>
+<footer><div class="wrap"><p>ZeroTrace · <a href="../../../index.html">Editions</a> · <a href="../../../alerts.html">Alert log</a> · <a href="../../../feed.xml">RSS</a></p><p>Content under CC BY 4.0. Code under MIT. No cookies, no trackers, and no third-party resources.</p></div></footer>
+<div popover id="g-cve" class="gl-pop"><strong>CVE</strong>A public identifier for a specific vulnerability, in the format CVE-year-number.</div><div popover id="g-inicio" class="gl-pop"><strong>Startup folder</strong>A Windows folder whose contents run automatically when you sign in with your user account.</div><div popover id="g-kev" class="gl-pop"><strong>KEV</strong>The Known Exploited Vulnerabilities catalog maintained by CISA, the U.S. cybersecurity agency. If a flaw is listed, there are real-world attacks.</div><div popover id="g-nday" class="gl-pop"><strong>N-day</strong>A known vulnerability with a published patch that is still being exploited on machines that haven&#x27;t installed it.</div><div popover id="g-ads" class="gl-pop"><strong>Alternate data stream (ADS)</strong>A feature of the Windows NTFS file system that lets hidden data be attached to a file without showing up in File Explorer.</div><div popover id="g-traversal" class="gl-pop"><strong>Path traversal</strong>A flaw that lets an attacker use sequences like &quot;..\&quot; to read or write files outside the intended folder.</div>
+<script>
+(function(){
+  var d=document.documentElement;
+  function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function tema(t){if(t==="light"||t==="dark"){d.setAttribute("data-theme",t)}else{d.removeAttribute("data-theme")}
+    document.querySelectorAll("[data-theme-btn]").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-theme-btn")===(t||"auto")))})}
+  tema(get("zt-theme")||"auto");
+  document.querySelectorAll("[data-theme-btn]").forEach(function(b){b.addEventListener("click",function(){
+    var t=b.getAttribute("data-theme-btn");set("zt-theme",t);tema(t)})});
+  document.querySelectorAll("[data-print]").forEach(function(b){b.addEventListener("click",function(){window.print()})});
+  window.ZT={get:get,set:set};
+})();
+
+(function(){
+  var b=document.body;
+  function nivel(n){b.setAttribute("data-level",n);
+    document.querySelectorAll("[data-level-btn]").forEach(function(x){x.setAttribute("aria-pressed",String(x.getAttribute("data-level-btn")===n))})}
+  nivel(window.ZT.get("zt-level")==="deep"?"deep":"basic");
+  document.querySelectorAll("[data-level-btn]").forEach(function(x){x.addEventListener("click",function(){
+    var n=x.getAttribute("data-level-btn");window.ZT.set("zt-level",n);nivel(n)})});
+  if(!HTMLElement.prototype.hasOwnProperty("popover")){document.querySelectorAll(".term").forEach(function(t){
+    t.addEventListener("click",function(){nivel("deep");var g=document.getElementById("glosario");if(g)g.scrollIntoView()})})}
+})();
+</script>
+</body>
+</html>
