@@ -4,6 +4,8 @@ Todas las alertas publicadas en el semáforo, por fecha. Cada vulnerabilidad apa
 
 | Fecha | Nivel | Alerta | CVE |
 |---|---|---|---|
+| [05/12/2026](ediciones/2026/12/2026-12-05.md) | Atención | PingIDM: dos fallos críticos de la gestión de identidades de Ping Identity, ya explotados | CVE-2026-80325, CVE-2026-80326 |
+| [05/12/2026](ediciones/2026/12/2026-12-05.md) | Atención | G.SKILL: los enlaces de su web oficial para descargar el programa de luces RGB llevaban a un troyano |  |
 | [04/12/2026](ediciones/2026/12/2026-12-04.md) | Atención | Acronis Backup para cPanel y Plesk: fallo que expone datos del servidor, ya explotado | CVE-2026-87887 |
 | [04/12/2026](ediciones/2026/12/2026-12-04.md) | Informativo | Android: parche de diciembre con 85 fallos corregidos, ninguno explotado | CVE-2026-45530 |
 | [03/12/2026](ediciones/2026/12/2026-12-03.md) | Atención | WhatsApp avisa de ataques masivos a iPhone sin actualizar y obligará a actualizar iOS |  |

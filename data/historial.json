@@ -1,14 +1,14 @@
 {
-  "actualizado": "2026-12-04T10:30:14+01:00",
+  "actualizado": "2026-12-05T09:54:27+01:00",
   "regla": "El foco de cada día se elige al azar entre los que no aparezcan en las 7 ediciones anteriores.",
   "focos_recientes": [
+    "tablets",
     "sobremesa",
     "programacion",
     "portatiles",
     "transito",
     "router",
-    "wearables",
-    "identidad"
+    "wearables"
   ],
   "conceptos_por_foco": {
     "smart-tv": [
@@ -105,6 +105,10 @@
       {
         "fecha": "2026-11-26",
         "concepto": "tablet-familiar-sin-tu-cuenta"
+      },
+      {
+        "fecha": "2026-12-05",
+        "concepto": "tablet-de-segunda-mano-atada-a-otra-cuenta"
       }
     ],
     "copias": [
@@ -169,6 +173,16 @@
     ]
   },
   "ediciones": [
+    {
+      "fecha": "2026-12-05",
+      "foco": "tablets",
+      "concepto": "tablet-de-segunda-mano-atada-a-otra-cuenta",
+      "semaforo": "amarillo",
+      "alertas": [
+        "2026-12-05-pingidm",
+        "2026-12-05-gskill-descargas"
+      ]
+    },
     {
       "fecha": "2026-12-04",
       "foco": "sobremesa",

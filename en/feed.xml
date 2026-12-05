@@ -6,7 +6,15 @@
   <atom:link href="https://jossseluuu.github.io/ZeroTrace/en/feed.xml" rel="self" type="application/rss+xml"/>
   <description>A daily cybersecurity newsletter: one concrete concept a day, for beginners and for those who want to go deeper.</description>
   <language>en-US</language>
-  <lastBuildDate>Fri, 04 Dec 2026 10:30:14 +0100</lastBuildDate>
+  <lastBuildDate>Sat, 05 Dec 2026 09:54:27 +0100</lastBuildDate>
+  <item>
+    <title>Before you pay for a used tablet, make sure it isn&#x27;t still tied to its previous owner</title>
+    <link>https://jossseluuu.github.io/ZeroTrace/en/editions/2026/12/2026-12-05.html</link>
+    <guid isPermaLink="true">https://jossseluuu.github.io/ZeroTrace/en/editions/2026/12/2026-12-05.html</guid>
+    <pubDate>Sat, 05 Dec 2026 07:40:00 +0100</pubDate>
+    <category>Tablets / iPad</category>
+    <description>Why a &quot;factory reset&quot; iPad or Android tablet can still be linked to someone else&#x27;s account, what that person can do with it, and the five-minute check that saves you the headache. — Heads-up: PingIDM: two critical flaws in Ping Identity&#x27;s identity management, already exploited | Heads-up: G.SKILL: links on its official site to download the RGB lighting software led to a trojan</description>
+  </item>
   <item>
     <title>Windows updates itself. A lot of your other software doesn&#x27;t</title>
     <link>https://jossseluuu.github.io/ZeroTrace/en/editions/2026/12/2026-12-04.html</link>
@@ -238,14 +246,6 @@
     <pubDate>Fri, 06 Nov 2026 07:40:00 +0100</pubDate>
     <category>Desktop computers</category>
     <description>Microsoft will keep shipping security fixes through October 12, 2027—but only to enrolled PCs. And many desktops that &quot;can&#x27;t run&quot; Windows 11 just have one setting turned off. — Heads-up: Chrome 157 fixes 213 flaws, seven of them critical</description>
-  </item>
-  <item>
-    <title>Don&#x27;t ignore your browser&#x27;s certificate warning</title>
-    <link>https://jossseluuu.github.io/ZeroTrace/en/editions/2026/11/2026-11-05.html</link>
-    <guid isPermaLink="true">https://jossseluuu.github.io/ZeroTrace/en/editions/2026/11/2026-11-05.html</guid>
-    <pubDate>Thu, 05 Nov 2026 07:40:00 +0100</pubDate>
-    <category>Data in transit</category>
-    <description>What “Your connection is not private” means, how an attacker could exploit it, and what to check before you continue. — Heads-up: Firefox 159.0.1 fixes a high-impact security flaw</description>
   </item>
 </channel>
 </rss>

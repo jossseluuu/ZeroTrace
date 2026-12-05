@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="es-ES">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-fZdrHzD+3EXvMvYRCy3F7Uswl8Pn/SJBLml3OJDHNQM='; script-src 'sha256-oxRmiRzC5fbd4cIYwolb1oCJ0HBxeyts7gXYEEf06dw='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Por qué un iPad o una tablet Android «restablecida» puede seguir vinculada a la cuenta de otra persona, qué puede hacer esa persona con ella y los cinco minutos de comprobación que te ahorran el disgusto.">
+<title>Antes de pagar una tablet de segunda mano, comprueba que no sigue atada a su antiguo dueño · ZeroTrace</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%279%27 width=%2714%27 height=%2732%27 rx=%277%27 fill=%27%231a2233%27/%3E%3Ccircle cx=%2716%27 cy=%277%27 r=%274%27 fill=%27%23e0402f%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%274%27 fill=%27%23f0a817%27/%3E%3Ccircle cx=%2716%27 cy=%2725%27 r=%274%27 fill=%27%232fbf78%27/%3E%3C/svg%3E">
+<link rel="alternate" hreflang="en" href="../../../../en/editions/2026/12/2026-12-05.html">
+<link rel="alternate" type="application/rss+xml" title="ZeroTrace" href="../../../feed.xml">
+<style>
+:root{--paper:#f2f4f7;--surface:#fff;--sunken:#e8ecf2;--ink:#1a2233;--muted:#5a6578;--line:#d9dee6;
+--accent:#2445c8;--accent-soft:#e3e8fb;--rojo:#c33b2e;--rojo-soft:#fae6e3;--amarillo:#a86d00;--amarillo-soft:#fbefd6;
+--verde:#23855a;--verde-soft:#ddf1e6;--lamp-off:#2b3446;--housing:#1a2233;
+--serif:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;
+--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+--mono:ui-monospace,"SF Mono","Cascadia Mono",Consolas,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0f1626;--surface:#172036;--sunken:#1d2740;
+--ink:#e7ebf3;--muted:#9aa6bc;--line:#2a3552;--accent:#93a8ff;--accent-soft:#1f2b52;--rojo:#ff8577;--rojo-soft:#3b1c22;
+--amarillo:#f2be4e;--amarillo-soft:#3a2d14;--verde:#5fd39a;--verde-soft:#123327;--lamp-off:#243049;--housing:#0a0f1b;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0f1626;--surface:#172036;--sunken:#1d2740;--ink:#e7ebf3;--muted:#9aa6bc;--line:#2a3552;
+--accent:#93a8ff;--accent-soft:#1f2b52;--rojo:#ff8577;--rojo-soft:#3b1c22;--amarillo:#f2be4e;--amarillo-soft:#3a2d14;
+--verde:#5fd39a;--verde-soft:#123327;--lamp-off:#243049;--housing:#0a0f1b;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans)}
+a{color:var(--accent);text-underline-offset:3px}
+code{font:.86em var(--mono);background:var(--sunken);padding:.12em .38em;border-radius:4px;white-space:nowrap}
+strong{font-weight:650}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.measure{max-width:44rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* barra superior */
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 90%,transparent);
+backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:10px;min-height:56px;flex-wrap:wrap;padding-block:6px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.03em;font-size:1.08rem;color:var(--ink);text-decoration:none;margin-right:auto}
+.brand i{display:inline-grid;grid-auto-flow:row;gap:2px;padding:3px;border-radius:5px;background:var(--housing)}
+.brand i b{width:5px;height:5px;border-radius:50%;background:var(--lamp-off)}
+.brand i b.on{background:var(--amarillo)}
+.nav{display:flex;gap:14px;font-size:.88rem;margin-right:6px}
+.nav a{color:var(--muted);text-decoration:none}.nav a:hover,.nav a[aria-current]{color:var(--ink)}
+.controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--surface)}
+.seg button{border:0;background:none;color:var(--muted);font:600 .8rem var(--sans);padding:5px 10px;border-radius:6px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 .8rem var(--sans);
+padding:6px 10px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+
+/* cabecera de la edición */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center;padding:48px 0 28px}
+.hero .date{color:var(--muted);font-size:.92rem;margin:0}
+.hero h1{font-size:clamp(2rem,5.2vw,3.3rem);line-height:1.05;letter-spacing:-.035em;font-weight:800;margin:12px 0 14px;text-wrap:balance}
+.hero .sub{font:1.2rem/1.5 var(--serif);color:var(--muted);margin:0 0 18px;max-width:38rem;text-wrap:pretty}
+.facts{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-size:.88rem;margin:0;padding:0;list-style:none}
+.facts li{display:flex;gap:6px;align-items:center}
+
+/* el semáforo: la pieza característica */
+.light{display:flex;flex-direction:column;align-items:center;gap:12px}
+.housing{background:var(--housing);border-radius:28px;padding:14px;display:grid;gap:12px;
+box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 18px 40px -18px rgba(10,20,40,.55)}
+.lamp{width:46px;height:46px;border-radius:50%;background:var(--lamp-off)}
+.lamp.on.rojo{background:radial-gradient(circle at 35% 35%,#ffb3a8,#e0402f 60%,#a5281c);box-shadow:0 0 22px 4px rgba(224,64,47,.55)}
+.lamp.on.amarillo{background:radial-gradient(circle at 35% 35%,#ffe7a6,#f0a817 60%,#b97800);box-shadow:0 0 22px 4px rgba(240,168,23,.5)}
+.lamp.on.verde{background:radial-gradient(circle at 35% 35%,#b7f5d2,#2fbf78 60%,#1a8150);box-shadow:0 0 22px 4px rgba(47,191,120,.45)}
+.light .label{font-weight:700;font-size:.95rem;text-align:center}
+
+/* secciones */
+main section{padding:30px 0;border-top:1px solid var(--line)}
+main section:first-of-type{border-top:0}
+h2{font-size:1.4rem;letter-spacing:-.02em;line-height:1.2;margin:0 0 6px;font-weight:750}
+.lede{color:var(--muted);margin:0 0 18px;max-width:44rem}
+h3{font-size:1.08rem;letter-spacing:-.01em;margin:24px 0 6px;font-weight:700}
+.prose p{font:1.075rem/1.72 var(--serif);margin:0 0 14px;max-width:44rem;text-wrap:pretty}
+.deep-tag{display:inline-block;font:600 .72rem var(--sans);color:var(--accent);background:var(--accent-soft);
+border-radius:4px;padding:2px 7px;margin-left:8px;vertical-align:3px}
+[data-level="basic"] .deep{display:none!important}
+
+/* alertas */
+.alertas{display:grid;gap:12px}
+.alerta{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:6px 12px 12px 6px;padding:16px 20px}
+.alerta.rojo{border-left-color:var(--rojo)}.alerta.amarillo{border-left-color:var(--amarillo)}.alerta.verde{border-left-color:var(--verde)}
+.alerta header{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;margin-bottom:8px}
+.alerta h3{margin:0;font-size:1.05rem}
+.pill{font:700 .72rem var(--sans);padding:2px 8px;border-radius:99px}
+.pill.rojo{background:var(--rojo-soft);color:var(--rojo)}.pill.amarillo{background:var(--amarillo-soft);color:var(--amarillo)}
+.pill.verde{background:var(--verde-soft);color:var(--verde)}
+.alerta dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0;font-size:.95rem}
+.alerta dt{color:var(--muted)}.alerta dd{margin:0}
+.cves{display:flex;flex-wrap:wrap;gap:4px}
+.src{font-size:.84rem;color:var(--muted);margin:10px 0 0}
+.src a{color:var(--muted)}
+.calma{background:var(--verde-soft);border-radius:12px;padding:18px 20px}
+.calma p{margin:4px 0}
+.nota{font-size:.85rem;color:var(--muted);margin:14px 0 0}
+
+/* en pocas palabras */
+.resumen{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:start}
+.esencial{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.esencial h3{margin:0 0 10px}
+.esencial ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.esencial li{padding-left:28px;position:relative;font-weight:600;line-height:1.45}
+.esencial li::before{content:"";position:absolute;left:0;top:.2em;width:16px;height:16px;border-radius:50%;
+background:var(--verde-soft);box-shadow:inset 0 0 0 5px var(--verde)}
+.riesgo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:22px}
+.medidor{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.medidor .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:700}
+.barras{display:grid;grid-template-columns:repeat(3,22px);gap:3px}
+.barras i{height:8px;border-radius:2px;background:var(--sunken)}
+.barras.bajo i:nth-child(-n+1),.barras.medio i:nth-child(-n+2),.barras.alto i{background:var(--ink)}
+.medidor p{margin:0;font-size:.93rem;color:var(--muted)}
+
+/* ataque paso a paso (es una secuencia real) */
+.pasos-ataque{list-style:none;margin:0;padding:0;counter-reset:p;max-width:44rem}
+.pasos-ataque li{counter-increment:p;position:relative;padding:0 0 20px 52px}
+.pasos-ataque li::before{content:counter(p);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;
+display:grid;place-items:center;font-weight:800;background:var(--surface);border:2px solid var(--rojo);color:var(--rojo)}
+.pasos-ataque li:not(:last-child)::after{content:"";position:absolute;left:15px;top:34px;bottom:2px;width:2px;background:var(--line)}
+.pasos-ataque strong{display:block;margin-bottom:2px}
+.pasos-ataque p{margin:0;font:1rem/1.65 var(--serif)}
+
+.puede{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.puede > div{border-radius:12px;padding:16px 20px}
+.puede .si{background:var(--rojo-soft)}.puede .no{background:var(--verde-soft)}
+.puede h3{margin:0 0 8px}
+.puede ul{margin:0;padding-left:18px;display:grid;gap:6px}
+
+/* medidas */
+.medidas{display:grid;gap:14px}
+.medida{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.medida h3{margin:0 0 6px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:0;list-style:none}
+.badges li{font-size:.78rem;border-radius:4px;padding:2px 8px;background:var(--sunken);color:var(--muted)}
+.badges li.alto{background:var(--accent-soft);color:var(--accent);font-weight:650}
+.medida > p{margin:0 0 12px;max-width:44rem}
+.plataformas{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.plataforma{background:var(--sunken);border-radius:8px;padding:10px 14px}
+.plataforma h4{margin:0 0 4px;font-size:.84rem;color:var(--muted)}
+.plataforma ol{margin:0;padding-left:20px;font-size:.94rem;display:grid;gap:3px}
+
+.filas{display:grid;gap:0;max-width:52rem}
+.fila{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--line)}
+.fila:last-child{border-bottom:0}
+.fila h3{margin:0;font-size:1rem}.fila p{margin:0}
+
+.mito{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.mito > div{border-radius:12px;padding:16px 20px;background:var(--surface);border:1px solid var(--line)}
+.mito h3{margin:0 0 6px;font-size:.9rem;color:var(--muted);font-weight:600}
+.mito .creencia p{font:italic 1.15rem/1.5 var(--serif);margin:0}
+.mito .hecho{border-color:var(--verde)}
+
+.tecnico{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-top:6px}
+.tecnico h3:first-child{margin-top:0}
+
+/* glosario */
+.term{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:help;border-bottom:1.5px dotted var(--accent);line-height:inherit}
+[popover].gl-pop{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;
+padding:16px 18px;max-width:min(360px,calc(100vw - 32px));box-shadow:0 18px 50px rgba(0,0,0,.3);font-size:.96rem;line-height:1.5}
+[popover].gl-pop::backdrop{background:rgba(10,15,27,.2)}
+.gl-pop strong{display:block;margin-bottom:4px}
+dl.glos{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:10px 18px;margin:0;max-width:52rem}
+dl.glos dt{font-weight:700}dl.glos dd{margin:0;color:var(--muted)}
+.fuentes{padding-left:20px;font-size:.93rem;display:grid;gap:4px}
+
+footer{border-top:1px solid var(--line);margin-top:24px;padding:24px 0 44px;font-size:.84rem;color:var(--muted)}
+footer p{margin:4px 0}
+
+/* archivo y registro */
+.page-head{padding:44px 0 18px}
+.page-head h1{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.035em;line-height:1.05;margin:0 0 10px;font-weight:800}
+.page-head p{color:var(--muted);margin:0;max-width:40rem;font:1.1rem/1.5 var(--serif)}
+.contadores{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.contadores li{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:5px 12px 5px 6px;font-size:.88rem}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.dot.rojo{background:var(--rojo)}.dot.amarillo{background:var(--amarillo)}.dot.verde{background:var(--verde)}
+.filters{display:grid;gap:10px;margin:18px 0 8px;grid-template-columns:minmax(0,1fr) auto}
+.filters input,.filters select{width:100%;font:inherit;font-size:.95rem;padding:10px 14px;border-radius:10px;
+border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;grid-column:1/-1}
+.chips button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:99px;
+padding:5px 12px;font:600 .82rem var(--sans);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.lista{display:grid;gap:12px;padding:0;margin:14px 0;list-style:none}
+.lista a.entrada{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;text-decoration:none;color:var(--ink);
+background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.lista a.entrada:hover{border-color:var(--accent)}
+.mini{background:var(--housing);border-radius:10px;padding:5px;display:grid;gap:4px}
+.mini b{width:12px;height:12px;border-radius:50%;background:var(--lamp-off)}
+.mini b.on.rojo{background:#e0402f}.mini b.on.amarillo{background:#f0a817}.mini b.on.verde{background:#2fbf78}
+.lista h2{font-size:1.15rem;margin:2px 0 4px}
+.lista p{margin:0;color:var(--muted);font-size:.94rem}
+.lista .meta{font-size:.84rem;color:var(--muted);display:flex;gap:6px 14px;flex-wrap:wrap}
+.grupo{margin:22px 0 0}
+.grupo > h2{font-size:1rem;color:var(--muted);font-weight:650;margin:0 0 10px}
+.vacio{color:var(--muted);padding:30px 0}
+.langs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:24px 0 40px}
+.langs a{display:block;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.langs a:hover{border-color:var(--accent)}
+.langs strong{font-size:1.5rem;display:block}.langs span{color:var(--muted)}
+
+@media (max-width:760px){.hero{grid-template-columns:1fr;gap:22px;padding-top:28px}
+.light{flex-direction:row;justify-content:flex-start}.housing{grid-auto-flow:column;border-radius:22px;padding:10px}
+.lamp{width:30px;height:30px}.resumen{grid-template-columns:1fr}.fila{grid-template-columns:1fr;gap:4px}
+dl.glos{grid-template-columns:1fr;gap:2px}dl.glos dd{margin-bottom:10px}.filters{grid-template-columns:1fr}
+.nav{order:3;width:100%}.controls{flex-wrap:nowrap;gap:4px;width:100%}.seg button{padding:5px 8px}.btn{padding:6px 8px}.alerta dl{grid-template-columns:1fr}.alerta dd{margin-bottom:6px}}
+@media print{.topbar,.controls,.no-print,[popover],.filters{display:none!important}
+:root{--paper:#fff;--surface:#fff;--sunken:#f1f1f1}body{font-size:10.5pt;color:#000}
+[data-level="basic"] .deep{display:block!important}
+.medida,.alerta,.esencial,.medidor,.puede > div,.mito > div,.tecnico{break-inside:avoid;box-shadow:none}
+.lamp.on{box-shadow:none}a{color:#000}.fuentes a::after,.src a::after{content:" (" attr(href) ")";font-size:8.5pt;word-break:break-all}
+.term{border:0}main section{padding:14px 0}}
+</style>
+</head>
+<body data-level="basic">
+<div class="topbar"><div class="wrap">
+<a class="brand" href="../../../index.html"><i aria-hidden="true"><b></b><b class="on"></b><b></b></i>ZeroTrace</a>
+<nav class="nav" aria-label="ZeroTrace"><a href="../../../index.html">Ediciones</a>
+<a href="../../../alertas.html">Registro de alertas</a></nav>
+<div class="controls"><div class="seg" role="group" aria-label="Nivel de lectura"><button type="button" data-level-btn="basic" aria-pressed="true">Básico</button><button type="button" data-level-btn="deep" aria-pressed="false">A fondo</button></div>
+<div class="seg" role="group" aria-label="Tema">
+<button type="button" data-theme-btn="auto" aria-pressed="true" title="Automático">A<span class="sr"> Automático</span></button>
+<button type="button" data-theme-btn="light" aria-pressed="false" title="Claro">☀︎<span class="sr"> Claro</span></button>
+<button type="button" data-theme-btn="dark" aria-pressed="false" title="Oscuro">☾<span class="sr"> Oscuro</span></button></div>
+<button type="button" class="btn" data-print title="Imprimir">⎙<span class="sr"> Imprimir</span></button>
+<a class="btn" href="../../../../en/editions/2026/12/2026-12-05.html" hreflang="en">English</a>
+</div></div></div>
+<main class="wrap">
+<header class="hero">
+<div><p class="date">Sábado, 5 de diciembre de 2026 · 📲 Tablets / iPad</p>
+<h1>Antes de pagar una tablet de segunda mano, comprueba que no sigue atada a su antiguo dueño</h1><p class="sub">Por qué un iPad o una tablet Android «restablecida» puede seguir vinculada a la cuenta de otra persona, qué puede hacer esa persona con ella y los cinco minutos de comprobación que te ahorran el disgusto.</p>
+<ul class="facts"><li>Lectura: 3 min · A fondo: 8 min</li><li>📲 Tablet</li><li>📱 Smartphone</li></ul></div>
+<div class="light" role="img" aria-label="Semáforo del día: Día de atención"><div class="housing"><div class="lamp rojo"></div><div class="lamp amarillo on"></div><div class="lamp verde"></div></div>
+<div class="label">Día de atención</div></div>
+</header>
+
+<section aria-labelledby="s-sem"><h2 id="s-sem">Semáforo del día</h2><div class="alertas"><article class="alerta amarillo" id="2026-12-05-pingidm">
+<header><span class="pill amarillo">Atención</span><h3>PingIDM: dos fallos críticos de la gestión de identidades de Ping Identity, ya explotados</h3></header>
+<dl><dt>A quién afecta</dt><dd>Organizaciones que usan PingIDM (antes ForgeRock Identity Management) para gestionar usuarios y accesos. No afecta a particulares.</dd>
+<dt>Qué hacer</dt><dd>Aplica la versión corregida y el cambio de configuración que indica el aviso <strong>SECADV202607</strong> de Ping Identity (las instalaciones nuevas de <strong>8.1.2, 8.0.3 y 7.5.4</strong> no son vulnerables por defecto; al actualizar hay que ajustar la configuración). Revisa los accesos y cambios de permisos recientes.</dd>
+<dt class="deep">Detalle</dt><dd class="deep">CISA añadió ambos fallos a su catálogo <button type="button" class="term" popovertarget="g-kev">KEV</button> el 04/12, lo que confirma ataques reales. CVE-2026-80325 permite a un usuario autenticado ejecutar scripts en el servidor abusando de la validación de políticas; CVE-2026-80326 deja que un usuario con pocos privilegios se salte los controles de acceso por campo al copiar objetos y gane privilegios. Ambos tienen una puntuación CVSS 4.0 de 9,3.<div class="cves"><code>CVE-2026-80325</code><code>CVE-2026-80326</code></div></dd></dl>
+<p class="src"><a href="https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA: añade tres vulnerabilidades explotadas a su catálogo, 04/12/2026 (en inglés)</a> · <a href="https://support.pingidentity.com/s/article/PingIDM-SECADV202607" rel="noopener noreferrer">Ping Identity: aviso de seguridad PingIDM SECADV202607 (en inglés, requiere cuenta)</a></p></article><article class="alerta amarillo" id="2026-12-05-gskill-descargas">
+<header><span class="pill amarillo">Atención</span><h3>G.SKILL: los enlaces de su web oficial para descargar el programa de luces RGB llevaban a un troyano</h3></header>
+<dl><dt>A quién afecta</dt><dd>Quien haya descargado recientemente para Windows el software de control de iluminación de las memorias RAM de G.SKILL (Trident Z, Trident Z5, Ripjaws M5 RGB) desde la web del fabricante.</dd>
+<dt>Qué hacer</dt><dd>No descargues software de la web de G.SKILL hasta que el fabricante confirme que está resuelto. Si lo instalaste en las últimas semanas, <strong>desconecta el PC de la red</strong>, analízalo a fondo, cambia tus contraseñas <strong>desde otro dispositivo</strong> y, lo más seguro, reinstala Windows desde cero.</dd>
+<dt class="deep">Detalle</dt><dd class="deep">Según la investigación de BleepingComputer, publicada el 04/12, los enlaces de la página de descargas apuntaban a un dominio parecido registrado el 01/12. El instalador, sin firmar, usaba una aplicación legítima y firmada para cargar código modificado que se ejecuta al iniciar sesión, envía el nombre del equipo y del usuario a un servidor de los atacantes y puede descargar y ejecutar más programas. No se sabe desde cuándo exactamente ni a cuántas personas afectó.<div class="cves"></div></dd></dl>
+<p class="src"><a href="https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/" rel="noopener noreferrer">BleepingComputer: la web de G.SKILL, hackeada para distribuir malware en sus descargas (en inglés)</a></p></article></div><p class="nota">El color del día refleja el impacto para el público general. Cada alerta lleva el suyo para las personas a las que afecta. <a href="../../../alertas.html">Ver todas las alertas notificadas</a>.</p></section>
+
+<section aria-labelledby="s-b"><h2 id="s-b">En pocas palabras</h2>
+<div class="resumen"><div class="prose"><p>En estas fechas se compran y se regalan muchas tablets de segunda mano. El riesgo más común no es un virus: es que <strong>la tablet siga vinculada a la cuenta de Apple o de Google de su anterior dueño</strong>.</p><p>Esa vinculación es una protección antirrobo (<button type="button" class="term" popovertarget="g-bloqueo">Bloqueo de activación</button> en iPad, <button type="button" class="term" popovertarget="g-proteccion">protección del dispositivo</button> en Android) y <strong>sobrevive a un restablecimiento de fábrica</strong>. Si está activa, no podrás configurarla sin la contraseña de esa persona. Y si el vendedor no la ha borrado, quien siga teniendo la cuenta puede localizarla, bloquearla o borrarla a distancia.</p><p>La solución es sencilla: <strong>verla encendida antes de pagar, bórrala tú y configúrala desde cero con tu cuenta</strong>. Si en algún momento te pide la cuenta del dueño anterior, no la compres.</p></div>
+<aside class="esencial"><h3>Lo esencial</h3><ul><li>Enciéndela delante del vendedor: debe llegar a la pantalla «Hola» o a la de bienvenida sin pedir la cuenta de nadie.</li><li>Si pide el Apple ID o la cuenta de Google del anterior dueño, no pagues hasta que la quite.</li><li>Al llegar a casa, bórrala por completo y configúrala con tu cuenta.</li><li>Comprueba que no tiene perfiles de gestión y que aún recibe actualizaciones.</li></ul></aside></div>
+<h3>Riesgo real</h3><div class="riesgo"><div class="medidor"><div class="top"><span>Probabilidad: media</span>
+<span class="barras medio" aria-hidden="true"><i></i><i></i><i></i></span></div><p>Es un descuido frecuente en ventas entre particulares: muchos vendedores restablecen el aparato sin quitarlo antes de su cuenta. Que alguien lo haga con mala intención es menos común.</p></div><div class="medidor"><div class="top"><span>Impacto: medio</span>
+<span class="barras medio" aria-hidden="true"><i></i><i></i><i></i></span></div><p>Puedes quedarte con una tablet que no se puede activar o que otra persona puede bloquear o borrar a distancia. Pierdes el dinero, pero tus cuentas no corren peligro si la configuras desde cero.</p></div></div></section>
+
+<section class="deep" aria-labelledby="s-c"><h2 id="s-c">Cómo funciona</h2><div class="prose"><h3>Por qué restablecer no basta</h3><p>En un iPad, al activar <strong>Buscar</strong>, Apple guarda en sus servidores de activación la cuenta vinculada a ese dispositivo. Desde entonces hace falta la contraseña de esa cuenta para desactivar Buscar, borrar el iPad o <strong>volver a activarlo</strong>. Por eso un iPad borrado sin quitarlo antes de la cuenta muestra, al configurarlo, el mensaje <em>Solo el propietario de este iPad puede desbloquearlo</em> o pide el Apple ID anterior.</p><p>Android funciona de forma parecida: si se restablece la tablet sin que el dueño se identifique, al configurarla de nuevo pide <strong>una cuenta de Google que ya estuviera en el dispositivo</strong> o su bloqueo de pantalla. Sin eso, Google advierte de que no podrás usar el dispositivo.</p><h3>El caso contrario: la tablet que funciona pero no es del todo tuya</h3><p>A veces la tablet arranca sin problemas porque el vendedor <strong>no la ha borrado</strong>: sigue con su cuenta y con Buscar o Localizador activos. Parece cómodo, pero esa persona puede verla en el mapa, <strong>marcarla como perdida</strong> (lo que bloquea la pantalla) o <strong>borrarla a distancia</strong> cuando quiera.</p><p>Además, todo lo que hubiera instalado o configurado sigue ahí. Por eso la regla es la misma en los dos casos: <strong>borrado completo y configuración desde cero</strong> con tu cuenta.</p><h3>Tablets de empresa o de colegio</h3><p>Muchas organizaciones compran iPads con inscripción automática en su sistema de <button type="button" class="term" popovertarget="g-mdm">gestión de dispositivos</button>: Apple explica que así pueden configurarlos y gestionarlos «desde el momento en que se sacan de la caja», y que un dispositivo supervisado no puede salirse de esa gestión por decisión del usuario.</p><p>Si al configurar la tablet aparece una pantalla que indica que la gestiona una organización, o tras configurarla hay <button type="button" class="term" popovertarget="g-perfil">perfiles</button> que no has instalado tú, es un equipo de empresa o de colegio: esa organización puede tener acceso a ajustes, apps e incluso a la ubicación. No la compres.</p><h3>Una tablet que ya no se actualiza</h3><p>El último filtro es el soporte. Una tablet barata que ya no recibe actualizaciones de seguridad arrastrará fallos que no se van a corregir. Antes de pagar, busca el modelo exacto en la lista oficial de compatibilidad de la versión actual de iPadOS o, en Android, mira la fecha del <strong>nivel del parche de seguridad</strong>: si tiene muchos meses, el fabricante probablemente ha dejado de actualizarla.</p></div></section>
+
+<section class="deep" aria-labelledby="s-a"><h2 id="s-a">Así sería un ataque</h2><ol class="pasos-ataque"><li><strong>El anuncio</strong><p>Un iPad o una tablet Android a buen precio, «restablecida de fábrica», en una web de segunda mano. El vendedor prefiere enviarla o quedar deprisa.</p></li><li><strong>La entrega</strong><p>No la enciendes delante de él, o la ves arrancar con una sesión iniciada y te parece suficiente.</p></li><li><strong>En casa</strong><p>Al configurarla te pide el Apple ID o la cuenta de Google del anterior dueño. Sin esa contraseña no puedes activarla, y el vendedor ya no contesta.</p></li><li><strong>La variante «funciona»</strong><p>Si no la borró, sigue vinculada a su cuenta. Días o semanas después puede marcarla como perdida o borrarla a distancia, y la tablet vuelve a quedar bloqueada.</p></li><li><strong>Lo que hay detrás</strong><p>A veces es solo un descuido del vendedor. Otras, la tablet es robada o perdida y el dueño real la ha marcado como perdida: en ese caso no deberías quedártela.</p></li></ol></section>
+
+<section class="deep" aria-labelledby="s-p"><h2 id="s-p">Qué puede y qué no puede hacer el atacante</h2>
+<div class="puede"><div class="si"><h3>Puede</h3><ul><li>Impedir que actives la tablet si sigue vinculada a su cuenta.</li><li>Ver dónde está la tablet, bloquearla o borrarla a distancia mientras siga en su cuenta.</li><li>Mantener perfiles de gestión o ajustes si la usas sin borrarla.</li><li>Quedarse con tu dinero si pagas antes de comprobarla.</li></ul></div><div class="no"><h3>No puede</h3><ul><li>Acceder a tus cuentas de Apple o Google si borras la tablet y la configuras desde cero con las tuyas.</li><li>Mantener el Bloqueo de activación ni la protección del dispositivo después de quitar la tablet de su cuenta.</li><li>Ver tus datos si nunca llegas a iniciar sesión en una tablet que no puedes activar.</li><li>Saltarse las protecciones con un «desbloqueo» comprado: solo el dueño, con su contraseña, puede quitarlas.</li></ul></div></div></section>
+
+<section aria-labelledby="s-m"><h2 id="s-m">Qué hacer</h2><div class="medidas"><article class="medida"><h3>Mírala encendida antes de pagar</h3>
+<ul class="badges"><li class="alto">Impacto: alto</li><li>Esfuerzo: bajo</li>
+<li>⏱ 5 min</li><li>Para: todos</li></ul>
+<p>Es la comprobación que lo decide todo. Si la compras por internet, hazlo donde puedas devolverla y compruébala nada más recibirla.</p><div class="plataformas"><div class="plataforma"><h4>iPad</h4><ol><li>Enciéndela: debe mostrar la pantalla de bloqueo, la pantalla <strong>Hola</strong> o el aviso de bloqueo de activación.</li><li>Si muestra <em>Solo el propietario de este iPad puede desbloquearlo</em> o pide un Apple ID, pide al vendedor que meta su contraseña para quitarlo. Si no puede, <strong>no la compres</strong>.</li><li>Si tiene código de bloqueo, pide que la borre delante de ti.</li></ol></div><div class="plataforma"><h4>Android</h4><ol><li>Enciéndela y avanza en la configuración.</li><li>Si pide verificar una cuenta de Google que ya estaba en el dispositivo o un bloqueo de pantalla que no conoces, <strong>no la compres</strong> hasta que el vendedor quite su cuenta.</li></ol></div></div></article><article class="medida"><h3>Que el vendedor la quite de su cuenta</h3>
+<ul class="badges"><li class="alto">Impacto: alto</li><li>Esfuerzo: bajo</li>
+<li>⏱ 5 min</li><li>Para: todos</li></ul>
+<p>Si el vendedor no está delante, puede hacerlo desde un navegador. Hasta que no lo confirme, no pagues o no des por cerrada la compra.</p><div class="plataformas"><div class="plataforma"><h4>iPad</h4><ol><li>El vendedor entra en <strong>icloud.com/find</strong>, elige el iPad y pulsa <strong>Borrar este dispositivo</strong>.</li><li>Cuando termine el borrado, pulsa <strong>Eliminar este dispositivo</strong>: el Bloqueo de activación se quita al momento.</li></ol></div><div class="plataforma"><h4>Android</h4><ol><li>Antes de restablecerla, el vendedor debe quitar su cuenta de Google en <strong>Ajustes &gt; Contraseñas y cuentas</strong> (el nombre varía según el fabricante).</li></ol></div></div></article><article class="medida"><h3>Bórrala tú y empieza de cero</h3>
+<ul class="badges"><li class="alto">Impacto: alto</li><li>Esfuerzo: bajo</li>
+<li>⏱ 20 min</li><li>Para: todos</li></ul>
+<p>Aunque venga «restablecida», bórrala tú. Así eliminas cualquier cuenta, app o ajuste que hubiera quedado y la configuras con tu cuenta.</p><div class="plataformas"><div class="plataforma"><h4>iPad</h4><ol><li><strong>Ajustes &gt; General &gt; Transferir o restablecer el iPad &gt; Borrar contenidos y ajustes</strong>.</li><li>Configúrala como <strong>iPad nuevo</strong> con tu Apple ID.</li></ol></div><div class="plataforma"><h4>Android</h4><ol><li>En <strong>Ajustes</strong>, busca la opción de restablecer datos de fábrica (en muchas tablets, <strong>Sistema &gt; Opciones de recuperación</strong> o <strong>Restablecer</strong>).</li><li>Configúrala con tu cuenta de Google.</li></ol></div></div></article><article class="medida"><h3>Revisa que nadie la gestiona</h3>
+<ul class="badges"><li class="medio">Impacto: medio</li><li>Esfuerzo: bajo</li>
+<li>⏱ 1 min</li><li>Para: todos</li></ul>
+<p>Una tablet de empresa o colegio puede seguir gestionada por esa organización aunque se borre.</p><div class="plataformas"><div class="plataforma"><h4>iPad</h4><ol><li><strong>Ajustes &gt; General &gt; VPN y gestión de dispositivos</strong>: no debería haber ningún perfil que no hayas instalado tú.</li><li>Si durante la configuración apareció una pantalla de gestión remota de una organización, devuélvela.</li></ol></div><div class="plataforma"><h4>Android</h4><ol><li>Si al configurarla aparece un aviso de que el dispositivo pertenece a una organización o está gestionado, devuélvela.</li></ol></div></div></article><article class="medida"><h3>Comprueba que todavía se actualiza</h3>
+<ul class="badges"><li class="alto">Impacto: alto</li><li>Esfuerzo: bajo</li>
+<li>⏱ 3 min</li><li>Para: todos</li></ul>
+<p>Una ganga sin actualizaciones de seguridad deja de serlo. Hazlo antes de pagar si puedes.</p><div class="plataformas"><div class="plataforma"><h4>iPad</h4><ol><li>Busca el modelo en <strong>Ajustes &gt; General &gt; Información</strong> y compruébalo en la lista de Apple de modelos compatibles con la versión actual de iPadOS.</li><li>Después, <strong>Ajustes &gt; General &gt; Actualización de software</strong>.</li></ol></div><div class="plataforma"><h4>Android</h4><ol><li>Busca en Ajustes <strong>parche de seguridad</strong> y mira la fecha. Si tiene muchos meses de antigüedad, probablemente ya no recibe actualizaciones.</li></ol></div></div></article><article class="medida deep"><h3>Restaura el iPad desde un ordenador<span class="deep-tag">Nivel a fondo</span></h3>
+<ul class="badges"><li class="medio">Impacto: medio</li><li>Esfuerzo: medio</li>
+<li>⏱ 30 min</li><li>Para: avanzado</li></ul>
+<p>Si quieres la máxima garantía, restaura el iPad desde un ordenador: se descarga e instala de nuevo el sistema completo.</p><div class="plataformas"><div class="plataforma"><h4>iPad</h4><ol><li>Conéctalo a un Mac (Finder) o a un PC con Windows (app <strong>Dispositivos Apple</strong>).</li><li>Selecciona el iPad, ve a <strong>General</strong> y pulsa <strong>Restaurar iPad</strong>. Si Buscar está activo, antes habrá que cerrar la sesión.</li></ol></div></div></article></div></section>
+
+<section aria-labelledby="s-v"><h2 id="s-v">Compruébalo tú</h2><div class="filas"><div class="fila"><h3>La primera pantalla</h3><p>Al encenderla tras un borrado debe aparecer <strong>Hola</strong> (iPad) o la bienvenida (Android) y dejarte avanzar con tu cuenta. Cualquier petición de la cuenta o del bloqueo del anterior dueño es motivo para no comprarla.</p></div><div class="fila"><h3>Tu cuenta, y solo la tuya</h3><p>Una vez configurada, en <strong>Ajustes</strong> debe aparecer tu nombre (iPad) o tu cuenta de Google en las cuentas (Android), sin otras cuentas que no reconozcas.</p></div><div class="fila"><h3>Gestión de dispositivos</h3><p>En iPad, <strong>Ajustes &gt; General &gt; VPN y gestión de dispositivos</strong> vacío o solo con lo que hayas instalado tú. Si dice que el iPad está supervisado o gestionado por una organización, no es una tablet para uso personal.</p></div></div></section>
+
+<section class="innecesario" aria-labelledby="s-n"><h2 id="s-n">Lo que no hace falta que hagas</h2><div class="filas"><div class="fila"><h3>Renunciar a la segunda mano</h3><p>Con estas comprobaciones, una tablet usada o reacondicionada es una compra razonable. Comprar en tiendas con garantía y devolución reduce aún más el riesgo.</p></div><div class="fila"><h3>Pagar un «desbloqueo»</h3><p>No te hace falta. Si está bloqueada, la única vía legítima es que su dueño la quite de su cuenta. Si no puede o no quiere, la solución es no comprarla o devolverla.</p></div><div class="fila"><h3>Instalar un antivirus para «limpiarla»</h3><p>Tras un borrado completo y una configuración desde cero, una tablet de una marca reconocida queda como recién salida de fábrica. Lo importante es que se siga actualizando.</p></div><div class="fila"><h3>Pedir su historial completo al vendedor</h3><p>Basta con verla encendida, comprobar que no está atada a otra cuenta y borrarla tú.</p></div></div></section>
+
+<section aria-labelledby="s-mi"><h2 id="s-mi">Mito y realidad</h2>
+<div class="mito"><div class="creencia"><h3>Lo que se cree</h3><p>«Viene restablecida de fábrica, así que ya no tiene nada que ver con el antiguo dueño.»</p></div>
+<div class="hecho"><h3>Lo que ocurre</h3><p>El borrado elimina los datos, pero el <strong>Bloqueo de activación</strong> sigue disuadiendo de reactivar el iPad sin permiso del dueño mientras Buscar siga activo en su cuenta. Lo que lo quita es que el dueño saque el iPad de su cuenta, no el restablecimiento. En Android ocurre algo parecido con la protección del dispositivo.</p><p class="src"><a href="https://support.apple.com/es-es/108794" rel="noopener noreferrer">Apple: Bloqueo de activación para iPhone y iPad</a></p></div></div></section>
+
+<section class="deep" aria-labelledby="s-t"><h2 id="s-t">Para perfiles técnicos</h2><div class="tecnico prose"><h3>Cómo funciona el Bloqueo de activación</h3><p>Al activar Buscar, Apple asocia el identificador del dispositivo a la cuenta en sus servidores de activación. Cada vez que el aparato se activa tras un borrado, consulta esos servidores: si sigue asociado, exige la contraseña de la cuenta. Por eso el bloqueo no reside en los datos que se borran, sino fuera del dispositivo.</p><p>Desde icloud.com/find, si el dispositivo está <strong>sin conexión</strong>, <em>Eliminar este dispositivo</em> quita el bloqueo al momento; si después vuelve a conectarse y sigue con la sesión iniciada en esa cuenta, el bloqueo se reactiva. Con el dispositivo <strong>conectado</strong>, Apple solo permite prepararlo para reparación durante 30 días. La forma limpia es <em>Borrar este dispositivo</em> y después <em>Eliminar este dispositivo</em>.</p><h3>La protección del dispositivo en Android</h3><p>Se activa cuando el dispositivo tiene una cuenta de Google y un bloqueo de pantalla. Si se restablece desde Ajustes, el sistema pide antes el bloqueo de pantalla; si se hace desde el modo de recuperación o a distancia con Localizador, al configurarlo pide el bloqueo o la cuenta de Google que ya estaba sincronizada (no vale una cuenta cualquiera ni el modo invitado).</p><p>Para desactivarla, el dueño debe quitar su cuenta de Google. En Android 14 o anterior también se desactiva al apagar <strong>Desbloqueo de OEM</strong> en las opciones para desarrolladores, lo que requiere el PIN.</p><h3>Inscripción automática y supervisión</h3><p>Con la inscripción automática de dispositivos, la organización registra los números de serie que compra y el iPad se inscribe en su sistema de gestión durante el asistente de configuración, incluso tras un borrado. La organización puede retener el iPad en el asistente hasta aplicar sus configuraciones e impedir que el usuario lo saque de la gestión si está supervisado.</p><p>Por eso, en un iPad usado, la pantalla de gestión remota durante la configuración es una señal clara: ese equipo sigue perteneciendo a una organización.</p><h3>Lo que un restablecimiento no arregla en Android</h3><p>Restablecer borra los datos y las apps instaladas por el usuario, pero no toca la partición del sistema. Si una tablet de marca desconocida trae software malicioso en el propio firmware, seguirá ahí después del borrado. En tablets de marcas reconocidas con Play Protect certificado, el riesgo práctico es mucho menor.</p></div></section>
+
+<section class="deep" id="glosario" aria-labelledby="s-g"><h2 id="s-g">Glosario</h2><dl class="glos"><dt>Bloqueo de activación</dt><dd>Función de Buscar en iPhone y iPad que vincula el dispositivo a una cuenta de Apple y exige su contraseña para reactivarlo tras un borrado.</dd><dt>Protección del dispositivo</dt><dd>Protección antirrobo de Android (antes conocida como FRP): tras un restablecimiento no autorizado, exige el bloqueo de pantalla o una cuenta de Google que ya estuviera en el dispositivo.</dd><dt>Gestión de dispositivos (MDM)</dt><dd>Sistema con el que empresas y centros educativos configuran, controlan y supervisan a distancia sus dispositivos.</dd><dt>Perfil de configuración</dt><dd>Archivo que aplica ajustes a un iPhone o iPad (redes, restricciones, gestión remota). Puede venir de una organización o instalarlo el usuario.</dd><dt>KEV</dt><dd>Catálogo de vulnerabilidades explotadas conocidas que mantiene CISA, la agencia de ciberseguridad de EE. UU. Si un fallo está ahí, hay ataques reales.</dd></dl></section>
+
+<section aria-labelledby="s-s"><h2 id="s-s">Fuentes</h2><ol class="fuentes"><li><a href="https://support.apple.com/es-es/108794" rel="noopener noreferrer">Apple: Bloqueo de activación para iPhone y iPad</a></li><li><a href="https://support.apple.com/es-es/104999" rel="noopener noreferrer">Apple: Si quieres comprar un iPhone de segunda mano</a></li><li><a href="https://support.apple.com/es-es/guide/icloud/mmfc0eeddd/icloud" rel="noopener noreferrer">Apple: Eliminar un dispositivo de Buscar dispositivos en iCloud.com</a></li><li><a href="https://support.apple.com/es-es/guide/ipad/ipad8f91b5e3/ipados" rel="noopener noreferrer">Apple: Borrar el iPad</a></li><li><a href="https://support.apple.com/es-es/guide/personal-safety/ips327569a75/web" rel="noopener noreferrer">Apple: Revisar y eliminar perfiles de configuración</a></li><li><a href="https://support.apple.com/guide/deployment/automated-device-enrollment-management-dep73069dd57/web" rel="noopener noreferrer">Apple: Inscripción automática de dispositivos y gestión (en inglés)</a></li><li><a href="https://support.apple.com/es-es/guide/ipad/ipad213a25b2/ipados" rel="noopener noreferrer">Apple: Modelos de iPad compatibles con iPadOS 27</a></li><li><a href="https://support.google.com/android/answer/9459346?hl=es" rel="noopener noreferrer">Google: Evitar que otras personas usen tu dispositivo sin permiso</a></li><li><a href="https://support.google.com/android/answer/6088915?hl=es" rel="noopener noreferrer">Google: Restablecer los datos de fábrica de un dispositivo Android</a></li><li><a href="https://www.incibe.es/ciudadania/blog/sabias-que-2-de-cada-5-dispositivos-vendidos-contienen-informacion" rel="noopener noreferrer">INCIBE (OSI): ¿Sabías que 2 de cada 5 dispositivos vendidos contienen información personal?</a></li></ol></section>
+</main>
+<footer><div class="wrap"><p>ZeroTrace · <a href="../../../index.html">Ediciones</a> · <a href="../../../alertas.html">Registro de alertas</a> · <a href="../../../feed.xml">RSS</a></p><p>Contenido bajo CC BY 4.0. Código bajo MIT. Sin cookies, sin rastreadores y sin recursos de terceros.</p></div></footer>
+<div popover id="g-bloqueo" class="gl-pop"><strong>Bloqueo de activación</strong>Función de Buscar en iPhone y iPad que vincula el dispositivo a una cuenta de Apple y exige su contraseña para reactivarlo tras un borrado.</div><div popover id="g-proteccion" class="gl-pop"><strong>Protección del dispositivo</strong>Protección antirrobo de Android (antes conocida como FRP): tras un restablecimiento no autorizado, exige el bloqueo de pantalla o una cuenta de Google que ya estuviera en el dispositivo.</div><div popover id="g-mdm" class="gl-pop"><strong>Gestión de dispositivos (MDM)</strong>Sistema con el que empresas y centros educativos configuran, controlan y supervisan a distancia sus dispositivos.</div><div popover id="g-perfil" class="gl-pop"><strong>Perfil de configuración</strong>Archivo que aplica ajustes a un iPhone o iPad (redes, restricciones, gestión remota). Puede venir de una organización o instalarlo el usuario.</div><div popover id="g-kev" class="gl-pop"><strong>KEV</strong>Catálogo de vulnerabilidades explotadas conocidas que mantiene CISA, la agencia de ciberseguridad de EE. UU. Si un fallo está ahí, hay ataques reales.</div>
+<script>
+(function(){
+  var d=document.documentElement;
+  function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function tema(t){if(t==="light"||t==="dark"){d.setAttribute("data-theme",t)}else{d.removeAttribute("data-theme")}
+    document.querySelectorAll("[data-theme-btn]").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-theme-btn")===(t||"auto")))})}
+  tema(get("zt-theme")||"auto");
+  document.querySelectorAll("[data-theme-btn]").forEach(function(b){b.addEventListener("click",function(){
+    var t=b.getAttribute("data-theme-btn");set("zt-theme",t);tema(t)})});
+  document.querySelectorAll("[data-print]").forEach(function(b){b.addEventListener("click",function(){window.print()})});
+  window.ZT={get:get,set:set};
+})();
+
+(function(){
+  var b=document.body;
+  function nivel(n){b.setAttribute("data-level",n);
+    document.querySelectorAll("[data-level-btn]").forEach(function(x){x.setAttribute("aria-pressed",String(x.getAttribute("data-level-btn")===n))})}
+  nivel(window.ZT.get("zt-level")==="deep"?"deep":"basic");
+  document.querySelectorAll("[data-level-btn]").forEach(function(x){x.addEventListener("click",function(){
+    var n=x.getAttribute("data-level-btn");window.ZT.set("zt-level",n);nivel(n)})});
+  if(!HTMLElement.prototype.hasOwnProperty("popover")){document.querySelectorAll(".term").forEach(function(t){
+    t.addEventListener("click",function(){nivel("deep");var g=document.getElementById("glosario");if(g)g.scrollIntoView()})})}
+})();
+</script>
+</body>
+</html>

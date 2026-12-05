@@ -1775,5 +1775,77 @@
         "url": "https://source.android.com/docs/security/bulletin/android-17-qpr2"
       }
     ]
+  },
+  {
+    "id": "2026-12-05-pingidm",
+    "fecha": "2026-12-05",
+    "nivel": "amarillo",
+    "cves": [
+      "CVE-2026-80325",
+      "CVE-2026-80326"
+    ],
+    "dispositivos": [
+      "servidor",
+      "empresa"
+    ],
+    "es": {
+      "titulo": "PingIDM: dos fallos críticos de la gestión de identidades de Ping Identity, ya explotados",
+      "afecta": "Organizaciones que usan PingIDM (antes ForgeRock Identity Management) para gestionar usuarios y accesos. No afecta a particulares.",
+      "accion": "Aplica la versión corregida y el cambio de configuración que indica el aviso **SECADV202607** de Ping Identity (las instalaciones nuevas de **8.1.2, 8.0.3 y 7.5.4** no son vulnerables por defecto; al actualizar hay que ajustar la configuración). Revisa los accesos y cambios de permisos recientes.",
+      "detalle": "CISA añadió ambos fallos a su catálogo [[kev|KEV]] el 04/12, lo que confirma ataques reales. CVE-2026-80325 permite a un usuario autenticado ejecutar scripts en el servidor abusando de la validación de políticas; CVE-2026-80326 deja que un usuario con pocos privilegios se salte los controles de acceso por campo al copiar objetos y gane privilegios. Ambos tienen una puntuación CVSS 4.0 de 9,3."
+    },
+    "en": {
+      "titulo": "PingIDM: two critical flaws in Ping Identity's identity management, already exploited",
+      "afecta": "Organizations that use PingIDM (formerly ForgeRock Identity Management) to manage users and access. Consumers are not affected.",
+      "accion": "Apply the fixed version and the configuration change described in Ping Identity advisory **SECADV202607** (new installs of **8.1.2, 8.0.3, and 7.5.4** are not vulnerable by default; upgrades require a configuration update). Review recent sign-ins and permission changes.",
+      "detalle": "CISA added both flaws to its [[kev|KEV]] catalog on December 4, confirming real-world attacks. CVE-2026-80325 lets an authenticated user run scripts on the server by abusing policy validation; CVE-2026-80326 lets a low-privileged user bypass field-level access controls by copying objects and gain privileges. Both have a CVSS 4.0 score of 9.3."
+    },
+    "fuentes": [
+      {
+        "titulo": {
+          "es": "CISA: añade tres vulnerabilidades explotadas a su catálogo, 04/12/2026 (en inglés)",
+          "en": "CISA Adds Three Known Exploited Vulnerabilities to Catalog (December 4, 2026)"
+        },
+        "url": "https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+      },
+      {
+        "titulo": {
+          "es": "Ping Identity: aviso de seguridad PingIDM SECADV202607 (en inglés, requiere cuenta)",
+          "en": "Ping Identity: PingIDM security advisory SECADV202607 (sign-in required)"
+        },
+        "url": "https://support.pingidentity.com/s/article/PingIDM-SECADV202607"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-05-gskill-descargas",
+    "fecha": "2026-12-05",
+    "nivel": "amarillo",
+    "cves": [],
+    "dispositivos": [
+      "sobremesa",
+      "portatil"
+    ],
+    "es": {
+      "titulo": "G.SKILL: los enlaces de su web oficial para descargar el programa de luces RGB llevaban a un troyano",
+      "afecta": "Quien haya descargado recientemente para Windows el software de control de iluminación de las memorias RAM de G.SKILL (Trident Z, Trident Z5, Ripjaws M5 RGB) desde la web del fabricante.",
+      "accion": "No descargues software de la web de G.SKILL hasta que el fabricante confirme que está resuelto. Si lo instalaste en las últimas semanas, **desconecta el PC de la red**, analízalo a fondo, cambia tus contraseñas **desde otro dispositivo** y, lo más seguro, reinstala Windows desde cero.",
+      "detalle": "Según la investigación de BleepingComputer, publicada el 04/12, los enlaces de la página de descargas apuntaban a un dominio parecido registrado el 01/12. El instalador, sin firmar, usaba una aplicación legítima y firmada para cargar código modificado que se ejecuta al iniciar sesión, envía el nombre del equipo y del usuario a un servidor de los atacantes y puede descargar y ejecutar más programas. No se sabe desde cuándo exactamente ni a cuántas personas afectó."
+    },
+    "en": {
+      "titulo": "G.SKILL: links on its official site to download the RGB lighting software led to a trojan",
+      "afecta": "Anyone who recently downloaded G.SKILL's Windows lighting-control software for its RAM (Trident Z, Trident Z5, Ripjaws M5 RGB) from the manufacturer's website.",
+      "accion": "Don't download software from G.SKILL's website until the company confirms it's fixed. If you installed it in recent weeks, **disconnect the PC from the network**, run a full scan, change your passwords **from another device**, and, to be safest, reinstall Windows from scratch.",
+      "detalle": "According to BleepingComputer's investigation, published December 4, the download page links pointed to a lookalike domain registered December 1. The unsigned installer used a legitimate, signed app to load modified code that runs at sign-in, sends the computer and user names to an attacker server, and can download and run more programs. It's unclear exactly when it started or how many people were affected."
+    },
+    "fuentes": [
+      {
+        "titulo": {
+          "es": "BleepingComputer: la web de G.SKILL, hackeada para distribuir malware en sus descargas (en inglés)",
+          "en": "BleepingComputer: G.SKILL website hacked to distribute malware in software downloads"
+        },
+        "url": "https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/"
+      }
+    ]
   }
 ]

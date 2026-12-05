@@ -1,0 +1,348 @@
+{
+  "fecha": "2026-12-05",
+  "idioma": "es",
+  "foco": "tablets",
+  "concepto": "tablet-de-segunda-mano-atada-a-otra-cuenta",
+  "titulo": "Antes de pagar una tablet de segunda mano, comprueba que no sigue atada a su antiguo dueño",
+  "subtitulo": "Por qué un iPad o una tablet Android «restablecida» puede seguir vinculada a la cuenta de otra persona, qué puede hacer esa persona con ella y los cinco minutos de comprobación que te ahorran el disgusto.",
+  "dispositivos": [
+    "tablet",
+    "smartphone"
+  ],
+  "lectura": {
+    "basico": 3,
+    "fondo": 8
+  },
+  "semaforo": {
+    "nivel": "amarillo",
+    "alertas": [
+      "2026-12-05-pingidm",
+      "2026-12-05-gskill-descargas"
+    ]
+  },
+  "basico": {
+    "parrafos": [
+      "En estas fechas se compran y se regalan muchas tablets de segunda mano. El riesgo más común no es un virus: es que **la tablet siga vinculada a la cuenta de Apple o de Google de su anterior dueño**.",
+      "Esa vinculación es una protección antirrobo ([[bloqueo|Bloqueo de activación]] en iPad, [[proteccion|protección del dispositivo]] en Android) y **sobrevive a un restablecimiento de fábrica**. Si está activa, no podrás configurarla sin la contraseña de esa persona. Y si el vendedor no la ha borrado, quien siga teniendo la cuenta puede localizarla, bloquearla o borrarla a distancia.",
+      "La solución es sencilla: **verla encendida antes de pagar, bórrala tú y configúrala desde cero con tu cuenta**. Si en algún momento te pide la cuenta del dueño anterior, no la compres."
+    ],
+    "esencial": [
+      "Enciéndela delante del vendedor: debe llegar a la pantalla «Hola» o a la de bienvenida sin pedir la cuenta de nadie.",
+      "Si pide el Apple ID o la cuenta de Google del anterior dueño, no pagues hasta que la quite.",
+      "Al llegar a casa, bórrala por completo y configúrala con tu cuenta.",
+      "Comprueba que no tiene perfiles de gestión y que aún recibe actualizaciones."
+    ]
+  },
+  "riesgo": {
+    "probabilidad": {
+      "nivel": "medio",
+      "texto": "Es un descuido frecuente en ventas entre particulares: muchos vendedores restablecen el aparato sin quitarlo antes de su cuenta. Que alguien lo haga con mala intención es menos común."
+    },
+    "impacto": {
+      "nivel": "medio",
+      "texto": "Puedes quedarte con una tablet que no se puede activar o que otra persona puede bloquear o borrar a distancia. Pierdes el dinero, pero tus cuentas no corren peligro si la configuras desde cero."
+    }
+  },
+  "fondo": [
+    {
+      "titulo": "Por qué restablecer no basta",
+      "parrafos": [
+        "En un iPad, al activar **Buscar**, Apple guarda en sus servidores de activación la cuenta vinculada a ese dispositivo. Desde entonces hace falta la contraseña de esa cuenta para desactivar Buscar, borrar el iPad o **volver a activarlo**. Por eso un iPad borrado sin quitarlo antes de la cuenta muestra, al configurarlo, el mensaje *Solo el propietario de este iPad puede desbloquearlo* o pide el Apple ID anterior.",
+        "Android funciona de forma parecida: si se restablece la tablet sin que el dueño se identifique, al configurarla de nuevo pide **una cuenta de Google que ya estuviera en el dispositivo** o su bloqueo de pantalla. Sin eso, Google advierte de que no podrás usar el dispositivo."
+      ]
+    },
+    {
+      "titulo": "El caso contrario: la tablet que funciona pero no es del todo tuya",
+      "parrafos": [
+        "A veces la tablet arranca sin problemas porque el vendedor **no la ha borrado**: sigue con su cuenta y con Buscar o Localizador activos. Parece cómodo, pero esa persona puede verla en el mapa, **marcarla como perdida** (lo que bloquea la pantalla) o **borrarla a distancia** cuando quiera.",
+        "Además, todo lo que hubiera instalado o configurado sigue ahí. Por eso la regla es la misma en los dos casos: **borrado completo y configuración desde cero** con tu cuenta."
+      ]
+    },
+    {
+      "titulo": "Tablets de empresa o de colegio",
+      "parrafos": [
+        "Muchas organizaciones compran iPads con inscripción automática en su sistema de [[mdm|gestión de dispositivos]]: Apple explica que así pueden configurarlos y gestionarlos «desde el momento en que se sacan de la caja», y que un dispositivo supervisado no puede salirse de esa gestión por decisión del usuario.",
+        "Si al configurar la tablet aparece una pantalla que indica que la gestiona una organización, o tras configurarla hay [[perfil|perfiles]] que no has instalado tú, es un equipo de empresa o de colegio: esa organización puede tener acceso a ajustes, apps e incluso a la ubicación. No la compres."
+      ]
+    },
+    {
+      "titulo": "Una tablet que ya no se actualiza",
+      "parrafos": [
+        "El último filtro es el soporte. Una tablet barata que ya no recibe actualizaciones de seguridad arrastrará fallos que no se van a corregir. Antes de pagar, busca el modelo exacto en la lista oficial de compatibilidad de la versión actual de iPadOS o, en Android, mira la fecha del **nivel del parche de seguridad**: si tiene muchos meses, el fabricante probablemente ha dejado de actualizarla."
+      ]
+    }
+  ],
+  "ataque": [
+    {
+      "titulo": "El anuncio",
+      "texto": "Un iPad o una tablet Android a buen precio, «restablecida de fábrica», en una web de segunda mano. El vendedor prefiere enviarla o quedar deprisa."
+    },
+    {
+      "titulo": "La entrega",
+      "texto": "No la enciendes delante de él, o la ves arrancar con una sesión iniciada y te parece suficiente."
+    },
+    {
+      "titulo": "En casa",
+      "texto": "Al configurarla te pide el Apple ID o la cuenta de Google del anterior dueño. Sin esa contraseña no puedes activarla, y el vendedor ya no contesta."
+    },
+    {
+      "titulo": "La variante «funciona»",
+      "texto": "Si no la borró, sigue vinculada a su cuenta. Días o semanas después puede marcarla como perdida o borrarla a distancia, y la tablet vuelve a quedar bloqueada."
+    },
+    {
+      "titulo": "Lo que hay detrás",
+      "texto": "A veces es solo un descuido del vendedor. Otras, la tablet es robada o perdida y el dueño real la ha marcado como perdida: en ese caso no deberías quedártela."
+    }
+  ],
+  "atacante": {
+    "puede": [
+      "Impedir que actives la tablet si sigue vinculada a su cuenta.",
+      "Ver dónde está la tablet, bloquearla o borrarla a distancia mientras siga en su cuenta.",
+      "Mantener perfiles de gestión o ajustes si la usas sin borrarla.",
+      "Quedarse con tu dinero si pagas antes de comprobarla."
+    ],
+    "no_puede": [
+      "Acceder a tus cuentas de Apple o Google si borras la tablet y la configuras desde cero con las tuyas.",
+      "Mantener el Bloqueo de activación ni la protección del dispositivo después de quitar la tablet de su cuenta.",
+      "Ver tus datos si nunca llegas a iniciar sesión en una tablet que no puedes activar.",
+      "Saltarse las protecciones con un «desbloqueo» comprado: solo el dueño, con su contraseña, puede quitarlas."
+    ]
+  },
+  "medidas": [
+    {
+      "titulo": "Mírala encendida antes de pagar",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "5 min",
+      "para": "todos",
+      "texto": "Es la comprobación que lo decide todo. Si la compras por internet, hazlo donde puedas devolverla y compruébala nada más recibirla.",
+      "pasos": {
+        "iPad": [
+          "Enciéndela: debe mostrar la pantalla de bloqueo, la pantalla **Hola** o el aviso de bloqueo de activación.",
+          "Si muestra *Solo el propietario de este iPad puede desbloquearlo* o pide un Apple ID, pide al vendedor que meta su contraseña para quitarlo. Si no puede, **no la compres**.",
+          "Si tiene código de bloqueo, pide que la borre delante de ti."
+        ],
+        "Android": [
+          "Enciéndela y avanza en la configuración.",
+          "Si pide verificar una cuenta de Google que ya estaba en el dispositivo o un bloqueo de pantalla que no conoces, **no la compres** hasta que el vendedor quite su cuenta."
+        ]
+      }
+    },
+    {
+      "titulo": "Que el vendedor la quite de su cuenta",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "5 min",
+      "para": "todos",
+      "texto": "Si el vendedor no está delante, puede hacerlo desde un navegador. Hasta que no lo confirme, no pagues o no des por cerrada la compra.",
+      "pasos": {
+        "iPad": [
+          "El vendedor entra en **icloud.com/find**, elige el iPad y pulsa **Borrar este dispositivo**.",
+          "Cuando termine el borrado, pulsa **Eliminar este dispositivo**: el Bloqueo de activación se quita al momento."
+        ],
+        "Android": [
+          "Antes de restablecerla, el vendedor debe quitar su cuenta de Google en **Ajustes > Contraseñas y cuentas** (el nombre varía según el fabricante)."
+        ]
+      }
+    },
+    {
+      "titulo": "Bórrala tú y empieza de cero",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "20 min",
+      "para": "todos",
+      "texto": "Aunque venga «restablecida», bórrala tú. Así eliminas cualquier cuenta, app o ajuste que hubiera quedado y la configuras con tu cuenta.",
+      "pasos": {
+        "iPad": [
+          "**Ajustes > General > Transferir o restablecer el iPad > Borrar contenidos y ajustes**.",
+          "Configúrala como **iPad nuevo** con tu Apple ID."
+        ],
+        "Android": [
+          "En **Ajustes**, busca la opción de restablecer datos de fábrica (en muchas tablets, **Sistema > Opciones de recuperación** o **Restablecer**).",
+          "Configúrala con tu cuenta de Google."
+        ]
+      }
+    },
+    {
+      "titulo": "Revisa que nadie la gestiona",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "1 min",
+      "para": "todos",
+      "texto": "Una tablet de empresa o colegio puede seguir gestionada por esa organización aunque se borre.",
+      "pasos": {
+        "iPad": [
+          "**Ajustes > General > VPN y gestión de dispositivos**: no debería haber ningún perfil que no hayas instalado tú.",
+          "Si durante la configuración apareció una pantalla de gestión remota de una organización, devuélvela."
+        ],
+        "Android": [
+          "Si al configurarla aparece un aviso de que el dispositivo pertenece a una organización o está gestionado, devuélvela."
+        ]
+      }
+    },
+    {
+      "titulo": "Comprueba que todavía se actualiza",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "3 min",
+      "para": "todos",
+      "texto": "Una ganga sin actualizaciones de seguridad deja de serlo. Hazlo antes de pagar si puedes.",
+      "pasos": {
+        "iPad": [
+          "Busca el modelo en **Ajustes > General > Información** y compruébalo en la lista de Apple de modelos compatibles con la versión actual de iPadOS.",
+          "Después, **Ajustes > General > Actualización de software**."
+        ],
+        "Android": [
+          "Busca en Ajustes **parche de seguridad** y mira la fecha. Si tiene muchos meses de antigüedad, probablemente ya no recibe actualizaciones."
+        ]
+      }
+    },
+    {
+      "titulo": "Restaura el iPad desde un ordenador",
+      "impacto": "medio",
+      "esfuerzo": "medio",
+      "tiempo": "30 min",
+      "para": "avanzado",
+      "texto": "Si quieres la máxima garantía, restaura el iPad desde un ordenador: se descarga e instala de nuevo el sistema completo.",
+      "pasos": {
+        "iPad": [
+          "Conéctalo a un Mac (Finder) o a un PC con Windows (app **Dispositivos Apple**).",
+          "Selecciona el iPad, ve a **General** y pulsa **Restaurar iPad**. Si Buscar está activo, antes habrá que cerrar la sesión."
+        ]
+      }
+    }
+  ],
+  "comprobar": [
+    {
+      "titulo": "La primera pantalla",
+      "texto": "Al encenderla tras un borrado debe aparecer **Hola** (iPad) o la bienvenida (Android) y dejarte avanzar con tu cuenta. Cualquier petición de la cuenta o del bloqueo del anterior dueño es motivo para no comprarla."
+    },
+    {
+      "titulo": "Tu cuenta, y solo la tuya",
+      "texto": "Una vez configurada, en **Ajustes** debe aparecer tu nombre (iPad) o tu cuenta de Google en las cuentas (Android), sin otras cuentas que no reconozcas."
+    },
+    {
+      "titulo": "Gestión de dispositivos",
+      "texto": "En iPad, **Ajustes > General > VPN y gestión de dispositivos** vacío o solo con lo que hayas instalado tú. Si dice que el iPad está supervisado o gestionado por una organización, no es una tablet para uso personal."
+    }
+  ],
+  "innecesario": [
+    {
+      "titulo": "Renunciar a la segunda mano",
+      "texto": "Con estas comprobaciones, una tablet usada o reacondicionada es una compra razonable. Comprar en tiendas con garantía y devolución reduce aún más el riesgo."
+    },
+    {
+      "titulo": "Pagar un «desbloqueo»",
+      "texto": "No te hace falta. Si está bloqueada, la única vía legítima es que su dueño la quite de su cuenta. Si no puede o no quiere, la solución es no comprarla o devolverla."
+    },
+    {
+      "titulo": "Instalar un antivirus para «limpiarla»",
+      "texto": "Tras un borrado completo y una configuración desde cero, una tablet de una marca reconocida queda como recién salida de fábrica. Lo importante es que se siga actualizando."
+    },
+    {
+      "titulo": "Pedir su historial completo al vendedor",
+      "texto": "Basta con verla encendida, comprobar que no está atada a otra cuenta y borrarla tú."
+    }
+  ],
+  "mito": {
+    "mito": "«Viene restablecida de fábrica, así que ya no tiene nada que ver con el antiguo dueño.»",
+    "realidad": "El borrado elimina los datos, pero el **Bloqueo de activación** sigue disuadiendo de reactivar el iPad sin permiso del dueño mientras Buscar siga activo en su cuenta. Lo que lo quita es que el dueño saque el iPad de su cuenta, no el restablecimiento. En Android ocurre algo parecido con la protección del dispositivo.",
+    "fuente": {
+      "titulo": "Apple: Bloqueo de activación para iPhone y iPad",
+      "url": "https://support.apple.com/es-es/108794"
+    }
+  },
+  "tecnico": [
+    {
+      "titulo": "Cómo funciona el Bloqueo de activación",
+      "parrafos": [
+        "Al activar Buscar, Apple asocia el identificador del dispositivo a la cuenta en sus servidores de activación. Cada vez que el aparato se activa tras un borrado, consulta esos servidores: si sigue asociado, exige la contraseña de la cuenta. Por eso el bloqueo no reside en los datos que se borran, sino fuera del dispositivo.",
+        "Desde icloud.com/find, si el dispositivo está **sin conexión**, *Eliminar este dispositivo* quita el bloqueo al momento; si después vuelve a conectarse y sigue con la sesión iniciada en esa cuenta, el bloqueo se reactiva. Con el dispositivo **conectado**, Apple solo permite prepararlo para reparación durante 30 días. La forma limpia es *Borrar este dispositivo* y después *Eliminar este dispositivo*."
+      ]
+    },
+    {
+      "titulo": "La protección del dispositivo en Android",
+      "parrafos": [
+        "Se activa cuando el dispositivo tiene una cuenta de Google y un bloqueo de pantalla. Si se restablece desde Ajustes, el sistema pide antes el bloqueo de pantalla; si se hace desde el modo de recuperación o a distancia con Localizador, al configurarlo pide el bloqueo o la cuenta de Google que ya estaba sincronizada (no vale una cuenta cualquiera ni el modo invitado).",
+        "Para desactivarla, el dueño debe quitar su cuenta de Google. En Android 14 o anterior también se desactiva al apagar **Desbloqueo de OEM** en las opciones para desarrolladores, lo que requiere el PIN."
+      ]
+    },
+    {
+      "titulo": "Inscripción automática y supervisión",
+      "parrafos": [
+        "Con la inscripción automática de dispositivos, la organización registra los números de serie que compra y el iPad se inscribe en su sistema de gestión durante el asistente de configuración, incluso tras un borrado. La organización puede retener el iPad en el asistente hasta aplicar sus configuraciones e impedir que el usuario lo saque de la gestión si está supervisado.",
+        "Por eso, en un iPad usado, la pantalla de gestión remota durante la configuración es una señal clara: ese equipo sigue perteneciendo a una organización."
+      ]
+    },
+    {
+      "titulo": "Lo que un restablecimiento no arregla en Android",
+      "parrafos": [
+        "Restablecer borra los datos y las apps instaladas por el usuario, pero no toca la partición del sistema. Si una tablet de marca desconocida trae software malicioso en el propio firmware, seguirá ahí después del borrado. En tablets de marcas reconocidas con Play Protect certificado, el riesgo práctico es mucho menor."
+      ]
+    }
+  ],
+  "glosario": {
+    "bloqueo": [
+      "Bloqueo de activación",
+      "Función de Buscar en iPhone y iPad que vincula el dispositivo a una cuenta de Apple y exige su contraseña para reactivarlo tras un borrado."
+    ],
+    "proteccion": [
+      "Protección del dispositivo",
+      "Protección antirrobo de Android (antes conocida como FRP): tras un restablecimiento no autorizado, exige el bloqueo de pantalla o una cuenta de Google que ya estuviera en el dispositivo."
+    ],
+    "mdm": [
+      "Gestión de dispositivos (MDM)",
+      "Sistema con el que empresas y centros educativos configuran, controlan y supervisan a distancia sus dispositivos."
+    ],
+    "perfil": [
+      "Perfil de configuración",
+      "Archivo que aplica ajustes a un iPhone o iPad (redes, restricciones, gestión remota). Puede venir de una organización o instalarlo el usuario."
+    ],
+    "kev": [
+      "KEV",
+      "Catálogo de vulnerabilidades explotadas conocidas que mantiene CISA, la agencia de ciberseguridad de EE. UU. Si un fallo está ahí, hay ataques reales."
+    ]
+  },
+  "fuentes": [
+    {
+      "titulo": "Apple: Bloqueo de activación para iPhone y iPad",
+      "url": "https://support.apple.com/es-es/108794"
+    },
+    {
+      "titulo": "Apple: Si quieres comprar un iPhone de segunda mano",
+      "url": "https://support.apple.com/es-es/104999"
+    },
+    {
+      "titulo": "Apple: Eliminar un dispositivo de Buscar dispositivos en iCloud.com",
+      "url": "https://support.apple.com/es-es/guide/icloud/mmfc0eeddd/icloud"
+    },
+    {
+      "titulo": "Apple: Borrar el iPad",
+      "url": "https://support.apple.com/es-es/guide/ipad/ipad8f91b5e3/ipados"
+    },
+    {
+      "titulo": "Apple: Revisar y eliminar perfiles de configuración",
+      "url": "https://support.apple.com/es-es/guide/personal-safety/ips327569a75/web"
+    },
+    {
+      "titulo": "Apple: Inscripción automática de dispositivos y gestión (en inglés)",
+      "url": "https://support.apple.com/guide/deployment/automated-device-enrollment-management-dep73069dd57/web"
+    },
+    {
+      "titulo": "Apple: Modelos de iPad compatibles con iPadOS 27",
+      "url": "https://support.apple.com/es-es/guide/ipad/ipad213a25b2/ipados"
+    },
+    {
+      "titulo": "Google: Evitar que otras personas usen tu dispositivo sin permiso",
+      "url": "https://support.google.com/android/answer/9459346?hl=es"
+    },
+    {
+      "titulo": "Google: Restablecer los datos de fábrica de un dispositivo Android",
+      "url": "https://support.google.com/android/answer/6088915?hl=es"
+    },
+    {
+      "titulo": "INCIBE (OSI): ¿Sabías que 2 de cada 5 dispositivos vendidos contienen información personal?",
+      "url": "https://www.incibe.es/ciudadania/blog/sabias-que-2-de-cada-5-dispositivos-vendidos-contienen-informacion"
+    }
+  ]
+}

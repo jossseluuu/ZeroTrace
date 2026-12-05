@@ -4,6 +4,8 @@ Every alert published in the daily status, by date. Each vulnerability appears o
 
 | Date | Level | Alert | CVE |
 |---|---|---|---|
+| [12/05/2026](editions/2026/12/2026-12-05.md) | Heads-up | PingIDM: two critical flaws in Ping Identity's identity management, already exploited | CVE-2026-80325, CVE-2026-80326 |
+| [12/05/2026](editions/2026/12/2026-12-05.md) | Heads-up | G.SKILL: links on its official site to download the RGB lighting software led to a trojan |  |
 | [12/04/2026](editions/2026/12/2026-12-04.md) | Heads-up | Acronis Backup for cPanel and Plesk: flaw exposes server data, already exploited | CVE-2026-87887 |
 | [12/04/2026](editions/2026/12/2026-12-04.md) | For your information | Android: December patch fixes 85 flaws, none exploited | CVE-2026-45530 |
 | [12/03/2026](editions/2026/12/2026-12-03.md) | Heads-up | WhatsApp warns of mass attacks on out-of-date iPhones and will require an iOS update |  |

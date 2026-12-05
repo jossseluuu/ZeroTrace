@@ -6,7 +6,15 @@
   <atom:link href="https://jossseluuu.github.io/ZeroTrace/es/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Newsletter diaria de ciberseguridad: un concepto concreto cada día, para principiantes y para quien quiera profundizar.</description>
   <language>es-ES</language>
-  <lastBuildDate>Fri, 04 Dec 2026 10:30:14 +0100</lastBuildDate>
+  <lastBuildDate>Sat, 05 Dec 2026 09:54:27 +0100</lastBuildDate>
+  <item>
+    <title>Antes de pagar una tablet de segunda mano, comprueba que no sigue atada a su antiguo dueño</title>
+    <link>https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/12/2026-12-05.html</link>
+    <guid isPermaLink="true">https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/12/2026-12-05.html</guid>
+    <pubDate>Sat, 05 Dec 2026 07:40:00 +0100</pubDate>
+    <category>Tablets / iPad</category>
+    <description>Por qué un iPad o una tablet Android «restablecida» puede seguir vinculada a la cuenta de otra persona, qué puede hacer esa persona con ella y los cinco minutos de comprobación que te ahorran el disgusto. — Atención: PingIDM: dos fallos críticos de la gestión de identidades de Ping Identity, ya explotados | Atención: G.SKILL: los enlaces de su web oficial para descargar el programa de luces RGB llevaban a un troyano</description>
+  </item>
   <item>
     <title>Windows se actualiza solo; muchos de tus programas, no</title>
     <link>https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/12/2026-12-04.html</link>
@@ -238,14 +246,6 @@
     <pubDate>Fri, 06 Nov 2026 07:40:00 +0100</pubDate>
     <category>Ordenadores de sobremesa</category>
     <description>Microsoft da parches de seguridad gratis hasta el 12/10/2027, pero solo a los equipos inscritos. Y muchas torres que «no valen» para Windows 11 solo tienen un ajuste apagado. — Atención: Chrome 157 corrige 213 fallos, siete de ellos críticos</description>
-  </item>
-  <item>
-    <title>No ignores el aviso de certificado del navegador</title>
-    <link>https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/11/2026-11-05.html</link>
-    <guid isPermaLink="true">https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/11/2026-11-05.html</guid>
-    <pubDate>Thu, 05 Nov 2026 07:40:00 +0100</pubDate>
-    <category>Datos en tránsito</category>
-    <description>Qué significa «La conexión no es privada», cómo puede aprovecharlo un atacante y qué comprobar antes de seguir. — Atención: Firefox 159.0.1 corrige un fallo de seguridad de impacto alto</description>
   </item>
 </channel>
 </rss>
