@@ -6,7 +6,15 @@
   <atom:link href="https://jossseluuu.github.io/ZeroTrace/en/feed.xml" rel="self" type="application/rss+xml"/>
   <description>A daily cybersecurity newsletter: one concrete concept a day, for beginners and for those who want to go deeper.</description>
   <language>en-US</language>
-  <lastBuildDate>Sat, 05 Dec 2026 09:54:27 +0100</lastBuildDate>
+  <lastBuildDate>Sun, 06 Dec 2026 08:52:53 +0100</lastBuildDate>
+  <item>
+    <title>If you reuse a password, another site&#x27;s breach unlocks the rest of your accounts</title>
+    <link>https://jossseluuu.github.io/ZeroTrace/en/editions/2026/12/2026-12-06.html</link>
+    <guid isPermaLink="true">https://jossseluuu.github.io/ZeroTrace/en/editions/2026/12/2026-12-06.html</guid>
+    <pubDate>Sun, 06 Dec 2026 07:40:00 +0100</pubDate>
+    <category>Identity and accounts</category>
+    <description>Nobody has to target you: it&#x27;s enough for a store where you used the same password to have its database leaked. How credential stuffing works, how to see in ten minutes which passwords you reuse, and the order to change them in. — Heads-up: Azure API Management: an actively exploited flaw let attackers steal stored secrets; it&#x27;s closed, but you need to rotate them | Heads-up: TeamCity: critical flaw lets attackers impersonate build agents, with attack attempts starting the next day</description>
+  </item>
   <item>
     <title>Before you pay for a used tablet, make sure it isn&#x27;t still tied to its previous owner</title>
     <link>https://jossseluuu.github.io/ZeroTrace/en/editions/2026/12/2026-12-05.html</link>
@@ -238,14 +246,6 @@
     <pubDate>Sat, 07 Nov 2026 07:40:00 +0100</pubDate>
     <category>Smartphones</category>
     <description>Why your unlock passcode opens far more than the screen, what the theft protections on iPhone and Android actually do, and what to have ready before it happens. — Critical: SonicWall: SSL VPN flaw that bypasses SAML, now exploited | Heads-up: Zyxel GS1900 switches: exploited flaw that slipped past the earlier patch</description>
-  </item>
-  <item>
-    <title>Your Windows 10 PC: make sure it&#x27;s still getting patches</title>
-    <link>https://jossseluuu.github.io/ZeroTrace/en/editions/2026/11/2026-11-06.html</link>
-    <guid isPermaLink="true">https://jossseluuu.github.io/ZeroTrace/en/editions/2026/11/2026-11-06.html</guid>
-    <pubDate>Fri, 06 Nov 2026 07:40:00 +0100</pubDate>
-    <category>Desktop computers</category>
-    <description>Microsoft will keep shipping security fixes through October 12, 2027—but only to enrolled PCs. And many desktops that &quot;can&#x27;t run&quot; Windows 11 just have one setting turned off. — Heads-up: Chrome 157 fixes 213 flaws, seven of them critical</description>
   </item>
 </channel>
 </rss>

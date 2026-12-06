@@ -1,0 +1,383 @@
+{
+  "fecha": "2026-12-06",
+  "idioma": "es",
+  "foco": "identidad",
+  "concepto": "contrasena-repetida-y-relleno-de-credenciales",
+  "titulo": "Si repites contraseña, la filtración de otra web te abre el resto de cuentas",
+  "subtitulo": "No hace falta que te ataquen a ti: basta con que se filtre la base de datos de una tienda donde usaste la misma clave. Cómo funciona el «relleno de credenciales», cómo ver en diez minutos qué contraseñas repites y por qué orden cambiarlas.",
+  "dispositivos": [
+    "smartphone",
+    "tablet",
+    "portatil",
+    "sobremesa"
+  ],
+  "lectura": {
+    "basico": 3,
+    "fondo": 9
+  },
+  "semaforo": {
+    "nivel": "amarillo",
+    "alertas": [
+      "2026-12-06-azure-apim",
+      "2026-12-06-teamcity"
+    ]
+  },
+  "basico": {
+    "parrafos": [
+      "Te registraste en un foro, en una tienda online o en una app de descuentos con tu correo y la contraseña de siempre. Años después, esa web sufre una [[filtracion|filtración]] y la lista de correos y contraseñas acaba circulando. Tú no has hecho nada mal ese día, pero **esa misma pareja de correo y contraseña abre cualquier otra cuenta donde la hayas repetido**.",
+      "Los atacantes no la prueban a mano: usan programas que lanzan millones de combinaciones filtradas contra webs de correo, bancos, tiendas y redes sociales. Se llama [[relleno|relleno de credenciales]] y funciona precisamente porque mucha gente repite. Da igual que la contraseña sea larga y rara: si se filtró, se filtró entera.",
+      "La solución no es memorizar más, sino **una contraseña distinta para cada cuenta** guardada en un [[gestor|gestor de contraseñas]], empezando por el correo. El gestor de Google o el de Apple que probablemente ya usas te dice en unos minutos cuáles repites y cuáles han aparecido en filtraciones."
+    ],
+    "esencial": [
+      "Una contraseña repetida es tan segura como la web menos cuidadosa donde la usaste.",
+      "Mira hoy qué contraseñas repites: Google y Apple lo hacen gratis con las que ya tienes guardadas.",
+      "Cambia primero la del correo, después las de bancos, pagos y tiendas con tu tarjeta. El resto, cuando vuelvas a entrar.",
+      "Activa la verificación en dos pasos en esas cuentas: una contraseña filtrada sola ya no basta para entrar."
+    ]
+  },
+  "riesgo": {
+    "probabilidad": {
+      "nivel": "alto",
+      "texto": "Si repites contraseña, es muy probable que alguna de las webs donde la usaste se haya filtrado alguna vez. Las pruebas son automáticas y masivas: no hace falta que nadie se fije en ti."
+    },
+    "impacto": {
+      "nivel": "alto",
+      "texto": "Si la contraseña repetida es la de tu correo, quien entre puede restablecer las contraseñas de casi todas tus demás cuentas desde ahí."
+    }
+  },
+  "fondo": [
+    {
+      "titulo": "El ataque no es contra ti, es contra una lista",
+      "parrafos": [
+        "OWASP, la referencia de seguridad para aplicaciones web, define el relleno de credenciales como **probar parejas de usuario y contraseña obtenidas en la filtración de otra web**. No se adivina nada: se reutiliza lo que ya se sabe.",
+        "Es distinto de la [[fuerza|fuerza bruta]], que prueba muchas contraseñas contra una sola cuenta, y del [[spraying|rociado de contraseñas]], que prueba una contraseña muy común (tipo `123456`) contra muchas cuentas. En el relleno, cada intento usa una contraseña real que alguien usó de verdad."
+      ]
+    },
+    {
+      "titulo": "Por qué una contraseña fuerte no te salva aquí",
+      "parrafos": [
+        "Una contraseña larga y aleatoria protege contra quien intenta adivinarla. Pero si la web la pierde (porque la guardaba mal, porque te la robaron con una página falsa o porque un programa malicioso la capturó en tu equipo), el atacante la tiene tal cual, y su longitud ya no importa.",
+        "La guía de seguridad de Apple lo resume al explicar por qué marca las contraseñas **reutilizadas**: si un servicio se ve comprometido, un atacante puede probar esas mismas credenciales en tus otras cuentas."
+      ]
+    },
+    {
+      "titulo": "El correo es la cuenta que abre todas las demás",
+      "parrafos": [
+        "Casi todas las webs permiten recuperar el acceso con un enlace al correo. Por eso la FTC, la agencia de protección al consumidor de EE. UU., aconseja **proteger primero el correo**: quien lo controla puede restablecer las contraseñas del resto.",
+        "Si solo vas a cambiar una contraseña hoy, que sea esa, y que no la uses en ningún otro sitio."
+      ]
+    },
+    {
+      "titulo": "Lo que ya sabe tu gestor de contraseñas",
+      "parrafos": [
+        "Si guardas las contraseñas en Chrome o en tu cuenta de Google, la **Revisión de contraseñas** las clasifica en tres grupos: vulneradas (aparecen publicadas en internet), reutilizadas (las usas en varias cuentas) y poco seguras.",
+        "En iPhone, iPad y Mac, la app **Contraseñas** (desde iOS 18, iPadOS 18 y macOS Sequoia) hace lo mismo en su apartado **Seguridad**: avisa de las que son fáciles de adivinar, las que repites y las que han aparecido en filtraciones conocidas.",
+        "Ninguno de los dos envía tus contraseñas para comprobarlas: usan técnicas que solo comparten un fragmento de un [[hash|hash]] de cada una (lo verás en la sección técnica)."
+      ]
+    }
+  ],
+  "ataque": [
+    {
+      "titulo": "La filtración de una web cualquiera",
+      "texto": "Una tienda, un foro o una app pequeña sufre un robo de su base de datos. Entre lo robado están los correos y las contraseñas, o datos de los que se pueden sacar."
+    },
+    {
+      "titulo": "Las listas que circulan",
+      "texto": "Esas parejas de correo y contraseña se juntan con las de otras filtraciones y se venden o se publican. Tu combinación de hace años puede estar ahí."
+    },
+    {
+      "titulo": "Los programas que prueban",
+      "texto": "Un programa automático intenta entrar con cada pareja en cientos de webs conocidas. OWASP advierte que los atacantes reparten los intentos entre muchas direcciones IP para que no se note el bloqueo por IP."
+    },
+    {
+      "titulo": "El acierto",
+      "texto": "Donde repetiste la contraseña, entra a la primera. Desde ahí puede comprar con tu tarjeta guardada, cambiar el correo de la cuenta o usar tu perfil para engañar a tus contactos."
+    },
+    {
+      "titulo": "El salto al correo",
+      "texto": "Si la contraseña también abre tu correo, pide enlaces de recuperación para el resto de servicios y te deja fuera de tus propias cuentas."
+    }
+  ],
+  "atacante": {
+    "puede": [
+      "Entrar en cualquier cuenta donde uses la misma combinación de correo y contraseña que se filtró.",
+      "Probar millones de combinaciones de forma automática en muchas webs a la vez.",
+      "Usar tu correo, si cae, para restablecer las contraseñas de otras cuentas.",
+      "Comprar con las tarjetas guardadas o vender el acceso a tus cuentas."
+    ],
+    "no_puede": [
+      "Entrar en las cuentas donde tu contraseña es distinta: la filtrada no le sirve allí.",
+      "Pasar la verificación en dos pasos solo con la contraseña: le falta el segundo factor.",
+      "Usar una llave de acceso (passkey) robada en otra web: no hay contraseña que repetir.",
+      "Saber qué contraseñas tienes guardadas por el hecho de que Google o Apple las comprueben."
+    ]
+  },
+  "medidas": [
+    {
+      "titulo": "Mira qué contraseñas repites (Google)",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "10 min",
+      "para": "todos",
+      "texto": "Si guardas las contraseñas en Chrome o en tu cuenta de Google, la revisión ya está hecha: solo tienes que abrirla.",
+      "pasos": {
+        "Chrome en el ordenador": [
+          "Abre Chrome y, arriba a la derecha, toca el icono de **Más** > **Contraseñas y Autocompletar** > **Gestor de contraseñas de Google**.",
+          "En el panel izquierdo, selecciona **Revisión**."
+        ],
+        "Cualquier navegador (también en el móvil)": [
+          "Entra en `passwords.google.com`.",
+          "Toca **Ir a Revisión de contraseñas** > **Comprobar contraseñas** e inicia sesión si te lo pide.",
+          "Fíjate primero en las **vulneradas** y en las **reutilizadas**."
+        ]
+      }
+    },
+    {
+      "titulo": "Mira qué contraseñas repites (Apple)",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "10 min",
+      "para": "todos",
+      "texto": "Si usas el llavero de iCloud, la app Contraseñas te lo enseña agrupado.",
+      "pasos": {
+        "iPhone, iPad o Mac (iOS 18, iPadOS 18, macOS Sequoia o posterior)": [
+          "Abre la app **Contraseñas**.",
+          "Toca **Seguridad**.",
+          "Elige una cuenta marcada y sigue las indicaciones para cambiar la contraseña."
+        ]
+      }
+    },
+    {
+      "titulo": "Cambia primero la contraseña del correo",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "5 min",
+      "para": "todos",
+      "texto": "Es la cuenta que permite recuperar todas las demás. Ponle una contraseña nueva, larga y que no uses en ningún otro sitio.",
+      "pasos": {
+        "En este orden": [
+          "Cambia la contraseña desde la web o la app oficial de tu correo, no desde un enlace recibido.",
+          "Deja que tu gestor la genere y la guarde.",
+          "Revisa en los ajustes del correo que no haya reglas de reenvío ni filtros que no creaste."
+        ]
+      }
+    },
+    {
+      "titulo": "Sigue por orden de lo que más duele perder",
+      "impacto": "alto",
+      "esfuerzo": "medio",
+      "tiempo": "30 min",
+      "para": "todos",
+      "texto": "No hace falta cambiarlas todas hoy. Empieza por las que dan acceso a dinero o a datos sensibles.",
+      "pasos": {
+        "Orden recomendado": [
+          "Banca y apps de pago.",
+          "Tiendas online con tu tarjeta guardada.",
+          "Redes sociales y mensajería (alguien con tu perfil puede engañar a tus contactos).",
+          "El resto, cada vez que vuelvas a entrar en ellas: el gestor te propondrá una contraseña nueva."
+        ]
+      }
+    },
+    {
+      "titulo": "Activa la verificación en dos pasos en esas cuentas",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "5 min por cuenta",
+      "para": "todos",
+      "texto": "Con el segundo paso, una contraseña filtrada ya no basta para entrar. Si puedes elegir, mejor una app de autenticación, una llave de seguridad o una llave de acceso que un código por SMS.",
+      "pasos": {
+        "En cada cuenta importante": [
+          "Busca en los ajustes de seguridad **Verificación en dos pasos** o **Autenticación en dos pasos**.",
+          "Elige el método y guarda los códigos de recuperación en tu gestor o en papel."
+        ]
+      }
+    },
+    {
+      "titulo": "Que la contraseña nueva la invente el gestor",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "hábito",
+      "para": "todos",
+      "texto": "Al registrarte o cambiar una contraseña, acepta la que propone el gestor (Google, Apple u otro de confianza). No tienes que recordarla: solo la del gestor y la del correo.",
+      "pasos": {
+        "Siempre": [
+          "Cuando el navegador o el móvil te ofrezca una **contraseña segura**, acéptala.",
+          "No vuelvas a escribir «la de siempre» en ningún formulario nuevo."
+        ]
+      }
+    },
+    {
+      "titulo": "Comprueba en qué filtraciones aparece tu correo",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "2 min",
+      "para": "avanzado",
+      "texto": "El servicio gratuito Have I Been Pwned te dice en qué filtraciones conocidas aparece tu dirección. Te ayuda a saber qué servicios priorizar.",
+      "pasos": {
+        "Desde cualquier navegador": [
+          "Entra en `haveibeenpwned.com` y escribe tu correo.",
+          "Si aparece una web donde repetiste contraseña, cambia esa contraseña en todas las cuentas donde la usabas."
+        ]
+      }
+    },
+    {
+      "titulo": "Un correo distinto para cada registro",
+      "impacto": "bajo",
+      "esfuerzo": "medio",
+      "tiempo": "hábito",
+      "para": "paranoico",
+      "texto": "Con direcciones de reenvío distintas para cada web (por ejemplo, **Ocultar mi correo electrónico** de iCloud+), una filtración ni siquiera revela el correo con el que entras en otras webs.",
+      "pasos": {
+        "iPhone / iPad": [
+          "**Ajustes** > tu nombre > **iCloud** > **Ocultar mi correo electrónico** para crear y gestionar las direcciones."
+        ]
+      }
+    }
+  ],
+  "comprobar": [
+    {
+      "titulo": "El número de reutilizadas",
+      "texto": "En la Revisión de contraseñas de Google o en el apartado **Seguridad** de la app Contraseñas de Apple verás cuántas repites. El objetivo no es cero mañana, sino que bajen cada semana, empezando por las importantes."
+    },
+    {
+      "titulo": "Avisos de inicio de sesión",
+      "texto": "Si tu banco, tu correo o una tienda te avisan de un acceso desde un dispositivo que no reconoces, tómatelo en serio: es una señal típica de que alguien ha probado una contraseña filtrada. Entra por la app oficial, no por el enlace del aviso."
+    },
+    {
+      "titulo": "Sesiones abiertas",
+      "texto": "En la configuración de seguridad de tu correo y tus redes sociales puedes ver los dispositivos con la sesión iniciada. Cierra los que no reconozcas después de cambiar la contraseña."
+    }
+  ],
+  "innecesario": [
+    {
+      "titulo": "Cambiar todas tus contraseñas hoy mismo",
+      "texto": "Con el correo, el banco, los pagos y las tiendas con tarjeta tienes cubierto lo importante. El resto puede ir cambiando cuando entres."
+    },
+    {
+      "titulo": "Cambiar las contraseñas cada pocos meses porque sí",
+      "texto": "La guía de identidad digital del NIST (SP 800-63B) dice que no se debe obligar a cambiarlas periódicamente: hay que cambiarlas cuando hay indicios de que se han comprometido. Una contraseña única y sin filtrar puede durar años."
+    },
+    {
+      "titulo": "Inventar reglas raras de símbolos para recordarlas",
+      "texto": "El NIST también desaconseja imponer reglas de composición. La longitud y que no se repita importan más que el `@` o la mayúscula, y si la genera el gestor no tienes que recordarla."
+    },
+    {
+      "titulo": "Pagar por un servicio que vigile filtraciones",
+      "texto": "Google, Apple y Have I Been Pwned lo hacen gratis. Si ya pagas un gestor de contraseñas que lo incluye, perfecto, pero no hace falta contratar nada más."
+    }
+  ],
+  "mito": {
+    "mito": "«Mi contraseña es larga y complicada, así que puedo usarla en todas partes.»",
+    "realidad": "La complejidad protege contra quien intenta adivinarla, no contra quien ya la tiene. Si una de las webs donde la usas la pierde, el atacante la obtiene entera y la prueba en el resto. Por eso Apple marca las contraseñas **reutilizadas** como un riesgo aunque sean robustas: **una contraseña fuerte repetida es una contraseña filtrada en potencia en todas tus cuentas.**",
+    "fuente": {
+      "titulo": "Apple: recomendaciones de seguridad de las contraseñas (guía de seguridad de la plataforma)",
+      "url": "https://support.apple.com/es-es/guide/security/sec7f0432063/web"
+    }
+  },
+  "tecnico": [
+    {
+      "titulo": "Relleno, rociado y fuerza bruta",
+      "parrafos": [
+        "OWASP distingue tres ataques a contraseñas: **fuerza bruta** (muchas contraseñas contra una cuenta), **rociado** (una contraseña débil contra muchas cuentas, para esquivar los bloqueos por cuenta) y **relleno de credenciales** (parejas reales de otra filtración). El bloqueo tras varios fallos frena los dos primeros, pero no el tercero: cada pareja se prueba una vez por cuenta.",
+        "OWASP considera la autenticación multifactor «con diferencia» la mejor defensa contra la mayoría de ataques a contraseñas, y añade como capas la comprobación de contraseñas filtradas, la mitigación por IP (nunca como defensa única, porque se esquiva con redes de proxies), las huellas de dispositivo y conexión y los avisos de inicio de sesión inusual."
+      ]
+    },
+    {
+      "titulo": "Cómo se comprueba una contraseña sin enviarla",
+      "parrafos": [
+        "Have I Been Pwned usa [[kanon|k-anonimato]] en su API Pwned Passwords: el equipo calcula el hash SHA-1 de la contraseña y **solo envía los cinco primeros caracteres**. El servidor devuelve todos los sufijos que empiezan así y la comprobación final se hace en local. El servicio es gratuito y sin clave de API.",
+        "Apple va más allá: según su guía de seguridad, calcula un hash SHA-256 de cada contraseña, revela solo un prefijo de **15 bits** y usa un protocolo de intersección privada de conjuntos sobre la curva NIST P-256, de modo que el servidor nunca ve la contraseña. Las contraseñas filtradas más comunes se comprueban directamente en el dispositivo, y las consultas se rellenan con contraseñas ficticias para ocultar cuántas tienes."
+      ]
+    },
+    {
+      "titulo": "Un caso real: 23andMe, 2023",
+      "parrafos": [
+        "En diciembre de 2023, la empresa de análisis genéticos 23andMe comunicó a la SEC estadounidense que los atacantes habían entrado en el 0,1 % de las cuentas de sus clientes (unas 14.000) con relleno de credenciales, usando contraseñas filtradas en otros servicios.",
+        "Desde esas cuentas accedieron, a través de la función de búsqueda de parientes, a un número significativo de archivos con información de ascendencia de otros usuarios. Contraseñas repetidas por unos pocos acabaron exponiendo datos de muchos más."
+      ]
+    },
+    {
+      "titulo": "Para quien desarrolla: lo que pide el NIST",
+      "parrafos": [
+        "La revisión 4 de la SP 800-63B (apartado 3.1.1.2) obliga a los verificadores a **comparar cada contraseña nueva con una lista de contraseñas comunes o comprometidas**, a limitar los intentos fallidos (por defecto, no más de 100 consecutivos según el apartado 3.2.2), a exigir al menos 15 caracteres cuando la contraseña es el único factor (8 si forma parte de un sistema multifactor) y prohíbe imponer reglas de composición o cambios periódicos sin indicios de compromiso.",
+        "En la práctica: comprueba las contraseñas contra Pwned Passwords al registrarlas, ofrece MFA y llaves de acceso, avisa al usuario cuando alguien acierta la contraseña pero falla el segundo factor y muéstrale sus sesiones activas para que pueda cerrarlas."
+      ]
+    }
+  ],
+  "glosario": {
+    "filtracion": [
+      "Filtración de datos",
+      "Robo o publicación de la base de datos de un servicio, con información de sus usuarios como correos y contraseñas."
+    ],
+    "relleno": [
+      "Relleno de credenciales",
+      "Ataque que prueba de forma automática en muchas webs las parejas de usuario y contraseña robadas en otra filtración (en inglés, credential stuffing)."
+    ],
+    "gestor": [
+      "Gestor de contraseñas",
+      "Programa o servicio que crea, guarda y rellena por ti contraseñas distintas para cada cuenta. Los de Google y Apple vienen incluidos."
+    ],
+    "fuerza": [
+      "Fuerza bruta",
+      "Probar muchísimas contraseñas contra una misma cuenta hasta acertar."
+    ],
+    "spraying": [
+      "Rociado de contraseñas",
+      "Probar una contraseña muy común contra muchas cuentas distintas (en inglés, password spraying)."
+    ],
+    "hash": [
+      "Hash",
+      "Huella matemática de un dato: siempre sale igual para la misma entrada, pero no permite reconstruir el original."
+    ],
+    "kanon": [
+      "K-anonimato",
+      "Técnica para consultar una base de datos revelando solo una parte de lo que buscas, de modo que tu consulta se confunde con muchas otras."
+    ]
+  },
+  "fuentes": [
+    {
+      "titulo": "INCIBE: gestión de contraseñas seguras",
+      "url": "https://www.incibe.es/ciudadania/tematicas/contrasenas-seguras"
+    },
+    {
+      "titulo": "INCIBE: una contraseña fácil, pero ¿cuántas cuentas comprometidas?",
+      "url": "https://www.incibe.es/ciudadania/blog/una-contrasena-facil-pero-cuantas-cuentas-comprometidas"
+    },
+    {
+      "titulo": "Google: cambiar las contraseñas vulneradas (Revisión de contraseñas)",
+      "url": "https://support.google.com/accounts/answer/9457609?hl=es"
+    },
+    {
+      "titulo": "Apple: usar la app Contraseñas",
+      "url": "https://support.apple.com/es-es/120758"
+    },
+    {
+      "titulo": "Apple: recomendaciones de seguridad de las contraseñas",
+      "url": "https://support.apple.com/es-es/guide/security/sec7f0432063/web"
+    },
+    {
+      "titulo": "Apple: monitorización de contraseñas",
+      "url": "https://support.apple.com/es-es/guide/security/sec78e79fc3b/web"
+    },
+    {
+      "titulo": "OWASP: prevención del relleno de credenciales (en inglés)",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Credential_Stuffing_Prevention_Cheat_Sheet.html"
+    },
+    {
+      "titulo": "NIST SP 800-63B-4: autenticadores (en inglés)",
+      "url": "https://pages.nist.gov/800-63-4/sp800-63b/authenticators"
+    },
+    {
+      "titulo": "Have I Been Pwned: Pwned Passwords y el requisito del NIST (en inglés)",
+      "url": "https://haveibeenpwned.com/NIST"
+    },
+    {
+      "titulo": "FTC: crear contraseñas seguras y otras formas de proteger tus cuentas (en inglés)",
+      "url": "https://consumer.ftc.gov/articles/creating-strong-passwords-and-other-ways-protect-your-accounts"
+    },
+    {
+      "titulo": "TechCrunch: 23andMe confirma el acceso a archivos de ascendencia de sus usuarios (en inglés)",
+      "url": "https://techcrunch.com/2023/12/01/23andme-says-hackers-accessed-significant-number-of-files-about-users-ancestry/"
+    }
+  ]
+}

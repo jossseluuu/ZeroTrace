@@ -1,0 +1,379 @@
+{
+  "fecha": "2026-12-06",
+  "idioma": "en",
+  "foco": "identidad",
+  "concepto": "reused-passwords-and-credential-stuffing",
+  "titulo": "If you reuse a password, another site's breach unlocks the rest of your accounts",
+  "subtitulo": "Nobody has to target you: it's enough for a store where you used the same password to have its database leaked. How credential stuffing works, how to see in ten minutes which passwords you reuse, and the order to change them in.",
+  "dispositivos": [
+    "smartphone",
+    "tablet",
+    "portatil",
+    "sobremesa"
+  ],
+  "lectura": {
+    "basico": 3,
+    "fondo": 9
+  },
+  "semaforo": {
+    "nivel": "amarillo",
+    "alertas": [
+      "2026-12-06-azure-apim",
+      "2026-12-06-teamcity"
+    ]
+  },
+  "basico": {
+    "parrafos": [
+      "You signed up for a forum, an online store, or a coupon app with your email and your usual password. Years later, that site suffers a [[breach|data breach]] and the list of emails and passwords ends up circulating. You didn't do anything wrong that day, but **that same email-and-password pair opens any other account where you reused it**.",
+      "Attackers don't try it by hand: they use programs that fire millions of leaked combinations at email providers, banks, stores, and social networks. It's called [[stuffing|credential stuffing]], and it works precisely because so many people reuse passwords. It doesn't matter how long or odd the password is: if it leaked, it leaked whole.",
+      "The fix isn't memorizing more. It's **a different password for every account**, stored in a [[manager|password manager]], starting with your email. The Google or Apple password manager you probably already use can show you in minutes which ones you reuse and which have shown up in breaches."
+    ],
+    "esencial": [
+      "A reused password is only as safe as the least careful site where you used it.",
+      "Check today which passwords you reuse: Google and Apple do it for free with the passwords you've already saved.",
+      "Change your email password first, then banking, payments, and stores that have your card. The rest, as you next sign in.",
+      "Turn on two-step verification for those accounts: a leaked password alone is no longer enough to get in."
+    ]
+  },
+  "riesgo": {
+    "probabilidad": {
+      "nivel": "alto",
+      "texto": "If you reuse a password, it's very likely that at least one of the sites where you used it has been breached at some point. The attempts are automated and massive: nobody needs to single you out."
+    },
+    "impacto": {
+      "nivel": "alto",
+      "texto": "If the reused password is your email password, whoever gets in can reset the passwords for almost all your other accounts from there."
+    }
+  },
+  "fondo": [
+    {
+      "titulo": "The attack isn't against you, it's against a list",
+      "parrafos": [
+        "OWASP, the leading reference for web application security, defines credential stuffing as **testing username and password pairs obtained from the breach of another site**. Nothing is guessed: what's already known gets reused.",
+        "It's different from [[brute|brute force]], which tries many passwords against one account, and from [[spraying|password spraying]], which tries one very common password (like `123456`) against many accounts. In credential stuffing, every attempt uses a real password that someone actually used."
+      ]
+    },
+    {
+      "titulo": "Why a strong password doesn't save you here",
+      "parrafos": [
+        "A long, random password protects you from someone trying to guess it. But if the site loses it (because it stored it poorly, because a fake page phished it from you, or because malware captured it on your device), the attacker has it as is, and its length no longer matters.",
+        "Apple's security guide sums it up when explaining why it flags **reused** passwords: if one service is compromised, an attacker can try those same credentials on your other accounts."
+      ]
+    },
+    {
+      "titulo": "Your email is the account that opens all the others",
+      "parrafos": [
+        "Almost every site lets you recover access through a link sent to your email. That's why the FTC advises you to **protect your email first**: whoever controls it can reset your other passwords.",
+        "If you only change one password today, make it that one, and don't use it anywhere else."
+      ]
+    },
+    {
+      "titulo": "What your password manager already knows",
+      "parrafos": [
+        "If you save passwords in Chrome or your Google Account, **Password Checkup** sorts them into three groups: compromised (published online), reused (used on several accounts), and weak.",
+        "On iPhone, iPad, and Mac, the **Passwords** app (starting with iOS 18, iPadOS 18, and macOS Sequoia) does the same in its **Security** section: it flags passwords that are easy to guess, reused, or found in known data leaks.",
+        "Neither one sends your passwords to check them: both use techniques that share only a fragment of a [[hash|hash]] of each one (more on that in the technical section)."
+      ]
+    }
+  ],
+  "ataque": [
+    {
+      "titulo": "Any site gets breached",
+      "texto": "A store, a forum, or a small app has its database stolen. The haul includes emails and passwords, or data they can be derived from."
+    },
+    {
+      "titulo": "The lists that circulate",
+      "texto": "Those email-and-password pairs get combined with ones from other breaches and sold or posted. Your combination from years ago may be in there."
+    },
+    {
+      "titulo": "The programs that try them",
+      "texto": "An automated tool tries each pair on hundreds of well-known sites. OWASP warns that attackers spread attempts across many IP addresses so per-IP blocking doesn't catch them."
+    },
+    {
+      "titulo": "The hit",
+      "texto": "Wherever you reused the password, it works on the first try. From there the attacker can buy with your saved card, change the account's email, or use your profile to scam your contacts."
+    },
+    {
+      "titulo": "The jump to your email",
+      "texto": "If the password also opens your email, the attacker requests recovery links for your other services and locks you out of your own accounts."
+    }
+  ],
+  "atacante": {
+    "puede": [
+      "Sign in to any account where you use the same email-and-password combination that leaked.",
+      "Try millions of combinations automatically across many sites at once.",
+      "Use your email, if it falls, to reset the passwords on other accounts.",
+      "Buy with saved cards or sell access to your accounts."
+    ],
+    "no_puede": [
+      "Get into accounts where your password is different: the leaked one is useless there.",
+      "Get past two-step verification with just the password: the second factor is missing.",
+      "Reuse a passkey stolen from another site: there's no password to reuse.",
+      "Learn which passwords you have saved just because Google or Apple checks them."
+    ]
+  },
+  "medidas": [
+    {
+      "titulo": "See which passwords you reuse (Google)",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "10 min",
+      "para": "todos",
+      "texto": "If you save passwords in Chrome or your Google Account, the check is already done: you just have to open it.",
+      "pasos": {
+        "Chrome on a computer": [
+          "Open Chrome and, at the top right, select **More** > **Passwords and autofill** > **Google Password Manager**.",
+          "In the left panel, select **Checkup**."
+        ],
+        "Any browser (including on your phone)": [
+          "Go to `passwords.google.com`.",
+          "Select **Go to Password Checkup** > **Check passwords** and sign in if asked.",
+          "Look at **compromised** and **reused** passwords first."
+        ]
+      }
+    },
+    {
+      "titulo": "See which passwords you reuse (Apple)",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "10 min",
+      "para": "todos",
+      "texto": "If you use iCloud Keychain, the Passwords app groups them for you.",
+      "pasos": {
+        "iPhone, iPad, or Mac (iOS 18, iPadOS 18, macOS Sequoia, or later)": [
+          "Open the **Passwords** app.",
+          "Tap **Security**.",
+          "Choose a flagged account and follow the prompts to change the password."
+        ]
+      }
+    },
+    {
+      "titulo": "Change your email password first",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "5 min",
+      "para": "todos",
+      "texto": "It's the account that can recover all the others. Give it a new, long password you don't use anywhere else.",
+      "pasos": {
+        "In this order": [
+          "Change the password from your email provider's official website or app, not from a link you received.",
+          "Let your password manager generate and save it.",
+          "Check your email settings for forwarding rules or filters you didn't create."
+        ]
+      }
+    },
+    {
+      "titulo": "Work down by what would hurt most to lose",
+      "impacto": "alto",
+      "esfuerzo": "medio",
+      "tiempo": "30 min",
+      "para": "todos",
+      "texto": "You don't need to change them all today. Start with the ones that lead to money or sensitive data.",
+      "pasos": {
+        "Suggested order": [
+          "Banking and payment apps.",
+          "Online stores with your card saved.",
+          "Social media and messaging (someone with your profile can scam your contacts).",
+          "Everything else, as you next sign in: your password manager will offer a new password."
+        ]
+      }
+    },
+    {
+      "titulo": "Turn on two-step verification for those accounts",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "5 min per account",
+      "para": "todos",
+      "texto": "With a second step, a leaked password alone is no longer enough to get in. If you can choose, an authenticator app, a security key, or a passkey beats a text-message code.",
+      "pasos": {
+        "On each important account": [
+          "In the security settings, look for **2-Step Verification** or **two-factor authentication**.",
+          "Pick a method and save the recovery codes in your password manager or on paper."
+        ]
+      }
+    },
+    {
+      "titulo": "Let your password manager create new passwords",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "habit",
+      "para": "todos",
+      "texto": "When you sign up or change a password, accept the one your password manager suggests (Google, Apple, or another you trust). You don't have to remember it: just the manager's and your email's.",
+      "pasos": {
+        "Always": [
+          "When your browser or phone offers a **strong password**, accept it.",
+          "Never type \"the usual one\" into a new form again."
+        ]
+      }
+    },
+    {
+      "titulo": "Check which breaches include your email",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "2 min",
+      "para": "avanzado",
+      "texto": "The free Have I Been Pwned service tells you which known breaches include your address. It helps you decide which services to prioritize.",
+      "pasos": {
+        "From any browser": [
+          "Go to `haveibeenpwned.com` and enter your email.",
+          "If a site where you reused a password shows up, change that password on every account where you used it."
+        ]
+      }
+    },
+    {
+      "titulo": "A different email address for every sign-up",
+      "impacto": "bajo",
+      "esfuerzo": "medio",
+      "tiempo": "habit",
+      "para": "paranoico",
+      "texto": "With a different forwarding address for each site (for example, iCloud+ **Hide My Email**), a breach doesn't even reveal the email you use to sign in elsewhere.",
+      "pasos": {
+        "iPhone / iPad": [
+          "**Settings** > your name > **iCloud** > **Hide My Email** to create and manage addresses."
+        ]
+      }
+    }
+  ],
+  "comprobar": [
+    {
+      "titulo": "Your reused count",
+      "texto": "Google's Password Checkup or the **Security** section of Apple's Passwords app shows how many you reuse. The goal isn't zero by tomorrow; it's a number that drops every week, starting with the important accounts."
+    },
+    {
+      "titulo": "Sign-in alerts",
+      "texto": "If your bank, email, or a store warns you about a sign-in from a device you don't recognize, take it seriously: it's a classic sign that someone tried a leaked password. Go through the official app, not the link in the alert."
+    },
+    {
+      "titulo": "Active sessions",
+      "texto": "In the security settings of your email and social media accounts you can see which devices are signed in. After changing the password, sign out the ones you don't recognize."
+    }
+  ],
+  "innecesario": [
+    {
+      "titulo": "Changing every password today",
+      "texto": "Email, banking, payments, and stores with your card cover what matters. The rest can change as you sign in."
+    },
+    {
+      "titulo": "Changing passwords every few months for no reason",
+      "texto": "NIST's digital identity guidelines (SP 800-63B) say people shouldn't be forced to change passwords periodically; a change is needed when there's evidence of compromise. A unique, unleaked password can last for years."
+    },
+    {
+      "titulo": "Inventing odd symbol rules to remember them",
+      "texto": "NIST also advises against composition rules. Length and not reusing matter more than an `@` or a capital letter, and if your password manager generates it, you don't have to remember it."
+    },
+    {
+      "titulo": "Paying for a breach-monitoring service",
+      "texto": "Google, Apple, and Have I Been Pwned do it for free. If you already pay for a password manager that includes it, great, but you don't need to buy anything else."
+    }
+  ],
+  "mito": {
+    "mito": "\"My password is long and complicated, so I can use it everywhere.\"",
+    "realidad": "Complexity protects against someone trying to guess it, not against someone who already has it. If one of the sites where you use it loses it, the attacker gets it whole and tries it everywhere else. That's why Apple flags **reused** passwords as a risk even when they're strong: **a strong password that's reused is a potential leak across all your accounts.**",
+    "fuente": {
+      "titulo": "Apple Platform Security: Password security recommendations",
+      "url": "https://support.apple.com/guide/security/sec7f0432063/web"
+    }
+  },
+  "tecnico": [
+    {
+      "titulo": "Stuffing, spraying, and brute force",
+      "parrafos": [
+        "OWASP distinguishes three password attacks: **brute force** (many passwords against one account), **spraying** (one weak password against many accounts, to dodge per-account lockouts), and **credential stuffing** (real pairs from another breach). Lockouts after several failures slow the first two, but not the third: each pair is tried once per account.",
+        "OWASP calls multi-factor authentication \"by far the best defense\" against most password attacks, and layers on breached-password checks, IP-based mitigation (never as the only defense, since proxy networks get around it), device and connection fingerprinting, and alerts for unusual sign-ins."
+      ]
+    },
+    {
+      "titulo": "How a password is checked without sending it",
+      "parrafos": [
+        "Have I Been Pwned uses [[kanon|k-anonymity]] in its Pwned Passwords API: your device computes the password's SHA-1 hash and **sends only the first five characters**. The server returns every suffix that starts that way, and the final match happens locally. The service is free and needs no API key.",
+        "Apple goes further: according to its security guide, it computes a SHA-256 hash of each password, reveals only a **15-bit** prefix, and uses a private set intersection protocol on the NIST P-256 curve, so the server never sees the password. The most common breached passwords are checked on the device itself, and queries are padded with dummy passwords to hide how many you have."
+      ]
+    },
+    {
+      "titulo": "A real case: 23andMe, 2023",
+      "parrafos": [
+        "In December 2023, genetic testing company 23andMe told the SEC that attackers had accessed 0.1% of customer accounts (about 14,000) through credential stuffing, using passwords leaked from other services.",
+        "From those accounts, through its relative-matching feature, they reached a significant number of files with other users' ancestry information. Passwords reused by a few ended up exposing data on many more."
+      ]
+    },
+    {
+      "titulo": "For developers: what NIST requires",
+      "parrafos": [
+        "Revision 4 of SP 800-63B (Section 3.1.1.2) requires verifiers to **compare every new password against a blocklist of common or compromised passwords**, to limit failed attempts (by default, no more than 100 consecutive failures per Section 3.2.2), and to require at least 15 characters when the password is the only factor (8 when it's part of multi-factor authentication). It prohibits composition rules and periodic changes without evidence of compromise.",
+        "In practice: check passwords against Pwned Passwords at sign-up, offer MFA and passkeys, alert users when someone gets the password right but fails the second factor, and show them their active sessions so they can end them."
+      ]
+    }
+  ],
+  "glosario": {
+    "breach": [
+      "Data breach",
+      "Theft or exposure of a service's database, including user information such as emails and passwords."
+    ],
+    "stuffing": [
+      "Credential stuffing",
+      "An attack that automatically tries username-and-password pairs stolen in one breach on many other sites."
+    ],
+    "manager": [
+      "Password manager",
+      "An app or service that creates, stores, and fills in a different password for each account. Google's and Apple's are built in."
+    ],
+    "brute": [
+      "Brute force",
+      "Trying huge numbers of passwords against a single account until one works."
+    ],
+    "spraying": [
+      "Password spraying",
+      "Trying one very common password against many different accounts."
+    ],
+    "hash": [
+      "Hash",
+      "A mathematical fingerprint of data: the same input always gives the same result, but you can't rebuild the original from it."
+    ],
+    "kanon": [
+      "K-anonymity",
+      "A way to query a database while revealing only part of what you're looking for, so your query blends in with many others."
+    ]
+  },
+  "fuentes": [
+    {
+      "titulo": "FTC: Creating strong passwords and other ways to protect your accounts",
+      "url": "https://consumer.ftc.gov/articles/creating-strong-passwords-and-other-ways-protect-your-accounts"
+    },
+    {
+      "titulo": "CISA: Use strong passwords",
+      "url": "https://www.cisa.gov/secure-our-world/use-strong-passwords"
+    },
+    {
+      "titulo": "NIST SP 800-63B-4: Authenticators",
+      "url": "https://pages.nist.gov/800-63-4/sp800-63b/authenticators"
+    },
+    {
+      "titulo": "Google: Change compromised passwords (Password Checkup)",
+      "url": "https://support.google.com/accounts/answer/9457609?hl=en"
+    },
+    {
+      "titulo": "Apple: Use the Passwords app",
+      "url": "https://support.apple.com/en-us/120758"
+    },
+    {
+      "titulo": "Apple Platform Security: Password security recommendations",
+      "url": "https://support.apple.com/guide/security/sec7f0432063/web"
+    },
+    {
+      "titulo": "Apple Platform Security: Password monitoring",
+      "url": "https://support.apple.com/guide/security/sec78e79fc3b/web"
+    },
+    {
+      "titulo": "OWASP: Credential Stuffing Prevention Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Credential_Stuffing_Prevention_Cheat_Sheet.html"
+    },
+    {
+      "titulo": "Have I Been Pwned: Pwned Passwords and NIST's requirement",
+      "url": "https://haveibeenpwned.com/NIST"
+    },
+    {
+      "titulo": "TechCrunch: 23andMe says hackers accessed a significant number of files about users' ancestry",
+      "url": "https://techcrunch.com/2023/12/01/23andme-says-hackers-accessed-significant-number-of-files-about-users-ancestry/"
+    }
+  ]
+}

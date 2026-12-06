@@ -1,14 +1,14 @@
 {
-  "actualizado": "2026-12-05T09:54:27+01:00",
+  "actualizado": "2026-12-06T08:52:53+01:00",
   "regla": "El foco de cada día se elige al azar entre los que no aparezcan en las 7 ediciones anteriores.",
   "focos_recientes": [
+    "identidad",
     "tablets",
     "sobremesa",
     "programacion",
     "portatiles",
     "transito",
-    "router",
-    "wearables"
+    "router"
   ],
   "conceptos_por_foco": {
     "smart-tv": [
@@ -139,6 +139,10 @@
       {
         "fecha": "2026-11-28",
         "concepto": "apps-con-acceso-a-tu-cuenta"
+      },
+      {
+        "fecha": "2026-12-06",
+        "concepto": "contrasena-repetida-y-relleno-de-credenciales"
       }
     ],
     "programacion": [
@@ -173,6 +177,16 @@
     ]
   },
   "ediciones": [
+    {
+      "fecha": "2026-12-06",
+      "foco": "identidad",
+      "concepto": "contrasena-repetida-y-relleno-de-credenciales",
+      "semaforo": "amarillo",
+      "alertas": [
+        "2026-12-06-azure-apim",
+        "2026-12-06-teamcity"
+      ]
+    },
     {
       "fecha": "2026-12-05",
       "foco": "tablets",

@@ -1847,5 +1847,92 @@
         "url": "https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/"
       }
     ]
+  },
+  {
+    "id": "2026-12-06-azure-apim",
+    "fecha": "2026-12-06",
+    "nivel": "amarillo",
+    "cves": [
+      "CVE-2026-139934"
+    ],
+    "dispositivos": [
+      "empresa",
+      "servidor"
+    ],
+    "es": {
+      "titulo": "Azure API Management: un fallo ya explotado permitía robar los secretos guardados; cerrado, pero hay que rotarlos",
+      "afecta": "Empresas que usan Azure API Management en los niveles clásicos (Developer, Basic, Standard y Premium). Los niveles v2 y Consumo no están afectados.",
+      "accion": "Microsoft cerró el fallo el 19/11 y no hay nada que instalar, pero **el arreglo no invalida lo que ya se haya podido llevar alguien**: da por expuestos y **rota** las claves de suscripción, los valores con nombre secretos, los secretos de clientes OAuth y OpenID Connect y las credenciales de backend guardadas en APIM, y revisa la actividad de los sistemas a los que dan acceso.",
+      "detalle": "CISA lo añadió el 04/12 a su catálogo de vulnerabilidades explotadas (CVE-2026-139934, CVSS 9.8): un atacante remoto sin credenciales podía hacer operaciones de administración, incluida la gestión de secretos. La autoridad nacional de seguridad de Noruega (NSM) informó de que un actor desconocido buscó activamente tokens, secretos y valores con nombre en instancias de APIM de empresas noruegas, entre ellas del sector energético. NSM recomienda además comprobar que la instancia ya está en una versión de runtime corregida."
+    },
+    "en": {
+      "titulo": "Azure API Management: an actively exploited flaw let attackers steal stored secrets; it's closed, but you need to rotate them",
+      "afecta": "Organizations using Azure API Management on the classic tiers (Developer, Basic, Standard, and Premium). The v2 and Consumption tiers are not affected.",
+      "accion": "Microsoft closed the flaw on November 19 and there's nothing to install, but **the fix doesn't invalidate anything that may already have been taken**: assume exposure and **rotate** subscription keys, secret named values, OAuth and OpenID Connect client secrets, and backend credentials stored in APIM, then review activity on the systems they unlock.",
+      "detalle": "CISA added it to its Known Exploited Vulnerabilities catalog on December 4 (CVE-2026-139934, CVSS 9.8): a remote, unauthenticated attacker could perform administrative operations, including secrets management. Norway's National Security Authority (NSM) reported that an unknown actor actively hunted for tokens, secrets, and named values in APIM instances at Norwegian companies, including energy firms. NSM also recommends confirming that each instance is running a fixed runtime version."
+    },
+    "fuentes": [
+      {
+        "titulo": {
+          "es": "Microsoft: guía de actualizaciones de seguridad, CVE-2026-139934 (en inglés)",
+          "en": "Microsoft Security Update Guide: CVE-2026-139934"
+        },
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934"
+      },
+      {
+        "titulo": {
+          "es": "NSM (Noruega): medidas contra la vulnerabilidad en Azure API Management (en noruego)",
+          "en": "NSM (Norway): measures against the Azure API Management vulnerability (in Norwegian)"
+        },
+        "url": "https://nsm.no/aktuelt/nsm-deler-tiltak-mot-sarbarhet-i-azure-api-management"
+      },
+      {
+        "titulo": {
+          "es": "Microsoft Tech Community: cómo rotar credenciales en Azure API Management (en inglés)",
+          "en": "Microsoft Tech Community: Rotating credentials in Azure API Management"
+        },
+        "url": "https://techcommunity.microsoft.com/blog/integrationsonazureblog/rotating-credentials-in-azure-api-management/4575478"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-06-teamcity",
+    "fecha": "2026-12-06",
+    "nivel": "amarillo",
+    "cves": [
+      "CVE-2026-136858"
+    ],
+    "dispositivos": [
+      "servidor",
+      "empresa"
+    ],
+    "es": {
+      "titulo": "TeamCity: fallo crítico que permite suplantar a los agentes de compilación, con intentos de ataque desde el día siguiente",
+      "afecta": "Equipos de desarrollo con un servidor TeamCity On-Premises anterior a 2026.1.7, 2026.2.3 o 2026.3. TeamCity Cloud ya está corregido y no requiere acción.",
+      "accion": "Actualiza a una versión corregida o instala el **plugin de parche de seguridad** (sirve desde la 2021.2 y no necesita reiniciar). Como refuerzo, limita el acceso a la ruta `/app/agents` a las IP de tus agentes. Si sospechas que te han atacado, conserva los registros, **rota las credenciales que se pasan a las compilaciones** y trata sus artefactos como no fiables hasta verificarlos.",
+      "detalle": "JetBrains publicó el aviso el 02/12 (CVE-2026-136858, CVSS 9.1): sin credenciales, un atacante puede hacerse pasar por un agente de compilación de confianza, recibir los trabajos destinados a él con las credenciales que llevan o devolver resultados y archivos falsos. Solo necesita adivinar el identificador del agente, que suele empezar en 1. JetBrains no tenía constancia de explotación al publicarlo, pero watchTowr detectó intentos en su red de señuelos desde el 03/12. JetBrains indica buscar en `teamcity-server.log` avisos de un agente existente con un token de autorización distinto."
+    },
+    "en": {
+      "titulo": "TeamCity: critical flaw lets attackers impersonate build agents, with attack attempts starting the next day",
+      "afecta": "Development teams running a TeamCity On-Premises server older than 2026.1.7, 2026.2.3, or 2026.3. TeamCity Cloud is already fixed and needs no action.",
+      "accion": "Update to a fixed version or install the **security patch plugin** (works on 2021.2 and later, no restart needed). As extra hardening, restrict access to the `/app/agents` path to your agents' IP addresses. If you suspect an attack, preserve the logs, **rotate the credentials passed to builds**, and treat their artifacts as untrusted until verified.",
+      "detalle": "JetBrains published its advisory on December 2 (CVE-2026-136858, CVSS 9.1): without credentials, an attacker can pose as a trusted build agent, receive the jobs meant for it along with the credentials they carry, or return fake results and files. All it takes is guessing the agent ID, which typically starts at 1. JetBrains was not aware of exploitation at publication, but watchTowr saw attempts on its honeypot network starting December 3. JetBrains advises checking `teamcity-server.log` for messages about an existing agent with a different authorization token."
+    },
+    "fuentes": [
+      {
+        "titulo": {
+          "es": "JetBrains: boletín de seguridad de TeamCity, CVE-2026-136858 (en inglés)",
+          "en": "JetBrains: TeamCity security bulletin, CVE-2026-136858"
+        },
+        "url": "https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858/"
+      },
+      {
+        "titulo": {
+          "es": "SecurityWeek: la vulnerabilidad de TeamCity, atacada un día después de publicarse (en inglés)",
+          "en": "SecurityWeek: JetBrains TeamCity vulnerability exploited one day after disclosure"
+        },
+        "url": "https://securityweek.com/jetbrains-teamcity-vulnerability-exploited-one-day-after-disclosure"
+      }
+    ]
   }
 ]

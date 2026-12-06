@@ -4,6 +4,8 @@ Every alert published in the daily status, by date. Each vulnerability appears o
 
 | Date | Level | Alert | CVE |
 |---|---|---|---|
+| [12/06/2026](editions/2026/12/2026-12-06.md) | Heads-up | Azure API Management: an actively exploited flaw let attackers steal stored secrets; it's closed, but you need to rotate them | CVE-2026-139934 |
+| [12/06/2026](editions/2026/12/2026-12-06.md) | Heads-up | TeamCity: critical flaw lets attackers impersonate build agents, with attack attempts starting the next day | CVE-2026-136858 |
 | [12/05/2026](editions/2026/12/2026-12-05.md) | Heads-up | PingIDM: two critical flaws in Ping Identity's identity management, already exploited | CVE-2026-80325, CVE-2026-80326 |
 | [12/05/2026](editions/2026/12/2026-12-05.md) | Heads-up | G.SKILL: links on its official site to download the RGB lighting software led to a trojan |  |
 | [12/04/2026](editions/2026/12/2026-12-04.md) | Heads-up | Acronis Backup for cPanel and Plesk: flaw exposes server data, already exploited | CVE-2026-87887 |

@@ -6,7 +6,15 @@
   <atom:link href="https://jossseluuu.github.io/ZeroTrace/es/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Newsletter diaria de ciberseguridad: un concepto concreto cada día, para principiantes y para quien quiera profundizar.</description>
   <language>es-ES</language>
-  <lastBuildDate>Sat, 05 Dec 2026 09:54:27 +0100</lastBuildDate>
+  <lastBuildDate>Sun, 06 Dec 2026 08:52:53 +0100</lastBuildDate>
+  <item>
+    <title>Si repites contraseña, la filtración de otra web te abre el resto de cuentas</title>
+    <link>https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/12/2026-12-06.html</link>
+    <guid isPermaLink="true">https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/12/2026-12-06.html</guid>
+    <pubDate>Sun, 06 Dec 2026 07:40:00 +0100</pubDate>
+    <category>Identidad y cuentas</category>
+    <description>No hace falta que te ataquen a ti: basta con que se filtre la base de datos de una tienda donde usaste la misma clave. Cómo funciona el «relleno de credenciales», cómo ver en diez minutos qué contraseñas repites y por qué orden cambiarlas. — Atención: Azure API Management: un fallo ya explotado permitía robar los secretos guardados; cerrado, pero hay que rotarlos | Atención: TeamCity: fallo crítico que permite suplantar a los agentes de compilación, con intentos de ataque desde el día siguiente</description>
+  </item>
   <item>
     <title>Antes de pagar una tablet de segunda mano, comprueba que no sigue atada a su antiguo dueño</title>
     <link>https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/12/2026-12-05.html</link>
@@ -238,14 +246,6 @@
     <pubDate>Sat, 07 Nov 2026 07:40:00 +0100</pubDate>
     <category>Smartphones</category>
     <description>Por qué el código de desbloqueo abre mucho más que la pantalla, qué hacen las protecciones antirrobo de iPhone y Android y qué conviene tener preparado antes de que pase. — Crítico: SonicWall: fallo en la VPN SSL que permite saltarse el SAML, ya explotado | Atención: Switches Zyxel GS1900: fallo atacado que esquivaba el parche anterior</description>
-  </item>
-  <item>
-    <title>Tu PC con Windows 10: comprueba que sigue recibiendo parches</title>
-    <link>https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/11/2026-11-06.html</link>
-    <guid isPermaLink="true">https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/11/2026-11-06.html</guid>
-    <pubDate>Fri, 06 Nov 2026 07:40:00 +0100</pubDate>
-    <category>Ordenadores de sobremesa</category>
-    <description>Microsoft da parches de seguridad gratis hasta el 12/10/2027, pero solo a los equipos inscritos. Y muchas torres que «no valen» para Windows 11 solo tienen un ajuste apagado. — Atención: Chrome 157 corrige 213 fallos, siete de ellos críticos</description>
   </item>
 </channel>
 </rss>
