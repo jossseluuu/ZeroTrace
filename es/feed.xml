@@ -6,7 +6,15 @@
   <atom:link href="https://jossseluuu.github.io/ZeroTrace/es/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Newsletter diaria de ciberseguridad: un concepto concreto cada día, para principiantes y para quien quiera profundizar.</description>
   <language>es-ES</language>
-  <lastBuildDate>Sun, 06 Dec 2026 08:52:53 +0100</lastBuildDate>
+  <lastBuildDate>Mon, 07 Dec 2026 11:08:04 +0100</lastBuildDate>
+  <item>
+    <title>Si una web te bloquea la pantalla con un aviso de virus y un teléfono, no llames: ciérrala</title>
+    <link>https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/12/2026-12-07.html</link>
+    <guid isPermaLink="true">https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/12/2026-12-07.html</guid>
+    <pubDate>Mon, 07 Dec 2026 07:40:00 +0100</pubDate>
+    <category>Me ha pasado esto</category>
+    <description>Pantalla completa, sirena, una voz que dice que tu ordenador está infectado y un número de «soporte de Microsoft». No es un virus: es una página web. Cómo salir de ella en diez segundos y qué hacer si ya llamaste y dejaste entrar a alguien. — Atención: Exchange Server: fallo en Outlook Web Access ya explotado y sin parche definitivo; hay mitigación automática</description>
+  </item>
   <item>
     <title>Si repites contraseña, la filtración de otra web te abre el resto de cuentas</title>
     <link>https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/12/2026-12-06.html</link>
@@ -238,14 +246,6 @@
     <pubDate>Sun, 08 Nov 2026 07:40:00 +0100</pubDate>
     <category>Hábitos y privacidad</category>
     <description>Qué datos viajan escondidos dentro de una foto, cuándo pueden revelar dónde vives y cómo compartirlas sin regalar la dirección de casa. — Atención: Apple: un fallo de WebKit de 2024, ahora atacado en dispositivos sin actualizar</description>
-  </item>
-  <item>
-    <title>Si te roban el móvil después de ver tu código</title>
-    <link>https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/11/2026-11-07.html</link>
-    <guid isPermaLink="true">https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/11/2026-11-07.html</guid>
-    <pubDate>Sat, 07 Nov 2026 07:40:00 +0100</pubDate>
-    <category>Smartphones</category>
-    <description>Por qué el código de desbloqueo abre mucho más que la pantalla, qué hacen las protecciones antirrobo de iPhone y Android y qué conviene tener preparado antes de que pase. — Crítico: SonicWall: fallo en la VPN SSL que permite saltarse el SAML, ya explotado | Atención: Switches Zyxel GS1900: fallo atacado que esquivaba el parche anterior</description>
   </item>
 </channel>
 </rss>

@@ -4,6 +4,7 @@ Every alert published in the daily status, by date. Each vulnerability appears o
 
 | Date | Level | Alert | CVE |
 |---|---|---|---|
+| [12/07/2026](editions/2026/12/2026-12-07.md) | Heads-up | Exchange Server: Outlook Web Access flaw already exploited with no permanent patch; an automatic mitigation is available | CVE-2026-145693 |
 | [12/06/2026](editions/2026/12/2026-12-06.md) | Heads-up | Azure API Management: an actively exploited flaw let attackers steal stored secrets; it's closed, but you need to rotate them | CVE-2026-139934 |
 | [12/06/2026](editions/2026/12/2026-12-06.md) | Heads-up | TeamCity: critical flaw lets attackers impersonate build agents, with attack attempts starting the next day | CVE-2026-136858 |
 | [12/05/2026](editions/2026/12/2026-12-05.md) | Heads-up | PingIDM: two critical flaws in Ping Identity's identity management, already exploited | CVE-2026-80325, CVE-2026-80326 |

@@ -1,0 +1,359 @@
+{
+  "fecha": "2026-12-07",
+  "idioma": "en",
+  "foco": "incidentes",
+  "concepto": "fake-virus-warning-with-phone-number",
+  "titulo": "If a website locks your screen with a virus warning and a phone number, don't call: close it",
+  "subtitulo": "Full screen, a siren, a voice saying your computer is infected and a \"Microsoft support\" number. It's not a virus: it's a web page. How to get out of it in ten seconds, and what to do if you already called and let someone in.",
+  "dispositivos": [
+    "portatil",
+    "sobremesa"
+  ],
+  "lectura": {
+    "basico": 3,
+    "fondo": 9
+  },
+  "semaforo": {
+    "nivel": "amarillo",
+    "alertas": [
+      "2026-12-07-exchange-owa"
+    ]
+  },
+  "basico": {
+    "parrafos": [
+      "You're reading the news or looking up a recipe when the screen suddenly turns blue or red, an alarm goes off, and a voice tells you your computer is infected, your data is at risk, and you need to call a \"Microsoft tech support\" number right now. Clicking doesn't close anything, and the computer seems frozen.",
+      "Take a breath: **it's a full-screen web page, not a virus**. It's [[scareware|scareware]], an ad or a trap site built to scare you. Microsoft puts it plainly: its error and warning messages **never include a phone number**. Apple doesn't ask you to call from a pop-up either.",
+      "The danger starts if you call. On the other end is a fake technician who will ask you to install a [[remoto|remote access]] program to \"clean\" your computer, then charge you, ask you to log in to your bank, or keep access for later. If you don't call or install anything, closing the browser is enough: **there's no need to wipe your computer or take it in for repair**."
+    ],
+    "esencial": [
+      "A virus warning with a phone number in it is always a scam: Microsoft and Apple don't put numbers in their alerts.",
+      "To get out: hold down Esc, try Alt+F4, or close the browser from Task Manager (Ctrl+Shift+Esc). On a Mac, Option+Command+Esc.",
+      "When you reopen the browser, don't restore the tabs it offers.",
+      "If you already called and let someone in: disconnect from the internet, uninstall what they had you install, change passwords from another device, and call your bank if you paid."
+    ]
+  },
+  "riesgo": {
+    "probabilidad": {
+      "nivel": "medio",
+      "texto": "It can pop up while you browse ordinary sites, through a malicious ad or a mistyped address. It doesn't depend on your computer having any flaw."
+    },
+    "impacto": {
+      "nivel": "alto",
+      "texto": "If you just see the warning and close it, nothing happens. If you call and let the fake technician in, they can charge you, get into your online banking, or keep access to your computer."
+    }
+  },
+  "fondo": [
+    {
+      "titulo": "It's a page, not an infection",
+      "parrafos": [
+        "A website can't scan your hard drive or know what viruses you have. What you're seeing is a page that imitates the Windows blue screen, a Windows Security window, or a \"scan\" with a progress bar. It's all an animation.",
+        "It usually arrives through [[malvertising|malicious advertising]] on legitimate sites, links in search results, or a mistyped address. Spain's national cybersecurity institute (INCIBE) documented a November 2025 case in which a woman browsing the web first saw a sexual image pop up, then a fake Microsoft warning threatening her with arrest for possessing that content and giving her a number to call to \"fix\" it."
+      ]
+    },
+    {
+      "titulo": "Why it seems you can't get out",
+      "parrafos": [
+        "The Microsoft Edge team describes the tactics: these sites go **full screen** like a video, **camouflage the Esc exit**, try to **hijack the keyboard and mouse**, and play a **computer-generated voice** urging you to call.",
+        "But browsers always leave a way out. In Chrome, if a site has captured the keyboard, **holding Esc for two seconds** gets you out. And if nothing responds, closing the whole browser from the operating system always works, because the site doesn't control Windows or macOS."
+      ]
+    },
+    {
+      "titulo": "The money is in the phone call",
+      "parrafos": [
+        "The warning exists only to get you to dial. On the phone, a very friendly person introduces themselves as a Microsoft technician and asks you to install a remote access tool (AnyDesk, TeamViewer, or another) and read them the code. From there, INCIBE explains, they can browse your files, use passwords saved in your browser to get into your email or social media, lock the computer and demand payment, or take your banking details.",
+        "In the case INCIBE documented, after about 30 minutes of \"work,\" the fake technician said everything was fixed and asked for **€1,000**."
+      ]
+    },
+    {
+      "titulo": "What Microsoft and Apple actually do",
+      "parrafos": [
+        "Microsoft \"does not make unsolicited calls to offer technical support or ask for personal or financial information,\" and its error and warning messages never include a phone number.",
+        "Apple, in its guide to social engineering, says pop-ups warning about a problem with your device are usually fraudulent: \"Don't call the number or follow the links.\" Ignore the message and close the page, window, or tab."
+      ]
+    }
+  ],
+  "ataque": [
+    {
+      "titulo": "The bait",
+      "texto": "A malicious ad on an ordinary site, a rigged search result, or a mistyped address takes you to the trap page."
+    },
+    {
+      "titulo": "The scare",
+      "texto": "The page goes full screen, imitates a system alert, plays an alarm or a voice, and shows a fake \"scan\" with a prominent phone number."
+    },
+    {
+      "titulo": "The call",
+      "texto": "A fake technician confirms the \"virus\" and asks you to install a remote access program and read them the code on your screen."
+    },
+    {
+      "titulo": "The show",
+      "texto": "With control of your computer, they open system windows, point to normal \"errors\" as proof of infection, and tell you they're fixing it."
+    },
+    {
+      "titulo": "The payment",
+      "texto": "They ask you to pay for the \"repair\" or a \"license,\" sometimes with gift cards or by logging in to your online banking while they watch. They may leave the access tool installed to come back later."
+    }
+  ],
+  "atacante": {
+    "puede": [
+      "Take over the whole screen, play loud audio, and make the mouse seem unresponsive.",
+      "Imitate the look of Windows, Windows Security, or an Apple alert.",
+      "If you call and give remote access: browse your files, use passwords saved in your browser, and see what you type.",
+      "Talk you into paying or logging in to your bank while watching your screen."
+    ],
+    "no_puede": [
+      "Know what's on your computer or infect it just by showing you the warning.",
+      "Stop you from closing the browser from Task Manager or Force Quit.",
+      "Get into your computer if you don't install anything or give them any code.",
+      "Charge you if you don't give them your card details or log in to your bank in front of them."
+    ]
+  },
+  "medidas": [
+    {
+      "titulo": "Leave the page without touching anything it offers",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "1 min",
+      "para": "todos",
+      "texto": "Don't click buttons on the page (not even \"Close\" or \"Cancel\"): they can be part of the trick. Leave with the keyboard or by closing the browser from the operating system.",
+      "pasos": {
+        "Windows": [
+          "Press **Esc** to exit full screen. If it doesn't respond, **hold it down** for a couple of seconds.",
+          "Try **Alt+F4**, which closes the active window.",
+          "If it's still there, press **Ctrl+Shift+Esc** to open **Task Manager**, select your browser, and click **End task**."
+        ],
+        "Mac": [
+          "Press **Esc**, then **Command+Q** to quit the browser.",
+          "If it doesn't respond, press **Option, Command, and Esc** together, select the browser, and click **Force Quit**."
+        ]
+      }
+    },
+    {
+      "titulo": "When you reopen it, don't restore the tabs",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "1 min",
+      "para": "todos",
+      "texto": "Many browsers offer to recover your tabs after a forced close. If you accept, you reload the trap page.",
+      "pasos": {
+        "When you open the browser": [
+          "If it offers to restore your session or tabs, **close the prompt without accepting**.",
+          "If the page comes back on its own, close it again and clear the last hour of browsing history from the browser's settings."
+        ]
+      }
+    },
+    {
+      "titulo": "Never call or install anything because of a warning",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "hábito",
+      "para": "todos",
+      "texto": "This is the rule that keeps you out of the scam, whether it's a web page, a call you receive, or an email.",
+      "pasos": {
+        "Always": [
+          "A phone number inside a virus warning = scam. Microsoft and Apple don't put them there.",
+          "If someone claiming to be from Microsoft, Apple, your carrier, or your bank asks you to install a program so they can see your screen, **hang up**.",
+          "If you really have a problem, find help yourself: the manufacturer's official website, a store, or someone you trust."
+        ]
+      }
+    },
+    {
+      "titulo": "If you already called and let them in",
+      "impacto": "alto",
+      "esfuerzo": "medio",
+      "tiempo": "30 min",
+      "para": "todos",
+      "texto": "The sooner you cut off access, the less time they have. Don't be embarrassed: this scam is carefully crafted.",
+      "pasos": {
+        "Right now": [
+          "**Disconnect the computer from the internet** (turn off Wi-Fi or unplug the cable).",
+          "Uninstall the program they had you install: in Windows 11, **Settings** > **Apps** > **Installed apps**.",
+          "Run a **full scan with Windows Security** and install any pending updates."
+        ],
+        "Then, from another device": [
+          "Change any passwords you told them or had saved in your browser, starting with email and banking, and turn on two-factor authentication.",
+          "If you paid or gave them card details, **call your bank or card issuer** to block the card and dispute the charge.",
+          "Keep screenshots and the number you called, and report it at ReportFraud.ftc.gov. You can also report it to Microsoft at reportfraud.microsoft.com.",
+          "If suspicious messages keep appearing, Microsoft suggests considering resetting the computer."
+        ]
+      }
+    },
+    {
+      "titulo": "Turn on Edge's scareware blocker",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "2 min",
+      "para": "todos",
+      "texto": "Edge recognizes these pages with a model that runs on your own computer: it exits full screen, stops the audio, and warns you. It's on by default on devices with more than 2 GB of RAM and at least 5 cores; on others you need to turn it on.",
+      "pasos": {
+        "Microsoft Edge": [
+          "Open **Settings and more** > **Settings**.",
+          "In the left menu, go to **Privacy, search, and services** > **Security**.",
+          "Turn on the **Scareware blocker**."
+        ]
+      }
+    },
+    {
+      "titulo": "Tell the people who need it most",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "5 min",
+      "para": "todos",
+      "texto": "Parents, grandparents, or anyone who uses the family computer. Knowing ahead of time that \"the computer that talks and says to call\" is just a website takes away the fear.",
+      "pasos": {
+        "A note next to the computer": [
+          "\"If a virus warning with a phone number appears: don't call. Press Ctrl+Shift+Esc, pick the browser, and click End task. If in doubt, call me.\""
+        ]
+      }
+    },
+    {
+      "titulo": "Lock the blocker on for computers you manage",
+      "impacto": "medio",
+      "esfuerzo": "medio",
+      "tiempo": "15 min",
+      "para": "avanzado",
+      "texto": "If you manage computers for a family, a nonprofit, or a small office, Microsoft offers Edge policies to keep the scareware blocker on so nobody turns it off.",
+      "pasos": {
+        "Microsoft Edge policies": [
+          "Set `ScarewareBlockerProtectionEnabled` to enable the protection.",
+          "Also review `ScarewareBlockerBlocksDetectedSitesEnabled` in the Edge policy documentation."
+        ]
+      }
+    },
+    {
+      "titulo": "Remove remote control tools you don't use",
+      "impacto": "bajo",
+      "esfuerzo": "bajo",
+      "tiempo": "5 min",
+      "para": "paranoico",
+      "texto": "If you ever installed AnyDesk, TeamViewer, or similar so someone could help you and no longer use it, uninstall it. One less program someone can ask you to open.",
+      "pasos": {
+        "Windows 11": [
+          "**Settings** > **Apps** > **Installed apps**.",
+          "Look for remote access programs you don't recognize or don't use, and uninstall them."
+        ]
+      }
+    }
+  ],
+  "comprobar": [
+    {
+      "titulo": "The page's address",
+      "texto": "If the warning is inside the browser, the address bar (if you can see it) will show some random site, never a Microsoft or Apple one. A real system alert doesn't live in a browser tab."
+    },
+    {
+      "titulo": "Programs installed today",
+      "texto": "If you called, check Installed apps for anything added today. Sorting by install date helps you spot what's new."
+    },
+    {
+      "titulo": "Bank activity",
+      "texto": "If you logged in to online banking during the call or gave out your card, watch your transactions over the next few days and turn on alerts for every charge in your bank's app."
+    }
+  ],
+  "innecesario": [
+    {
+      "titulo": "Wiping your computer just because you saw the warning",
+      "texto": "If you didn't call or install anything, closing the browser is enough. Microsoft only suggests resetting the device if the scammer had remote access."
+    },
+    {
+      "titulo": "Buying the antivirus or \"cleanup\" the page offers",
+      "texto": "That's part of the same scam. Windows already includes Windows Security; if you want to check, run a scan from there."
+    },
+    {
+      "titulo": "Taking the computer in for repair",
+      "texto": "The warning didn't touch your computer. Professional help only makes sense if you let someone in and aren't sure you've cleaned it up."
+    },
+    {
+      "titulo": "Changing all your passwords",
+      "texto": "If there was no call and no remote access, the page didn't see any of them. If there was, change your email, your bank, and the passwords saved in your browser first."
+    }
+  ],
+  "mito": {
+    "mito": "\"If the screen says I have a virus and won't let me leave, my computer must be infected.\"",
+    "realidad": "It's a full-screen web page with sound. It knows nothing about your computer and closes like any other window. Microsoft sums it up: **its error and warning messages never include a phone number**. The phone number is the proof that it's a scam.",
+    "fuente": {
+      "titulo": "Microsoft: Protect yourself from tech support scams",
+      "url": "https://support.microsoft.com/windows/protect-yourself-from-tech-support-scams-2ebf91bd-f94c-2a8a-e541-f5c800d18435"
+    }
+  },
+  "tecnico": [
+    {
+      "titulo": "Full screen and keyboard capture",
+      "parrafos": [
+        "These pages combine the Fullscreen API with the Keyboard Lock API, which lets a site receive keys the operating system normally handles. According to Chrome's documentation, Keyboard Lock **only works during JavaScript-initiated full screen** (not the kind the user turns on) and the spec requires an escape hatch: in Chrome, **pressing Esc for two seconds**.",
+        "Chrome also documents that, as of version 130 (September 2024), requesting a keyboard or pointer lock requires permission. None of these APIs let the page escape the browser: Task Manager, Alt+F4, and Force Quit still work."
+      ]
+    },
+    {
+      "titulo": "How Edge detects scareware",
+      "parrafos": [
+        "Edge's scareware blocker uses a machine learning model with computer vision that **runs on the device itself** and compares full-screen pages against thousands of sample scams. It doesn't send screenshots to the cloud unless the user chooses to report the page.",
+        "When it detects one, it exits full screen, stops the audio, and shows a thumbnail with options to continue or close. It's on by default on devices with more than 2 GB of RAM and at least 5 cores, must be turned on manually on more modest devices, and doesn't appear on devices with less than 1 GB or fewer than 2 cores. Organizations control it with the `ScarewareBlockerProtectionEnabled` policy."
+      ]
+    },
+    {
+      "titulo": "Why antivirus doesn't flag the call",
+      "parrafos": [
+        "The remote access tools these scammers use are legitimate programs: the same ones real support services use. Antivirus has no reason to block them, and you're the one installing them and sharing the code. That's why the defense isn't technical but procedural: **nobody who contacts you unprompted should see your screen**.",
+        "After someone gets remote access, the FTC recommends updating your security software, running a scan and deleting anything it flags, then changing your passwords and turning on two-factor authentication."
+      ]
+    },
+    {
+      "titulo": "For people who run ads or manage a website",
+      "parrafos": [
+        "Many of these pages arrive through ad networks. If your site shows third-party ads, check your network's options to block automatic redirects and risky categories, and pay attention to reports from your readers: a single malicious campaign can hurt your reputation even if your site has no flaws."
+      ]
+    }
+  ],
+  "glosario": {
+    "scareware": [
+      "Scareware",
+      "A page or program that tries to frighten you with fake virus or device-problem warnings so you'll pay, call, or install something."
+    ],
+    "remoto": [
+      "Remote access",
+      "Software that lets another person see and control your computer from a distance. Legitimate for tech support, dangerous if you give it to a stranger."
+    ],
+    "malvertising": [
+      "Malvertising",
+      "Ads on legitimate websites that lead to fraudulent or malicious pages."
+    ]
+  },
+  "fuentes": [
+    {
+      "titulo": "FTC: How to spot, avoid, and report tech support scams",
+      "url": "https://consumer.ftc.gov/articles/0346-tech-support-scams"
+    },
+    {
+      "titulo": "FTC: What to do if you were scammed",
+      "url": "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed"
+    },
+    {
+      "titulo": "Microsoft: Protect yourself from tech support scams",
+      "url": "https://support.microsoft.com/windows/protect-yourself-from-tech-support-scams-2ebf91bd-f94c-2a8a-e541-f5c800d18435"
+    },
+    {
+      "titulo": "Microsoft: Prevent online scams with the scareware blocker in Microsoft Edge",
+      "url": "https://support.microsoft.com/en-us/edge/prevent-online-scams-with-the-scareware-blocker-in-microsoft-edge"
+    },
+    {
+      "titulo": "Microsoft Edge blog: Stand up to scareware with scareware blocker",
+      "url": "https://blogs.windows.com/msedgedev/2025/01/27/stand-up-to-scareware-with-scareware-blocker/"
+    },
+    {
+      "titulo": "Apple: How to force an app to quit on Mac",
+      "url": "https://support.apple.com/en-us/HT201276"
+    },
+    {
+      "titulo": "Apple: Recognize and avoid social engineering schemes",
+      "url": "https://support.apple.com/en-us/102568"
+    },
+    {
+      "titulo": "Chrome for Developers: Keyboard Lock API",
+      "url": "https://developer.chrome.com/docs/capabilities/web-apis/keyboard-lock"
+    },
+    {
+      "titulo": "INCIBE: Fake tech support in malicious ads accuses user of possessing sexual content (in Spanish)",
+      "url": "https://www.incibe.es/linea-de-ayuda-en-ciberseguridad/casos-reales/falso-soporte-tecnico-en-publicidad-maliciosa-acusa-posesion-de-contenido-sexual"
+    }
+  ]
+}

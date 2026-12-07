@@ -1,14 +1,14 @@
 {
-  "actualizado": "2026-12-06T08:52:53+01:00",
+  "actualizado": "2026-12-07T11:08:04+01:00",
   "regla": "El foco de cada día se elige al azar entre los que no aparezcan en las 7 ediciones anteriores.",
   "focos_recientes": [
+    "incidentes",
     "identidad",
     "tablets",
     "sobremesa",
     "programacion",
     "portatiles",
-    "transito",
-    "router"
+    "transito"
   ],
   "conceptos_por_foco": {
     "smart-tv": [
@@ -174,9 +174,24 @@
         "fecha": "2026-11-30",
         "concepto": "red-de-invitados-para-visitas-y-aparatos"
       }
+    ],
+    "incidentes": [
+      {
+        "fecha": "2026-12-07",
+        "concepto": "pantalla-de-falso-virus-con-telefono"
+      }
     ]
   },
   "ediciones": [
+    {
+      "fecha": "2026-12-07",
+      "foco": "incidentes",
+      "concepto": "pantalla-de-falso-virus-con-telefono",
+      "semaforo": "amarillo",
+      "alertas": [
+        "2026-12-07-exchange-owa"
+      ]
+    },
     {
       "fecha": "2026-12-06",
       "foco": "identidad",

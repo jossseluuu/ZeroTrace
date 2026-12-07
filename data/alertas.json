@@ -1934,5 +1934,45 @@
         "url": "https://securityweek.com/jetbrains-teamcity-vulnerability-exploited-one-day-after-disclosure"
       }
     ]
+  },
+  {
+    "id": "2026-12-07-exchange-owa",
+    "fecha": "2026-12-07",
+    "nivel": "amarillo",
+    "cves": [
+      "CVE-2026-145693"
+    ],
+    "dispositivos": [
+      "servidor",
+      "empresa"
+    ],
+    "es": {
+      "titulo": "Exchange Server: fallo en Outlook Web Access ya explotado y sin parche definitivo; hay mitigación automática",
+      "afecta": "Organizaciones con Exchange Server en sus propios servidores: Subscription Edition (SE) con cualquier nivel de actualización, y Exchange 2016 y 2019, ya sin soporte. Exchange Online (Microsoft 365) no está afectado.",
+      "accion": "En Exchange SE con la actualización de junio de 2026 o posterior, comprueba que el **servicio de mitigación de emergencia (EM)** está activado: la mitigación ya está publicada y se aplica sola. Verifícalo con el script **Exchange Health Checker**. Si no puedes usar EM (por ejemplo, servidores aislados), ejecuta `EOMT.ps1 -CVE \"CVE-2026-42897\"` desde un Exchange Management Shell con privilegios elevados. Exchange 2016 y 2019 no recibirán corrección: planifica la migración.",
+      "detalle": "Microsoft lo publicó el 06/12 (CVE-2026-145693) y confirma que se ha detectado explotación. Un correo preparado puede ejecutar JavaScript en el navegador de quien lo abre en Outlook Web Access si se dan ciertas condiciones de interacción. La mitigación es la misma que la de CVE-2026-42897 (mayo de 2026), así que los servidores que ya la tenían están cubiertos. No protege a quien use Internet Explorer o Edge en modo IE, y tiene efectos conocidos: deja de funcionar la impresión del calendario de OWA, pueden no verse imágenes insertadas y los calendarios publicados pueden dar error 500. Microsoft publicará más adelante una actualización de seguridad para Exchange SE."
+    },
+    "en": {
+      "titulo": "Exchange Server: Outlook Web Access flaw already exploited with no permanent patch; an automatic mitigation is available",
+      "afecta": "Organizations running Exchange Server on their own servers: Subscription Edition (SE) at any update level, and Exchange 2016 and 2019, which are out of support. Exchange Online (Microsoft 365) is not affected.",
+      "accion": "On Exchange SE with the June 2026 update or later, make sure the **Exchange Emergency Mitigation (EM) Service** is enabled: the mitigation is already published and applies automatically. Verify it with the **Exchange Health Checker** script. If you can't use EM (for example, air-gapped servers), run `EOMT.ps1 -CVE \"CVE-2026-42897\"` from an elevated Exchange Management Shell. Exchange 2016 and 2019 won't get a fix: plan your migration.",
+      "detalle": "Microsoft disclosed it on December 6 (CVE-2026-145693) and says exploitation has been detected. A crafted email can run JavaScript in the browser of someone who opens it in Outlook Web Access if certain interaction conditions are met. The mitigation is the same one used for CVE-2026-42897 (May 2026), so servers that already have it are covered. It doesn't protect users on Internet Explorer or Edge in IE mode, and it has known side effects: OWA calendar printing stops working, inline images may not display, and published calendars may return error 500. Microsoft will release a security update for Exchange SE later."
+    },
+    "fuentes": [
+      {
+        "titulo": {
+          "es": "Microsoft: cómo abordar la vulnerabilidad de diciembre de 2026 en Exchange Server, CVE-2026-145693 (en inglés)",
+          "en": "Microsoft: Addressing the Exchange Server December 2026 vulnerability CVE-2026-145693"
+        },
+        "url": "https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588"
+      },
+      {
+        "titulo": {
+          "es": "SecurityOnline: día cero en Exchange Server, CVE-2026-145693, explotado (en inglés)",
+          "en": "SecurityOnline: Exchange Server zero-day CVE-2026-145693 exploited in the wild"
+        },
+        "url": "https://securityonline.info/exchange-server-zero-day-cve-2026-145693/"
+      }
+    ]
   }
 ]

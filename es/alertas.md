@@ -4,6 +4,7 @@ Todas las alertas publicadas en el semáforo, por fecha. Cada vulnerabilidad apa
 
 | Fecha | Nivel | Alerta | CVE |
 |---|---|---|---|
+| [07/12/2026](ediciones/2026/12/2026-12-07.md) | Atención | Exchange Server: fallo en Outlook Web Access ya explotado y sin parche definitivo; hay mitigación automática | CVE-2026-145693 |
 | [06/12/2026](ediciones/2026/12/2026-12-06.md) | Atención | Azure API Management: un fallo ya explotado permitía robar los secretos guardados; cerrado, pero hay que rotarlos | CVE-2026-139934 |
 | [06/12/2026](ediciones/2026/12/2026-12-06.md) | Atención | TeamCity: fallo crítico que permite suplantar a los agentes de compilación, con intentos de ataque desde el día siguiente | CVE-2026-136858 |
 | [05/12/2026](ediciones/2026/12/2026-12-05.md) | Atención | PingIDM: dos fallos críticos de la gestión de identidades de Ping Identity, ya explotados | CVE-2026-80325, CVE-2026-80326 |
