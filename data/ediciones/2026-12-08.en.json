@@ -1,0 +1,329 @@
+{
+  "fecha": "2026-12-08",
+  "idioma": "en",
+  "foco": "habitos",
+  "concepto": "viral-quizzes-and-security-questions",
+  "titulo": "That viral holiday quiz asks the same things as your security questions",
+  "subtitulo": "Your first pet, the street you grew up on, your favorite food: why you shouldn't hand those answers to a game, and the small changes that stop them from working as a key.",
+  "dispositivos": [
+    "smartphone",
+    "tablet",
+    "portatil",
+    "sobremesa"
+  ],
+  "lectura": {
+    "basico": 3,
+    "fondo": 9
+  },
+  "semaforo": {
+    "nivel": "amarillo",
+    "alertas": [
+      "2026-12-08-teamviewer"
+    ]
+  },
+  "basico": {
+    "parrafos": [
+      "This time of year, social feeds and group chats fill up with games like \"**your elf name** is your first pet's name plus the street you grew up on\" or \"10 things about me\" posts: your first car, your high school, your favorite food, your parents' hometown.",
+      "Those are exactly the answers to the **[[kba|security questions]]** many services use to recover an account when you forget your password. Anyone who collects your public answers can try to **walk in through the \"forgot my password\" door**, without ever knowing your password.",
+      "You don't need to stop playing or posting. Two things are enough: **don't answer with real details**, and wherever security questions still exist, give them **made-up answers** that don't appear anywhere."
+    ],
+    "esencial": [
+      "In quizzes and chain posts, make up the answers or skip them.",
+      "Treat every security answer like a password: made up and stored in your password manager.",
+      "Turn on two-step verification so security questions aren't the main way in.",
+      "Hide your full date of birth from public view."
+    ]
+  },
+  "riesgo": {
+    "probabilidad": {
+      "nivel": "bajo",
+      "texto": "Major services now use security questions only as a last resort, or not at all. The risk is concentrated in old accounts, accounts without two-step verification, and people already targeted by someone who knows them or follows them online."
+    },
+    "impacto": {
+      "nivel": "alto",
+      "texto": "If a security question is enough to recover an account, whoever gets it right takes the account. If it's an email account, they can reset the passwords of your other services from there."
+    }
+  },
+  "fondo": [
+    {
+      "titulo": "What a security question is, and why it's weak",
+      "parrafos": [
+        "A security question is a \"secret\" that isn't one: it's a **fact about your life**. Unlike a password, you don't pick it at random, you can't change it (your first pet is your first pet), and it's often known to relatives, coworkers, or anyone who reads your social media.",
+        "Google measured this across hundreds of millions of recovery questions (research published in 2015): with **a single guess**, an attacker got English-speaking users' favorite food right **19.7%** of the time. And they're not just easy to guess: **40%** of English-speaking US users couldn't remember their own answers when they needed them.",
+        "That's why NIST's digital identity guidelines (SP 800-63B) prohibit prompting users for this kind of question when choosing a password, and OWASP warns they should never be the sole mechanism to authenticate someone."
+      ]
+    },
+    {
+      "titulo": "How quizzes fit in",
+      "parrafos": [
+        "Many viral games casually combine several typical answers: pet, street, city of birth, school, a grandparent's name, birth month and year. Nobody needs to hack anything: **the victim posts the answers**, sometimes right next to their name and photo.",
+        "Some are just a game among friends. Others are launched by accounts or pages set up to harvest answers at scale, and some arrive from a friend's already-hijacked account, sharing the \"quiz\" to keep phishing. The FTC has warned that scammers use quizzes to fish for security answers."
+      ]
+    },
+    {
+      "titulo": "Where these questions still exist",
+      "parrafos": [
+        "Less often than you'd think, but they haven't gone away. Apple says that if an Apple Account **doesn't have two-factor authentication turned on**, it may use security questions as a secondary way to verify your identity; with two-factor, you don't need them.",
+        "On Windows, starting with Windows 10 version 1803, **local accounts** (ones that aren't a Microsoft account) ask you to set up three security questions, which let you reset the PC password from the sign-in screen. Anyone who knows those answers and has the computer in front of them can change the password.",
+        "Smaller services, old forums, some utility companies, and sites that haven't modernized also keep them. Those are exactly the accounts you watch least."
+      ]
+    },
+    {
+      "titulo": "Lying well: answers no one can guess",
+      "parrafos": [
+        "The classic advice is \"lie on your security questions,\" but you have to do it right. The same Google research found that **37%** of people deliberately give false answers, and many pick **the same lies**, which makes them guessable again.",
+        "The right way is to treat each answer as one more password: a made-up string, different for every service, and **stored in your [[gestor|password manager]]** with that account. If a customer service agent asks for it over the phone, you read it from there. The FTC gives the same advice: treat security questions like additional passwords."
+      ]
+    }
+  ],
+  "ataque": [
+    {
+      "titulo": "Harvesting",
+      "texto": "The attacker launches or piggybacks on a viral quiz (\"your elf name,\" \"how well do you know me?\") and collects the public answers from comments and shared posts."
+    },
+    {
+      "titulo": "Cross-referencing",
+      "texto": "They fill in the profile with what's already public: your full name, your city, your birth date if you show it, and your email address if it turned up in a breach."
+    },
+    {
+      "titulo": "The side door",
+      "texto": "On a service that still uses security questions, they click \"forgot my password.\" If the service doesn't require a code sent to your phone or email, answering is enough."
+    },
+    {
+      "titulo": "The domino effect",
+      "texto": "If the recovered account is an email account, they use it to reset the passwords of other services tied to that address."
+    },
+    {
+      "titulo": "Close-to-home variant",
+      "texto": "On a PC with a local Windows account, someone around you who knows your answers can change the password from the sign-in screen and get into your session."
+    }
+  ],
+  "atacante": {
+    "puede": [
+      "Guess or know answers you post or that are easy to infer from your social media.",
+      "Recover accounts that rely only on those questions to reset the password.",
+      "Use your personal details to make a phone or email scam more convincing.",
+      "Reuse a friend's hijacked account to send you the \"quiz.\""
+    ],
+    "no_puede": [
+      "Get into an account with two-step verification just by answering the questions: they'd also need the code or the device.",
+      "Guess random made-up answers stored in your password manager.",
+      "Recover accounts that send the recovery code to a phone or email only you control, unless they compromise those too.",
+      "Learn your password just because you played a quiz."
+    ]
+  },
+  "medidas": [
+    {
+      "titulo": "Play, but without real details",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "habit",
+      "para": "todos",
+      "texto": "Quizzes and chain posts don't check anything: you can join in with made-up answers, or simply not answer.",
+      "pasos": {
+        "Always": [
+          "If a game asks for a pet, street, school, city of birth, a relative's name, or your birth date, **make it up** or skip it.",
+          "Be wary of quizzes that ask you to sign in or grant an app permissions to see your result.",
+          "If a friend sends you an odd quiz by message, check with them another way that they really sent it."
+        ]
+      }
+    },
+    {
+      "titulo": "Security answers as passwords",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "10 min",
+      "para": "todos",
+      "texto": "Wherever you still have security questions, change the answers to made-up strings that are different for each service.",
+      "pasos": {
+        "Always": [
+          "Check each account's security settings to see if it has security questions set up.",
+          "Replace each answer with something made up (for example, three random words) that has nothing to do with the question.",
+          "Save them in your **password manager**, in that account's entry, as a field or note."
+        ]
+      }
+    },
+    {
+      "titulo": "Keep the questions from being the main way in",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "10 min",
+      "para": "todos",
+      "texto": "With two-step verification and an up-to-date recovery phone and email, recovering the account requires something only you have.",
+      "pasos": {
+        "Apple Account": [
+          "Turn on **two-factor authentication**: Apple says that with it you don't need security questions."
+        ],
+        "Google Account": [
+          "Run your account's **Security Checkup** and make sure your recovery phone and email are current."
+        ],
+        "Other accounts": [
+          "Turn on two-step verification on your main email before anywhere else: it's the key to everything else."
+        ]
+      }
+    },
+    {
+      "titulo": "Hide your full date of birth",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "3 min",
+      "para": "todos",
+      "texto": "A social network asking for it at sign-up doesn't mean everyone needs to see it. It's a common identity-verification detail, so it's worth keeping private.",
+      "pasos": {
+        "Social media": [
+          "In your privacy or profile info settings, limit who can see your birth date, or show only the month and day.",
+          "Avoid showing your full birth date and full name together on the same public profile."
+        ]
+      }
+    },
+    {
+      "titulo": "Review your local Windows account's questions",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "5 min",
+      "para": "avanzado",
+      "texto": "If you sign in to your PC with a local account, its three security questions let anyone change the password from the sign-in screen. Make sure no one at home or at work can guess the answers.",
+      "pasos": {
+        "Windows 10 / 11": [
+          "Settings > Accounts > **Sign-in options** > Password, and use the option to update your security questions.",
+          "Use made-up answers and save them in your password manager.",
+          "Alternative: use a Microsoft account, which is recovered with a code sent to your phone or email."
+        ]
+      }
+    },
+    {
+      "titulo": "Turn off security questions for local accounts",
+      "impacto": "bajo",
+      "esfuerzo": "medio",
+      "tiempo": "5 min",
+      "para": "paranoico",
+      "texto": "On Windows Pro, Enterprise, and Education, a policy prevents setting up and using security questions for local accounts. First make sure you have another way back in (another administrator account or a password reset disk), or you could lock yourself out.",
+      "pasos": {
+        "Windows Pro": [
+          "Local Group Policy Editor (`gpedit.msc`) > Computer Configuration > Administrative Templates > Windows Components > **Credential User Interface**.",
+          "Enable **Prevent the use of security questions for local accounts** (`NoLocalPasswordResetQuestions`)."
+        ]
+      }
+    }
+  ],
+  "comprobar": [
+    {
+      "titulo": "What you've already answered",
+      "texto": "Look through your profile and groups for old quiz or chain posts. If you answered with real details, delete them or limit who can see them, and change those answers on any account where you use them as security questions."
+    },
+    {
+      "titulo": "What your email asks for to recover",
+      "texto": "Click \"forgot my password\" on your own email account from a private window (without actually changing it). If it lets you recover the account with just a question, no code to your phone or another email, that's the account to strengthen first."
+    },
+    {
+      "titulo": "Your Windows PC",
+      "texto": "In Settings > Accounts > Your info you'll see whether you sign in with a local account or a Microsoft account. If it's local, review its security questions."
+    }
+  ],
+  "innecesario": [
+    {
+      "titulo": "Quitting games or posting",
+      "texto": "The problem isn't the game, it's the real answers. With made-up details, the quiz is worthless to an attacker."
+    },
+    {
+      "titulo": "Deleting all your social media",
+      "texto": "It's enough to check which personal details anyone can see (full birth date, school, street) and limit those few."
+    },
+    {
+      "titulo": "Being suspicious of every personal question from a friend",
+      "texto": "Talking about your childhood with someone you know isn't the risk. Posting it publicly, as a list, next to your full name is."
+    },
+    {
+      "titulo": "Memorizing impossible answers",
+      "texto": "You don't need to remember them: that's what the password manager is for. If you force yourself to memorize them, you'll end up reusing them."
+    }
+  ],
+  "mito": {
+    "mito": "\"My security questions are safe because only I know the answers.\"",
+    "realidad": "Real answers are facts about your life that other people know or can infer. In Google's research, English-speaking users' favorite food was guessed **in a single try almost one time in five** (19.7%). That's why Google uses them only as a last resort and never as standalone proof that the account is yours.",
+    "fuente": {
+      "titulo": "Google Online Security Blog: Some tough questions for \"security questions\"",
+      "url": "https://security.googleblog.com/2015/05/new-research-some-tough-questions-for.html"
+    }
+  },
+  "tecnico": [
+    {
+      "titulo": "Why knowledge makes a poor factor",
+      "parrafos": [
+        "[[kba|Knowledge-based authentication]] fails on two fronts at once: memorable answers have little [[entropia|entropy]] and are public or inferable, while hard-to-guess ones get forgotten. In Google's research, two questions together were recalled only 59% of the time, while SMS recovery codes topped 80%.",
+        "They also can't be revoked: if your childhood street leaks, it leaks forever and for every service that uses it."
+      ]
+    },
+    {
+      "titulo": "If you design account recovery",
+      "parrafos": [
+        "NIST SP 800-63B (revision 4) states that verifiers **shall not** prompt subscribers to use knowledge-based authentication or security questions when choosing passwords. OWASP's security questions cheat sheet notes they are no longer recognized as an acceptable authentication factor under NIST and should never be the sole mechanism.",
+        "Reasonable alternatives: a one-time link or code to the verified email, recovery codes issued at sign-up, passkey-based recovery on another device, and, for high-value accounts, a process with human review and a waiting period."
+      ]
+    },
+    {
+      "titulo": "Local Windows accounts",
+      "parrafos": [
+        "Since Windows 10 version 1803, setup asks for three questions when you create a local account; Microsoft generates the list. The `NoLocalPasswordResetQuestions` policy (CredUI.admx template, also available as the `ADMX_CredUI` CSP for MDM) prevents setting them up and using them. On managed fleets it makes sense to apply it, as long as there's another recovery path such as LAPS or an admin account."
+      ]
+    },
+    {
+      "titulo": "Quizzes as an intelligence source",
+      "parrafos": [
+        "In a targeted attack, public answers don't just help with account recovery: they feed believable pretexts for calling a carrier or customer service while posing as you. Cutting down on public personal details makes any later [[ingenieria|social engineering]] more expensive."
+      ]
+    }
+  ],
+  "glosario": {
+    "kba": [
+      "Security questions (KBA)",
+      "Knowledge-based authentication: the service asks you something only you are supposed to know, like your first pet's name, to verify your identity."
+    ],
+    "gestor": [
+      "Password manager",
+      "An app that stores your passwords and other secrets encrypted and fills them in for you. You only need to remember one master password."
+    ],
+    "entropia": [
+      "Entropy",
+      "A measure of how unpredictable a secret is. An answer many people share (like \"pizza\") has very little."
+    ],
+    "ingenieria": [
+      "Social engineering",
+      "Techniques for tricking a person into revealing information or doing something that benefits the attacker."
+    ],
+    "kev": [
+      "KEV",
+      "The Known Exploited Vulnerabilities catalog maintained by CISA, the US cybersecurity agency. If a flaw is listed there, real attacks exist."
+    ]
+  },
+  "fuentes": [
+    {
+      "titulo": "FTC: Don't answer another online quiz question until you read this",
+      "url": "https://www.consumer.ftc.gov/consumer-alerts/2023/01/dont-answer-another-online-quiz-question-until-you-read"
+    },
+    {
+      "titulo": "Google Online Security Blog: Some tough questions for \"security questions\"",
+      "url": "https://security.googleblog.com/2015/05/new-research-some-tough-questions-for.html"
+    },
+    {
+      "titulo": "NIST SP 800-63B-4: Authenticators",
+      "url": "https://pages.nist.gov/800-63-4/sp800-63b/authenticators"
+    },
+    {
+      "titulo": "OWASP: Choosing and Using Security Questions Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Choosing_and_Using_Security_Questions_Cheat_Sheet.html"
+    },
+    {
+      "titulo": "Apple: Change your Apple Account security questions",
+      "url": "https://support.apple.com/en-us/HT201363"
+    },
+    {
+      "titulo": "Microsoft: Create security questions for this account (Windows OOBE)",
+      "url": "https://learn.microsoft.com/windows-hardware/customize/desktop/oobe-screen-details#create-security-questions-for-this-account"
+    },
+    {
+      "titulo": "Microsoft: NoLocalPasswordResetQuestions policy",
+      "url": "https://learn.microsoft.com/windows/client-management/mdm/policy-csp-admx-credui#nolocalpasswordresetquestions"
+    }
+  ]
+}

@@ -1,0 +1,329 @@
+{
+  "fecha": "2026-12-08",
+  "idioma": "es",
+  "foco": "habitos",
+  "concepto": "tests-virales-y-preguntas-de-seguridad",
+  "titulo": "Ese test viral de Navidad pregunta lo mismo que tus preguntas de seguridad",
+  "subtitulo": "Tu primera mascota, la calle donde creciste, tu comida favorita: por qué no conviene regalar esas respuestas en un juego, y qué basta con cambiar para que dejen de valer como llave.",
+  "dispositivos": [
+    "smartphone",
+    "tablet",
+    "portatil",
+    "sobremesa"
+  ],
+  "lectura": {
+    "basico": 3,
+    "fondo": 9
+  },
+  "semaforo": {
+    "nivel": "amarillo",
+    "alertas": [
+      "2026-12-08-teamviewer"
+    ]
+  },
+  "basico": {
+    "parrafos": [
+      "En estas fechas circulan por redes y grupos de WhatsApp juegos del tipo «**tu nombre de elfo** es el nombre de tu primera mascota más la calle donde creciste» o cadenas de «10 cosas sobre mí»: tu primer coche, tu colegio, tu comida favorita, el pueblo de tus padres.",
+      "Son exactamente las respuestas de las **[[kba|preguntas de seguridad]]** que muchos servicios usan para recuperar una cuenta cuando olvidas la contraseña. Quien junta tus respuestas públicas puede intentar **entrar por la puerta de «he olvidado mi contraseña»**, sin necesidad de saber la contraseña.",
+      "No hace falta dejar de jugar ni de publicar. Basta con dos cosas: **no contestar con datos reales** y que tus preguntas de seguridad, donde sigan existiendo, tengan **respuestas inventadas** que no estén en ninguna parte."
+    ],
+    "esencial": [
+      "En tests y cadenas, inventa las respuestas o no las des.",
+      "Trata cada respuesta de seguridad como una contraseña: inventada y guardada en tu gestor.",
+      "Activa la verificación en dos pasos para que las preguntas no sean la puerta principal.",
+      "Quita de la vista pública tu fecha de nacimiento completa."
+    ]
+  },
+  "riesgo": {
+    "probabilidad": {
+      "nivel": "bajo",
+      "texto": "Los grandes servicios ya usan las preguntas solo como último recurso o no las usan. El riesgo se concentra en cuentas antiguas, cuentas sin verificación en dos pasos y en quien ya es objetivo de alguien que le conoce o le sigue en redes."
+    },
+    "impacto": {
+      "nivel": "alto",
+      "texto": "Si una pregunta de seguridad basta para recuperar una cuenta, quien la acierte se queda con ella. Si es un correo, desde ahí puede restablecer las contraseñas de otros servicios."
+    }
+  },
+  "fondo": [
+    {
+      "titulo": "Qué es una pregunta de seguridad y por qué es débil",
+      "parrafos": [
+        "Una pregunta de seguridad es un «secreto» que en realidad no lo es: es un **dato de tu vida**. A diferencia de una contraseña, no lo eliges al azar, no lo puedes cambiar (tu primera mascota es la que es) y suele estar al alcance de familiares, compañeros o cualquiera que lea tus redes.",
+        "Google lo midió con cientos de millones de preguntas de recuperación (estudio publicado en 2015): con **un solo intento**, un atacante acertaba la comida favorita de los usuarios de habla inglesa el **19,7 %** de las veces. Y no solo es fácil de adivinar: el **40 %** de los usuarios de habla inglesa en EE. UU. no recordaba sus propias respuestas cuando las necesitó.",
+        "Por eso la guía de identidad digital del NIST (SP 800-63B) prohíbe pedir a los usuarios preguntas de este tipo al elegir contraseña, y OWASP advierte de que nunca deben ser el único mecanismo para autenticar a alguien."
+      ]
+    },
+    {
+      "titulo": "Qué tienen que ver los tests con esto",
+      "parrafos": [
+        "Muchos juegos virales combinan, de forma casual, varias respuestas típicas: mascota, calle, ciudad de nacimiento, colegio, nombre de un abuelo, mes y año de nacimiento. Nadie necesita hackear nada: **las respuestas las publica la propia víctima**, a veces con su nombre y foto al lado.",
+        "Algunos son simplemente un juego entre amigos. Otros los lanzan cuentas o páginas creadas para recoger respuestas en masa, y otros llegan desde la cuenta ya robada de un amigo, que comparte el «test» para seguir pescando."
+      ]
+    },
+    {
+      "titulo": "Dónde siguen existiendo estas preguntas",
+      "parrafos": [
+        "Menos de lo que parece, pero no han desaparecido. Apple indica que, si una cuenta de Apple **no tiene activada la autenticación de doble factor**, puede usar las preguntas de seguridad como forma secundaria de verificar tu identidad; con doble factor, dejan de hacer falta.",
+        "En Windows, desde la versión 1803 de Windows 10, las **cuentas locales** (las que no son cuenta Microsoft) piden crear tres preguntas de seguridad, que permiten restablecer la contraseña del PC desde la pantalla de inicio. Quien conozca esas respuestas y tenga el equipo delante puede cambiar la contraseña.",
+        "También las mantienen servicios más pequeños, foros antiguos, algunas compañías de servicios y webs que no se han modernizado. Son justo las cuentas que menos vigilas."
+      ]
+    },
+    {
+      "titulo": "Mentir bien: respuestas que nadie puede adivinar",
+      "parrafos": [
+        "El consejo clásico es «miente en las preguntas», pero hay que hacerlo bien. El mismo estudio de Google vio que el **37 %** de la gente da respuestas falsas a propósito, y que muchas personas eligen **las mismas mentiras**, lo que vuelve a hacerlas adivinables.",
+        "La forma correcta es tratar cada respuesta como una contraseña más: una cadena inventada, distinta para cada servicio, y **guardada en tu [[gestor|gestor de contraseñas]]** junto a esa cuenta. Si el agente de atención al cliente te la pide por teléfono, la lees de ahí."
+      ]
+    }
+  ],
+  "ataque": [
+    {
+      "titulo": "La recolección",
+      "texto": "El atacante lanza o aprovecha un test viral («tu nombre de elfo», «¿cuánto sabes de mí?») y recoge las respuestas públicas en comentarios y publicaciones compartidas."
+    },
+    {
+      "titulo": "El cruce",
+      "texto": "Completa el perfil con lo que ya es público: tu nombre completo, tu ciudad, tu fecha de nacimiento si la muestras, y tu correo si aparece en alguna filtración."
+    },
+    {
+      "titulo": "La puerta lateral",
+      "texto": "En un servicio que aún usa preguntas de seguridad, pulsa «he olvidado mi contraseña». Si el servicio no exige un código enviado a tu móvil o a tu correo, le basta con contestar."
+    },
+    {
+      "titulo": "El efecto dominó",
+      "texto": "Si la cuenta recuperada es un correo, la usa para restablecer las contraseñas de otros servicios asociados a esa dirección."
+    },
+    {
+      "titulo": "Variante cercana",
+      "texto": "Con un PC con cuenta local de Windows, alguien de tu entorno que conozca tus respuestas puede cambiar la contraseña desde la pantalla de inicio y entrar en tu sesión."
+    }
+  ],
+  "atacante": {
+    "puede": [
+      "Adivinar o conocer las respuestas que publicas o que son fáciles de deducir de tus redes.",
+      "Recuperar cuentas que solo dependan de esas preguntas para restablecer la contraseña.",
+      "Usar tus datos personales para hacer más creíble un engaño por teléfono o por correo.",
+      "Reutilizar una cuenta robada de un amigo para hacerte llegar el «test»."
+    ],
+    "no_puede": [
+      "Entrar en una cuenta con verificación en dos pasos solo por acertar las preguntas: necesitaría también el código o el dispositivo.",
+      "Adivinar respuestas inventadas y aleatorias guardadas en tu gestor de contraseñas.",
+      "Recuperar cuentas que envían el código de recuperación a un móvil o correo que solo controlas tú, salvo que también los comprometa.",
+      "Saber tu contraseña por el hecho de que hayas jugado a un test."
+    ]
+  },
+  "medidas": [
+    {
+      "titulo": "Juega, pero sin datos reales",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "hábito",
+      "para": "todos",
+      "texto": "Los tests y las cadenas no comprueban nada: puedes participar con respuestas inventadas o, simplemente, no contestar.",
+      "pasos": {
+        "Siempre": [
+          "Si un juego pide mascota, calle, colegio, ciudad de nacimiento, nombre de un familiar o fecha de nacimiento, **inventa** o pasa.",
+          "Desconfía de los tests que te piden iniciar sesión o dar permisos a una app para ver el resultado.",
+          "Si un amigo te manda un test raro por mensaje, pregúntale por otra vía si lo ha enviado él."
+        ]
+      }
+    },
+    {
+      "titulo": "Respuestas de seguridad como contraseñas",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "10 min",
+      "para": "todos",
+      "texto": "Donde aún tengas preguntas de seguridad, cambia las respuestas por cadenas inventadas y distintas en cada servicio.",
+      "pasos": {
+        "Siempre": [
+          "Busca en los ajustes de seguridad de cada cuenta si tiene preguntas de seguridad configuradas.",
+          "Sustituye cada respuesta por algo inventado (por ejemplo, tres palabras al azar) que no tenga relación con la pregunta.",
+          "Guárdalas en tu **gestor de contraseñas**, en la entrada de esa cuenta, en un campo o nota."
+        ]
+      }
+    },
+    {
+      "titulo": "Que las preguntas no sean la puerta principal",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "10 min",
+      "para": "todos",
+      "texto": "Con la verificación en dos pasos y un móvil y un correo de recuperación al día, recuperar la cuenta exige algo que solo tienes tú.",
+      "pasos": {
+        "Cuenta de Apple": [
+          "Activa la **autenticación de doble factor**: Apple indica que con ella no necesitas preguntas de seguridad."
+        ],
+        "Cuenta de Google": [
+          "Pasa la **Revisión de seguridad** de tu cuenta y comprueba que el teléfono y el correo de recuperación son actuales."
+        ],
+        "Resto de cuentas": [
+          "Activa la verificación en dos pasos en tu correo principal antes que en ningún otro sitio: es la llave del resto."
+        ]
+      }
+    },
+    {
+      "titulo": "Esconde tu fecha de nacimiento completa",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "3 min",
+      "para": "todos",
+      "texto": "Que una red te la pida al registrarte no significa que tenga que verla todo el mundo. INCIBE la considera una pieza clave para la suplantación de identidad.",
+      "pasos": {
+        "Redes sociales": [
+          "En los ajustes de privacidad o de información del perfil, limita quién ve tu fecha de nacimiento o muestra solo el día y el mes.",
+          "Evita publicar a la vez tu fecha completa y tu nombre completo en el mismo perfil público."
+        ]
+      }
+    },
+    {
+      "titulo": "Revisa las preguntas de tu cuenta local de Windows",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "5 min",
+      "para": "avanzado",
+      "texto": "Si inicias sesión en tu PC con una cuenta local, sus tres preguntas de seguridad permiten cambiar la contraseña desde la pantalla de inicio. Que sus respuestas no las pueda adivinar alguien de casa o de la oficina.",
+      "pasos": {
+        "Windows 10 / 11": [
+          "Configuración > Cuentas > **Opciones de inicio de sesión** > Contraseña, y usa la opción para actualizar las preguntas de seguridad.",
+          "Pon respuestas inventadas y guárdalas en tu gestor de contraseñas.",
+          "Alternativa: usar una cuenta Microsoft, que se recupera con código al móvil o al correo."
+        ]
+      }
+    },
+    {
+      "titulo": "Desactiva las preguntas en cuentas locales",
+      "impacto": "bajo",
+      "esfuerzo": "medio",
+      "tiempo": "5 min",
+      "para": "paranoico",
+      "texto": "En Windows Pro, Enterprise y Education una directiva impide crear y usar preguntas de seguridad en cuentas locales. Antes, asegúrate de tener otra forma de recuperar el acceso (otra cuenta de administrador o un disco de restablecimiento de contraseña), o te podrías quedar fuera.",
+      "pasos": {
+        "Windows Pro": [
+          "Editor de directivas de grupo local (`gpedit.msc`) > Configuración del equipo > Plantillas administrativas > Componentes de Windows > **Interfaz de usuario de credenciales**.",
+          "Habilita la directiva que impide el uso de preguntas de seguridad para cuentas locales (`NoLocalPasswordResetQuestions`)."
+        ]
+      }
+    }
+  ],
+  "comprobar": [
+    {
+      "titulo": "Lo que ya has contestado",
+      "texto": "Busca en tu perfil y en grupos publicaciones antiguas de tests o cadenas. Si respondiste con datos reales, bórralas o restringe quién las ve, y cambia esas respuestas en las cuentas donde las uses como pregunta de seguridad."
+    },
+    {
+      "titulo": "Qué te pide tu correo para recuperarse",
+      "texto": "Pulsa «he olvidado mi contraseña» en tu propio correo desde una ventana privada (sin llegar a cambiarla). Si te deja recuperar la cuenta solo con una pregunta, sin código al móvil o a otro correo, esa es la cuenta que debes reforzar primero."
+    },
+    {
+      "titulo": "Tu PC con Windows",
+      "texto": "En Configuración > Cuentas > Tu información verás si inicias sesión con una cuenta local o con una cuenta Microsoft. Si es local, revisa sus preguntas de seguridad."
+    }
+  ],
+  "innecesario": [
+    {
+      "titulo": "Dejar de jugar o de publicar",
+      "texto": "El problema no es el juego, son las respuestas reales. Con datos inventados, el test pierde todo su valor para un atacante."
+    },
+    {
+      "titulo": "Borrar todas tus redes",
+      "texto": "Basta con revisar qué datos personales ve cualquiera (fecha completa, colegio, calle) y limitar esos pocos."
+    },
+    {
+      "titulo": "Desconfiar de cualquier pregunta personal de un amigo",
+      "texto": "Hablar de tu infancia con alguien que conoces no es el riesgo. Lo es publicarlo en abierto, en formato de lista, al lado de tu nombre completo."
+    },
+    {
+      "titulo": "Memorizar respuestas imposibles",
+      "texto": "No hace falta recordarlas: para eso está el gestor de contraseñas. Si te obligas a memorizarlas, acabarás reutilizándolas."
+    }
+  ],
+  "mito": {
+    "mito": "«Mis preguntas de seguridad son seguras porque solo yo sé las respuestas.»",
+    "realidad": "Las respuestas reales son datos de tu vida que conocen otros o que se deducen. En el estudio de Google, la comida favorita de los usuarios de habla inglesa se acertaba **con un solo intento casi una vez de cada cinco** (19,7 %). Por eso Google las usa solo como último recurso y nunca como prueba única de que la cuenta es tuya.",
+    "fuente": {
+      "titulo": "Google Online Security Blog: preguntas difíciles para las «preguntas de seguridad» (en inglés)",
+      "url": "https://security.googleblog.com/2015/05/new-research-some-tough-questions-for.html"
+    }
+  },
+  "tecnico": [
+    {
+      "titulo": "Por qué el conocimiento no es un buen factor",
+      "parrafos": [
+        "La [[kba|autenticación basada en conocimiento]] falla en dos frentes a la vez: las respuestas fáciles de recordar tienen poca [[entropia|entropía]] y son públicas o deducibles, y las difíciles de adivinar se olvidan. En el estudio de Google, dos preguntas juntas se recordaban solo el 59 % de las veces, mientras que los códigos de recuperación por SMS superaban el 80 %.",
+        "Además, no se pueden revocar: si tu calle de infancia se filtra, se filtra para siempre y para todos los servicios que la usen."
+      ]
+    },
+    {
+      "titulo": "Si diseñas la recuperación de cuentas",
+      "parrafos": [
+        "NIST SP 800-63B (revisión 4) establece que los verificadores **no deben** pedir a los usuarios autenticación basada en conocimiento ni preguntas de seguridad al elegir contraseña. La hoja de referencia de OWASP sobre preguntas de seguridad recuerda que ya no se reconocen como factor aceptable según NIST y que nunca deben ser el único mecanismo.",
+        "Alternativas razonables: enlace o código de un solo uso al correo verificado, códigos de recuperación generados en el alta, recuperación con passkey en otro dispositivo y, para cuentas de alto valor, un proceso con revisión humana y periodo de espera."
+      ]
+    },
+    {
+      "titulo": "Cuentas locales de Windows",
+      "parrafos": [
+        "Desde Windows 10 versión 1803, el asistente de instalación pide tres preguntas al crear una cuenta local; la lista la genera Microsoft. La directiva `NoLocalPasswordResetQuestions` (plantilla CredUI.admx, también disponible como CSP `ADMX_CredUI` para MDM) impide configurarlas y usarlas. En flotas gestionadas tiene sentido aplicarla, siempre que exista otra vía de recuperación como LAPS o una cuenta de administración."
+      ]
+    },
+    {
+      "titulo": "Los tests como fuente de inteligencia",
+      "parrafos": [
+        "En un ataque dirigido, las respuestas públicas no solo sirven para la recuperación de cuentas: alimentan pretextos creíbles para llamar a una operadora o a atención al cliente haciéndose pasar por ti. Reducir los datos personales en abierto encarece cualquier [[ingenieria|ingeniería social]] posterior."
+      ]
+    }
+  ],
+  "glosario": {
+    "kba": [
+      "Preguntas de seguridad (KBA)",
+      "Autenticación basada en conocimiento: el servicio te pregunta algo que se supone que solo tú sabes, como el nombre de tu primera mascota, para verificar tu identidad."
+    ],
+    "gestor": [
+      "Gestor de contraseñas",
+      "Aplicación que guarda tus contraseñas y otros datos secretos cifrados, y los rellena por ti. Solo tienes que recordar una contraseña maestra."
+    ],
+    "entropia": [
+      "Entropía",
+      "Medida de lo impredecible que es un secreto. Una respuesta que muchas personas comparten (como «pizza») tiene muy poca."
+    ],
+    "ingenieria": [
+      "Ingeniería social",
+      "Técnicas para engañar a una persona y conseguir que revele información o haga algo que beneficia al atacante."
+    ],
+    "kev": [
+      "KEV",
+      "Catálogo de vulnerabilidades explotadas conocidas que mantiene CISA, la agencia de ciberseguridad de EE. UU. Si un fallo está ahí, hay ataques reales."
+    ]
+  },
+  "fuentes": [
+    {
+      "titulo": "INCIBE: consideraciones a tener en cuenta al publicar en redes sociales",
+      "url": "https://www.incibe.es/ciudadania/blog/consideraciones-tener-en-cuenta-al-publicar-en-redes-sociales"
+    },
+    {
+      "titulo": "Google Online Security Blog: preguntas difíciles para las «preguntas de seguridad» (en inglés)",
+      "url": "https://security.googleblog.com/2015/05/new-research-some-tough-questions-for.html"
+    },
+    {
+      "titulo": "NIST SP 800-63B-4: autenticadores (en inglés)",
+      "url": "https://pages.nist.gov/800-63-4/sp800-63b/authenticators"
+    },
+    {
+      "titulo": "OWASP: elegir y usar preguntas de seguridad (en inglés)",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Choosing_and_Using_Security_Questions_Cheat_Sheet.html"
+    },
+    {
+      "titulo": "Apple: cambiar las preguntas de seguridad de tu cuenta de Apple (en inglés)",
+      "url": "https://support.apple.com/en-us/HT201363"
+    },
+    {
+      "titulo": "Microsoft: preguntas de seguridad para cuentas locales en el asistente de instalación (en inglés)",
+      "url": "https://learn.microsoft.com/windows-hardware/customize/desktop/oobe-screen-details#create-security-questions-for-this-account"
+    },
+    {
+      "titulo": "Microsoft: directiva NoLocalPasswordResetQuestions (en inglés)",
+      "url": "https://learn.microsoft.com/windows/client-management/mdm/policy-csp-admx-credui#nolocalpasswordresetquestions"
+    }
+  ]
+}

@@ -1974,5 +1974,47 @@
         "url": "https://securityonline.info/exchange-server-zero-day-cve-2026-145693/"
       }
     ]
+  },
+  {
+    "id": "2026-12-08-teamviewer",
+    "fecha": "2026-12-08",
+    "nivel": "amarillo",
+    "cves": [
+      "CVE-2026-125690"
+    ],
+    "dispositivos": [
+      "portatil",
+      "sobremesa",
+      "smartphone",
+      "tablet"
+    ],
+    "es": {
+      "titulo": "TeamViewer: cadena de fallos de gravedad máxima que permite ejecutar código a distancia; actualiza ya",
+      "afecta": "Quien tenga instalado TeamViewer Remote (también Tensor y ONE): cliente completo, Host y QuickSupport en Windows, macOS y Linux, y las apps QuickSupport, Host y Assist AR en Android e iOS. TeamViewer DEX, Frontline y Engage no están afectados.",
+      "accion": "Actualiza TeamViewer a la última versión: en Windows, macOS y Linux, la **15.84.7** o posterior; en Android, QuickSupport **15.84.325** y Host **15.84.326**; en iOS, QuickSupport **15.84.419**. Las versiones antiguas tienen corrección propia (15.64.12 para Windows 7 y 8; 14.7.48883; 13.2). Si no puedes actualizar ahora, cierra TeamViewer y detén su servicio hasta hacerlo. Si lo instalaste una vez para que te ayudaran y ya no lo usas, desinstálalo.",
+      "detalle": "TeamViewer publicó el boletín TV-2026-1017 el 07/12: CVE-2026-125690, con puntuación CVSS 10,0, permite ejecutar código a través de la red sin credenciales ni interacción del usuario. Se notificó por su programa de recompensas, no hay indicios de explotación y no era público antes del aviso. Como protección provisional, TeamViewer ha activado en sus servidores que los equipos sin actualizar solo acepten conexiones de interlocutores con los que ya se conectaron antes, pero insiste en que no sustituye a la actualización. Los detalles técnicos se publicarán más adelante."
+    },
+    "en": {
+      "titulo": "TeamViewer: maximum-severity flaw chain allows remote code execution; update now",
+      "afecta": "Anyone with TeamViewer Remote installed (also Tensor and ONE): Full Client, Host, and QuickSupport on Windows, macOS, and Linux, plus the QuickSupport, Host, and Assist AR apps on Android and iOS. TeamViewer DEX, Frontline, and Engage are not affected.",
+      "accion": "Update TeamViewer to the latest version: on Windows, macOS, and Linux, **15.84.7** or later; on Android, QuickSupport **15.84.325** and Host **15.84.326**; on iOS, QuickSupport **15.84.419**. Older branches have their own fix (15.64.12 for Windows 7 and 8; 14.7.48883; 13.2). If you can't update right away, quit TeamViewer and stop its service until you do. If you installed it once to get help and no longer use it, uninstall it.",
+      "detalle": "TeamViewer published bulletin TV-2026-1017 on December 7: CVE-2026-125690, rated CVSS 10.0, allows code execution over the network with no credentials or user interaction. It was reported through the company's bug bounty program, there's no sign of exploitation, and it wasn't public before the bulletin. As a temporary safeguard, TeamViewer turned on a server-side protection so unpatched devices only accept connections from partners they've connected with before, but it stresses this doesn't replace the update. Technical details will be published later."
+    },
+    "fuentes": [
+      {
+        "titulo": {
+          "es": "TeamViewer: boletín de seguridad TV-2026-1017 (en inglés)",
+          "en": "TeamViewer: Security Bulletin TV-2026-1017"
+        },
+        "url": "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/"
+      },
+      {
+        "titulo": {
+          "es": "Security Affairs: TeamViewer corrige una cadena de fallos de gravedad máxima (en inglés)",
+          "en": "Security Affairs: TeamViewer fixes maximum-severity vulnerability chain"
+        },
+        "url": "https://securityaffairs.com/204955/security/teamviewer-fixes-maximum-severity-vulnerability-chain-allowing-remote-code-execution.html"
+      }
+    ]
   }
 ]

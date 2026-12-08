@@ -1,14 +1,14 @@
 {
-  "actualizado": "2026-12-07T11:08:04+01:00",
+  "actualizado": "2026-12-08T12:52:20+01:00",
   "regla": "El foco de cada día se elige al azar entre los que no aparezcan en las 7 ediciones anteriores.",
   "focos_recientes": [
+    "habitos",
     "incidentes",
     "identidad",
     "tablets",
     "sobremesa",
     "programacion",
-    "portatiles",
-    "transito"
+    "portatiles"
   ],
   "conceptos_por_foco": {
     "smart-tv": [
@@ -85,6 +85,10 @@
       {
         "fecha": "2026-11-24",
         "concepto": "id-de-publicidad-del-movil"
+      },
+      {
+        "fecha": "2026-12-08",
+        "concepto": "tests-virales-y-preguntas-de-seguridad"
       }
     ],
     "ingenieria": [
@@ -183,6 +187,15 @@
     ]
   },
   "ediciones": [
+    {
+      "fecha": "2026-12-08",
+      "foco": "habitos",
+      "concepto": "tests-virales-y-preguntas-de-seguridad",
+      "semaforo": "amarillo",
+      "alertas": [
+        "2026-12-08-teamviewer"
+      ]
+    },
     {
       "fecha": "2026-12-07",
       "foco": "incidentes",

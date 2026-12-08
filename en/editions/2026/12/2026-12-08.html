@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-fZdrHzD+3EXvMvYRCy3F7Uswl8Pn/SJBLml3OJDHNQM='; script-src 'sha256-oxRmiRzC5fbd4cIYwolb1oCJ0HBxeyts7gXYEEf06dw='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Your first pet, the street you grew up on, your favorite food: why you shouldn&#x27;t hand those answers to a game, and the small changes that stop them from working as a key.">
+<title>That viral holiday quiz asks the same things as your security questions · ZeroTrace</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%279%27 width=%2714%27 height=%2732%27 rx=%277%27 fill=%27%231a2233%27/%3E%3Ccircle cx=%2716%27 cy=%277%27 r=%274%27 fill=%27%23e0402f%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%274%27 fill=%27%23f0a817%27/%3E%3Ccircle cx=%2716%27 cy=%2725%27 r=%274%27 fill=%27%232fbf78%27/%3E%3C/svg%3E">
+<link rel="alternate" hreflang="es" href="../../../../es/ediciones/2026/12/2026-12-08.html">
+<link rel="alternate" type="application/rss+xml" title="ZeroTrace" href="../../../feed.xml">
+<style>
+:root{--paper:#f2f4f7;--surface:#fff;--sunken:#e8ecf2;--ink:#1a2233;--muted:#5a6578;--line:#d9dee6;
+--accent:#2445c8;--accent-soft:#e3e8fb;--rojo:#c33b2e;--rojo-soft:#fae6e3;--amarillo:#a86d00;--amarillo-soft:#fbefd6;
+--verde:#23855a;--verde-soft:#ddf1e6;--lamp-off:#2b3446;--housing:#1a2233;
+--serif:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;
+--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+--mono:ui-monospace,"SF Mono","Cascadia Mono",Consolas,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0f1626;--surface:#172036;--sunken:#1d2740;
+--ink:#e7ebf3;--muted:#9aa6bc;--line:#2a3552;--accent:#93a8ff;--accent-soft:#1f2b52;--rojo:#ff8577;--rojo-soft:#3b1c22;
+--amarillo:#f2be4e;--amarillo-soft:#3a2d14;--verde:#5fd39a;--verde-soft:#123327;--lamp-off:#243049;--housing:#0a0f1b;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0f1626;--surface:#172036;--sunken:#1d2740;--ink:#e7ebf3;--muted:#9aa6bc;--line:#2a3552;
+--accent:#93a8ff;--accent-soft:#1f2b52;--rojo:#ff8577;--rojo-soft:#3b1c22;--amarillo:#f2be4e;--amarillo-soft:#3a2d14;
+--verde:#5fd39a;--verde-soft:#123327;--lamp-off:#243049;--housing:#0a0f1b;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans)}
+a{color:var(--accent);text-underline-offset:3px}
+code{font:.86em var(--mono);background:var(--sunken);padding:.12em .38em;border-radius:4px;white-space:nowrap}
+strong{font-weight:650}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.measure{max-width:44rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* barra superior */
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 90%,transparent);
+backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:10px;min-height:56px;flex-wrap:wrap;padding-block:6px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.03em;font-size:1.08rem;color:var(--ink);text-decoration:none;margin-right:auto}
+.brand i{display:inline-grid;grid-auto-flow:row;gap:2px;padding:3px;border-radius:5px;background:var(--housing)}
+.brand i b{width:5px;height:5px;border-radius:50%;background:var(--lamp-off)}
+.brand i b.on{background:var(--amarillo)}
+.nav{display:flex;gap:14px;font-size:.88rem;margin-right:6px}
+.nav a{color:var(--muted);text-decoration:none}.nav a:hover,.nav a[aria-current]{color:var(--ink)}
+.controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--surface)}
+.seg button{border:0;background:none;color:var(--muted);font:600 .8rem var(--sans);padding:5px 10px;border-radius:6px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 .8rem var(--sans);
+padding:6px 10px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+
+/* cabecera de la edición */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center;padding:48px 0 28px}
+.hero .date{color:var(--muted);font-size:.92rem;margin:0}
+.hero h1{font-size:clamp(2rem,5.2vw,3.3rem);line-height:1.05;letter-spacing:-.035em;font-weight:800;margin:12px 0 14px;text-wrap:balance}
+.hero .sub{font:1.2rem/1.5 var(--serif);color:var(--muted);margin:0 0 18px;max-width:38rem;text-wrap:pretty}
+.facts{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-size:.88rem;margin:0;padding:0;list-style:none}
+.facts li{display:flex;gap:6px;align-items:center}
+
+/* el semáforo: la pieza característica */
+.light{display:flex;flex-direction:column;align-items:center;gap:12px}
+.housing{background:var(--housing);border-radius:28px;padding:14px;display:grid;gap:12px;
+box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 18px 40px -18px rgba(10,20,40,.55)}
+.lamp{width:46px;height:46px;border-radius:50%;background:var(--lamp-off)}
+.lamp.on.rojo{background:radial-gradient(circle at 35% 35%,#ffb3a8,#e0402f 60%,#a5281c);box-shadow:0 0 22px 4px rgba(224,64,47,.55)}
+.lamp.on.amarillo{background:radial-gradient(circle at 35% 35%,#ffe7a6,#f0a817 60%,#b97800);box-shadow:0 0 22px 4px rgba(240,168,23,.5)}
+.lamp.on.verde{background:radial-gradient(circle at 35% 35%,#b7f5d2,#2fbf78 60%,#1a8150);box-shadow:0 0 22px 4px rgba(47,191,120,.45)}
+.light .label{font-weight:700;font-size:.95rem;text-align:center}
+
+/* secciones */
+main section{padding:30px 0;border-top:1px solid var(--line)}
+main section:first-of-type{border-top:0}
+h2{font-size:1.4rem;letter-spacing:-.02em;line-height:1.2;margin:0 0 6px;font-weight:750}
+.lede{color:var(--muted);margin:0 0 18px;max-width:44rem}
+h3{font-size:1.08rem;letter-spacing:-.01em;margin:24px 0 6px;font-weight:700}
+.prose p{font:1.075rem/1.72 var(--serif);margin:0 0 14px;max-width:44rem;text-wrap:pretty}
+.deep-tag{display:inline-block;font:600 .72rem var(--sans);color:var(--accent);background:var(--accent-soft);
+border-radius:4px;padding:2px 7px;margin-left:8px;vertical-align:3px}
+[data-level="basic"] .deep{display:none!important}
+
+/* alertas */
+.alertas{display:grid;gap:12px}
+.alerta{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:6px 12px 12px 6px;padding:16px 20px}
+.alerta.rojo{border-left-color:var(--rojo)}.alerta.amarillo{border-left-color:var(--amarillo)}.alerta.verde{border-left-color:var(--verde)}
+.alerta header{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;margin-bottom:8px}
+.alerta h3{margin:0;font-size:1.05rem}
+.pill{font:700 .72rem var(--sans);padding:2px 8px;border-radius:99px}
+.pill.rojo{background:var(--rojo-soft);color:var(--rojo)}.pill.amarillo{background:var(--amarillo-soft);color:var(--amarillo)}
+.pill.verde{background:var(--verde-soft);color:var(--verde)}
+.alerta dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0;font-size:.95rem}
+.alerta dt{color:var(--muted)}.alerta dd{margin:0}
+.cves{display:flex;flex-wrap:wrap;gap:4px}
+.src{font-size:.84rem;color:var(--muted);margin:10px 0 0}
+.src a{color:var(--muted)}
+.calma{background:var(--verde-soft);border-radius:12px;padding:18px 20px}
+.calma p{margin:4px 0}
+.nota{font-size:.85rem;color:var(--muted);margin:14px 0 0}
+
+/* en pocas palabras */
+.resumen{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:start}
+.esencial{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.esencial h3{margin:0 0 10px}
+.esencial ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.esencial li{padding-left:28px;position:relative;font-weight:600;line-height:1.45}
+.esencial li::before{content:"";position:absolute;left:0;top:.2em;width:16px;height:16px;border-radius:50%;
+background:var(--verde-soft);box-shadow:inset 0 0 0 5px var(--verde)}
+.riesgo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:22px}
+.medidor{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.medidor .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:700}
+.barras{display:grid;grid-template-columns:repeat(3,22px);gap:3px}
+.barras i{height:8px;border-radius:2px;background:var(--sunken)}
+.barras.bajo i:nth-child(-n+1),.barras.medio i:nth-child(-n+2),.barras.alto i{background:var(--ink)}
+.medidor p{margin:0;font-size:.93rem;color:var(--muted)}
+
+/* ataque paso a paso (es una secuencia real) */
+.pasos-ataque{list-style:none;margin:0;padding:0;counter-reset:p;max-width:44rem}
+.pasos-ataque li{counter-increment:p;position:relative;padding:0 0 20px 52px}
+.pasos-ataque li::before{content:counter(p);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;
+display:grid;place-items:center;font-weight:800;background:var(--surface);border:2px solid var(--rojo);color:var(--rojo)}
+.pasos-ataque li:not(:last-child)::after{content:"";position:absolute;left:15px;top:34px;bottom:2px;width:2px;background:var(--line)}
+.pasos-ataque strong{display:block;margin-bottom:2px}
+.pasos-ataque p{margin:0;font:1rem/1.65 var(--serif)}
+
+.puede{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.puede > div{border-radius:12px;padding:16px 20px}
+.puede .si{background:var(--rojo-soft)}.puede .no{background:var(--verde-soft)}
+.puede h3{margin:0 0 8px}
+.puede ul{margin:0;padding-left:18px;display:grid;gap:6px}
+
+/* medidas */
+.medidas{display:grid;gap:14px}
+.medida{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.medida h3{margin:0 0 6px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:0;list-style:none}
+.badges li{font-size:.78rem;border-radius:4px;padding:2px 8px;background:var(--sunken);color:var(--muted)}
+.badges li.alto{background:var(--accent-soft);color:var(--accent);font-weight:650}
+.medida > p{margin:0 0 12px;max-width:44rem}
+.plataformas{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.plataforma{background:var(--sunken);border-radius:8px;padding:10px 14px}
+.plataforma h4{margin:0 0 4px;font-size:.84rem;color:var(--muted)}
+.plataforma ol{margin:0;padding-left:20px;font-size:.94rem;display:grid;gap:3px}
+
+.filas{display:grid;gap:0;max-width:52rem}
+.fila{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--line)}
+.fila:last-child{border-bottom:0}
+.fila h3{margin:0;font-size:1rem}.fila p{margin:0}
+
+.mito{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.mito > div{border-radius:12px;padding:16px 20px;background:var(--surface);border:1px solid var(--line)}
+.mito h3{margin:0 0 6px;font-size:.9rem;color:var(--muted);font-weight:600}
+.mito .creencia p{font:italic 1.15rem/1.5 var(--serif);margin:0}
+.mito .hecho{border-color:var(--verde)}
+
+.tecnico{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-top:6px}
+.tecnico h3:first-child{margin-top:0}
+
+/* glosario */
+.term{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:help;border-bottom:1.5px dotted var(--accent);line-height:inherit}
+[popover].gl-pop{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;
+padding:16px 18px;max-width:min(360px,calc(100vw - 32px));box-shadow:0 18px 50px rgba(0,0,0,.3);font-size:.96rem;line-height:1.5}
+[popover].gl-pop::backdrop{background:rgba(10,15,27,.2)}
+.gl-pop strong{display:block;margin-bottom:4px}
+dl.glos{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:10px 18px;margin:0;max-width:52rem}
+dl.glos dt{font-weight:700}dl.glos dd{margin:0;color:var(--muted)}
+.fuentes{padding-left:20px;font-size:.93rem;display:grid;gap:4px}
+
+footer{border-top:1px solid var(--line);margin-top:24px;padding:24px 0 44px;font-size:.84rem;color:var(--muted)}
+footer p{margin:4px 0}
+
+/* archivo y registro */
+.page-head{padding:44px 0 18px}
+.page-head h1{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.035em;line-height:1.05;margin:0 0 10px;font-weight:800}
+.page-head p{color:var(--muted);margin:0;max-width:40rem;font:1.1rem/1.5 var(--serif)}
+.contadores{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.contadores li{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:5px 12px 5px 6px;font-size:.88rem}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.dot.rojo{background:var(--rojo)}.dot.amarillo{background:var(--amarillo)}.dot.verde{background:var(--verde)}
+.filters{display:grid;gap:10px;margin:18px 0 8px;grid-template-columns:minmax(0,1fr) auto}
+.filters input,.filters select{width:100%;font:inherit;font-size:.95rem;padding:10px 14px;border-radius:10px;
+border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;grid-column:1/-1}
+.chips button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:99px;
+padding:5px 12px;font:600 .82rem var(--sans);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.lista{display:grid;gap:12px;padding:0;margin:14px 0;list-style:none}
+.lista a.entrada{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;text-decoration:none;color:var(--ink);
+background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.lista a.entrada:hover{border-color:var(--accent)}
+.mini{background:var(--housing);border-radius:10px;padding:5px;display:grid;gap:4px}
+.mini b{width:12px;height:12px;border-radius:50%;background:var(--lamp-off)}
+.mini b.on.rojo{background:#e0402f}.mini b.on.amarillo{background:#f0a817}.mini b.on.verde{background:#2fbf78}
+.lista h2{font-size:1.15rem;margin:2px 0 4px}
+.lista p{margin:0;color:var(--muted);font-size:.94rem}
+.lista .meta{font-size:.84rem;color:var(--muted);display:flex;gap:6px 14px;flex-wrap:wrap}
+.grupo{margin:22px 0 0}
+.grupo > h2{font-size:1rem;color:var(--muted);font-weight:650;margin:0 0 10px}
+.vacio{color:var(--muted);padding:30px 0}
+.langs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:24px 0 40px}
+.langs a{display:block;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.langs a:hover{border-color:var(--accent)}
+.langs strong{font-size:1.5rem;display:block}.langs span{color:var(--muted)}
+
+@media (max-width:760px){.hero{grid-template-columns:1fr;gap:22px;padding-top:28px}
+.light{flex-direction:row;justify-content:flex-start}.housing{grid-auto-flow:column;border-radius:22px;padding:10px}
+.lamp{width:30px;height:30px}.resumen{grid-template-columns:1fr}.fila{grid-template-columns:1fr;gap:4px}
+dl.glos{grid-template-columns:1fr;gap:2px}dl.glos dd{margin-bottom:10px}.filters{grid-template-columns:1fr}
+.nav{order:3;width:100%}.controls{flex-wrap:nowrap;gap:4px;width:100%}.seg button{padding:5px 8px}.btn{padding:6px 8px}.alerta dl{grid-template-columns:1fr}.alerta dd{margin-bottom:6px}}
+@media print{.topbar,.controls,.no-print,[popover],.filters{display:none!important}
+:root{--paper:#fff;--surface:#fff;--sunken:#f1f1f1}body{font-size:10.5pt;color:#000}
+[data-level="basic"] .deep{display:block!important}
+.medida,.alerta,.esencial,.medidor,.puede > div,.mito > div,.tecnico{break-inside:avoid;box-shadow:none}
+.lamp.on{box-shadow:none}a{color:#000}.fuentes a::after,.src a::after{content:" (" attr(href) ")";font-size:8.5pt;word-break:break-all}
+.term{border:0}main section{padding:14px 0}}
+</style>
+</head>
+<body data-level="basic">
+<div class="topbar"><div class="wrap">
+<a class="brand" href="../../../index.html"><i aria-hidden="true"><b></b><b class="on"></b><b></b></i>ZeroTrace</a>
+<nav class="nav" aria-label="ZeroTrace"><a href="../../../index.html">Editions</a>
+<a href="../../../alerts.html">Alert log</a></nav>
+<div class="controls"><div class="seg" role="group" aria-label="Reading level"><button type="button" data-level-btn="basic" aria-pressed="true">Basic</button><button type="button" data-level-btn="deep" aria-pressed="false">Deep dive</button></div>
+<div class="seg" role="group" aria-label="Theme">
+<button type="button" data-theme-btn="auto" aria-pressed="true" title="Automatic">A<span class="sr"> Automatic</span></button>
+<button type="button" data-theme-btn="light" aria-pressed="false" title="Light">☀︎<span class="sr"> Light</span></button>
+<button type="button" data-theme-btn="dark" aria-pressed="false" title="Dark">☾<span class="sr"> Dark</span></button></div>
+<button type="button" class="btn" data-print title="Print">⎙<span class="sr"> Print</span></button>
+<a class="btn" href="../../../../es/ediciones/2026/12/2026-12-08.html" hreflang="es">Español</a>
+</div></div></div>
+<main class="wrap">
+<header class="hero">
+<div><p class="date">Tuesday, December 8, 2026 · 🧠 Habits and privacy</p>
+<h1>That viral holiday quiz asks the same things as your security questions</h1><p class="sub">Your first pet, the street you grew up on, your favorite food: why you shouldn't hand those answers to a game, and the small changes that stop them from working as a key.</p>
+<ul class="facts"><li>Reading time: 3 min · Deep dive: 9 min</li><li>📱 Smartphone</li><li>📲 Tablet</li><li>💻 Laptop</li><li>🖥️ Desktop</li></ul></div>
+<div class="light" role="img" aria-label="Today's status: Heads-up day"><div class="housing"><div class="lamp rojo"></div><div class="lamp amarillo on"></div><div class="lamp verde"></div></div>
+<div class="label">Heads-up day</div></div>
+</header>
+
+<section aria-labelledby="s-sem"><h2 id="s-sem">Today's status</h2><div class="alertas"><article class="alerta amarillo" id="2026-12-08-teamviewer">
+<header><span class="pill amarillo">Heads-up</span><h3>TeamViewer: maximum-severity flaw chain allows remote code execution; update now</h3></header>
+<dl><dt>Who it affects</dt><dd>Anyone with TeamViewer Remote installed (also Tensor and ONE): Full Client, Host, and QuickSupport on Windows, macOS, and Linux, plus the QuickSupport, Host, and Assist AR apps on Android and iOS. TeamViewer DEX, Frontline, and Engage are not affected.</dd>
+<dt>What to do</dt><dd>Update TeamViewer to the latest version: on Windows, macOS, and Linux, <strong>15.84.7</strong> or later; on Android, QuickSupport <strong>15.84.325</strong> and Host <strong>15.84.326</strong>; on iOS, QuickSupport <strong>15.84.419</strong>. Older branches have their own fix (15.64.12 for Windows 7 and 8; 14.7.48883; 13.2). If you can't update right away, quit TeamViewer and stop its service until you do. If you installed it once to get help and no longer use it, uninstall it.</dd>
+<dt class="deep">Details</dt><dd class="deep">TeamViewer published bulletin TV-2026-1017 on December 7: CVE-2026-125690, rated CVSS 10.0, allows code execution over the network with no credentials or user interaction. It was reported through the company's bug bounty program, there's no sign of exploitation, and it wasn't public before the bulletin. As a temporary safeguard, TeamViewer turned on a server-side protection so unpatched devices only accept connections from partners they've connected with before, but it stresses this doesn't replace the update. Technical details will be published later.<div class="cves"><code>CVE-2026-125690</code></div></dd></dl>
+<p class="src"><a href="https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/" rel="noopener noreferrer">TeamViewer: Security Bulletin TV-2026-1017</a> · <a href="https://securityaffairs.com/204955/security/teamviewer-fixes-maximum-severity-vulnerability-chain-allowing-remote-code-execution.html" rel="noopener noreferrer">Security Affairs: TeamViewer fixes maximum-severity vulnerability chain</a></p></article></div><p class="nota">The day's color reflects the impact on the general public. Each alert has its own color for the people it affects. <a href="../../../alerts.html">See every alert we've issued</a>.</p></section>
+
+<section aria-labelledby="s-b"><h2 id="s-b">In a nutshell</h2>
+<div class="resumen"><div class="prose"><p>This time of year, social feeds and group chats fill up with games like "<strong>your elf name</strong> is your first pet's name plus the street you grew up on" or "10 things about me" posts: your first car, your high school, your favorite food, your parents' hometown.</p><p>Those are exactly the answers to the <strong><button type="button" class="term" popovertarget="g-kba">security questions</button></strong> many services use to recover an account when you forget your password. Anyone who collects your public answers can try to <strong>walk in through the "forgot my password" door</strong>, without ever knowing your password.</p><p>You don't need to stop playing or posting. Two things are enough: <strong>don't answer with real details</strong>, and wherever security questions still exist, give them <strong>made-up answers</strong> that don't appear anywhere.</p></div>
+<aside class="esencial"><h3>The essentials</h3><ul><li>In quizzes and chain posts, make up the answers or skip them.</li><li>Treat every security answer like a password: made up and stored in your password manager.</li><li>Turn on two-step verification so security questions aren't the main way in.</li><li>Hide your full date of birth from public view.</li></ul></aside></div>
+<h3>Real-world risk</h3><div class="riesgo"><div class="medidor"><div class="top"><span>Likelihood: low</span>
+<span class="barras bajo" aria-hidden="true"><i></i><i></i><i></i></span></div><p>Major services now use security questions only as a last resort, or not at all. The risk is concentrated in old accounts, accounts without two-step verification, and people already targeted by someone who knows them or follows them online.</p></div><div class="medidor"><div class="top"><span>Impact: high</span>
+<span class="barras alto" aria-hidden="true"><i></i><i></i><i></i></span></div><p>If a security question is enough to recover an account, whoever gets it right takes the account. If it's an email account, they can reset the passwords of your other services from there.</p></div></div></section>
+
+<section class="deep" aria-labelledby="s-c"><h2 id="s-c">How it works</h2><div class="prose"><h3>What a security question is, and why it's weak</h3><p>A security question is a "secret" that isn't one: it's a <strong>fact about your life</strong>. Unlike a password, you don't pick it at random, you can't change it (your first pet is your first pet), and it's often known to relatives, coworkers, or anyone who reads your social media.</p><p>Google measured this across hundreds of millions of recovery questions (research published in 2015): with <strong>a single guess</strong>, an attacker got English-speaking users' favorite food right <strong>19.7%</strong> of the time. And they're not just easy to guess: <strong>40%</strong> of English-speaking US users couldn't remember their own answers when they needed them.</p><p>That's why NIST's digital identity guidelines (SP 800-63B) prohibit prompting users for this kind of question when choosing a password, and OWASP warns they should never be the sole mechanism to authenticate someone.</p><h3>How quizzes fit in</h3><p>Many viral games casually combine several typical answers: pet, street, city of birth, school, a grandparent's name, birth month and year. Nobody needs to hack anything: <strong>the victim posts the answers</strong>, sometimes right next to their name and photo.</p><p>Some are just a game among friends. Others are launched by accounts or pages set up to harvest answers at scale, and some arrive from a friend's already-hijacked account, sharing the "quiz" to keep phishing. The FTC has warned that scammers use quizzes to fish for security answers.</p><h3>Where these questions still exist</h3><p>Less often than you'd think, but they haven't gone away. Apple says that if an Apple Account <strong>doesn't have two-factor authentication turned on</strong>, it may use security questions as a secondary way to verify your identity; with two-factor, you don't need them.</p><p>On Windows, starting with Windows 10 version 1803, <strong>local accounts</strong> (ones that aren't a Microsoft account) ask you to set up three security questions, which let you reset the PC password from the sign-in screen. Anyone who knows those answers and has the computer in front of them can change the password.</p><p>Smaller services, old forums, some utility companies, and sites that haven't modernized also keep them. Those are exactly the accounts you watch least.</p><h3>Lying well: answers no one can guess</h3><p>The classic advice is "lie on your security questions," but you have to do it right. The same Google research found that <strong>37%</strong> of people deliberately give false answers, and many pick <strong>the same lies</strong>, which makes them guessable again.</p><p>The right way is to treat each answer as one more password: a made-up string, different for every service, and <strong>stored in your <button type="button" class="term" popovertarget="g-gestor">password manager</button></strong> with that account. If a customer service agent asks for it over the phone, you read it from there. The FTC gives the same advice: treat security questions like additional passwords.</p></div></section>
+
+<section class="deep" aria-labelledby="s-a"><h2 id="s-a">What an attack looks like</h2><ol class="pasos-ataque"><li><strong>Harvesting</strong><p>The attacker launches or piggybacks on a viral quiz ("your elf name," "how well do you know me?") and collects the public answers from comments and shared posts.</p></li><li><strong>Cross-referencing</strong><p>They fill in the profile with what's already public: your full name, your city, your birth date if you show it, and your email address if it turned up in a breach.</p></li><li><strong>The side door</strong><p>On a service that still uses security questions, they click "forgot my password." If the service doesn't require a code sent to your phone or email, answering is enough.</p></li><li><strong>The domino effect</strong><p>If the recovered account is an email account, they use it to reset the passwords of other services tied to that address.</p></li><li><strong>Close-to-home variant</strong><p>On a PC with a local Windows account, someone around you who knows your answers can change the password from the sign-in screen and get into your session.</p></li></ol></section>
+
+<section class="deep" aria-labelledby="s-p"><h2 id="s-p">What an attacker can and can't do</h2>
+<div class="puede"><div class="si"><h3>Can</h3><ul><li>Guess or know answers you post or that are easy to infer from your social media.</li><li>Recover accounts that rely only on those questions to reset the password.</li><li>Use your personal details to make a phone or email scam more convincing.</li><li>Reuse a friend's hijacked account to send you the "quiz."</li></ul></div><div class="no"><h3>Can't</h3><ul><li>Get into an account with two-step verification just by answering the questions: they'd also need the code or the device.</li><li>Guess random made-up answers stored in your password manager.</li><li>Recover accounts that send the recovery code to a phone or email only you control, unless they compromise those too.</li><li>Learn your password just because you played a quiz.</li></ul></div></div></section>
+
+<section aria-labelledby="s-m"><h2 id="s-m">What to do</h2><div class="medidas"><article class="medida"><h3>Play, but without real details</h3>
+<ul class="badges"><li class="alto">Impact: high</li><li>Effort: low</li>
+<li>⏱ habit</li><li>For: everyone</li></ul>
+<p>Quizzes and chain posts don't check anything: you can join in with made-up answers, or simply not answer.</p><div class="plataformas"><div class="plataforma"><h4>Always</h4><ol><li>If a game asks for a pet, street, school, city of birth, a relative's name, or your birth date, <strong>make it up</strong> or skip it.</li><li>Be wary of quizzes that ask you to sign in or grant an app permissions to see your result.</li><li>If a friend sends you an odd quiz by message, check with them another way that they really sent it.</li></ol></div></div></article><article class="medida"><h3>Security answers as passwords</h3>
+<ul class="badges"><li class="alto">Impact: high</li><li>Effort: low</li>
+<li>⏱ 10 min</li><li>For: everyone</li></ul>
+<p>Wherever you still have security questions, change the answers to made-up strings that are different for each service.</p><div class="plataformas"><div class="plataforma"><h4>Always</h4><ol><li>Check each account's security settings to see if it has security questions set up.</li><li>Replace each answer with something made up (for example, three random words) that has nothing to do with the question.</li><li>Save them in your <strong>password manager</strong>, in that account's entry, as a field or note.</li></ol></div></div></article><article class="medida"><h3>Keep the questions from being the main way in</h3>
+<ul class="badges"><li class="alto">Impact: high</li><li>Effort: low</li>
+<li>⏱ 10 min</li><li>For: everyone</li></ul>
+<p>With two-step verification and an up-to-date recovery phone and email, recovering the account requires something only you have.</p><div class="plataformas"><div class="plataforma"><h4>Apple Account</h4><ol><li>Turn on <strong>two-factor authentication</strong>: Apple says that with it you don't need security questions.</li></ol></div><div class="plataforma"><h4>Google Account</h4><ol><li>Run your account's <strong>Security Checkup</strong> and make sure your recovery phone and email are current.</li></ol></div><div class="plataforma"><h4>Other accounts</h4><ol><li>Turn on two-step verification on your main email before anywhere else: it's the key to everything else.</li></ol></div></div></article><article class="medida"><h3>Hide your full date of birth</h3>
+<ul class="badges"><li class="medio">Impact: medium</li><li>Effort: low</li>
+<li>⏱ 3 min</li><li>For: everyone</li></ul>
+<p>A social network asking for it at sign-up doesn't mean everyone needs to see it. It's a common identity-verification detail, so it's worth keeping private.</p><div class="plataformas"><div class="plataforma"><h4>Social media</h4><ol><li>In your privacy or profile info settings, limit who can see your birth date, or show only the month and day.</li><li>Avoid showing your full birth date and full name together on the same public profile.</li></ol></div></div></article><article class="medida deep"><h3>Review your local Windows account's questions<span class="deep-tag">Deep-dive level</span></h3>
+<ul class="badges"><li class="medio">Impact: medium</li><li>Effort: low</li>
+<li>⏱ 5 min</li><li>For: advanced</li></ul>
+<p>If you sign in to your PC with a local account, its three security questions let anyone change the password from the sign-in screen. Make sure no one at home or at work can guess the answers.</p><div class="plataformas"><div class="plataforma"><h4>Windows 10 / 11</h4><ol><li>Settings &gt; Accounts &gt; <strong>Sign-in options</strong> &gt; Password, and use the option to update your security questions.</li><li>Use made-up answers and save them in your password manager.</li><li>Alternative: use a Microsoft account, which is recovered with a code sent to your phone or email.</li></ol></div></div></article><article class="medida deep"><h3>Turn off security questions for local accounts<span class="deep-tag">Deep-dive level</span></h3>
+<ul class="badges"><li class="bajo">Impact: low</li><li>Effort: medium</li>
+<li>⏱ 5 min</li><li>For: paranoid</li></ul>
+<p>On Windows Pro, Enterprise, and Education, a policy prevents setting up and using security questions for local accounts. First make sure you have another way back in (another administrator account or a password reset disk), or you could lock yourself out.</p><div class="plataformas"><div class="plataforma"><h4>Windows Pro</h4><ol><li>Local Group Policy Editor (<code>gpedit.msc</code>) &gt; Computer Configuration &gt; Administrative Templates &gt; Windows Components &gt; <strong>Credential User Interface</strong>.</li><li>Enable <strong>Prevent the use of security questions for local accounts</strong> (<code>NoLocalPasswordResetQuestions</code>).</li></ol></div></div></article></div></section>
+
+<section aria-labelledby="s-v"><h2 id="s-v">Check it yourself</h2><div class="filas"><div class="fila"><h3>What you've already answered</h3><p>Look through your profile and groups for old quiz or chain posts. If you answered with real details, delete them or limit who can see them, and change those answers on any account where you use them as security questions.</p></div><div class="fila"><h3>What your email asks for to recover</h3><p>Click "forgot my password" on your own email account from a private window (without actually changing it). If it lets you recover the account with just a question, no code to your phone or another email, that's the account to strengthen first.</p></div><div class="fila"><h3>Your Windows PC</h3><p>In Settings &gt; Accounts &gt; Your info you'll see whether you sign in with a local account or a Microsoft account. If it's local, review its security questions.</p></div></div></section>
+
+<section class="innecesario" aria-labelledby="s-n"><h2 id="s-n">What you don't need to do</h2><div class="filas"><div class="fila"><h3>Quitting games or posting</h3><p>The problem isn't the game, it's the real answers. With made-up details, the quiz is worthless to an attacker.</p></div><div class="fila"><h3>Deleting all your social media</h3><p>It's enough to check which personal details anyone can see (full birth date, school, street) and limit those few.</p></div><div class="fila"><h3>Being suspicious of every personal question from a friend</h3><p>Talking about your childhood with someone you know isn't the risk. Posting it publicly, as a list, next to your full name is.</p></div><div class="fila"><h3>Memorizing impossible answers</h3><p>You don't need to remember them: that's what the password manager is for. If you force yourself to memorize them, you'll end up reusing them.</p></div></div></section>
+
+<section aria-labelledby="s-mi"><h2 id="s-mi">Myth and reality</h2>
+<div class="mito"><div class="creencia"><h3>What people think</h3><p>"My security questions are safe because only I know the answers."</p></div>
+<div class="hecho"><h3>What actually happens</h3><p>Real answers are facts about your life that other people know or can infer. In Google's research, English-speaking users' favorite food was guessed <strong>in a single try almost one time in five</strong> (19.7%). That's why Google uses them only as a last resort and never as standalone proof that the account is yours.</p><p class="src"><a href="https://security.googleblog.com/2015/05/new-research-some-tough-questions-for.html" rel="noopener noreferrer">Google Online Security Blog: Some tough questions for &quot;security questions&quot;</a></p></div></div></section>
+
+<section class="deep" aria-labelledby="s-t"><h2 id="s-t">For technical readers</h2><div class="tecnico prose"><h3>Why knowledge makes a poor factor</h3><p><button type="button" class="term" popovertarget="g-kba">Knowledge-based authentication</button> fails on two fronts at once: memorable answers have little <button type="button" class="term" popovertarget="g-entropia">entropy</button> and are public or inferable, while hard-to-guess ones get forgotten. In Google's research, two questions together were recalled only 59% of the time, while SMS recovery codes topped 80%.</p><p>They also can't be revoked: if your childhood street leaks, it leaks forever and for every service that uses it.</p><h3>If you design account recovery</h3><p>NIST SP 800-63B (revision 4) states that verifiers <strong>shall not</strong> prompt subscribers to use knowledge-based authentication or security questions when choosing passwords. OWASP's security questions cheat sheet notes they are no longer recognized as an acceptable authentication factor under NIST and should never be the sole mechanism.</p><p>Reasonable alternatives: a one-time link or code to the verified email, recovery codes issued at sign-up, passkey-based recovery on another device, and, for high-value accounts, a process with human review and a waiting period.</p><h3>Local Windows accounts</h3><p>Since Windows 10 version 1803, setup asks for three questions when you create a local account; Microsoft generates the list. The <code>NoLocalPasswordResetQuestions</code> policy (CredUI.admx template, also available as the <code>ADMX_CredUI</code> CSP for MDM) prevents setting them up and using them. On managed fleets it makes sense to apply it, as long as there's another recovery path such as LAPS or an admin account.</p><h3>Quizzes as an intelligence source</h3><p>In a targeted attack, public answers don't just help with account recovery: they feed believable pretexts for calling a carrier or customer service while posing as you. Cutting down on public personal details makes any later <button type="button" class="term" popovertarget="g-ingenieria">social engineering</button> more expensive.</p></div></section>
+
+<section class="deep" id="glosario" aria-labelledby="s-g"><h2 id="s-g">Glossary</h2><dl class="glos"><dt>Security questions (KBA)</dt><dd>Knowledge-based authentication: the service asks you something only you are supposed to know, like your first pet&#x27;s name, to verify your identity.</dd><dt>Password manager</dt><dd>An app that stores your passwords and other secrets encrypted and fills them in for you. You only need to remember one master password.</dd><dt>Entropy</dt><dd>A measure of how unpredictable a secret is. An answer many people share (like &quot;pizza&quot;) has very little.</dd><dt>Social engineering</dt><dd>Techniques for tricking a person into revealing information or doing something that benefits the attacker.</dd><dt>KEV</dt><dd>The Known Exploited Vulnerabilities catalog maintained by CISA, the US cybersecurity agency. If a flaw is listed there, real attacks exist.</dd></dl></section>
+
+<section aria-labelledby="s-s"><h2 id="s-s">Sources</h2><ol class="fuentes"><li><a href="https://www.consumer.ftc.gov/consumer-alerts/2023/01/dont-answer-another-online-quiz-question-until-you-read" rel="noopener noreferrer">FTC: Don&#x27;t answer another online quiz question until you read this</a></li><li><a href="https://security.googleblog.com/2015/05/new-research-some-tough-questions-for.html" rel="noopener noreferrer">Google Online Security Blog: Some tough questions for &quot;security questions&quot;</a></li><li><a href="https://pages.nist.gov/800-63-4/sp800-63b/authenticators" rel="noopener noreferrer">NIST SP 800-63B-4: Authenticators</a></li><li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Choosing_and_Using_Security_Questions_Cheat_Sheet.html" rel="noopener noreferrer">OWASP: Choosing and Using Security Questions Cheat Sheet</a></li><li><a href="https://support.apple.com/en-us/HT201363" rel="noopener noreferrer">Apple: Change your Apple Account security questions</a></li><li><a href="https://learn.microsoft.com/windows-hardware/customize/desktop/oobe-screen-details#create-security-questions-for-this-account" rel="noopener noreferrer">Microsoft: Create security questions for this account (Windows OOBE)</a></li><li><a href="https://learn.microsoft.com/windows/client-management/mdm/policy-csp-admx-credui#nolocalpasswordresetquestions" rel="noopener noreferrer">Microsoft: NoLocalPasswordResetQuestions policy</a></li></ol></section>
+</main>
+<footer><div class="wrap"><p>ZeroTrace · <a href="../../../index.html">Editions</a> · <a href="../../../alerts.html">Alert log</a> · <a href="../../../feed.xml">RSS</a></p><p>Content under CC BY 4.0. Code under MIT. No cookies, no trackers, and no third-party resources.</p></div></footer>
+<div popover id="g-kba" class="gl-pop"><strong>Security questions (KBA)</strong>Knowledge-based authentication: the service asks you something only you are supposed to know, like your first pet&#x27;s name, to verify your identity.</div><div popover id="g-gestor" class="gl-pop"><strong>Password manager</strong>An app that stores your passwords and other secrets encrypted and fills them in for you. You only need to remember one master password.</div><div popover id="g-entropia" class="gl-pop"><strong>Entropy</strong>A measure of how unpredictable a secret is. An answer many people share (like &quot;pizza&quot;) has very little.</div><div popover id="g-ingenieria" class="gl-pop"><strong>Social engineering</strong>Techniques for tricking a person into revealing information or doing something that benefits the attacker.</div><div popover id="g-kev" class="gl-pop"><strong>KEV</strong>The Known Exploited Vulnerabilities catalog maintained by CISA, the US cybersecurity agency. If a flaw is listed there, real attacks exist.</div>
+<script>
+(function(){
+  var d=document.documentElement;
+  function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function tema(t){if(t==="light"||t==="dark"){d.setAttribute("data-theme",t)}else{d.removeAttribute("data-theme")}
+    document.querySelectorAll("[data-theme-btn]").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-theme-btn")===(t||"auto")))})}
+  tema(get("zt-theme")||"auto");
+  document.querySelectorAll("[data-theme-btn]").forEach(function(b){b.addEventListener("click",function(){
+    var t=b.getAttribute("data-theme-btn");set("zt-theme",t);tema(t)})});
+  document.querySelectorAll("[data-print]").forEach(function(b){b.addEventListener("click",function(){window.print()})});
+  window.ZT={get:get,set:set};
+})();
+
+(function(){
+  var b=document.body;
+  function nivel(n){b.setAttribute("data-level",n);
+    document.querySelectorAll("[data-level-btn]").forEach(function(x){x.setAttribute("aria-pressed",String(x.getAttribute("data-level-btn")===n))})}
+  nivel(window.ZT.get("zt-level")==="deep"?"deep":"basic");
+  document.querySelectorAll("[data-level-btn]").forEach(function(x){x.addEventListener("click",function(){
+    var n=x.getAttribute("data-level-btn");window.ZT.set("zt-level",n);nivel(n)})});
+  if(!HTMLElement.prototype.hasOwnProperty("popover")){document.querySelectorAll(".term").forEach(function(t){
+    t.addEventListener("click",function(){nivel("deep");var g=document.getElementById("glosario");if(g)g.scrollIntoView()})})}
+})();
+</script>
+</body>
+</html>

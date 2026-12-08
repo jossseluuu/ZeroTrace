@@ -6,7 +6,15 @@
   <atom:link href="https://jossseluuu.github.io/ZeroTrace/en/feed.xml" rel="self" type="application/rss+xml"/>
   <description>A daily cybersecurity newsletter: one concrete concept a day, for beginners and for those who want to go deeper.</description>
   <language>en-US</language>
-  <lastBuildDate>Mon, 07 Dec 2026 11:08:04 +0100</lastBuildDate>
+  <lastBuildDate>Tue, 08 Dec 2026 12:52:20 +0100</lastBuildDate>
+  <item>
+    <title>That viral holiday quiz asks the same things as your security questions</title>
+    <link>https://jossseluuu.github.io/ZeroTrace/en/editions/2026/12/2026-12-08.html</link>
+    <guid isPermaLink="true">https://jossseluuu.github.io/ZeroTrace/en/editions/2026/12/2026-12-08.html</guid>
+    <pubDate>Tue, 08 Dec 2026 07:40:00 +0100</pubDate>
+    <category>Habits and privacy</category>
+    <description>Your first pet, the street you grew up on, your favorite food: why you shouldn&#x27;t hand those answers to a game, and the small changes that stop them from working as a key. — Heads-up: TeamViewer: maximum-severity flaw chain allows remote code execution; update now</description>
+  </item>
   <item>
     <title>If a website locks your screen with a virus warning and a phone number, don&#x27;t call: close it</title>
     <link>https://jossseluuu.github.io/ZeroTrace/en/editions/2026/12/2026-12-07.html</link>
@@ -238,14 +246,6 @@
     <pubDate>Mon, 09 Nov 2026 07:40:00 +0100</pubDate>
     <category>Social engineering</category>
     <description>How the fake contest spreading on WhatsApp works, why the device-linking code is the key to your account, and one simple rule so you never fall for it. — Heads-up: OpenSSH on Alpine Linux: a very long password lets attackers log in without the real one</description>
-  </item>
-  <item>
-    <title>Your photos know where you took them</title>
-    <link>https://jossseluuu.github.io/ZeroTrace/en/editions/2026/11/2026-11-08.html</link>
-    <guid isPermaLink="true">https://jossseluuu.github.io/ZeroTrace/en/editions/2026/11/2026-11-08.html</guid>
-    <pubDate>Sun, 08 Nov 2026 07:40:00 +0100</pubDate>
-    <category>Habits and privacy</category>
-    <description>What data rides along hidden inside a photo, when it can give away where you live, and how to share pictures without handing out your home address. — Heads-up: Apple: a 2024 WebKit flaw now under attack on unpatched devices</description>
   </item>
 </channel>
 </rss>
