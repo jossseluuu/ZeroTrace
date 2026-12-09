@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-fZdrHzD+3EXvMvYRCy3F7Uswl8Pn/SJBLml3OJDHNQM='; script-src 'sha256-oxRmiRzC5fbd4cIYwolb1oCJ0HBxeyts7gXYEEf06dw='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Chrome now warns by default before loading pages that travel unencrypted. What that warning means, when it&#x27;s fine to keep going, and how to get the same protection in Safari and Firefox.">
+<title>When your browser asks before opening a site without HTTPS, don&#x27;t brush it off with a click · ZeroTrace</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%279%27 width=%2714%27 height=%2732%27 rx=%277%27 fill=%27%231a2233%27/%3E%3Ccircle cx=%2716%27 cy=%277%27 r=%274%27 fill=%27%23e0402f%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%274%27 fill=%27%23f0a817%27/%3E%3Ccircle cx=%2716%27 cy=%2725%27 r=%274%27 fill=%27%232fbf78%27/%3E%3C/svg%3E">
+<link rel="alternate" hreflang="es" href="../../../../es/ediciones/2026/12/2026-12-09.html">
+<link rel="alternate" type="application/rss+xml" title="ZeroTrace" href="../../../feed.xml">
+<style>
+:root{--paper:#f2f4f7;--surface:#fff;--sunken:#e8ecf2;--ink:#1a2233;--muted:#5a6578;--line:#d9dee6;
+--accent:#2445c8;--accent-soft:#e3e8fb;--rojo:#c33b2e;--rojo-soft:#fae6e3;--amarillo:#a86d00;--amarillo-soft:#fbefd6;
+--verde:#23855a;--verde-soft:#ddf1e6;--lamp-off:#2b3446;--housing:#1a2233;
+--serif:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;
+--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+--mono:ui-monospace,"SF Mono","Cascadia Mono",Consolas,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0f1626;--surface:#172036;--sunken:#1d2740;
+--ink:#e7ebf3;--muted:#9aa6bc;--line:#2a3552;--accent:#93a8ff;--accent-soft:#1f2b52;--rojo:#ff8577;--rojo-soft:#3b1c22;
+--amarillo:#f2be4e;--amarillo-soft:#3a2d14;--verde:#5fd39a;--verde-soft:#123327;--lamp-off:#243049;--housing:#0a0f1b;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0f1626;--surface:#172036;--sunken:#1d2740;--ink:#e7ebf3;--muted:#9aa6bc;--line:#2a3552;
+--accent:#93a8ff;--accent-soft:#1f2b52;--rojo:#ff8577;--rojo-soft:#3b1c22;--amarillo:#f2be4e;--amarillo-soft:#3a2d14;
+--verde:#5fd39a;--verde-soft:#123327;--lamp-off:#243049;--housing:#0a0f1b;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans)}
+a{color:var(--accent);text-underline-offset:3px}
+code{font:.86em var(--mono);background:var(--sunken);padding:.12em .38em;border-radius:4px;white-space:nowrap}
+strong{font-weight:650}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.measure{max-width:44rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* barra superior */
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 90%,transparent);
+backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:10px;min-height:56px;flex-wrap:wrap;padding-block:6px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.03em;font-size:1.08rem;color:var(--ink);text-decoration:none;margin-right:auto}
+.brand i{display:inline-grid;grid-auto-flow:row;gap:2px;padding:3px;border-radius:5px;background:var(--housing)}
+.brand i b{width:5px;height:5px;border-radius:50%;background:var(--lamp-off)}
+.brand i b.on{background:var(--amarillo)}
+.nav{display:flex;gap:14px;font-size:.88rem;margin-right:6px}
+.nav a{color:var(--muted);text-decoration:none}.nav a:hover,.nav a[aria-current]{color:var(--ink)}
+.controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--surface)}
+.seg button{border:0;background:none;color:var(--muted);font:600 .8rem var(--sans);padding:5px 10px;border-radius:6px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 .8rem var(--sans);
+padding:6px 10px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+
+/* cabecera de la edición */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center;padding:48px 0 28px}
+.hero .date{color:var(--muted);font-size:.92rem;margin:0}
+.hero h1{font-size:clamp(2rem,5.2vw,3.3rem);line-height:1.05;letter-spacing:-.035em;font-weight:800;margin:12px 0 14px;text-wrap:balance}
+.hero .sub{font:1.2rem/1.5 var(--serif);color:var(--muted);margin:0 0 18px;max-width:38rem;text-wrap:pretty}
+.facts{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-size:.88rem;margin:0;padding:0;list-style:none}
+.facts li{display:flex;gap:6px;align-items:center}
+
+/* el semáforo: la pieza característica */
+.light{display:flex;flex-direction:column;align-items:center;gap:12px}
+.housing{background:var(--housing);border-radius:28px;padding:14px;display:grid;gap:12px;
+box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 18px 40px -18px rgba(10,20,40,.55)}
+.lamp{width:46px;height:46px;border-radius:50%;background:var(--lamp-off)}
+.lamp.on.rojo{background:radial-gradient(circle at 35% 35%,#ffb3a8,#e0402f 60%,#a5281c);box-shadow:0 0 22px 4px rgba(224,64,47,.55)}
+.lamp.on.amarillo{background:radial-gradient(circle at 35% 35%,#ffe7a6,#f0a817 60%,#b97800);box-shadow:0 0 22px 4px rgba(240,168,23,.5)}
+.lamp.on.verde{background:radial-gradient(circle at 35% 35%,#b7f5d2,#2fbf78 60%,#1a8150);box-shadow:0 0 22px 4px rgba(47,191,120,.45)}
+.light .label{font-weight:700;font-size:.95rem;text-align:center}
+
+/* secciones */
+main section{padding:30px 0;border-top:1px solid var(--line)}
+main section:first-of-type{border-top:0}
+h2{font-size:1.4rem;letter-spacing:-.02em;line-height:1.2;margin:0 0 6px;font-weight:750}
+.lede{color:var(--muted);margin:0 0 18px;max-width:44rem}
+h3{font-size:1.08rem;letter-spacing:-.01em;margin:24px 0 6px;font-weight:700}
+.prose p{font:1.075rem/1.72 var(--serif);margin:0 0 14px;max-width:44rem;text-wrap:pretty}
+.deep-tag{display:inline-block;font:600 .72rem var(--sans);color:var(--accent);background:var(--accent-soft);
+border-radius:4px;padding:2px 7px;margin-left:8px;vertical-align:3px}
+[data-level="basic"] .deep{display:none!important}
+
+/* alertas */
+.alertas{display:grid;gap:12px}
+.alerta{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:6px 12px 12px 6px;padding:16px 20px}
+.alerta.rojo{border-left-color:var(--rojo)}.alerta.amarillo{border-left-color:var(--amarillo)}.alerta.verde{border-left-color:var(--verde)}
+.alerta header{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;margin-bottom:8px}
+.alerta h3{margin:0;font-size:1.05rem}
+.pill{font:700 .72rem var(--sans);padding:2px 8px;border-radius:99px}
+.pill.rojo{background:var(--rojo-soft);color:var(--rojo)}.pill.amarillo{background:var(--amarillo-soft);color:var(--amarillo)}
+.pill.verde{background:var(--verde-soft);color:var(--verde)}
+.alerta dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0;font-size:.95rem}
+.alerta dt{color:var(--muted)}.alerta dd{margin:0}
+.cves{display:flex;flex-wrap:wrap;gap:4px}
+.src{font-size:.84rem;color:var(--muted);margin:10px 0 0}
+.src a{color:var(--muted)}
+.calma{background:var(--verde-soft);border-radius:12px;padding:18px 20px}
+.calma p{margin:4px 0}
+.nota{font-size:.85rem;color:var(--muted);margin:14px 0 0}
+
+/* en pocas palabras */
+.resumen{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:start}
+.esencial{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.esencial h3{margin:0 0 10px}
+.esencial ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.esencial li{padding-left:28px;position:relative;font-weight:600;line-height:1.45}
+.esencial li::before{content:"";position:absolute;left:0;top:.2em;width:16px;height:16px;border-radius:50%;
+background:var(--verde-soft);box-shadow:inset 0 0 0 5px var(--verde)}
+.riesgo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:22px}
+.medidor{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.medidor .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:700}
+.barras{display:grid;grid-template-columns:repeat(3,22px);gap:3px}
+.barras i{height:8px;border-radius:2px;background:var(--sunken)}
+.barras.bajo i:nth-child(-n+1),.barras.medio i:nth-child(-n+2),.barras.alto i{background:var(--ink)}
+.medidor p{margin:0;font-size:.93rem;color:var(--muted)}
+
+/* ataque paso a paso (es una secuencia real) */
+.pasos-ataque{list-style:none;margin:0;padding:0;counter-reset:p;max-width:44rem}
+.pasos-ataque li{counter-increment:p;position:relative;padding:0 0 20px 52px}
+.pasos-ataque li::before{content:counter(p);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;
+display:grid;place-items:center;font-weight:800;background:var(--surface);border:2px solid var(--rojo);color:var(--rojo)}
+.pasos-ataque li:not(:last-child)::after{content:"";position:absolute;left:15px;top:34px;bottom:2px;width:2px;background:var(--line)}
+.pasos-ataque strong{display:block;margin-bottom:2px}
+.pasos-ataque p{margin:0;font:1rem/1.65 var(--serif)}
+
+.puede{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.puede > div{border-radius:12px;padding:16px 20px}
+.puede .si{background:var(--rojo-soft)}.puede .no{background:var(--verde-soft)}
+.puede h3{margin:0 0 8px}
+.puede ul{margin:0;padding-left:18px;display:grid;gap:6px}
+
+/* medidas */
+.medidas{display:grid;gap:14px}
+.medida{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.medida h3{margin:0 0 6px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:0;list-style:none}
+.badges li{font-size:.78rem;border-radius:4px;padding:2px 8px;background:var(--sunken);color:var(--muted)}
+.badges li.alto{background:var(--accent-soft);color:var(--accent);font-weight:650}
+.medida > p{margin:0 0 12px;max-width:44rem}
+.plataformas{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.plataforma{background:var(--sunken);border-radius:8px;padding:10px 14px}
+.plataforma h4{margin:0 0 4px;font-size:.84rem;color:var(--muted)}
+.plataforma ol{margin:0;padding-left:20px;font-size:.94rem;display:grid;gap:3px}
+
+.filas{display:grid;gap:0;max-width:52rem}
+.fila{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--line)}
+.fila:last-child{border-bottom:0}
+.fila h3{margin:0;font-size:1rem}.fila p{margin:0}
+
+.mito{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.mito > div{border-radius:12px;padding:16px 20px;background:var(--surface);border:1px solid var(--line)}
+.mito h3{margin:0 0 6px;font-size:.9rem;color:var(--muted);font-weight:600}
+.mito .creencia p{font:italic 1.15rem/1.5 var(--serif);margin:0}
+.mito .hecho{border-color:var(--verde)}
+
+.tecnico{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-top:6px}
+.tecnico h3:first-child{margin-top:0}
+
+/* glosario */
+.term{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:help;border-bottom:1.5px dotted var(--accent);line-height:inherit}
+[popover].gl-pop{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;
+padding:16px 18px;max-width:min(360px,calc(100vw - 32px));box-shadow:0 18px 50px rgba(0,0,0,.3);font-size:.96rem;line-height:1.5}
+[popover].gl-pop::backdrop{background:rgba(10,15,27,.2)}
+.gl-pop strong{display:block;margin-bottom:4px}
+dl.glos{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:10px 18px;margin:0;max-width:52rem}
+dl.glos dt{font-weight:700}dl.glos dd{margin:0;color:var(--muted)}
+.fuentes{padding-left:20px;font-size:.93rem;display:grid;gap:4px}
+
+footer{border-top:1px solid var(--line);margin-top:24px;padding:24px 0 44px;font-size:.84rem;color:var(--muted)}
+footer p{margin:4px 0}
+
+/* archivo y registro */
+.page-head{padding:44px 0 18px}
+.page-head h1{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.035em;line-height:1.05;margin:0 0 10px;font-weight:800}
+.page-head p{color:var(--muted);margin:0;max-width:40rem;font:1.1rem/1.5 var(--serif)}
+.contadores{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.contadores li{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:5px 12px 5px 6px;font-size:.88rem}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.dot.rojo{background:var(--rojo)}.dot.amarillo{background:var(--amarillo)}.dot.verde{background:var(--verde)}
+.filters{display:grid;gap:10px;margin:18px 0 8px;grid-template-columns:minmax(0,1fr) auto}
+.filters input,.filters select{width:100%;font:inherit;font-size:.95rem;padding:10px 14px;border-radius:10px;
+border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;grid-column:1/-1}
+.chips button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:99px;
+padding:5px 12px;font:600 .82rem var(--sans);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.lista{display:grid;gap:12px;padding:0;margin:14px 0;list-style:none}
+.lista a.entrada{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;text-decoration:none;color:var(--ink);
+background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.lista a.entrada:hover{border-color:var(--accent)}
+.mini{background:var(--housing);border-radius:10px;padding:5px;display:grid;gap:4px}
+.mini b{width:12px;height:12px;border-radius:50%;background:var(--lamp-off)}
+.mini b.on.rojo{background:#e0402f}.mini b.on.amarillo{background:#f0a817}.mini b.on.verde{background:#2fbf78}
+.lista h2{font-size:1.15rem;margin:2px 0 4px}
+.lista p{margin:0;color:var(--muted);font-size:.94rem}
+.lista .meta{font-size:.84rem;color:var(--muted);display:flex;gap:6px 14px;flex-wrap:wrap}
+.grupo{margin:22px 0 0}
+.grupo > h2{font-size:1rem;color:var(--muted);font-weight:650;margin:0 0 10px}
+.vacio{color:var(--muted);padding:30px 0}
+.langs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:24px 0 40px}
+.langs a{display:block;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.langs a:hover{border-color:var(--accent)}
+.langs strong{font-size:1.5rem;display:block}.langs span{color:var(--muted)}
+
+@media (max-width:760px){.hero{grid-template-columns:1fr;gap:22px;padding-top:28px}
+.light{flex-direction:row;justify-content:flex-start}.housing{grid-auto-flow:column;border-radius:22px;padding:10px}
+.lamp{width:30px;height:30px}.resumen{grid-template-columns:1fr}.fila{grid-template-columns:1fr;gap:4px}
+dl.glos{grid-template-columns:1fr;gap:2px}dl.glos dd{margin-bottom:10px}.filters{grid-template-columns:1fr}
+.nav{order:3;width:100%}.controls{flex-wrap:nowrap;gap:4px;width:100%}.seg button{padding:5px 8px}.btn{padding:6px 8px}.alerta dl{grid-template-columns:1fr}.alerta dd{margin-bottom:6px}}
+@media print{.topbar,.controls,.no-print,[popover],.filters{display:none!important}
+:root{--paper:#fff;--surface:#fff;--sunken:#f1f1f1}body{font-size:10.5pt;color:#000}
+[data-level="basic"] .deep{display:block!important}
+.medida,.alerta,.esencial,.medidor,.puede > div,.mito > div,.tecnico{break-inside:avoid;box-shadow:none}
+.lamp.on{box-shadow:none}a{color:#000}.fuentes a::after,.src a::after{content:" (" attr(href) ")";font-size:8.5pt;word-break:break-all}
+.term{border:0}main section{padding:14px 0}}
+</style>
+</head>
+<body data-level="basic">
+<div class="topbar"><div class="wrap">
+<a class="brand" href="../../../index.html"><i aria-hidden="true"><b></b><b class="on"></b><b></b></i>ZeroTrace</a>
+<nav class="nav" aria-label="ZeroTrace"><a href="../../../index.html">Editions</a>
+<a href="../../../alerts.html">Alert log</a></nav>
+<div class="controls"><div class="seg" role="group" aria-label="Reading level"><button type="button" data-level-btn="basic" aria-pressed="true">Basic</button><button type="button" data-level-btn="deep" aria-pressed="false">Deep dive</button></div>
+<div class="seg" role="group" aria-label="Theme">
+<button type="button" data-theme-btn="auto" aria-pressed="true" title="Automatic">A<span class="sr"> Automatic</span></button>
+<button type="button" data-theme-btn="light" aria-pressed="false" title="Light">☀︎<span class="sr"> Light</span></button>
+<button type="button" data-theme-btn="dark" aria-pressed="false" title="Dark">☾<span class="sr"> Dark</span></button></div>
+<button type="button" class="btn" data-print title="Print">⎙<span class="sr"> Print</span></button>
+<a class="btn" href="../../../../es/ediciones/2026/12/2026-12-09.html" hreflang="es">Español</a>
+</div></div></div>
+<main class="wrap">
+<header class="hero">
+<div><p class="date">Wednesday, December 9, 2026 · 🌐 Data in transit</p>
+<h1>When your browser asks before opening a site without HTTPS, don't brush it off with a click</h1><p class="sub">Chrome now warns by default before loading pages that travel unencrypted. What that warning means, when it's fine to keep going, and how to get the same protection in Safari and Firefox.</p>
+<ul class="facts"><li>Reading time: 3 min · Deep dive: 10 min</li><li>📱 Smartphone</li><li>📲 Tablet</li><li>💻 Laptop</li><li>🖥️ Desktop</li></ul></div>
+<div class="light" role="img" aria-label="Today's status: Heads-up day"><div class="housing"><div class="lamp rojo"></div><div class="lamp amarillo on"></div><div class="lamp verde"></div></div>
+<div class="label">Heads-up day</div></div>
+</header>
+
+<section aria-labelledby="s-sem"><h2 id="s-sem">Today's status</h2><div class="alertas"><article class="alerta amarillo" id="2026-12-09-chrome-159">
+<header><span class="pill amarillo">Heads-up</span><h3>Chrome 159 fixes 273 flaws, six of them critical</h3></header>
+<dl><dt>Who it affects</dt><dd>Anyone using Google Chrome on Windows, Mac, or Linux.</dd>
+<dt>What to do</dt><dd>Update to <strong>Chrome 159.0.8154.58</strong> or later (.59 also counts on Windows and Mac) from <strong>Help &gt; About Google Chrome</strong> and <strong>relaunch the browser</strong>: the update doesn't apply until you do.</dd>
+<dt class="deep">Details</dt><dd class="deep">Google shipped the new stable release on December 8, rolling out over the coming days or weeks. It fixes 273 security flaws; the six critical ones are buffer overflows and use-after-free bugs in ANGLE and Dawn (the graphics components), WebAudio, and ShapeDetection (CVE-2026-147933, CVE-2026-148045, CVE-2026-147989, CVE-2026-147913, CVE-2026-147937, and CVE-2026-147970). Google doesn't say any of them is being exploited.<div class="cves"><code>CVE-2026-147933</code><code>CVE-2026-148045</code><code>CVE-2026-147989</code><code>CVE-2026-147913</code><code>CVE-2026-147937</code><code>CVE-2026-147970</code></div></dd></dl>
+<p class="src"><a href="https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html" rel="noopener noreferrer">Google: Stable Channel Update for Desktop, Chrome 159 (Dec 8)</a></p></article><article class="alerta verde" id="2026-12-09-windows-diciembre">
+<header><span class="pill verde">For your information</span><h3>Windows: December update with no exploited Windows flaws</h3></header>
+<dl><dt>Who it affects</dt><dd>Windows 11 PCs (and Windows servers), through Windows Update.</dd>
+<dt>What to do</dt><dd>Install it as usual from <strong>Start &gt; Settings &gt; Windows Update</strong> and restart when prompted. On Windows 11 24H2, 25H2, and 26H2 it's <strong>KB5135566</strong>; on 26H1, <strong>KB5135564</strong>.</dd>
+<dt class="deep">Details</dt><dd class="deep">Microsoft released its monthly round on December 8. None of the Windows flaws fixed is listed as exploited: the two exploited bugs it cites this month, in Exchange Server and Azure API Management, were already in our December 6 and 7 alerts, and the Exchange one still has no permanent fix. The Windows 11 update also expands the set of devices that will automatically receive the new Secure Boot certificates. Microsoft lists an open known issue with files synced through Autodesk Desktop Connector.<div class="cves"></div></dd></dl>
+<p class="src"><a href="https://support.microsoft.com/en-us/servicing/os/windows-11/2026/12/kb5135566-windows-11-24h2-25h2-26h2-security-update" rel="noopener noreferrer">Microsoft: December 8, 2026—KB5135566 for Windows 11</a> · <a href="https://support.microsoft.com/en-us/servicing/os/windows-11/2026/12/kb5135564-windows-11-26h1-security-update" rel="noopener noreferrer">Microsoft: December 8, 2026—KB5135564 for Windows 11 26H1</a> · <a href="https://www.tenable.com/blog/microsofts-december-2026-patch-tuesday-addresses-1323-cves-cve-2026-145693" rel="noopener noreferrer">Tenable: Microsoft&#x27;s December 2026 Patch Tuesday</a></p></article></div><p class="nota">The day's color reflects the impact on the general public. Each alert has its own color for the people it affects. <a href="../../../alerts.html">See every alert we've issued</a>.</p></section>
+
+<section aria-labelledby="s-b"><h2 id="s-b">In a nutshell</h2>
+<div class="resumen"><div class="prose"><p>Almost every website now travels encrypted with <button type="button" class="term" popovertarget="g-https">HTTPS</button>: nobody on the network can read or change what you receive. The few still on <button type="button" class="term" popovertarget="g-http">HTTP</button> travel <strong>in the clear, with no protection against tampering</strong>.</p><p>Since this fall, Chrome <strong>asks you before opening</strong> a site that doesn't support HTTPS, unless you visit it often. Safari and Firefox have a similar warning, but you have to turn it on.</p><p>The warning doesn't mean the site is a scam. It means that if someone controls the network you're on, <strong>they could change what you see</strong>: a fake form or a booby-trapped download. To read, you can continue; to type in data or download, don't.</p></div>
+<aside class="esencial"><h3>The essentials</h3><ul><li>Keep "Always use secure connections" turned on in Chrome.</li><li>On iPhone and iPad, turn on Safari's "Not Secure Connection Warning."</li><li>If the warning shows up on your bank, a store, or a government site, don't continue: something's wrong.</li><li>On a site without HTTPS, never type passwords or card details, and don't download anything.</li></ul></aside></div>
+<h3>Real-world risk</h3><div class="riesgo"><div class="medidor"><div class="top"><span>Likelihood: low</span>
+<span class="barras bajo" aria-hidden="true"><i></i><i></i><i></i></span></div><p>Sites without HTTPS are now a small minority: in the early rollout, nearly 95% of Chrome desktop users saw no warning at all in a given week. And the attack requires someone on your same network (public Wi-Fi, a compromised router).</p></div><div class="medidor"><div class="top"><span>Impact: medium</span>
+<span class="barras medio" aria-hidden="true"><i></i><i></i><i></i></span></div><p>If you're only reading, the worst is usually an altered page. If you type a password or run a tampered download, you can lose the account or infect the device.</p></div></div></section>
+
+<section class="deep" aria-labelledby="s-c"><h2 id="s-c">How it works</h2><div class="prose"><h3>What changes between HTTP and HTTPS</h3><p>With HTTP, the page travels as-is between the site and your browser. Anyone in the middle (whoever runs the Wi-Fi, a tampered router, another device posing as the gateway) can <strong>read and modify it</strong> without you noticing.</p><p>With HTTPS, the connection is encrypted with TLS and the browser checks the site's certificate. Someone in the middle only sees which domain you're connecting to, not the content, and <strong>can't alter it</strong> without triggering an error.</p><p>Keep in mind: HTTPS protects the path, not the destination. The FTC points out that scammers can build encrypted sites too, so your data may be safe on its way and still end up with the people running the site. Today's warning is about the opposite case: sites that <strong>don't even</strong> protect the path.</p><h3>What Chrome does now, exactly</h3><p>Google announced in October 2025 that it would turn on <strong>Always use secure connections</strong> by default in Chrome 154 (October 2026), first for Enhanced Safe Browsing users and then for everyone. In October 2026 it confirmed the warning now reaches all users by default.</p><p>With the setting on, Chrome always tries the HTTPS version of every address. Only if the site doesn't support it does Chrome <strong>stop and ask you</strong> before loading it over HTTP. If you agree, it remembers: per Chromium's documentation, for 15 days, renewed each time you go back. That's why an HTTP site you use often will only warn you once.</p><p>By default it doesn't warn on <strong>private sites</strong>: local IP addresses like <code>192.168.1.1</code> (your router's admin page) or single-word names on a company intranet. Google's reasoning is that only an attacker on your own local network could abuse them.</p><h3>Why a page you only read still matters</h3><p>The risk with HTTP isn't just being "read." It's having the page <strong>changed</strong>. Google puts it this way: an attacker needs just one insecure navigation to hijack your browsing and send you elsewhere or slip in malware.</p><p>In practice, whoever controls the network can swap a program's download link, add a "sign in to continue" form, or redirect you to a copy of another site. If the page is just text you read and close, the possible damage is small; if you use it for anything more, it isn't.</p><h3>Safari, Firefox, and Edge</h3><p><strong>Safari</strong> automatically tries HTTPS when a site supports it, since Safari 15, according to the EFF. On iPhone and iPad you can add a warning before opening HTTP sites with the <em>Not Secure Connection Warning</em> setting. Safari also labels as "Not Secure" HTTP pages and pages that ask for a password or card number without encryption.</p><p><strong>Firefox</strong> has <em>HTTPS-Only Mode</em>: it tries HTTPS everywhere and, if the site doesn't support it, shows a <em>Secure Site Not Available</em> page with the option to go back or continue. You can turn it on in all windows or only in private ones.</p><p><strong>Edge</strong>, built on the same engine as Chrome, has tried to upgrade HTTP connections to HTTPS whenever possible since version 120, and since version 140 it also offers the always-secure-connections mode.</p></div></section>
+
+<section class="deep" aria-labelledby="s-a"><h2 id="s-a">What an attack looks like</h2><ol class="pasos-ataque"><li><strong>The setting</strong><p>You're on hotel or train station Wi-Fi. Someone on that same network has set up a fake access point or placed themselves as a <button type="button" class="term" popovertarget="g-intermediario">man in the middle</button> between the clients and the router.</p></li><li><strong>The way in</strong><p>You open an old site that only works over HTTP: a small shop, a forum, or the download page for a long-running program. That request travels unencrypted.</p></li><li><strong>The tampering</strong><p>The attacker doesn't need to break any encryption: they simply answer instead. They hand you the page with one change, for example the download link pointing to their own installer, or a box asking for your email and password.</p></li><li><strong>The jump</strong><p>If the page links to other sites, they can try to keep you on HTTP or send you to a copy of your bank's site at a look-alike address. This is where the browser warning and automatic HTTPS cut the attack short.</p></li><li><strong>Why it's harder now</strong><p>With automatic HTTPS, the browser doesn't even request the HTTP version of sites that support HTTPS, and sites using <button type="button" class="term" popovertarget="g-hsts">HSTS</button> can't be downgraded. The attacker is left with sites that truly lack HTTPS, and those are the ones that now warn you.</p></li></ol></section>
+
+<section class="deep" aria-labelledby="s-p"><h2 id="s-p">What an attacker can and can't do</h2>
+<div class="puede"><div class="si"><h3>Can</h3><ul><li>Read and fully modify a page you load over HTTP on their network.</li><li>Swap a download made from an HTTP page for a different file.</li><li>Insert fake forms or redirect you from an HTTP page to another site.</li><li>See which domains you connect to, even with HTTPS, unless you use encrypted DNS or a VPN.</li></ul></div><div class="no"><h3>Can't</h3><ul><li>Read or alter the content of sites and apps with properly implemented HTTPS.</li><li>Downgrade to HTTP a site that uses HSTS or is on the browser's preload list.</li><li>Make a certificate warning go away: if they try to impersonate an HTTPS site, the browser catches it.</li><li>Do anything if you're not on a network they control or can tamper with.</li></ul></div></div></section>
+
+<section aria-labelledby="s-m"><h2 id="s-m">What to do</h2><div class="medidas"><article class="medida"><h3>Check that Chrome always uses secure connections</h3>
+<ul class="badges"><li class="alto">Impact: high</li><li>Effort: low</li>
+<li>⏱ 1 min</li><li>For: everyone</li></ul>
+<p>It should be on by default in current versions, but it's worth checking that nothing turned it off. It's what makes Chrome always try HTTPS and ask before opening an unencrypted site.</p><div class="plataformas"><div class="plataforma"><h4>Computer</h4><ol><li>Type <code>chrome://settings/security</code> in the address bar.</li><li>Turn on <strong>Always use secure connections</strong> and keep the <strong>Warns you for insecure public sites</strong> option.</li></ol></div><div class="plataforma"><h4>Android</h4><ol><li>Chrome &gt; <strong>More</strong> (three dots) &gt; <strong>Settings</strong> &gt; <strong>Privacy and security</strong>.</li><li>Under "Security," turn on <strong>Always use secure connections</strong>.</li></ol></div></div></article><article class="medida"><h3>Turn on the warning in Safari</h3>
+<ul class="badges"><li class="medio">Impact: medium</li><li>Effort: low</li>
+<li>⏱ 1 min</li><li>For: everyone</li></ul>
+<p>Safari already tries HTTPS when it can, but without this setting it opens HTTP sites without asking.</p><div class="plataformas"><div class="plataforma"><h4>iPhone / iPad</h4><ol><li>Settings &gt; <strong>Apps</strong> &gt; <strong>Safari</strong>.</li><li>Under "Privacy &amp; Security," turn on <strong>Not Secure Connection Warning</strong>.</li></ol></div></div></article><article class="medida"><h3>Turn on HTTPS-Only Mode in Firefox</h3>
+<ul class="badges"><li class="medio">Impact: medium</li><li>Effort: low</li>
+<li>⏱ 1 min</li><li>For: everyone</li></ul>
+<p>If you use Firefox on a computer, this mode does the same as Chrome's setting: it tries HTTPS everywhere and warns you when it can't.</p><div class="plataformas"><div class="plataforma"><h4>Firefox (computer)</h4><ol><li>Menu &gt; <strong>Settings</strong> &gt; <strong>Privacy &amp; Security</strong> (in newer versions, under the advanced connection security settings).</li><li>Under <strong>HTTPS-Only Mode</strong>, choose to enable it in all windows.</li></ol></div></div></article><article class="medida"><h3>When the warning appears, use a simple rule</h3>
+<ul class="badges"><li class="alto">Impact: high</li><li>Effort: low</li>
+<li>⏱ habit</li><li>For: everyone</li></ul>
+<p>The warning is a question, not a block. What matters is what you're about to do on that page.</p><div class="plataformas"><div class="plataforma"><h4>Always</h4><ol><li>If you're only going to <strong>read</strong> and it's the site you expected, you can continue.</li><li>If you're going to <strong>type</strong> passwords, personal details, or card numbers, or <strong>download</strong> something, don't do it on that page.</li><li>If the warning shows up on your <strong>bank, a store, or a government site</strong> that has always had HTTPS, don't continue: type the address yourself or use your bookmark, and try cellular data.</li></ol></div></div></article><article class="medida deep"><h3>Warnings on private sites too<span class="deep-tag">Deep-dive level</span></h3>
+<ul class="badges"><li class="bajo">Impact: low</li><li>Effort: low</li>
+<li>⏱ 1 min</li><li>For: paranoid</li></ul>
+<p>If you often work on networks you don't control and open admin pages by local IP, you can ask Chrome to warn there too. You'll see a warning the first time you open your router or a printer.</p><div class="plataformas"><div class="plataforma"><h4>Chrome</h4><ol><li>Under <strong>Always use secure connections</strong>, choose <strong>Warns you for insecure public &amp; private sites</strong>.</li></ol></div></div></article><article class="medida deep"><h3>If you run a website: HTTPS, redirect, and HSTS<span class="deep-tag">Deep-dive level</span></h3>
+<ul class="badges"><li class="alto">Impact: high</li><li>Effort: medium</li>
+<li>⏱ 30 min</li><li>For: advanced</li></ul>
+<p>From now on, a site without HTTPS means your visitors see a warning before getting in. A free certificate and two server settings avoid that and protect them as well.</p><div class="plataformas"><div class="plataforma"><h4>Server</h4><ol><li>Install a valid certificate and redirect all <code>http://</code> traffic to <code>https://</code> on the same hostname.</li><li>Send the <code>Strict-Transport-Security</code> header starting with a short <code>max-age</code> (for example, one day) and raise it once everything works.</li><li>Only if you can keep HTTPS on every subdomain for the long haul, consider the preload list (see "Deep dive").</li></ol></div></div></article></div></section>
+
+<section aria-labelledby="s-v"><h2 id="s-v">Check it yourself</h2><div class="filas"><div class="fila"><h3>The address bar</h3><p>In Chrome and Safari, a site loading over HTTP is labeled <strong>Not Secure</strong>. If you see it on a page asking for your information, leave.</p></div><div class="fila"><h3>Chrome's setting</h3><p>At <code>chrome://settings/security</code>, <strong>Always use secure connections</strong> should be on. If it's locked, your organization manages it or, on Android, Advanced Protection pins it to the strictest mode.</p></div><div class="fila"><h3>Your own site</h3><p>If you run a website, check from a terminal that it sends the HSTS header: <code>curl -sI https://yourdomain.com | grep -i strict-transport-security</code>. If nothing comes back, you're not sending it yet.</p></div></div></section>
+
+<section class="innecesario" aria-labelledby="s-n"><h2 id="s-n">What you don't need to do</h2><div class="filas"><div class="fila"><h3>Installing extensions to force HTTPS</h3><p>The EFF retired its HTTPS Everywhere extension precisely because browsers now do this on their own. One more extension is one more piece with access to everything you browse.</p></div><div class="fila"><h3>Avoiding every site without HTTPS</h3><p>Reading an old recipe page or a manual over HTTP carries little risk. What to avoid is typing in data or downloading from it.</p></div><div class="fila"><h3>Turning on strict mode "just in case"</h3><p>Warnings on your home router or printer add nothing on your own network and train you to click "continue" without reading.</p></div><div class="fila"><h3>Turning on a VPN every time the warning appears</h3><p>At home or on cellular data it adds little. If you're on public Wi-Fi and need that site for more than reading, switching to cellular data is simpler.</p></div></div></section>
+
+<section aria-labelledby="s-mi"><h2 id="s-mi">Myth and reality</h2>
+<div class="mito"><div class="creencia"><h3>What people think</h3><p>"If I don't type anything on a site without HTTPS, nothing can happen to me."</p></div>
+<div class="hecho"><h3>What actually happens</h3><p>On a network you don't control, the problem with HTTP is that the page <strong>can be modified along the way</strong>: the download swapped, a fake form added, or a redirect. Google explained it that way when announcing the change: <strong>one insecure navigation</strong> is all an attacker needs to hijack your browsing.</p><p class="src"><a href="https://blog.google/security/https-by-defau/" rel="noopener noreferrer">Google: HTTPS by default in Chrome</a></p></div></div></section>
+
+<section class="deep" aria-labelledby="s-t"><h2 id="s-t">For technical readers</h2><div class="tecnico prose"><h3>The first-request problem</h3><p>When you type <code>example.com</code> or follow an <code>http://</code> link, the first request goes out unencrypted even if the server then redirects to HTTPS. That moment is what a man in the middle exploits to take over the connection and keep the victim on HTTP while speaking HTTPS to the real server (known as <em>SSL stripping</em>).</p><p>Browsers' automatic HTTPS upgrades close that gap for sites that support HTTPS: the browser asks for <code>https://</code> directly. Per Chromium's documentation, if you type <code>https://</code> explicitly or the site uses HSTS, Chrome <strong>doesn't fall back to HTTP</strong> even if the connection fails.</p><h3>HSTS and the preload list</h3><p>With the <code>Strict-Transport-Security</code> header, a site tells the browser that, for <code>max-age</code> seconds, it should only connect over HTTPS and not allow clicking through certificate errors. OWASP recommends it, but advises a short <code>max-age</code> (86400) during rollout in case of mistakes.</p><p>HSTS only kicks in after the first visit. To cover that one too, there's the preload list built into browsers. Requirements from hstspreload.org: a valid certificate, an HTTP-to-HTTPS redirect on the same host, every subdomain on HTTPS, and the header on the base domain with a <code>max-age</code> of at least 31536000 (one year), <code>includeSubDomains</code>, and <code>preload</code>.</p><p>Getting in is easy; getting out is slow: removal can take months to reach users through Chrome updates, and isn't guaranteed in other browsers. OWASP warns that the <code>preload</code> directive can have permanent consequences.</p><h3>Balanced mode and strict mode</h3><p>What Chrome turns on by default is <em>balanced</em> mode: it warns only on public sites and excludes <code>localhost</code>, local IPs, single-label hostnames, and non-unique names like <code>staging.local</code>. <em>Strict</em> mode warns on those private sites too.</p><p>Organizations can enforce either one with the <code>HttpsOnlyMode</code> policy and exempt specific hostnames with <code>HttpAllowlist</code>. On Android, Advanced Protection locks it to the public-and-private-sites mode.</p><h3>Captive portals: the HTTP that's still needed</h3><p>Sign-in portals on many public Wi-Fi networks work by intercepting requests, which is why they clash with HTTPS upgrades. Microsoft documents that Edge excludes captive portals, IP addresses, and non-unique hostnames from automatic upgrades. If a portal asks for anything beyond accepting terms or entering a code, remember it's the easiest page to fake.</p></div></section>
+
+<section class="deep" id="glosario" aria-labelledby="s-g"><h2 id="s-g">Glossary</h2><dl class="glos"><dt>HTTP</dt><dd>The protocol your browser uses to request and receive web pages. On its own it encrypts nothing: the page travels readable and modifiable.</dd><dt>HTTPS</dt><dd>HTTP inside a TLS-encrypted connection. It stops third parties from reading or changing the page along the way and verifies the site&#x27;s certificate.</dd><dt>HSTS</dt><dd>A header a website uses to tell the browser to connect to it only over HTTPS for a set period of time.</dd><dt>Man-in-the-middle attack (MITM)</dt><dd>An attack where someone places themselves between your device and the service you&#x27;re connecting to, so they can read or alter what passes through.</dd></dl></section>
+
+<section aria-labelledby="s-s"><h2 id="s-s">Sources</h2><ol class="fuentes"><li><a href="https://blog.google/security/https-by-defau/" rel="noopener noreferrer">Google: HTTPS by default in Chrome (Oct 28, 2025)</a></li><li><a href="https://blog.google/security/chrome-now-warns-before-insecure-http-connections/" rel="noopener noreferrer">Google: Chrome now warns before insecure HTTP connections (Oct 21, 2026)</a></li><li><a href="https://support.google.com/chrome/answer/10468685?hl=en" rel="noopener noreferrer">Google Chrome Help: Manage Chrome safety and security</a></li><li><a href="https://chromium.googlesource.com/chromium/src/+/main/docs/security/ask-before-http/ask-before-http-adoption-guide.md" rel="noopener noreferrer">Chromium: Adapting your website for Chrome&#x27;s Ask-before-HTTP warning</a></li><li><a href="https://support.apple.com/guide/iphone/get-http-website-warnings-iphfba2ed790/ios" rel="noopener noreferrer">Apple: Get a warning when you visit websites that use HTTP on iPhone</a></li><li><a href="https://support.apple.com/en-us/102279" rel="noopener noreferrer">Apple: If you see a &quot;Not Secure&quot; warning while browsing with Safari</a></li><li><a href="https://support.mozilla.org/kb/https-only-prefs" rel="noopener noreferrer">Mozilla: HTTPS-Only Mode in Firefox</a></li><li><a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/httpsupgradesenabled" rel="noopener noreferrer">Microsoft Learn: Edge HttpsUpgradesEnabled policy</a></li><li><a href="https://consumer.ftc.gov/are-public-wi-fi-networks-safe-what-you-need-know" rel="noopener noreferrer">FTC: Are public Wi-Fi networks safe? What you need to know</a></li><li><a href="https://www.eff.org/deeplinks/2021/09/https-actually-everywhere" rel="noopener noreferrer">EFF: HTTPS Is Actually Everywhere</a></li><li><a href="https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Strict_Transport_Security_Cheat_Sheet.html" rel="noopener noreferrer">OWASP: HTTP Strict Transport Security Cheat Sheet</a></li><li><a href="https://hstspreload.org/" rel="noopener noreferrer">HSTS Preload List: submission requirements</a></li></ol></section>
+</main>
+<footer><div class="wrap"><p>ZeroTrace · <a href="../../../index.html">Editions</a> · <a href="../../../alerts.html">Alert log</a> · <a href="../../../feed.xml">RSS</a></p><p>Content under CC BY 4.0. Code under MIT. No cookies, no trackers, and no third-party resources.</p></div></footer>
+<div popover id="g-http" class="gl-pop"><strong>HTTP</strong>The protocol your browser uses to request and receive web pages. On its own it encrypts nothing: the page travels readable and modifiable.</div><div popover id="g-https" class="gl-pop"><strong>HTTPS</strong>HTTP inside a TLS-encrypted connection. It stops third parties from reading or changing the page along the way and verifies the site&#x27;s certificate.</div><div popover id="g-hsts" class="gl-pop"><strong>HSTS</strong>A header a website uses to tell the browser to connect to it only over HTTPS for a set period of time.</div><div popover id="g-intermediario" class="gl-pop"><strong>Man-in-the-middle attack (MITM)</strong>An attack where someone places themselves between your device and the service you&#x27;re connecting to, so they can read or alter what passes through.</div>
+<script>
+(function(){
+  var d=document.documentElement;
+  function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function tema(t){if(t==="light"||t==="dark"){d.setAttribute("data-theme",t)}else{d.removeAttribute("data-theme")}
+    document.querySelectorAll("[data-theme-btn]").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-theme-btn")===(t||"auto")))})}
+  tema(get("zt-theme")||"auto");
+  document.querySelectorAll("[data-theme-btn]").forEach(function(b){b.addEventListener("click",function(){
+    var t=b.getAttribute("data-theme-btn");set("zt-theme",t);tema(t)})});
+  document.querySelectorAll("[data-print]").forEach(function(b){b.addEventListener("click",function(){window.print()})});
+  window.ZT={get:get,set:set};
+})();
+
+(function(){
+  var b=document.body;
+  function nivel(n){b.setAttribute("data-level",n);
+    document.querySelectorAll("[data-level-btn]").forEach(function(x){x.setAttribute("aria-pressed",String(x.getAttribute("data-level-btn")===n))})}
+  nivel(window.ZT.get("zt-level")==="deep"?"deep":"basic");
+  document.querySelectorAll("[data-level-btn]").forEach(function(x){x.addEventListener("click",function(){
+    var n=x.getAttribute("data-level-btn");window.ZT.set("zt-level",n);nivel(n)})});
+  if(!HTMLElement.prototype.hasOwnProperty("popover")){document.querySelectorAll(".term").forEach(function(t){
+    t.addEventListener("click",function(){nivel("deep");var g=document.getElementById("glosario");if(g)g.scrollIntoView()})})}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+{
+  "fecha": "2026-12-09",
+  "idioma": "en",
+  "foco": "transito",
+  "concepto": "warning-before-opening-a-site-without-https",
+  "titulo": "When your browser asks before opening a site without HTTPS, don't brush it off with a click",
+  "subtitulo": "Chrome now warns by default before loading pages that travel unencrypted. What that warning means, when it's fine to keep going, and how to get the same protection in Safari and Firefox.",
+  "dispositivos": ["smartphone", "tablet", "portatil", "sobremesa"],
+  "lectura": {"basico": 3, "fondo": 10},
+  "semaforo": {
+    "nivel": "amarillo",
+    "alertas": ["2026-12-09-chrome-159", "2026-12-09-windows-diciembre"]
+  },
+  "basico": {
+    "parrafos": [
+      "Almost every website now travels encrypted with [[https|HTTPS]]: nobody on the network can read or change what you receive. The few still on [[http|HTTP]] travel **in the clear, with no protection against tampering**.",
+      "Since this fall, Chrome **asks you before opening** a site that doesn't support HTTPS, unless you visit it often. Safari and Firefox have a similar warning, but you have to turn it on.",
+      "The warning doesn't mean the site is a scam. It means that if someone controls the network you're on, **they could change what you see**: a fake form or a booby-trapped download. To read, you can continue; to type in data or download, don't."
+    ],
+    "esencial": [
+      "Keep \"Always use secure connections\" turned on in Chrome.",
+      "On iPhone and iPad, turn on Safari's \"Not Secure Connection Warning.\"",
+      "If the warning shows up on your bank, a store, or a government site, don't continue: something's wrong.",
+      "On a site without HTTPS, never type passwords or card details, and don't download anything."
+    ]
+  },
+  "riesgo": {
+    "probabilidad": {"nivel": "bajo", "texto": "Sites without HTTPS are now a small minority: in the early rollout, nearly 95% of Chrome desktop users saw no warning at all in a given week. And the attack requires someone on your same network (public Wi-Fi, a compromised router)."},
+    "impacto": {"nivel": "medio", "texto": "If you're only reading, the worst is usually an altered page. If you type a password or run a tampered download, you can lose the account or infect the device."}
+  },
+  "fondo": [
+    {
+      "titulo": "What changes between HTTP and HTTPS",
+      "parrafos": [
+        "With HTTP, the page travels as-is between the site and your browser. Anyone in the middle (whoever runs the Wi-Fi, a tampered router, another device posing as the gateway) can **read and modify it** without you noticing.",
+        "With HTTPS, the connection is encrypted with TLS and the browser checks the site's certificate. Someone in the middle only sees which domain you're connecting to, not the content, and **can't alter it** without triggering an error.",
+        "Keep in mind: HTTPS protects the path, not the destination. The FTC points out that scammers can build encrypted sites too, so your data may be safe on its way and still end up with the people running the site. Today's warning is about the opposite case: sites that **don't even** protect the path."
+      ]
+    },
+    {
+      "titulo": "What Chrome does now, exactly",
+      "parrafos": [
+        "Google announced in October 2025 that it would turn on **Always use secure connections** by default in Chrome 154 (October 2026), first for Enhanced Safe Browsing users and then for everyone. In October 2026 it confirmed the warning now reaches all users by default.",
+        "With the setting on, Chrome always tries the HTTPS version of every address. Only if the site doesn't support it does Chrome **stop and ask you** before loading it over HTTP. If you agree, it remembers: per Chromium's documentation, for 15 days, renewed each time you go back. That's why an HTTP site you use often will only warn you once.",
+        "By default it doesn't warn on **private sites**: local IP addresses like `192.168.1.1` (your router's admin page) or single-word names on a company intranet. Google's reasoning is that only an attacker on your own local network could abuse them."
+      ]
+    },
+    {
+      "titulo": "Why a page you only read still matters",
+      "parrafos": [
+        "The risk with HTTP isn't just being \"read.\" It's having the page **changed**. Google puts it this way: an attacker needs just one insecure navigation to hijack your browsing and send you elsewhere or slip in malware.",
+        "In practice, whoever controls the network can swap a program's download link, add a \"sign in to continue\" form, or redirect you to a copy of another site. If the page is just text you read and close, the possible damage is small; if you use it for anything more, it isn't."
+      ]
+    },
+    {
+      "titulo": "Safari, Firefox, and Edge",
+      "parrafos": [
+        "**Safari** automatically tries HTTPS when a site supports it, since Safari 15, according to the EFF. On iPhone and iPad you can add a warning before opening HTTP sites with the *Not Secure Connection Warning* setting. Safari also labels as \"Not Secure\" HTTP pages and pages that ask for a password or card number without encryption.",
+        "**Firefox** has *HTTPS-Only Mode*: it tries HTTPS everywhere and, if the site doesn't support it, shows a *Secure Site Not Available* page with the option to go back or continue. You can turn it on in all windows or only in private ones.",
+        "**Edge**, built on the same engine as Chrome, has tried to upgrade HTTP connections to HTTPS whenever possible since version 120, and since version 140 it also offers the always-secure-connections mode."
+      ]
+    }
+  ],
+  "ataque": [
+    {"titulo": "The setting", "texto": "You're on hotel or train station Wi-Fi. Someone on that same network has set up a fake access point or placed themselves as a [[intermediario|man in the middle]] between the clients and the router."},
+    {"titulo": "The way in", "texto": "You open an old site that only works over HTTP: a small shop, a forum, or the download page for a long-running program. That request travels unencrypted."},
+    {"titulo": "The tampering", "texto": "The attacker doesn't need to break any encryption: they simply answer instead. They hand you the page with one change, for example the download link pointing to their own installer, or a box asking for your email and password."},
+    {"titulo": "The jump", "texto": "If the page links to other sites, they can try to keep you on HTTP or send you to a copy of your bank's site at a look-alike address. This is where the browser warning and automatic HTTPS cut the attack short."},
+    {"titulo": "Why it's harder now", "texto": "With automatic HTTPS, the browser doesn't even request the HTTP version of sites that support HTTPS, and sites using [[hsts|HSTS]] can't be downgraded. The attacker is left with sites that truly lack HTTPS, and those are the ones that now warn you."}
+  ],
+  "atacante": {
+    "puede": [
+      "Read and fully modify a page you load over HTTP on their network.",
+      "Swap a download made from an HTTP page for a different file.",
+      "Insert fake forms or redirect you from an HTTP page to another site.",
+      "See which domains you connect to, even with HTTPS, unless you use encrypted DNS or a VPN."
+    ],
+    "no_puede": [
+      "Read or alter the content of sites and apps with properly implemented HTTPS.",
+      "Downgrade to HTTP a site that uses HSTS or is on the browser's preload list.",
+      "Make a certificate warning go away: if they try to impersonate an HTTPS site, the browser catches it.",
+      "Do anything if you're not on a network they control or can tamper with."
+    ]
+  },
+  "medidas": [
+    {
+      "titulo": "Check that Chrome always uses secure connections",
+      "impacto": "alto", "esfuerzo": "bajo", "tiempo": "1 min", "para": "todos",
+      "texto": "It should be on by default in current versions, but it's worth checking that nothing turned it off. It's what makes Chrome always try HTTPS and ask before opening an unencrypted site.",
+      "pasos": {
+        "Computer": ["Type `chrome://settings/security` in the address bar.", "Turn on **Always use secure connections** and keep the **Warns you for insecure public sites** option."],
+        "Android": ["Chrome > **More** (three dots) > **Settings** > **Privacy and security**.", "Under \"Security,\" turn on **Always use secure connections**."]
+      }
+    },
+    {
+      "titulo": "Turn on the warning in Safari",
+      "impacto": "medio", "esfuerzo": "bajo", "tiempo": "1 min", "para": "todos",
+      "texto": "Safari already tries HTTPS when it can, but without this setting it opens HTTP sites without asking.",
+      "pasos": {
+        "iPhone / iPad": ["Settings > **Apps** > **Safari**.", "Under \"Privacy & Security,\" turn on **Not Secure Connection Warning**."]
+      }
+    },
+    {
+      "titulo": "Turn on HTTPS-Only Mode in Firefox",
+      "impacto": "medio", "esfuerzo": "bajo", "tiempo": "1 min", "para": "todos",
+      "texto": "If you use Firefox on a computer, this mode does the same as Chrome's setting: it tries HTTPS everywhere and warns you when it can't.",
+      "pasos": {
+        "Firefox (computer)": ["Menu > **Settings** > **Privacy & Security** (in newer versions, under the advanced connection security settings).", "Under **HTTPS-Only Mode**, choose to enable it in all windows."]
+      }
+    },
+    {
+      "titulo": "When the warning appears, use a simple rule",
+      "impacto": "alto", "esfuerzo": "bajo", "tiempo": "habit", "para": "todos",
+      "texto": "The warning is a question, not a block. What matters is what you're about to do on that page.",
+      "pasos": {
+        "Always": ["If you're only going to **read** and it's the site you expected, you can continue.", "If you're going to **type** passwords, personal details, or card numbers, or **download** something, don't do it on that page.", "If the warning shows up on your **bank, a store, or a government site** that has always had HTTPS, don't continue: type the address yourself or use your bookmark, and try cellular data."]
+      }
+    },
+    {
+      "titulo": "Warnings on private sites too",
+      "impacto": "bajo", "esfuerzo": "bajo", "tiempo": "1 min", "para": "paranoico",
+      "texto": "If you often work on networks you don't control and open admin pages by local IP, you can ask Chrome to warn there too. You'll see a warning the first time you open your router or a printer.",
+      "pasos": {
+        "Chrome": ["Under **Always use secure connections**, choose **Warns you for insecure public & private sites**."]
+      }
+    },
+    {
+      "titulo": "If you run a website: HTTPS, redirect, and HSTS",
+      "impacto": "alto", "esfuerzo": "medio", "tiempo": "30 min", "para": "avanzado",
+      "texto": "From now on, a site without HTTPS means your visitors see a warning before getting in. A free certificate and two server settings avoid that and protect them as well.",
+      "pasos": {
+        "Server": ["Install a valid certificate and redirect all `http://` traffic to `https://` on the same hostname.", "Send the `Strict-Transport-Security` header starting with a short `max-age` (for example, one day) and raise it once everything works.", "Only if you can keep HTTPS on every subdomain for the long haul, consider the preload list (see \"Deep dive\")."]
+      }
+    }
+  ],
+  "comprobar": [
+    {"titulo": "The address bar", "texto": "In Chrome and Safari, a site loading over HTTP is labeled **Not Secure**. If you see it on a page asking for your information, leave."},
+    {"titulo": "Chrome's setting", "texto": "At `chrome://settings/security`, **Always use secure connections** should be on. If it's locked, your organization manages it or, on Android, Advanced Protection pins it to the strictest mode."},
+    {"titulo": "Your own site", "texto": "If you run a website, check from a terminal that it sends the HSTS header: `curl -sI https://yourdomain.com | grep -i strict-transport-security`. If nothing comes back, you're not sending it yet."}
+  ],
+  "innecesario": [
+    {"titulo": "Installing extensions to force HTTPS", "texto": "The EFF retired its HTTPS Everywhere extension precisely because browsers now do this on their own. One more extension is one more piece with access to everything you browse."},
+    {"titulo": "Avoiding every site without HTTPS", "texto": "Reading an old recipe page or a manual over HTTP carries little risk. What to avoid is typing in data or downloading from it."},
+    {"titulo": "Turning on strict mode \"just in case\"", "texto": "Warnings on your home router or printer add nothing on your own network and train you to click \"continue\" without reading."},
+    {"titulo": "Turning on a VPN every time the warning appears", "texto": "At home or on cellular data it adds little. If you're on public Wi-Fi and need that site for more than reading, switching to cellular data is simpler."}
+  ],
+  "mito": {
+    "mito": "\"If I don't type anything on a site without HTTPS, nothing can happen to me.\"",
+    "realidad": "On a network you don't control, the problem with HTTP is that the page **can be modified along the way**: the download swapped, a fake form added, or a redirect. Google explained it that way when announcing the change: **one insecure navigation** is all an attacker needs to hijack your browsing.",
+    "fuente": {"titulo": "Google: HTTPS by default in Chrome", "url": "https://blog.google/security/https-by-defau/"}
+  },
+  "tecnico": [
+    {
+      "titulo": "The first-request problem",
+      "parrafos": [
+        "When you type `example.com` or follow an `http://` link, the first request goes out unencrypted even if the server then redirects to HTTPS. That moment is what a man in the middle exploits to take over the connection and keep the victim on HTTP while speaking HTTPS to the real server (known as *SSL stripping*).",
+        "Browsers' automatic HTTPS upgrades close that gap for sites that support HTTPS: the browser asks for `https://` directly. Per Chromium's documentation, if you type `https://` explicitly or the site uses HSTS, Chrome **doesn't fall back to HTTP** even if the connection fails."
+      ]
+    },
+    {
+      "titulo": "HSTS and the preload list",
+      "parrafos": [
+        "With the `Strict-Transport-Security` header, a site tells the browser that, for `max-age` seconds, it should only connect over HTTPS and not allow clicking through certificate errors. OWASP recommends it, but advises a short `max-age` (86400) during rollout in case of mistakes.",
+        "HSTS only kicks in after the first visit. To cover that one too, there's the preload list built into browsers. Requirements from hstspreload.org: a valid certificate, an HTTP-to-HTTPS redirect on the same host, every subdomain on HTTPS, and the header on the base domain with a `max-age` of at least 31536000 (one year), `includeSubDomains`, and `preload`.",
+        "Getting in is easy; getting out is slow: removal can take months to reach users through Chrome updates, and isn't guaranteed in other browsers. OWASP warns that the `preload` directive can have permanent consequences."
+      ]
+    },
+    {
+      "titulo": "Balanced mode and strict mode",
+      "parrafos": [
+        "What Chrome turns on by default is *balanced* mode: it warns only on public sites and excludes `localhost`, local IPs, single-label hostnames, and non-unique names like `staging.local`. *Strict* mode warns on those private sites too.",
+        "Organizations can enforce either one with the `HttpsOnlyMode` policy and exempt specific hostnames with `HttpAllowlist`. On Android, Advanced Protection locks it to the public-and-private-sites mode."
+      ]
+    },
+    {
+      "titulo": "Captive portals: the HTTP that's still needed",
+      "parrafos": [
+        "Sign-in portals on many public Wi-Fi networks work by intercepting requests, which is why they clash with HTTPS upgrades. Microsoft documents that Edge excludes captive portals, IP addresses, and non-unique hostnames from automatic upgrades. If a portal asks for anything beyond accepting terms or entering a code, remember it's the easiest page to fake."
+      ]
+    }
+  ],
+  "glosario": {
+    "http": ["HTTP", "The protocol your browser uses to request and receive web pages. On its own it encrypts nothing: the page travels readable and modifiable."],
+    "https": ["HTTPS", "HTTP inside a TLS-encrypted connection. It stops third parties from reading or changing the page along the way and verifies the site's certificate."],
+    "hsts": ["HSTS", "A header a website uses to tell the browser to connect to it only over HTTPS for a set period of time."],
+    "intermediario": ["Man-in-the-middle attack (MITM)", "An attack where someone places themselves between your device and the service you're connecting to, so they can read or alter what passes through."]
+  },
+  "fuentes": [
+    {"titulo": "Google: HTTPS by default in Chrome (Oct 28, 2025)", "url": "https://blog.google/security/https-by-defau/"},
+    {"titulo": "Google: Chrome now warns before insecure HTTP connections (Oct 21, 2026)", "url": "https://blog.google/security/chrome-now-warns-before-insecure-http-connections/"},
+    {"titulo": "Google Chrome Help: Manage Chrome safety and security", "url": "https://support.google.com/chrome/answer/10468685?hl=en"},
+    {"titulo": "Chromium: Adapting your website for Chrome's Ask-before-HTTP warning", "url": "https://chromium.googlesource.com/chromium/src/+/main/docs/security/ask-before-http/ask-before-http-adoption-guide.md"},
+    {"titulo": "Apple: Get a warning when you visit websites that use HTTP on iPhone", "url": "https://support.apple.com/guide/iphone/get-http-website-warnings-iphfba2ed790/ios"},
+    {"titulo": "Apple: If you see a \"Not Secure\" warning while browsing with Safari", "url": "https://support.apple.com/en-us/102279"},
+    {"titulo": "Mozilla: HTTPS-Only Mode in Firefox", "url": "https://support.mozilla.org/kb/https-only-prefs"},
+    {"titulo": "Microsoft Learn: Edge HttpsUpgradesEnabled policy", "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/httpsupgradesenabled"},
+    {"titulo": "FTC: Are public Wi-Fi networks safe? What you need to know", "url": "https://consumer.ftc.gov/are-public-wi-fi-networks-safe-what-you-need-know"},
+    {"titulo": "EFF: HTTPS Is Actually Everywhere", "url": "https://www.eff.org/deeplinks/2021/09/https-actually-everywhere"},
+    {"titulo": "OWASP: HTTP Strict Transport Security Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Strict_Transport_Security_Cheat_Sheet.html"},
+    {"titulo": "HSTS Preload List: submission requirements", "url": "https://hstspreload.org/"}
+  ]
+}

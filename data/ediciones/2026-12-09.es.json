@@ -1,0 +1,202 @@
+{
+  "fecha": "2026-12-09",
+  "idioma": "es",
+  "foco": "transito",
+  "concepto": "aviso-antes-de-abrir-una-web-sin-https",
+  "titulo": "Si el navegador te pregunta antes de abrir una web sin HTTPS, no lo despaches con un clic",
+  "subtitulo": "Chrome ya avisa por defecto antes de cargar páginas que viajan sin cifrar. Qué significa ese aviso, cuándo puedes seguir sin miedo y cómo tener la misma protección en Safari y Firefox.",
+  "dispositivos": ["smartphone", "tablet", "portatil", "sobremesa"],
+  "lectura": {"basico": 3, "fondo": 10},
+  "semaforo": {
+    "nivel": "amarillo",
+    "alertas": ["2026-12-09-chrome-159", "2026-12-09-windows-diciembre"]
+  },
+  "basico": {
+    "parrafos": [
+      "Casi todas las webs viajan ya cifradas con [[https|HTTPS]]: nadie en la red puede leer ni cambiar lo que recibes. Las pocas que siguen con [[http|HTTP]] van **a la vista y sin protección contra cambios**.",
+      "Desde este otoño, Chrome **te pregunta antes de abrir** una web que no admite HTTPS, salvo que la visites a menudo. Safari y Firefox tienen un aviso parecido, pero hay que activarlo.",
+      "Ese aviso no significa que la web sea un fraude. Significa que, si alguien controla la red en la que estás, **podría cambiar lo que ves**: un formulario falso o una descarga con trampa. Para leer, puedes continuar; para escribir datos o descargar, no."
+    ],
+    "esencial": [
+      "Deja activado «Usar siempre conexiones seguras» en Chrome.",
+      "En iPhone y iPad, activa la «Advertencia de conexión no segura» de Safari.",
+      "Si aparece el aviso en tu banco, una tienda o un organismo, no continúes: algo va mal.",
+      "En una web sin HTTPS, nunca escribas contraseñas ni datos de tarjeta, ni descargues nada."
+    ]
+  },
+  "riesgo": {
+    "probabilidad": {"nivel": "bajo", "texto": "Las webs sin HTTPS ya son una minoría: en el despliegue inicial, cerca del 95 % de los usuarios de Chrome en ordenador no vio ningún aviso en toda una semana. Además, el ataque exige a alguien en tu misma red (una wifi pública, un router comprometido)."},
+    "impacto": {"nivel": "medio", "texto": "Si solo lees, lo peor suele ser una página alterada. Si escribes una contraseña o ejecutas una descarga manipulada, puedes perder la cuenta o infectar el equipo."}
+  },
+  "fondo": [
+    {
+      "titulo": "Qué cambia entre HTTP y HTTPS",
+      "parrafos": [
+        "Con HTTP, la página viaja tal cual entre la web y tu navegador. Cualquiera que esté en medio (el operador de la wifi, un router manipulado, otro equipo que se haga pasar por la puerta de enlace) puede **leerla y modificarla** sin que lo notes.",
+        "Con HTTPS, la conexión se cifra con TLS y el navegador comprueba el certificado del sitio. Quien está en medio solo ve a qué dominio te conectas, no el contenido, y **no puede alterarlo** sin que salte un error.",
+        "Ojo: HTTPS protege el camino, no el destino. INCIBE recuerda que el candado no garantiza que la web sea legítima: una web fraudulenta también puede tener su certificado. Por eso el aviso de hoy va de lo contrario: de webs que **ni siquiera** protegen el camino."
+      ]
+    },
+    {
+      "titulo": "Qué hace exactamente Chrome ahora",
+      "parrafos": [
+        "Google anunció en octubre de 2025 que activaría por defecto el ajuste **Usar siempre conexiones seguras** en Chrome 154 (octubre de 2026), primero para quien usaba la Protección mejorada y luego para todos. En octubre de 2026 confirmó que ya está extendido a todos los usuarios.",
+        "Con el ajuste activo, Chrome intenta siempre la versión HTTPS de cada dirección. Solo si la web no la admite **se detiene y te pregunta** antes de cargarla por HTTP. Si aceptas, recuerda tu decisión: según la documentación de Chromium, durante 15 días, que se renuevan cada vez que vuelves. Por eso una web HTTP que usas a menudo solo te avisará una vez.",
+        "Por defecto no avisa en los **sitios privados**: direcciones IP locales como `192.168.1.1` (el panel de tu router) o nombres de una sola palabra de la intranet de una empresa. Google lo justifica porque solo un atacante en tu misma red local podría aprovecharlos."
+      ]
+    },
+    {
+      "titulo": "Por qué una web que solo vas a leer también importa",
+      "parrafos": [
+        "El riesgo de HTTP no es solo que te «lean». Es que te **cambien** la página. Google lo resume así: a un atacante le basta una sola navegación insegura para secuestrar tu navegación y llevarte a otra página o colarte malware.",
+        "En la práctica, quien controla la red puede sustituir el enlace de descarga de un programa, añadir un formulario de «inicia sesión para continuar» o redirigirte a una copia de otra web. Si la página es solo texto que lees y cierras, el daño posible es pequeño; si la usas para algo más, ya no."
+      ]
+    },
+    {
+      "titulo": "Safari, Firefox y Edge",
+      "parrafos": [
+        "**Safari** intenta HTTPS automáticamente cuando la web lo admite desde Safari 15, según la EFF. En iPhone y iPad puedes añadir un aviso antes de abrir webs HTTP con el ajuste *Advertencia de conexión no segura*. Además, Safari marca como «No seguro» las páginas HTTP y las que piden contraseña o tarjeta sin cifrar.",
+        "**Firefox** tiene el *Modo solo HTTPS*: intenta HTTPS en todo y, si la web no lo admite, muestra la página *Sitio seguro no disponible* con la opción de volver atrás o continuar. Puedes activarlo en todas las ventanas o solo en las privadas.",
+        "**Edge**, basado en el mismo motor que Chrome, intenta pasar las conexiones HTTP a HTTPS siempre que puede desde su versión 120, y desde la 140 ofrece también el modo de conexiones siempre seguras."
+      ]
+    }
+  ],
+  "ataque": [
+    {"titulo": "El escenario", "texto": "Estás en la wifi de un hotel o de una estación. Alguien en esa misma red ha montado un punto de acceso falso o se ha colocado como [[intermediario|intermediario]] entre los clientes y el router."},
+    {"titulo": "La puerta de entrada", "texto": "Abres una web antigua que solo funciona por HTTP: la de un pequeño comercio, un foro o la página de descargas de un programa veterano. Esa petición viaja sin cifrar."},
+    {"titulo": "La manipulación", "texto": "El atacante no necesita romper ningún cifrado: simplemente responde él. Te devuelve la página con un cambio, por ejemplo el enlace de descarga apuntando a su propio instalador o un recuadro que pide tu correo y contraseña."},
+    {"titulo": "El salto", "texto": "Si la página enlaza a otras webs, puede intentar mantenerte en HTTP o mandarte a una copia de la web de tu banco con una dirección parecida. Aquí es donde el aviso del navegador y el HTTPS automático cortan el ataque."},
+    {"titulo": "Por qué ya cuesta más", "texto": "Con el HTTPS automático, el navegador ni siquiera pide la versión HTTP de las webs que admiten HTTPS, y las que usan [[hsts|HSTS]] no se pueden degradar. Al atacante solo le quedan las webs que de verdad no tienen HTTPS, y son las que ahora te avisan."}
+  ],
+  "atacante": {
+    "puede": [
+      "Leer y modificar por completo una página que cargas por HTTP en su red.",
+      "Cambiar una descarga hecha desde una página HTTP por otro archivo.",
+      "Insertar formularios falsos o redirigirte desde una página HTTP a otra web.",
+      "Ver a qué dominios te conectas, aunque uses HTTPS, salvo que uses DNS cifrado o una VPN."
+    ],
+    "no_puede": [
+      "Leer ni alterar el contenido de las webs y apps con HTTPS bien implementado.",
+      "Degradar a HTTP una web que use HSTS o que esté en la lista de precarga del navegador.",
+      "Hacer que un aviso de certificado desaparezca: si intenta suplantar una web HTTPS, el navegador lo detecta.",
+      "Hacer nada si no estás en una red que él controle o pueda manipular."
+    ]
+  },
+  "medidas": [
+    {
+      "titulo": "Comprueba que Chrome usa siempre conexiones seguras",
+      "impacto": "alto", "esfuerzo": "bajo", "tiempo": "1 min", "para": "todos",
+      "texto": "Debería estar activado de serie en las versiones actuales, pero conviene comprobar que nadie lo ha desactivado. Es lo que hace que Chrome intente HTTPS siempre y te pregunte antes de abrir una web sin cifrar.",
+      "pasos": {
+        "Ordenador": ["Escribe `chrome://settings/security` en la barra de direcciones.", "Activa **Usar siempre conexiones seguras** y deja la opción **Te avisa de los sitios públicos no seguros**."],
+        "Android": ["Chrome > **Más** (tres puntos) > **Configuración** > **Privacidad y seguridad**.", "En «Seguridad», activa **Usar siempre conexiones seguras**."]
+      }
+    },
+    {
+      "titulo": "Activa el aviso en Safari",
+      "impacto": "medio", "esfuerzo": "bajo", "tiempo": "1 min", "para": "todos",
+      "texto": "Safari ya intenta HTTPS cuando puede, pero sin este ajuste abre las webs HTTP sin preguntarte.",
+      "pasos": {
+        "iPhone / iPad": ["Ajustes > **Apps** > **Safari**.", "En «Privacidad y seguridad», activa **Advertencia de conexión no segura**."]
+      }
+    },
+    {
+      "titulo": "Activa el Modo solo HTTPS en Firefox",
+      "impacto": "medio", "esfuerzo": "bajo", "tiempo": "1 min", "para": "todos",
+      "texto": "Si usas Firefox en el ordenador, este modo hace lo mismo que el ajuste de Chrome: intenta HTTPS en todo y te avisa si no es posible.",
+      "pasos": {
+        "Firefox (ordenador)": ["Menú > **Ajustes** > **Privacidad & Seguridad** (en versiones recientes, dentro de la configuración avanzada de seguridad de la conexión).", "En **Modo solo HTTPS**, elige activarlo en todas las ventanas."]
+      }
+    },
+    {
+      "titulo": "Cuando salga el aviso, decide con una regla sencilla",
+      "impacto": "alto", "esfuerzo": "bajo", "tiempo": "hábito", "para": "todos",
+      "texto": "El aviso es una pregunta, no un bloqueo. Lo importante es qué vas a hacer en esa página.",
+      "pasos": {
+        "Siempre": ["Si solo vas a **leer** y la web es la que esperabas, puedes continuar.", "Si vas a **escribir** contraseñas, datos personales o de tarjeta, o a **descargar** algo, no lo hagas en esa página.", "Si el aviso sale en tu **banco, una tienda o un organismo** que siempre ha tenido HTTPS, no continúes: escribe tú la dirección o usa tu marcador, y prueba con datos móviles."]
+      }
+    },
+    {
+      "titulo": "Avisos también en sitios privados",
+      "impacto": "bajo", "esfuerzo": "bajo", "tiempo": "1 min", "para": "paranoico",
+      "texto": "Si trabajas a menudo en redes que no controlas y accedes a paneles por IP local, puedes pedir a Chrome que avise también ahí. Verás un aviso la primera vez que entres en el router o en una impresora.",
+      "pasos": {
+        "Chrome": ["En **Usar siempre conexiones seguras**, elige **Te avisa de los sitios públicos y privados no seguros**."]
+      }
+    },
+    {
+      "titulo": "Si tienes una web: HTTPS, redirección y HSTS",
+      "impacto": "alto", "esfuerzo": "medio", "tiempo": "30 min", "para": "avanzado",
+      "texto": "Desde ahora, una web sin HTTPS hará que tus visitantes vean un aviso antes de entrar. Con un certificado gratuito y dos ajustes en el servidor lo evitas y, además, los proteges.",
+      "pasos": {
+        "Servidor": ["Instala un certificado válido y redirige todo el tráfico de `http://` a `https://` en el mismo nombre.", "Envía la cabecera `Strict-Transport-Security` empezando con un `max-age` corto (por ejemplo, un día) y súbelo cuando todo funcione.", "Solo si puedes mantener HTTPS en todos los subdominios a largo plazo, valora la lista de precarga (ver «A fondo»)."]
+      }
+    }
+  ],
+  "comprobar": [
+    {"titulo": "La barra de direcciones", "texto": "En Chrome y Safari, una web que carga por HTTP aparece marcada como **No segura**. Si la ves en una página donde te piden datos, sal de ella."},
+    {"titulo": "El ajuste de Chrome", "texto": "En `chrome://settings/security`, **Usar siempre conexiones seguras** debe estar activado. Si aparece bloqueado, lo gestiona tu empresa o, en Android, la Protección avanzada, que lo fija en el modo más estricto."},
+    {"titulo": "Tu propia web", "texto": "Si mantienes una web, comprueba desde un terminal que responde con la cabecera HSTS: `curl -sI https://tudominio.es | grep -i strict-transport-security`. Si no aparece nada, aún no la envías."}
+  ],
+  "innecesario": [
+    {"titulo": "Instalar extensiones para forzar HTTPS", "texto": "La EFF retiró su extensión HTTPS Everywhere precisamente porque los navegadores ya lo hacen solos. Una extensión más es otra pieza con acceso a todo lo que navegas."},
+    {"titulo": "Huir de toda web sin HTTPS", "texto": "Leer una página antigua de recetas o un manual por HTTP tiene un riesgo pequeño. Lo que hay que evitar es escribir datos o descargar desde ella."},
+    {"titulo": "Activar el modo estricto «por si acaso»", "texto": "Los avisos en el router o la impresora de casa no aportan nada en tu propia red y acostumbran a pulsar «continuar» sin leer."},
+    {"titulo": "Conectar la VPN cada vez que salga el aviso", "texto": "En casa o con datos móviles aporta poco. Si estás en una wifi pública y necesitas esa web para algo más que leer, cambiar a datos móviles es más sencillo."}
+  ],
+  "mito": {
+    "mito": "«Si en una web sin HTTPS no escribo nada, no me puede pasar nada.»",
+    "realidad": "En una red que no controlas, el problema de HTTP es que la página **se puede modificar por el camino**: cambiar la descarga, añadir un formulario falso o redirigirte. Google lo explica así al justificar el cambio: basta **una sola navegación insegura** para que un atacante secuestre tu navegación.",
+    "fuente": {"titulo": "Google: HTTPS por defecto en Chrome (en inglés)", "url": "https://blog.google/security/https-by-defau/"}
+  },
+  "tecnico": [
+    {
+      "titulo": "El problema de la primera petición",
+      "parrafos": [
+        "Cuando escribes `ejemplo.com` o sigues un enlace `http://`, la primera petición sale sin cifrar aunque el servidor redirija después a HTTPS. Ese instante es el que aprovecha un intermediario para quedarse con la conexión y mantener a la víctima en HTTP mientras él habla HTTPS con el servidor real (lo que se conoce como *SSL stripping*).",
+        "La mejora automática a HTTPS de los navegadores elimina ese hueco para las webs que admiten HTTPS: el navegador pide directamente `https://`. Según la documentación de Chromium, si escribes `https://` explícitamente o la web usa HSTS, Chrome **no recurre a HTTP** aunque falle la conexión."
+      ]
+    },
+    {
+      "titulo": "HSTS y la lista de precarga",
+      "parrafos": [
+        "Con la cabecera `Strict-Transport-Security`, una web le dice al navegador que, durante `max-age` segundos, solo acepte conectarse a ella por HTTPS y sin permitir saltarse errores de certificado. OWASP lo recomienda, pero aconseja un `max-age` corto (86400) durante el despliegue por si hay errores.",
+        "HSTS solo funciona a partir de la primera visita. Para cubrir también esa, existe la lista de precarga integrada en los navegadores. Requisitos de hstspreload.org: certificado válido, redirección de HTTP a HTTPS en el mismo nombre, todos los subdominios en HTTPS y la cabecera en el dominio base con `max-age` de al menos 31536000 (un año), `includeSubDomains` y `preload`.",
+        "Entrar es fácil y salir es lento: la retirada puede tardar meses en llegar a los usuarios con las actualizaciones de Chrome, y no se garantiza en otros navegadores. OWASP advierte de que la directiva `preload` puede tener consecuencias permanentes."
+      ]
+    },
+    {
+      "titulo": "Modo equilibrado y modo estricto",
+      "parrafos": [
+        "Lo que Chrome activa por defecto es el modo *equilibrado* (balanced): avisa solo en sitios públicos y excluye `localhost`, IP locales, nombres de una sola etiqueta y nombres no únicos como `staging.local`. El modo *estricto* avisa también en esos sitios privados.",
+        "Las empresas pueden fijar uno u otro con la política `HttpsOnlyMode` y eximir nombres concretos con `HttpAllowlist`. En Android, la Protección avanzada lo bloquea en el modo de sitios públicos y privados."
+      ]
+    },
+    {
+      "titulo": "Portales cautivos: el HTTP que todavía hace falta",
+      "parrafos": [
+        "Los portales de acceso de muchas wifi públicas funcionan interceptando peticiones, y por eso chocan con la mejora a HTTPS. Microsoft documenta que Edge excluye de la mejora automática los portales cautivos, las direcciones IP y los nombres no únicos. Si un portal te pide algo más que aceptar condiciones o un código, recuerda que es la página más fácil de falsificar."
+      ]
+    }
+  ],
+  "glosario": {
+    "http": ["HTTP", "Protocolo con el que el navegador pide y recibe páginas web. Por sí solo no cifra nada: la página viaja legible y modificable."],
+    "https": ["HTTPS", "HTTP dentro de una conexión cifrada con TLS. Impide que terceros lean o cambien la página por el camino y verifica el certificado del sitio."],
+    "hsts": ["HSTS", "Cabecera con la que una web pide al navegador que solo se conecte a ella por HTTPS durante un tiempo determinado."],
+    "intermediario": ["Ataque de intermediario (MITM)", "Ataque en el que alguien se coloca entre tu dispositivo y el servicio al que te conectas para leer o alterar lo que pasa por medio."]
+  },
+  "fuentes": [
+    {"titulo": "Google: HTTPS por defecto en Chrome (28/10/2025, en inglés)", "url": "https://blog.google/security/https-by-defau/"},
+    {"titulo": "Google: Chrome ya avisa antes de las conexiones HTTP inseguras (21/10/2026, en inglés)", "url": "https://blog.google/security/chrome-now-warns-before-insecure-http-connections/"},
+    {"titulo": "Ayuda de Google Chrome: gestionar la seguridad de Chrome", "url": "https://support.google.com/chrome/answer/10468685?hl=es"},
+    {"titulo": "Chromium: adaptar tu web al aviso antes de HTTP (en inglés)", "url": "https://chromium.googlesource.com/chromium/src/+/main/docs/security/ask-before-http/ask-before-http-adoption-guide.md"},
+    {"titulo": "Apple: recibir un aviso al visitar sitios web que usan HTTP en el iPad", "url": "https://support.apple.com/es-es/guide/ipad/ipad5e889d19/ipados"},
+    {"titulo": "Apple: si ves el aviso «No seguro» en Safari", "url": "https://support.apple.com/es-es/102279"},
+    {"titulo": "Mozilla: Modo solo HTTPS en Firefox", "url": "https://support.mozilla.org/es/kb/https-only-prefs"},
+    {"titulo": "Microsoft Learn: política HttpsUpgradesEnabled de Edge (en inglés)", "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/httpsupgradesenabled"},
+    {"titulo": "INCIBE: HTTPS y certificados digitales, ¿me debo fiar de todos?", "url": "https://www.incibe.es/ciudadania/blog/https-y-certificados-digitales-me-debo-fiar-de-todos"},
+    {"titulo": "EFF: HTTPS ya está en todas partes (retirada de HTTPS Everywhere, en inglés)", "url": "https://www.eff.org/deeplinks/2021/09/https-actually-everywhere"},
+    {"titulo": "OWASP: HTTP Strict Transport Security Cheat Sheet (en inglés)", "url": "https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Strict_Transport_Security_Cheat_Sheet.html"},
+    {"titulo": "HSTS Preload List: requisitos de inclusión (en inglés)", "url": "https://hstspreload.org/"}
+  ]
+}

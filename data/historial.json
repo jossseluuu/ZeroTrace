@@ -1,14 +1,14 @@
 {
-  "actualizado": "2026-12-08T12:52:20+01:00",
+  "actualizado": "2026-12-09T10:35:35+01:00",
   "regla": "El foco de cada día se elige al azar entre los que no aparezcan en las 7 ediciones anteriores.",
   "focos_recientes": [
+    "transito",
     "habitos",
     "incidentes",
     "identidad",
     "tablets",
     "sobremesa",
-    "programacion",
-    "portatiles"
+    "programacion"
   ],
   "conceptos_por_foco": {
     "smart-tv": [
@@ -47,6 +47,10 @@
       {
         "fecha": "2026-12-01",
         "concepto": "vpn-que-protege-y-que-no"
+      },
+      {
+        "fecha": "2026-12-09",
+        "concepto": "aviso-antes-de-abrir-una-web-sin-https"
       }
     ],
     "sobremesa": [
@@ -187,6 +191,16 @@
     ]
   },
   "ediciones": [
+    {
+      "fecha": "2026-12-09",
+      "foco": "transito",
+      "concepto": "aviso-antes-de-abrir-una-web-sin-https",
+      "semaforo": "amarillo",
+      "alertas": [
+        "2026-12-09-chrome-159",
+        "2026-12-09-windows-diciembre"
+      ]
+    },
     {
       "fecha": "2026-12-08",
       "foco": "habitos",

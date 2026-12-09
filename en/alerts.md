@@ -4,6 +4,8 @@ Every alert published in the daily status, by date. Each vulnerability appears o
 
 | Date | Level | Alert | CVE |
 |---|---|---|---|
+| [12/09/2026](editions/2026/12/2026-12-09.md) | Heads-up | Chrome 159 fixes 273 flaws, six of them critical | CVE-2026-147933, CVE-2026-148045, CVE-2026-147989, CVE-2026-147913, CVE-2026-147937, CVE-2026-147970 |
+| [12/09/2026](editions/2026/12/2026-12-09.md) | For your information | Windows: December update with no exploited Windows flaws |  |
 | [12/08/2026](editions/2026/12/2026-12-08.md) | Heads-up | TeamViewer: maximum-severity flaw chain allows remote code execution; update now | CVE-2026-125690 |
 | [12/07/2026](editions/2026/12/2026-12-07.md) | Heads-up | Exchange Server: Outlook Web Access flaw already exploited with no permanent patch; an automatic mitigation is available | CVE-2026-145693 |
 | [12/06/2026](editions/2026/12/2026-12-06.md) | Heads-up | Azure API Management: an actively exploited flaw let attackers steal stored secrets; it's closed, but you need to rotate them | CVE-2026-139934 |

@@ -2016,5 +2016,88 @@
         "url": "https://securityaffairs.com/204955/security/teamviewer-fixes-maximum-severity-vulnerability-chain-allowing-remote-code-execution.html"
       }
     ]
+  },
+  {
+    "id": "2026-12-09-chrome-159",
+    "fecha": "2026-12-09",
+    "nivel": "amarillo",
+    "cves": [
+      "CVE-2026-147933",
+      "CVE-2026-148045",
+      "CVE-2026-147989",
+      "CVE-2026-147913",
+      "CVE-2026-147937",
+      "CVE-2026-147970"
+    ],
+    "dispositivos": [
+      "sobremesa",
+      "portatil"
+    ],
+    "es": {
+      "titulo": "Chrome 159 corrige 273 fallos, seis de ellos críticos",
+      "afecta": "Cualquiera que use Google Chrome en Windows, Mac o Linux.",
+      "accion": "Actualiza a **Chrome 159.0.8154.58** o superior (en Windows y Mac también vale la .59) desde **Ayuda > Información de Google Chrome** y **reinicia el navegador**: la actualización no se aplica hasta que lo cierras.",
+      "detalle": "Google publicó la nueva versión estable el 08/12 y la distribuye de forma escalonada durante días o semanas. Corrige 273 fallos de seguridad; los seis críticos son desbordamientos de memoria y usos de memoria liberada en ANGLE y Dawn (los componentes gráficos), WebAudio y ShapeDetection (CVE-2026-147933, CVE-2026-148045, CVE-2026-147989, CVE-2026-147913, CVE-2026-147937 y CVE-2026-147970). Google no indica que se esté explotando ninguno."
+    },
+    "en": {
+      "titulo": "Chrome 159 fixes 273 flaws, six of them critical",
+      "afecta": "Anyone using Google Chrome on Windows, Mac, or Linux.",
+      "accion": "Update to **Chrome 159.0.8154.58** or later (.59 also counts on Windows and Mac) from **Help > About Google Chrome** and **relaunch the browser**: the update doesn't apply until you do.",
+      "detalle": "Google shipped the new stable release on December 8, rolling out over the coming days or weeks. It fixes 273 security flaws; the six critical ones are buffer overflows and use-after-free bugs in ANGLE and Dawn (the graphics components), WebAudio, and ShapeDetection (CVE-2026-147933, CVE-2026-148045, CVE-2026-147989, CVE-2026-147913, CVE-2026-147937, and CVE-2026-147970). Google doesn't say any of them is being exploited."
+    },
+    "fuentes": [
+      {
+        "titulo": {
+          "es": "Google: Stable Channel Update for Desktop, Chrome 159 (08/12, en inglés)",
+          "en": "Google: Stable Channel Update for Desktop, Chrome 159 (Dec 8)"
+        },
+        "url": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-09-windows-diciembre",
+    "fecha": "2026-12-09",
+    "nivel": "verde",
+    "cves": [],
+    "dispositivos": [
+      "sobremesa",
+      "portatil"
+    ],
+    "es": {
+      "titulo": "Windows: actualización de diciembre sin fallos de Windows explotados",
+      "afecta": "Ordenadores con Windows 11 (y servidores Windows), a través de Windows Update.",
+      "accion": "Instálala con normalidad desde **Inicio > Configuración > Windows Update** y reinicia cuando te lo pida. En Windows 11 24H2, 25H2 y 26H2 es la **KB5135566**; en 26H1, la **KB5135564**.",
+      "detalle": "Microsoft publicó su ronda mensual el 08/12. Ninguno de los fallos de Windows corregidos consta como explotado: los dos explotados que cita este mes, en Exchange Server y Azure API Management, ya los avisamos el 06/12 y el 07/12, y el de Exchange sigue sin parche definitivo. La actualización de Windows 11 amplía además los equipos que recibirán automáticamente los nuevos certificados de arranque seguro. Microsoft mantiene abierto un problema conocido con archivos sincronizados mediante Autodesk Desktop Connector."
+    },
+    "en": {
+      "titulo": "Windows: December update with no exploited Windows flaws",
+      "afecta": "Windows 11 PCs (and Windows servers), through Windows Update.",
+      "accion": "Install it as usual from **Start > Settings > Windows Update** and restart when prompted. On Windows 11 24H2, 25H2, and 26H2 it's **KB5135566**; on 26H1, **KB5135564**.",
+      "detalle": "Microsoft released its monthly round on December 8. None of the Windows flaws fixed is listed as exploited: the two exploited bugs it cites this month, in Exchange Server and Azure API Management, were already in our December 6 and 7 alerts, and the Exchange one still has no permanent fix. The Windows 11 update also expands the set of devices that will automatically receive the new Secure Boot certificates. Microsoft lists an open known issue with files synced through Autodesk Desktop Connector."
+    },
+    "fuentes": [
+      {
+        "titulo": {
+          "es": "Microsoft: KB5135566, actualización de Windows 11 del 08/12 (en inglés)",
+          "en": "Microsoft: December 8, 2026—KB5135566 for Windows 11"
+        },
+        "url": "https://support.microsoft.com/en-us/servicing/os/windows-11/2026/12/kb5135566-windows-11-24h2-25h2-26h2-security-update"
+      },
+      {
+        "titulo": {
+          "es": "Microsoft: KB5135564, Windows 11 26H1 (en inglés)",
+          "en": "Microsoft: December 8, 2026—KB5135564 for Windows 11 26H1"
+        },
+        "url": "https://support.microsoft.com/en-us/servicing/os/windows-11/2026/12/kb5135564-windows-11-26h1-security-update"
+      },
+      {
+        "titulo": {
+          "es": "Tenable: análisis del Patch Tuesday de diciembre de 2026 (en inglés)",
+          "en": "Tenable: Microsoft's December 2026 Patch Tuesday"
+        },
+        "url": "https://www.tenable.com/blog/microsofts-december-2026-patch-tuesday-addresses-1323-cves-cve-2026-145693"
+      }
+    ]
   }
 ]

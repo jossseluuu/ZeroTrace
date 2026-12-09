@@ -4,6 +4,8 @@ Todas las alertas publicadas en el semáforo, por fecha. Cada vulnerabilidad apa
 
 | Fecha | Nivel | Alerta | CVE |
 |---|---|---|---|
+| [09/12/2026](ediciones/2026/12/2026-12-09.md) | Atención | Chrome 159 corrige 273 fallos, seis de ellos críticos | CVE-2026-147933, CVE-2026-148045, CVE-2026-147989, CVE-2026-147913, CVE-2026-147937, CVE-2026-147970 |
+| [09/12/2026](ediciones/2026/12/2026-12-09.md) | Informativo | Windows: actualización de diciembre sin fallos de Windows explotados |  |
 | [08/12/2026](ediciones/2026/12/2026-12-08.md) | Atención | TeamViewer: cadena de fallos de gravedad máxima que permite ejecutar código a distancia; actualiza ya | CVE-2026-125690 |
 | [07/12/2026](ediciones/2026/12/2026-12-07.md) | Atención | Exchange Server: fallo en Outlook Web Access ya explotado y sin parche definitivo; hay mitigación automática | CVE-2026-145693 |
 | [06/12/2026](ediciones/2026/12/2026-12-06.md) | Atención | Azure API Management: un fallo ya explotado permitía robar los secretos guardados; cerrado, pero hay que rotarlos | CVE-2026-139934 |
