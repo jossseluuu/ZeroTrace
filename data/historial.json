@@ -1,14 +1,14 @@
 {
-  "actualizado": "2026-12-09T10:35:35+01:00",
+  "actualizado": "2026-12-10T10:42:31+01:00",
   "regla": "El foco de cada día se elige al azar entre los que no aparezcan en las 7 ediciones anteriores.",
   "focos_recientes": [
+    "copias",
     "transito",
     "habitos",
     "incidentes",
     "identidad",
     "tablets",
-    "sobremesa",
-    "programacion"
+    "sobremesa"
   ],
   "conceptos_por_foco": {
     "smart-tv": [
@@ -127,6 +127,10 @@
       {
         "fecha": "2026-11-20",
         "concepto": "copia-de-seguridad-de-whatsapp"
+      },
+      {
+        "fecha": "2026-12-10",
+        "concepto": "disco-de-copias-siempre-conectado"
       }
     ],
     "iot": [
@@ -191,6 +195,17 @@
     ]
   },
   "ediciones": [
+    {
+      "fecha": "2026-12-10",
+      "foco": "copias",
+      "concepto": "disco-de-copias-siempre-conectado",
+      "semaforo": "amarillo",
+      "alertas": [
+        "2026-12-10-dotnet-nemesiis",
+        "2026-12-10-f5-big-ip-apm",
+        "2026-12-10-cisco-secure-email-gateway"
+      ]
+    },
     {
       "fecha": "2026-12-09",
       "foco": "transito",

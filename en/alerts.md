@@ -4,6 +4,9 @@ Every alert published in the daily status, by date. Each vulnerability appears o
 
 | Date | Level | Alert | CVE |
 |---|---|---|---|
+| [12/10/2026](editions/2026/12/2026-12-10.md) | Critical | NemesIIS: critical ASP.NET flaw in IIS servers under mass attack | CVE-2026-142748 |
+| [12/10/2026](editions/2026/12/2026-12-10.md) | Critical | F5 BIG-IP APM: critical flaw exploited on systems with a virtual desktop profile | CVE-2026-145717 |
+| [12/10/2026](editions/2026/12/2026-12-10.md) | Critical | Cisco Secure Email Gateway: anti-spam engine flaw exploited | CVE-2026-131530 |
 | [12/09/2026](editions/2026/12/2026-12-09.md) | Heads-up | Chrome 159 fixes 273 flaws, six of them critical | CVE-2026-147933, CVE-2026-148045, CVE-2026-147989, CVE-2026-147913, CVE-2026-147937, CVE-2026-147970 |
 | [12/09/2026](editions/2026/12/2026-12-09.md) | For your information | Windows: December update with no exploited Windows flaws |  |
 | [12/08/2026](editions/2026/12/2026-12-08.md) | Heads-up | TeamViewer: maximum-severity flaw chain allows remote code execution; update now | CVE-2026-125690 |

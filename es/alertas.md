@@ -4,6 +4,9 @@ Todas las alertas publicadas en el semáforo, por fecha. Cada vulnerabilidad apa
 
 | Fecha | Nivel | Alerta | CVE |
 |---|---|---|---|
+| [10/12/2026](ediciones/2026/12/2026-12-10.md) | Crítico | NemesIIS: fallo crítico de ASP.NET en servidores IIS, ya atacado de forma masiva | CVE-2026-142748 |
+| [10/12/2026](ediciones/2026/12/2026-12-10.md) | Crítico | F5 BIG-IP APM: fallo crítico explotado en equipos con perfil de escritorio virtual | CVE-2026-145717 |
+| [10/12/2026](ediciones/2026/12/2026-12-10.md) | Crítico | Cisco Secure Email Gateway: fallo en el motor antispam ya explotado | CVE-2026-131530 |
 | [09/12/2026](ediciones/2026/12/2026-12-09.md) | Atención | Chrome 159 corrige 273 fallos, seis de ellos críticos | CVE-2026-147933, CVE-2026-148045, CVE-2026-147989, CVE-2026-147913, CVE-2026-147937, CVE-2026-147970 |
 | [09/12/2026](ediciones/2026/12/2026-12-09.md) | Informativo | Windows: actualización de diciembre sin fallos de Windows explotados |  |
 | [08/12/2026](ediciones/2026/12/2026-12-08.md) | Atención | TeamViewer: cadena de fallos de gravedad máxima que permite ejecutar código a distancia; actualiza ya | CVE-2026-125690 |

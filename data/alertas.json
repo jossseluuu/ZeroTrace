@@ -2099,5 +2099,130 @@
         "url": "https://www.tenable.com/blog/microsofts-december-2026-patch-tuesday-addresses-1323-cves-cve-2026-145693"
       }
     ]
+  },
+  {
+    "id": "2026-12-10-dotnet-nemesiis",
+    "fecha": "2026-12-10",
+    "nivel": "rojo",
+    "cves": [
+      "CVE-2026-142748"
+    ],
+    "dispositivos": [
+      "servidor",
+      "empresa"
+    ],
+    "es": {
+      "titulo": "NemesIIS: fallo crítico de ASP.NET en servidores IIS, ya atacado de forma masiva",
+      "afecta": "Servidores Windows con IIS que ejecutan webs o aplicaciones en ASP.NET clásico (.NET Framework). ASP.NET Core no está afectado. En tu ordenador de casa no tienes que hacer nada especial.",
+      "accion": "Instala la **actualización de seguridad de .NET Framework de diciembre** en cada servidor IIS y reinicia. **Ojo:** la actualización acumulativa de Windows sola no corrige este fallo. Después, revisa si hubo intrusión.",
+      "detalle": "Permite ejecutar código en el servidor sin iniciar sesión, con una sola petición web. Microsoft lo corrigió el 08/12; un día después ya había ataques automatizados contra más de una docena de organizaciones sin relación entre sí, con una prueba de concepto pública. CISA lo añadió el 09/12 a su catálogo de fallos explotados ([[kev|KEV]])."
+    },
+    "en": {
+      "titulo": "NemesIIS: critical ASP.NET flaw in IIS servers under mass attack",
+      "afecta": "Windows servers running IIS with classic ASP.NET (.NET Framework) sites or apps. ASP.NET Core isn't affected. Nothing special to do on your home computer.",
+      "accion": "Install the **December .NET Framework security update** on every IIS server and restart. **Heads-up:** the Windows cumulative update alone doesn't fix this flaw. Then check for signs of compromise.",
+      "detalle": "It lets an attacker run code on the server without logging in, with a single web request. Microsoft fixed it on December 8; a day later, automated attacks had hit more than a dozen unrelated organizations, and a proof of concept was public. CISA added it to its Known Exploited Vulnerabilities catalog ([[kev|KEV]]) on December 9."
+    },
+    "fuentes": [
+      {
+        "titulo": {
+          "es": "Microsoft: guía de actualizaciones de seguridad, CVE-2026-142748",
+          "en": "Microsoft: Security Update Guide, CVE-2026-142748"
+        },
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      {
+        "titulo": {
+          "es": "CISA: añade seis vulnerabilidades explotadas a su catálogo (09/12)",
+          "en": "CISA: Six Known Exploited Vulnerabilities added to catalog (Dec. 9)"
+        },
+        "url": "https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog"
+      },
+      {
+        "titulo": {
+          "es": "Field Effect: explotación masiva de NemesIIS contra servidores IIS",
+          "en": "Field Effect: Mass exploitation of NemesIIS against IIS servers"
+        },
+        "url": "https://fieldeffect.com/blog/mass-exploitation-nemesiis-cve-2026-142748"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-10-f5-big-ip-apm",
+    "fecha": "2026-12-10",
+    "nivel": "rojo",
+    "cves": [
+      "CVE-2026-145717"
+    ],
+    "dispositivos": [
+      "empresa"
+    ],
+    "es": {
+      "titulo": "F5 BIG-IP APM: fallo crítico explotado en equipos con perfil de escritorio virtual",
+      "afecta": "Organizaciones que usan F5 BIG-IP con el módulo de acceso APM y un perfil VDI (escritorios virtuales). Si teletrabajas a través de él, tu equipo de IT es quien debe actuar.",
+      "accion": "Aplicar la versión corregida que indica el aviso de F5 **y revisar si hubo intrusión**: es un equipo expuesto a internet por diseño.",
+      "detalle": "Permite a un atacante sin credenciales ejecutar código en el núcleo de tráfico del equipo. F5 confirma que se ha explotado y CISA lo añadió el 09/12 a su catálogo [[kev|KEV]]."
+    },
+    "en": {
+      "titulo": "F5 BIG-IP APM: critical flaw exploited on systems with a virtual desktop profile",
+      "afecta": "Organizations running F5 BIG-IP with the APM access module and a VDI (virtual desktop) profile. If you work remotely through it, this is for your IT team.",
+      "accion": "Apply the fixed version listed in F5's advisory **and check for compromise**: these appliances face the internet by design.",
+      "detalle": "It lets an unauthenticated attacker run code in the appliance's traffic-handling core. F5 confirms it has been exploited, and CISA added it to its [[kev|KEV]] catalog on December 9."
+    },
+    "fuentes": [
+      {
+        "titulo": {
+          "es": "CISA: añade seis vulnerabilidades explotadas a su catálogo (09/12)",
+          "en": "CISA: Six Known Exploited Vulnerabilities added to catalog (Dec. 9)"
+        },
+        "url": "https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog"
+      },
+      {
+        "titulo": {
+          "es": "Security Affairs: detalle de los fallos añadidos al catálogo KEV",
+          "en": "Security Affairs: details on the flaws added to the KEV catalog"
+        },
+        "url": "https://securityaffairs.com/205132/security/u-s-cisa-adds-whatsapp-linux-kernel-microsoft-net-framework-f5-and-cisco-secure-email-gateway-flaws-to-its-known-exploited-vulnerabilities-catalog.html"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-10-cisco-secure-email-gateway",
+    "fecha": "2026-12-10",
+    "nivel": "rojo",
+    "cves": [
+      "CVE-2026-131530"
+    ],
+    "dispositivos": [
+      "empresa"
+    ],
+    "es": {
+      "titulo": "Cisco Secure Email Gateway: fallo en el motor antispam ya explotado",
+      "afecta": "Organizaciones que filtran su correo con Cisco Secure Email Gateway (AsyncOS). No afecta a tu cuenta de correo personal.",
+      "accion": "Aplicar la versión corregida del aviso de Cisco y revisar los registros del equipo en busca de actividad anómala.",
+      "detalle": "Un atacante sin credenciales puede inyectar código a través del motor antispam y ejecutar órdenes como administrador del sistema. Se ha explotado en ataques reales y CISA lo añadió el 09/12 a su catálogo [[kev|KEV]]."
+    },
+    "en": {
+      "titulo": "Cisco Secure Email Gateway: anti-spam engine flaw exploited",
+      "afecta": "Organizations that filter their email with Cisco Secure Email Gateway (AsyncOS). Your personal email account isn't affected.",
+      "accion": "Apply the fixed version from Cisco's advisory and review the appliance's logs for unusual activity.",
+      "detalle": "An unauthenticated attacker can inject code through the anti-spam engine and run commands as root. It has been exploited in real attacks, and CISA added it to its [[kev|KEV]] catalog on December 9."
+    },
+    "fuentes": [
+      {
+        "titulo": {
+          "es": "CISA: añade seis vulnerabilidades explotadas a su catálogo (09/12)",
+          "en": "CISA: Six Known Exploited Vulnerabilities added to catalog (Dec. 9)"
+        },
+        "url": "https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog"
+      },
+      {
+        "titulo": {
+          "es": "Security Affairs: detalle de los fallos añadidos al catálogo KEV",
+          "en": "Security Affairs: details on the flaws added to the KEV catalog"
+        },
+        "url": "https://securityaffairs.com/205132/security/u-s-cisa-adds-whatsapp-linux-kernel-microsoft-net-framework-f5-and-cisco-secure-email-gateway-flaws-to-its-known-exploited-vulnerabilities-catalog.html"
+      }
+    ]
   }
 ]

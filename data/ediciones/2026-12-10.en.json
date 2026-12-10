@@ -1,0 +1,311 @@
+{
+  "fecha": "2026-12-10",
+  "idioma": "en",
+  "foco": "copias",
+  "concepto": "backup-drive-always-plugged-in",
+  "titulo": "The backup drive you never unplug",
+  "subtitulo": "Why a backup your computer can reach at any moment can vanish along with your files, and how to prevent that without making your life harder.",
+  "dispositivos": [
+    "portatil",
+    "sobremesa"
+  ],
+  "lectura": {
+    "basico": 3,
+    "fondo": 10
+  },
+  "semaforo": {
+    "nivel": "amarillo",
+    "alertas": [
+      "2026-12-10-dotnet-nemesiis",
+      "2026-12-10-f5-big-ip-apm",
+      "2026-12-10-cisco-secure-email-gateway"
+    ]
+  },
+  "basico": {
+    "parrafos": [
+      "Plenty of people get the hard part right: they buy an external drive, set up automatic backups… and **leave it plugged in forever**, because that way it backs up on its own.",
+      "The catch is that, to your computer, that drive is just another folder. If [[ransomware|ransomware]] encrypts your files, **it also encrypts everything the computer can write to**, including the backup drive and any connected network drives. The same goes for a power surge or a burglary: if they sit together, they're lost together.",
+      "The fix isn't to stop backing up. It's to make sure **at least one backup is out of the computer's reach** most of the time: plug in, back up, unplug."
+    ],
+    "esencial": [
+      "Plug in your backup drive, let it finish, and **eject it**.",
+      "Set a reminder: once a week or once a month, depending on how often your files change.",
+      "Keep at least two backups in different places: a drive you put away and a cloud service with version history.",
+      "Try restoring a file now and then: a backup you can't restore isn't a backup."
+    ]
+  },
+  "riesgo": {
+    "probabilidad": {
+      "nivel": "medio",
+      "texto": "Ransomware mostly targets businesses, but it reaches home users through attachments, pirated software, and fake downloads. Add power failures, theft, and accidental deletions."
+    },
+    "impacto": {
+      "nivel": "alto",
+      "texto": "If the backup was connected, you lose the originals and the backup at the same time: photos, documents, and years of work, with no way to get them back."
+    }
+  },
+  "fondo": [
+    {
+      "titulo": "What ransomware sees once it's in",
+      "parrafos": [
+        "Ransomware runs with your permissions. Anything you can open and change in File Explorer or Finder, it can encrypt too: your folders, any mounted external drives, and the [[unidad|network drives]] you have access to.",
+        "Microsoft's own help page puts it this way: if your computer is connected to a network, ransomware may spread to other storage devices on that network. It doesn't need a special trick; it just needs the drive to be there and writable."
+      ]
+    },
+    {
+      "titulo": "Why attackers go after your backups",
+      "parrafos": [
+        "A backup is what lets you avoid paying. That's why CISA's #StopRansomware Guide stresses keeping backups **offline**: many ransomware variants **look for accessible backups to delete or encrypt them**, so you can't restore without paying the ransom.",
+        "The official advice has three parts: backups that are offline, encrypted, and tested regularly. For a home user, it boils down to something simple: a drive you plug in only to back up."
+      ]
+    },
+    {
+      "titulo": "The 3-2-1 rule, kept simple",
+      "parrafos": [
+        "CISA recommends the **3-2-1** rule: three copies of your data (the original plus two backups), on two different types of storage, with one kept off-site. In practice: your computer, an external drive in a drawer, and a cloud service with version history.",
+        "The cloud covers what the drive can't (theft, fire), and the drive covers what the cloud can't (a hacked account, a sync mistake). As we covered on November 11, syncing isn't the same as backing up: what matters in the cloud is that it **keeps previous versions**."
+      ]
+    },
+    {
+      "titulo": "What about automatic backups?",
+      "parrafos": [
+        "Unplugging the drive doesn't mean giving up automation. File History on Windows and Time Machine on a Mac **pick up where they left off when you reconnect the drive**: plug it in, wait for it to finish, and eject it.",
+        "What changes is the habit, not the tool. If you know you won't remember, a cloud service with version history acts as a continuous safety net, and the unplugged drive becomes your reserve copy."
+      ]
+    }
+  ],
+  "ataque": [
+    {
+      "titulo": "Getting in",
+      "texto": "You open an attachment that looked like an invoice, or install a program downloaded from a site that wasn't the official one."
+    },
+    {
+      "titulo": "Quiet execution",
+      "texto": "The malware runs with your permissions and, before revealing itself, walks through every drive the computer can see: the internal disk, the connected backup drive, and network folders."
+    },
+    {
+      "titulo": "Backups first",
+      "texto": "Many variants try to delete or encrypt anything that looks like a backup first, so you're left with no alternative."
+    },
+    {
+      "titulo": "Encryption",
+      "texto": "It encrypts documents, photos, and the backup folder on the external drive. The files are still there, but they won't open."
+    },
+    {
+      "titulo": "Ransom",
+      "texto": "A note appears demanding payment. If your only backup was plugged in, you have nothing to restore from. If you had another one put away, you use it and move on."
+    }
+  ],
+  "atacante": {
+    "puede": [
+      "Encrypt or delete any file your user account can change, including connected external drives.",
+      "Reach network drives and shared folders you have access to.",
+      "Encrypt your synced cloud folder: the encrypted changes get uploaded like any other change.",
+      "Wait for you to plug the drive back in if it's still running on the computer."
+    ],
+    "no_puede": [
+      "Touch a drive that's unplugged and sitting in a drawer.",
+      "Wipe your cloud's version history without getting into your account, which should be protected with two-step verification.",
+      "Decrypt your backups if you encrypted them with a password that isn't stored on the computer.",
+      "Do anything if you remove the malware before reconnecting the drive."
+    ]
+  },
+  "medidas": [
+    {
+      "titulo": "Plug in, back up, eject",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "1 min",
+      "para": "todos",
+      "texto": "It's the step that protects you most and costs you least. While the drive is unplugged, nothing that happens on the computer can reach it.",
+      "pasos": {
+        "Windows": [
+          "When the backup finishes, open **File Explorer**.",
+          "Right-click the backup drive and choose **Eject**. Unplug it when Windows says it's safe."
+        ],
+        "Mac": [
+          "Wait for Time Machine to finish the backup.",
+          "In **Finder**, click the eject button next to the drive and unplug it."
+        ]
+      }
+    },
+    {
+      "titulo": "Have it back up automatically when you plug in",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "10 min",
+      "para": "todos",
+      "texto": "Set it up once, and from then on you only need to plug in the drive. The backup catches up on whatever changed since last time.",
+      "pasos": {
+        "Windows": [
+          "Plug in the drive and open **Control Panel** > **File History**.",
+          "Select the drive and click **Turn on**."
+        ],
+        "Mac": [
+          "Plug in the drive and go to Apple menu > **System Settings** > **General** > **Time Machine**.",
+          "Click **Add Backup Disk**, choose the drive, and follow the prompts."
+        ]
+      }
+    },
+    {
+      "titulo": "A second backup away from home",
+      "impacto": "alto",
+      "esfuerzo": "medio",
+      "tiempo": "30 min",
+      "para": "todos",
+      "texto": "Round out the 3-2-1 rule with a cloud service that keeps previous versions of your files, or with a second drive you keep somewhere else, like your office or a relative's house.",
+      "pasos": {
+        "Always": [
+          "Check that your cloud service lets you restore **previous versions** of a file, not just the latest one.",
+          "Protect that account with two-step verification: it's the key to your backup."
+        ]
+      }
+    },
+    {
+      "titulo": "Encrypt the backup drive",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "5 min",
+      "para": "avanzado",
+      "texto": "If the drive is lost or stolen, nobody can read your backups. Pick a password you'll remember and write it down somewhere safe: without it, the backup is useless.",
+      "pasos": {
+        "Windows (Pro and above)": [
+          "Right-click the drive in File Explorer and choose **Turn on BitLocker**."
+        ],
+        "Mac": [
+          "When adding the drive in Time Machine, leave **Encrypt Backup** checked and enter a password."
+        ]
+      }
+    },
+    {
+      "titulo": "Turn on Controlled folder access",
+      "impacto": "medio",
+      "esfuerzo": "medio",
+      "tiempo": "10 min",
+      "para": "avanzado",
+      "texto": "Windows can block programs it doesn't recognize from changing your protected folders. It's a good extra layer, but it sometimes blocks legitimate apps, and you'll have to allow them manually.",
+      "pasos": {
+        "Windows": [
+          "Open **Windows Security** > **Virus & threat protection**.",
+          "Under **Ransomware protection**, select **Manage ransomware protection** and turn on **Controlled folder access**."
+        ]
+      }
+    },
+    {
+      "titulo": "NAS backups with read-only snapshots",
+      "impacto": "alto",
+      "esfuerzo": "alto",
+      "tiempo": "1 h",
+      "para": "paranoico",
+      "texto": "If you back up to a NAS, turn on scheduled [[instantanea|snapshots]] and don't store the NAS admin password on your computer. That way, even if the shared folder gets encrypted, you can roll back to an earlier snapshot.",
+      "pasos": {
+        "Any NAS": [
+          "Turn on scheduled snapshots in the NAS dashboard and set how many days to keep them.",
+          "Use a NAS account for backups that's separate from the admin account."
+        ]
+      }
+    }
+  ],
+  "comprobar": [
+    {
+      "titulo": "Is the drive there right now?",
+      "texto": "Open File Explorer or Finder. If your backup drive shows up on a normal day, when you're not backing up, it's within reach of any program that runs on your computer."
+    },
+    {
+      "titulo": "The date of your last backup",
+      "texto": "Windows File History and the Time Machine settings both show when the last backup ran. If it's been longer than you'd be willing to lose, it's time to plug the drive in."
+    },
+    {
+      "titulo": "Restore a test file",
+      "texto": "Restore any document from the backup and open it. If it works, your backup is good. Do it every few months: CISA recommends testing backups regularly."
+    }
+  ],
+  "innecesario": [
+    {
+      "titulo": "Buying a NAS or a professional system",
+      "texto": "For most people, an external drive you unplug plus a cloud service with version history is enough. A NAS only pays off if you have lots of data or several computers at home."
+    },
+    {
+      "titulo": "Unplugging the drive every hour",
+      "texto": "How often depends on how much work you're willing to lose. For personal photos and documents, once a week or once a month is usually plenty, with the cloud covering day-to-day changes."
+    },
+    {
+      "titulo": "Avoiding the cloud out of fear",
+      "texto": "A cloud service with version history and two-step verification is a solid second backup. The problem isn't the cloud; it's when it's your only backup."
+    },
+    {
+      "titulo": "Buying antivirus just for this",
+      "texto": "Windows Security already includes ransomware protection. No antivirus replaces an offline backup."
+    }
+  ],
+  "mito": {
+    "mito": "“I have a backup: the drive is always plugged in and backs up on its own.”",
+    "realidad": "That protects you **against your internal disk failing**, not against ransomware. CISA warns that many variants **look for accessible backups to delete or encrypt them**. For it to really work, at least one backup has to be offline.",
+    "fuente": {
+      "titulo": "CISA: #StopRansomware Guide",
+      "url": "https://www.cisa.gov/stopransomware/ransomware-guide"
+    }
+  },
+  "tecnico": [
+    {
+      "titulo": "What a user-level process can really reach",
+      "parrafos": [
+        "Consumer ransomware doesn't need admin rights to do damage: the user's write permissions are enough. It enumerates mounted drives (drive letters, volumes under `/Volumes`) and network paths reachable with the session's credentials, and encrypts whatever it can open.",
+        "That's why it isn't enough for the backup folder to be “hidden” or oddly named: if the system mounts it, the process sees it. The only reliable barrier is a volume that isn't mounted, or a session account without write access to it."
+      ]
+    },
+    {
+      "titulo": "Snapshots and versions",
+      "parrafos": [
+        "Local snapshots on the computer itself help with accidental deletions, but an attacker with enough privileges can remove them. NAS snapshots or a cloud's version history live on another system, behind other credentials, so they hold up better.",
+        "In professional environments, the term is [[inmutable|immutable]] backups: the storage refuses to change or delete a backup until its retention period ends, even if the request comes with valid credentials."
+      ]
+    },
+    {
+      "titulo": "Separate credentials for backups",
+      "parrafos": [
+        "If the NAS or backup service is managed with the same password that's saved on the computer, whoever controls the computer also controls the backups. Best practice is one account that can only write backups and another, never stored on the computer, to manage and delete them."
+      ]
+    }
+  ],
+  "glosario": {
+    "ransomware": [
+      "Ransomware",
+      "Malware that encrypts your files or locks your computer and demands payment to give you access back."
+    ],
+    "unidad": [
+      "Network drive",
+      "A folder on another computer or a NAS that shows up on your computer as if it were just another drive."
+    ],
+    "instantanea": [
+      "Snapshot",
+      "A record of what your files looked like at a specific moment, which you can roll back to later."
+    ],
+    "inmutable": [
+      "Immutable backup",
+      "A backup the storage won't let anyone change or delete for a set period, not even with valid credentials."
+    ],
+    "kev": [
+      "KEV",
+      "The Known Exploited Vulnerabilities catalog maintained by CISA, the US cybersecurity agency. If a flaw is listed there, it's being attacked in the real world."
+    ]
+  },
+  "fuentes": [
+    {
+      "titulo": "CISA: #StopRansomware Guide",
+      "url": "https://www.cisa.gov/stopransomware/ransomware-guide"
+    },
+    {
+      "titulo": "CISA: Ransomware FAQs",
+      "url": "https://www.cisa.gov/stopransomware/ransomware-faqs"
+    },
+    {
+      "titulo": "CISA: Back up business data",
+      "url": "https://www.cisa.gov/back-business-data"
+    },
+    {
+      "titulo": "Microsoft: Protect your PC from ransomware",
+      "url": "https://support.microsoft.com/en-us/windows/security/protect-your-pc-from-ransomware"
+    }
+  ]
+}

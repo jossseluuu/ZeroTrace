@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-fZdrHzD+3EXvMvYRCy3F7Uswl8Pn/SJBLml3OJDHNQM='; script-src 'sha256-oxRmiRzC5fbd4cIYwolb1oCJ0HBxeyts7gXYEEf06dw='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Why a backup your computer can reach at any moment can vanish along with your files, and how to prevent that without making your life harder.">
+<title>The backup drive you never unplug · ZeroTrace</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%279%27 width=%2714%27 height=%2732%27 rx=%277%27 fill=%27%231a2233%27/%3E%3Ccircle cx=%2716%27 cy=%277%27 r=%274%27 fill=%27%23e0402f%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%274%27 fill=%27%23f0a817%27/%3E%3Ccircle cx=%2716%27 cy=%2725%27 r=%274%27 fill=%27%232fbf78%27/%3E%3C/svg%3E">
+<link rel="alternate" hreflang="es" href="../../../../es/ediciones/2026/12/2026-12-10.html">
+<link rel="alternate" type="application/rss+xml" title="ZeroTrace" href="../../../feed.xml">
+<style>
+:root{--paper:#f2f4f7;--surface:#fff;--sunken:#e8ecf2;--ink:#1a2233;--muted:#5a6578;--line:#d9dee6;
+--accent:#2445c8;--accent-soft:#e3e8fb;--rojo:#c33b2e;--rojo-soft:#fae6e3;--amarillo:#a86d00;--amarillo-soft:#fbefd6;
+--verde:#23855a;--verde-soft:#ddf1e6;--lamp-off:#2b3446;--housing:#1a2233;
+--serif:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;
+--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+--mono:ui-monospace,"SF Mono","Cascadia Mono",Consolas,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0f1626;--surface:#172036;--sunken:#1d2740;
+--ink:#e7ebf3;--muted:#9aa6bc;--line:#2a3552;--accent:#93a8ff;--accent-soft:#1f2b52;--rojo:#ff8577;--rojo-soft:#3b1c22;
+--amarillo:#f2be4e;--amarillo-soft:#3a2d14;--verde:#5fd39a;--verde-soft:#123327;--lamp-off:#243049;--housing:#0a0f1b;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0f1626;--surface:#172036;--sunken:#1d2740;--ink:#e7ebf3;--muted:#9aa6bc;--line:#2a3552;
+--accent:#93a8ff;--accent-soft:#1f2b52;--rojo:#ff8577;--rojo-soft:#3b1c22;--amarillo:#f2be4e;--amarillo-soft:#3a2d14;
+--verde:#5fd39a;--verde-soft:#123327;--lamp-off:#243049;--housing:#0a0f1b;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans)}
+a{color:var(--accent);text-underline-offset:3px}
+code{font:.86em var(--mono);background:var(--sunken);padding:.12em .38em;border-radius:4px;white-space:nowrap}
+strong{font-weight:650}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.measure{max-width:44rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* barra superior */
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 90%,transparent);
+backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:10px;min-height:56px;flex-wrap:wrap;padding-block:6px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.03em;font-size:1.08rem;color:var(--ink);text-decoration:none;margin-right:auto}
+.brand i{display:inline-grid;grid-auto-flow:row;gap:2px;padding:3px;border-radius:5px;background:var(--housing)}
+.brand i b{width:5px;height:5px;border-radius:50%;background:var(--lamp-off)}
+.brand i b.on{background:var(--amarillo)}
+.nav{display:flex;gap:14px;font-size:.88rem;margin-right:6px}
+.nav a{color:var(--muted);text-decoration:none}.nav a:hover,.nav a[aria-current]{color:var(--ink)}
+.controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--surface)}
+.seg button{border:0;background:none;color:var(--muted);font:600 .8rem var(--sans);padding:5px 10px;border-radius:6px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 .8rem var(--sans);
+padding:6px 10px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+
+/* cabecera de la edición */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center;padding:48px 0 28px}
+.hero .date{color:var(--muted);font-size:.92rem;margin:0}
+.hero h1{font-size:clamp(2rem,5.2vw,3.3rem);line-height:1.05;letter-spacing:-.035em;font-weight:800;margin:12px 0 14px;text-wrap:balance}
+.hero .sub{font:1.2rem/1.5 var(--serif);color:var(--muted);margin:0 0 18px;max-width:38rem;text-wrap:pretty}
+.facts{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-size:.88rem;margin:0;padding:0;list-style:none}
+.facts li{display:flex;gap:6px;align-items:center}
+
+/* el semáforo: la pieza característica */
+.light{display:flex;flex-direction:column;align-items:center;gap:12px}
+.housing{background:var(--housing);border-radius:28px;padding:14px;display:grid;gap:12px;
+box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 18px 40px -18px rgba(10,20,40,.55)}
+.lamp{width:46px;height:46px;border-radius:50%;background:var(--lamp-off)}
+.lamp.on.rojo{background:radial-gradient(circle at 35% 35%,#ffb3a8,#e0402f 60%,#a5281c);box-shadow:0 0 22px 4px rgba(224,64,47,.55)}
+.lamp.on.amarillo{background:radial-gradient(circle at 35% 35%,#ffe7a6,#f0a817 60%,#b97800);box-shadow:0 0 22px 4px rgba(240,168,23,.5)}
+.lamp.on.verde{background:radial-gradient(circle at 35% 35%,#b7f5d2,#2fbf78 60%,#1a8150);box-shadow:0 0 22px 4px rgba(47,191,120,.45)}
+.light .label{font-weight:700;font-size:.95rem;text-align:center}
+
+/* secciones */
+main section{padding:30px 0;border-top:1px solid var(--line)}
+main section:first-of-type{border-top:0}
+h2{font-size:1.4rem;letter-spacing:-.02em;line-height:1.2;margin:0 0 6px;font-weight:750}
+.lede{color:var(--muted);margin:0 0 18px;max-width:44rem}
+h3{font-size:1.08rem;letter-spacing:-.01em;margin:24px 0 6px;font-weight:700}
+.prose p{font:1.075rem/1.72 var(--serif);margin:0 0 14px;max-width:44rem;text-wrap:pretty}
+.deep-tag{display:inline-block;font:600 .72rem var(--sans);color:var(--accent);background:var(--accent-soft);
+border-radius:4px;padding:2px 7px;margin-left:8px;vertical-align:3px}
+[data-level="basic"] .deep{display:none!important}
+
+/* alertas */
+.alertas{display:grid;gap:12px}
+.alerta{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:6px 12px 12px 6px;padding:16px 20px}
+.alerta.rojo{border-left-color:var(--rojo)}.alerta.amarillo{border-left-color:var(--amarillo)}.alerta.verde{border-left-color:var(--verde)}
+.alerta header{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;margin-bottom:8px}
+.alerta h3{margin:0;font-size:1.05rem}
+.pill{font:700 .72rem var(--sans);padding:2px 8px;border-radius:99px}
+.pill.rojo{background:var(--rojo-soft);color:var(--rojo)}.pill.amarillo{background:var(--amarillo-soft);color:var(--amarillo)}
+.pill.verde{background:var(--verde-soft);color:var(--verde)}
+.alerta dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0;font-size:.95rem}
+.alerta dt{color:var(--muted)}.alerta dd{margin:0}
+.cves{display:flex;flex-wrap:wrap;gap:4px}
+.src{font-size:.84rem;color:var(--muted);margin:10px 0 0}
+.src a{color:var(--muted)}
+.calma{background:var(--verde-soft);border-radius:12px;padding:18px 20px}
+.calma p{margin:4px 0}
+.nota{font-size:.85rem;color:var(--muted);margin:14px 0 0}
+
+/* en pocas palabras */
+.resumen{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:start}
+.esencial{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.esencial h3{margin:0 0 10px}
+.esencial ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.esencial li{padding-left:28px;position:relative;font-weight:600;line-height:1.45}
+.esencial li::before{content:"";position:absolute;left:0;top:.2em;width:16px;height:16px;border-radius:50%;
+background:var(--verde-soft);box-shadow:inset 0 0 0 5px var(--verde)}
+.riesgo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:22px}
+.medidor{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.medidor .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:700}
+.barras{display:grid;grid-template-columns:repeat(3,22px);gap:3px}
+.barras i{height:8px;border-radius:2px;background:var(--sunken)}
+.barras.bajo i:nth-child(-n+1),.barras.medio i:nth-child(-n+2),.barras.alto i{background:var(--ink)}
+.medidor p{margin:0;font-size:.93rem;color:var(--muted)}
+
+/* ataque paso a paso (es una secuencia real) */
+.pasos-ataque{list-style:none;margin:0;padding:0;counter-reset:p;max-width:44rem}
+.pasos-ataque li{counter-increment:p;position:relative;padding:0 0 20px 52px}
+.pasos-ataque li::before{content:counter(p);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;
+display:grid;place-items:center;font-weight:800;background:var(--surface);border:2px solid var(--rojo);color:var(--rojo)}
+.pasos-ataque li:not(:last-child)::after{content:"";position:absolute;left:15px;top:34px;bottom:2px;width:2px;background:var(--line)}
+.pasos-ataque strong{display:block;margin-bottom:2px}
+.pasos-ataque p{margin:0;font:1rem/1.65 var(--serif)}
+
+.puede{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.puede > div{border-radius:12px;padding:16px 20px}
+.puede .si{background:var(--rojo-soft)}.puede .no{background:var(--verde-soft)}
+.puede h3{margin:0 0 8px}
+.puede ul{margin:0;padding-left:18px;display:grid;gap:6px}
+
+/* medidas */
+.medidas{display:grid;gap:14px}
+.medida{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.medida h3{margin:0 0 6px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:0;list-style:none}
+.badges li{font-size:.78rem;border-radius:4px;padding:2px 8px;background:var(--sunken);color:var(--muted)}
+.badges li.alto{background:var(--accent-soft);color:var(--accent);font-weight:650}
+.medida > p{margin:0 0 12px;max-width:44rem}
+.plataformas{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.plataforma{background:var(--sunken);border-radius:8px;padding:10px 14px}
+.plataforma h4{margin:0 0 4px;font-size:.84rem;color:var(--muted)}
+.plataforma ol{margin:0;padding-left:20px;font-size:.94rem;display:grid;gap:3px}
+
+.filas{display:grid;gap:0;max-width:52rem}
+.fila{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--line)}
+.fila:last-child{border-bottom:0}
+.fila h3{margin:0;font-size:1rem}.fila p{margin:0}
+
+.mito{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.mito > div{border-radius:12px;padding:16px 20px;background:var(--surface);border:1px solid var(--line)}
+.mito h3{margin:0 0 6px;font-size:.9rem;color:var(--muted);font-weight:600}
+.mito .creencia p{font:italic 1.15rem/1.5 var(--serif);margin:0}
+.mito .hecho{border-color:var(--verde)}
+
+.tecnico{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-top:6px}
+.tecnico h3:first-child{margin-top:0}
+
+/* glosario */
+.term{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:help;border-bottom:1.5px dotted var(--accent);line-height:inherit}
+[popover].gl-pop{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;
+padding:16px 18px;max-width:min(360px,calc(100vw - 32px));box-shadow:0 18px 50px rgba(0,0,0,.3);font-size:.96rem;line-height:1.5}
+[popover].gl-pop::backdrop{background:rgba(10,15,27,.2)}
+.gl-pop strong{display:block;margin-bottom:4px}
+dl.glos{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:10px 18px;margin:0;max-width:52rem}
+dl.glos dt{font-weight:700}dl.glos dd{margin:0;color:var(--muted)}
+.fuentes{padding-left:20px;font-size:.93rem;display:grid;gap:4px}
+
+footer{border-top:1px solid var(--line);margin-top:24px;padding:24px 0 44px;font-size:.84rem;color:var(--muted)}
+footer p{margin:4px 0}
+
+/* archivo y registro */
+.page-head{padding:44px 0 18px}
+.page-head h1{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.035em;line-height:1.05;margin:0 0 10px;font-weight:800}
+.page-head p{color:var(--muted);margin:0;max-width:40rem;font:1.1rem/1.5 var(--serif)}
+.contadores{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.contadores li{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:5px 12px 5px 6px;font-size:.88rem}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.dot.rojo{background:var(--rojo)}.dot.amarillo{background:var(--amarillo)}.dot.verde{background:var(--verde)}
+.filters{display:grid;gap:10px;margin:18px 0 8px;grid-template-columns:minmax(0,1fr) auto}
+.filters input,.filters select{width:100%;font:inherit;font-size:.95rem;padding:10px 14px;border-radius:10px;
+border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;grid-column:1/-1}
+.chips button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:99px;
+padding:5px 12px;font:600 .82rem var(--sans);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.lista{display:grid;gap:12px;padding:0;margin:14px 0;list-style:none}
+.lista a.entrada{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;text-decoration:none;color:var(--ink);
+background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.lista a.entrada:hover{border-color:var(--accent)}
+.mini{background:var(--housing);border-radius:10px;padding:5px;display:grid;gap:4px}
+.mini b{width:12px;height:12px;border-radius:50%;background:var(--lamp-off)}
+.mini b.on.rojo{background:#e0402f}.mini b.on.amarillo{background:#f0a817}.mini b.on.verde{background:#2fbf78}
+.lista h2{font-size:1.15rem;margin:2px 0 4px}
+.lista p{margin:0;color:var(--muted);font-size:.94rem}
+.lista .meta{font-size:.84rem;color:var(--muted);display:flex;gap:6px 14px;flex-wrap:wrap}
+.grupo{margin:22px 0 0}
+.grupo > h2{font-size:1rem;color:var(--muted);font-weight:650;margin:0 0 10px}
+.vacio{color:var(--muted);padding:30px 0}
+.langs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:24px 0 40px}
+.langs a{display:block;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.langs a:hover{border-color:var(--accent)}
+.langs strong{font-size:1.5rem;display:block}.langs span{color:var(--muted)}
+
+@media (max-width:760px){.hero{grid-template-columns:1fr;gap:22px;padding-top:28px}
+.light{flex-direction:row;justify-content:flex-start}.housing{grid-auto-flow:column;border-radius:22px;padding:10px}
+.lamp{width:30px;height:30px}.resumen{grid-template-columns:1fr}.fila{grid-template-columns:1fr;gap:4px}
+dl.glos{grid-template-columns:1fr;gap:2px}dl.glos dd{margin-bottom:10px}.filters{grid-template-columns:1fr}
+.nav{order:3;width:100%}.controls{flex-wrap:nowrap;gap:4px;width:100%}.seg button{padding:5px 8px}.btn{padding:6px 8px}.alerta dl{grid-template-columns:1fr}.alerta dd{margin-bottom:6px}}
+@media print{.topbar,.controls,.no-print,[popover],.filters{display:none!important}
+:root{--paper:#fff;--surface:#fff;--sunken:#f1f1f1}body{font-size:10.5pt;color:#000}
+[data-level="basic"] .deep{display:block!important}
+.medida,.alerta,.esencial,.medidor,.puede > div,.mito > div,.tecnico{break-inside:avoid;box-shadow:none}
+.lamp.on{box-shadow:none}a{color:#000}.fuentes a::after,.src a::after{content:" (" attr(href) ")";font-size:8.5pt;word-break:break-all}
+.term{border:0}main section{padding:14px 0}}
+</style>
+</head>
+<body data-level="basic">
+<div class="topbar"><div class="wrap">
+<a class="brand" href="../../../index.html"><i aria-hidden="true"><b></b><b class="on"></b><b></b></i>ZeroTrace</a>
+<nav class="nav" aria-label="ZeroTrace"><a href="../../../index.html">Editions</a>
+<a href="../../../alerts.html">Alert log</a></nav>
+<div class="controls"><div class="seg" role="group" aria-label="Reading level"><button type="button" data-level-btn="basic" aria-pressed="true">Basic</button><button type="button" data-level-btn="deep" aria-pressed="false">Deep dive</button></div>
+<div class="seg" role="group" aria-label="Theme">
+<button type="button" data-theme-btn="auto" aria-pressed="true" title="Automatic">A<span class="sr"> Automatic</span></button>
+<button type="button" data-theme-btn="light" aria-pressed="false" title="Light">☀︎<span class="sr"> Light</span></button>
+<button type="button" data-theme-btn="dark" aria-pressed="false" title="Dark">☾<span class="sr"> Dark</span></button></div>
+<button type="button" class="btn" data-print title="Print">⎙<span class="sr"> Print</span></button>
+<a class="btn" href="../../../../es/ediciones/2026/12/2026-12-10.html" hreflang="es">Español</a>
+</div></div></div>
+<main class="wrap">
+<header class="hero">
+<div><p class="date">Thursday, December 10, 2026 · 💾 Backup and recovery</p>
+<h1>The backup drive you never unplug</h1><p class="sub">Why a backup your computer can reach at any moment can vanish along with your files, and how to prevent that without making your life harder.</p>
+<ul class="facts"><li>Reading time: 3 min · Deep dive: 10 min</li><li>💻 Laptop</li><li>🖥️ Desktop</li></ul></div>
+<div class="light" role="img" aria-label="Today's status: Heads-up day"><div class="housing"><div class="lamp rojo"></div><div class="lamp amarillo on"></div><div class="lamp verde"></div></div>
+<div class="label">Heads-up day</div></div>
+</header>
+
+<section aria-labelledby="s-sem"><h2 id="s-sem">Today's status</h2><div class="alertas"><article class="alerta rojo" id="2026-12-10-dotnet-nemesiis">
+<header><span class="pill rojo">Critical</span><h3>NemesIIS: critical ASP.NET flaw in IIS servers under mass attack</h3></header>
+<dl><dt>Who it affects</dt><dd>Windows servers running IIS with classic ASP.NET (.NET Framework) sites or apps. ASP.NET Core isn't affected. Nothing special to do on your home computer.</dd>
+<dt>What to do</dt><dd>Install the <strong>December .NET Framework security update</strong> on every IIS server and restart. <strong>Heads-up:</strong> the Windows cumulative update alone doesn't fix this flaw. Then check for signs of compromise.</dd>
+<dt class="deep">Details</dt><dd class="deep">It lets an attacker run code on the server without logging in, with a single web request. Microsoft fixed it on December 8; a day later, automated attacks had hit more than a dozen unrelated organizations, and a proof of concept was public. CISA added it to its Known Exploited Vulnerabilities catalog (<button type="button" class="term" popovertarget="g-kev">KEV</button>) on December 9.<div class="cves"><code>CVE-2026-142748</code></div></dd></dl>
+<p class="src"><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748" rel="noopener noreferrer">Microsoft: Security Update Guide, CVE-2026-142748</a> · <a href="https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA: Six Known Exploited Vulnerabilities added to catalog (Dec. 9)</a> · <a href="https://fieldeffect.com/blog/mass-exploitation-nemesiis-cve-2026-142748" rel="noopener noreferrer">Field Effect: Mass exploitation of NemesIIS against IIS servers</a></p></article><article class="alerta rojo" id="2026-12-10-f5-big-ip-apm">
+<header><span class="pill rojo">Critical</span><h3>F5 BIG-IP APM: critical flaw exploited on systems with a virtual desktop profile</h3></header>
+<dl><dt>Who it affects</dt><dd>Organizations running F5 BIG-IP with the APM access module and a VDI (virtual desktop) profile. If you work remotely through it, this is for your IT team.</dd>
+<dt>What to do</dt><dd>Apply the fixed version listed in F5's advisory <strong>and check for compromise</strong>: these appliances face the internet by design.</dd>
+<dt class="deep">Details</dt><dd class="deep">It lets an unauthenticated attacker run code in the appliance's traffic-handling core. F5 confirms it has been exploited, and CISA added it to its <button type="button" class="term" popovertarget="g-kev">KEV</button> catalog on December 9.<div class="cves"><code>CVE-2026-145717</code></div></dd></dl>
+<p class="src"><a href="https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA: Six Known Exploited Vulnerabilities added to catalog (Dec. 9)</a> · <a href="https://securityaffairs.com/205132/security/u-s-cisa-adds-whatsapp-linux-kernel-microsoft-net-framework-f5-and-cisco-secure-email-gateway-flaws-to-its-known-exploited-vulnerabilities-catalog.html" rel="noopener noreferrer">Security Affairs: details on the flaws added to the KEV catalog</a></p></article><article class="alerta rojo" id="2026-12-10-cisco-secure-email-gateway">
+<header><span class="pill rojo">Critical</span><h3>Cisco Secure Email Gateway: anti-spam engine flaw exploited</h3></header>
+<dl><dt>Who it affects</dt><dd>Organizations that filter their email with Cisco Secure Email Gateway (AsyncOS). Your personal email account isn't affected.</dd>
+<dt>What to do</dt><dd>Apply the fixed version from Cisco's advisory and review the appliance's logs for unusual activity.</dd>
+<dt class="deep">Details</dt><dd class="deep">An unauthenticated attacker can inject code through the anti-spam engine and run commands as root. It has been exploited in real attacks, and CISA added it to its <button type="button" class="term" popovertarget="g-kev">KEV</button> catalog on December 9.<div class="cves"><code>CVE-2026-131530</code></div></dd></dl>
+<p class="src"><a href="https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA: Six Known Exploited Vulnerabilities added to catalog (Dec. 9)</a> · <a href="https://securityaffairs.com/205132/security/u-s-cisa-adds-whatsapp-linux-kernel-microsoft-net-framework-f5-and-cisco-secure-email-gateway-flaws-to-its-known-exploited-vulnerabilities-catalog.html" rel="noopener noreferrer">Security Affairs: details on the flaws added to the KEV catalog</a></p></article></div><p class="nota">The day's color reflects the impact on the general public. Each alert has its own color for the people it affects. <a href="../../../alerts.html">See every alert we've issued</a>.</p></section>
+
+<section aria-labelledby="s-b"><h2 id="s-b">In a nutshell</h2>
+<div class="resumen"><div class="prose"><p>Plenty of people get the hard part right: they buy an external drive, set up automatic backups… and <strong>leave it plugged in forever</strong>, because that way it backs up on its own.</p><p>The catch is that, to your computer, that drive is just another folder. If <button type="button" class="term" popovertarget="g-ransomware">ransomware</button> encrypts your files, <strong>it also encrypts everything the computer can write to</strong>, including the backup drive and any connected network drives. The same goes for a power surge or a burglary: if they sit together, they're lost together.</p><p>The fix isn't to stop backing up. It's to make sure <strong>at least one backup is out of the computer's reach</strong> most of the time: plug in, back up, unplug.</p></div>
+<aside class="esencial"><h3>The essentials</h3><ul><li>Plug in your backup drive, let it finish, and <strong>eject it</strong>.</li><li>Set a reminder: once a week or once a month, depending on how often your files change.</li><li>Keep at least two backups in different places: a drive you put away and a cloud service with version history.</li><li>Try restoring a file now and then: a backup you can't restore isn't a backup.</li></ul></aside></div>
+<h3>Real-world risk</h3><div class="riesgo"><div class="medidor"><div class="top"><span>Likelihood: medium</span>
+<span class="barras medio" aria-hidden="true"><i></i><i></i><i></i></span></div><p>Ransomware mostly targets businesses, but it reaches home users through attachments, pirated software, and fake downloads. Add power failures, theft, and accidental deletions.</p></div><div class="medidor"><div class="top"><span>Impact: high</span>
+<span class="barras alto" aria-hidden="true"><i></i><i></i><i></i></span></div><p>If the backup was connected, you lose the originals and the backup at the same time: photos, documents, and years of work, with no way to get them back.</p></div></div></section>
+
+<section class="deep" aria-labelledby="s-c"><h2 id="s-c">How it works</h2><div class="prose"><h3>What ransomware sees once it's in</h3><p>Ransomware runs with your permissions. Anything you can open and change in File Explorer or Finder, it can encrypt too: your folders, any mounted external drives, and the <button type="button" class="term" popovertarget="g-unidad">network drives</button> you have access to.</p><p>Microsoft's own help page puts it this way: if your computer is connected to a network, ransomware may spread to other storage devices on that network. It doesn't need a special trick; it just needs the drive to be there and writable.</p><h3>Why attackers go after your backups</h3><p>A backup is what lets you avoid paying. That's why CISA's #StopRansomware Guide stresses keeping backups <strong>offline</strong>: many ransomware variants <strong>look for accessible backups to delete or encrypt them</strong>, so you can't restore without paying the ransom.</p><p>The official advice has three parts: backups that are offline, encrypted, and tested regularly. For a home user, it boils down to something simple: a drive you plug in only to back up.</p><h3>The 3-2-1 rule, kept simple</h3><p>CISA recommends the <strong>3-2-1</strong> rule: three copies of your data (the original plus two backups), on two different types of storage, with one kept off-site. In practice: your computer, an external drive in a drawer, and a cloud service with version history.</p><p>The cloud covers what the drive can't (theft, fire), and the drive covers what the cloud can't (a hacked account, a sync mistake). As we covered on November 11, syncing isn't the same as backing up: what matters in the cloud is that it <strong>keeps previous versions</strong>.</p><h3>What about automatic backups?</h3><p>Unplugging the drive doesn't mean giving up automation. File History on Windows and Time Machine on a Mac <strong>pick up where they left off when you reconnect the drive</strong>: plug it in, wait for it to finish, and eject it.</p><p>What changes is the habit, not the tool. If you know you won't remember, a cloud service with version history acts as a continuous safety net, and the unplugged drive becomes your reserve copy.</p></div></section>
+
+<section class="deep" aria-labelledby="s-a"><h2 id="s-a">What an attack looks like</h2><ol class="pasos-ataque"><li><strong>Getting in</strong><p>You open an attachment that looked like an invoice, or install a program downloaded from a site that wasn't the official one.</p></li><li><strong>Quiet execution</strong><p>The malware runs with your permissions and, before revealing itself, walks through every drive the computer can see: the internal disk, the connected backup drive, and network folders.</p></li><li><strong>Backups first</strong><p>Many variants try to delete or encrypt anything that looks like a backup first, so you're left with no alternative.</p></li><li><strong>Encryption</strong><p>It encrypts documents, photos, and the backup folder on the external drive. The files are still there, but they won't open.</p></li><li><strong>Ransom</strong><p>A note appears demanding payment. If your only backup was plugged in, you have nothing to restore from. If you had another one put away, you use it and move on.</p></li></ol></section>
+
+<section class="deep" aria-labelledby="s-p"><h2 id="s-p">What an attacker can and can't do</h2>
+<div class="puede"><div class="si"><h3>Can</h3><ul><li>Encrypt or delete any file your user account can change, including connected external drives.</li><li>Reach network drives and shared folders you have access to.</li><li>Encrypt your synced cloud folder: the encrypted changes get uploaded like any other change.</li><li>Wait for you to plug the drive back in if it's still running on the computer.</li></ul></div><div class="no"><h3>Can't</h3><ul><li>Touch a drive that's unplugged and sitting in a drawer.</li><li>Wipe your cloud's version history without getting into your account, which should be protected with two-step verification.</li><li>Decrypt your backups if you encrypted them with a password that isn't stored on the computer.</li><li>Do anything if you remove the malware before reconnecting the drive.</li></ul></div></div></section>
+
+<section aria-labelledby="s-m"><h2 id="s-m">What to do</h2><div class="medidas"><article class="medida"><h3>Plug in, back up, eject</h3>
+<ul class="badges"><li class="alto">Impact: high</li><li>Effort: low</li>
+<li>⏱ 1 min</li><li>For: everyone</li></ul>
+<p>It's the step that protects you most and costs you least. While the drive is unplugged, nothing that happens on the computer can reach it.</p><div class="plataformas"><div class="plataforma"><h4>Windows</h4><ol><li>When the backup finishes, open <strong>File Explorer</strong>.</li><li>Right-click the backup drive and choose <strong>Eject</strong>. Unplug it when Windows says it's safe.</li></ol></div><div class="plataforma"><h4>Mac</h4><ol><li>Wait for Time Machine to finish the backup.</li><li>In <strong>Finder</strong>, click the eject button next to the drive and unplug it.</li></ol></div></div></article><article class="medida"><h3>Have it back up automatically when you plug in</h3>
+<ul class="badges"><li class="alto">Impact: high</li><li>Effort: low</li>
+<li>⏱ 10 min</li><li>For: everyone</li></ul>
+<p>Set it up once, and from then on you only need to plug in the drive. The backup catches up on whatever changed since last time.</p><div class="plataformas"><div class="plataforma"><h4>Windows</h4><ol><li>Plug in the drive and open <strong>Control Panel</strong> &gt; <strong>File History</strong>.</li><li>Select the drive and click <strong>Turn on</strong>.</li></ol></div><div class="plataforma"><h4>Mac</h4><ol><li>Plug in the drive and go to Apple menu &gt; <strong>System Settings</strong> &gt; <strong>General</strong> &gt; <strong>Time Machine</strong>.</li><li>Click <strong>Add Backup Disk</strong>, choose the drive, and follow the prompts.</li></ol></div></div></article><article class="medida"><h3>A second backup away from home</h3>
+<ul class="badges"><li class="alto">Impact: high</li><li>Effort: medium</li>
+<li>⏱ 30 min</li><li>For: everyone</li></ul>
+<p>Round out the 3-2-1 rule with a cloud service that keeps previous versions of your files, or with a second drive you keep somewhere else, like your office or a relative's house.</p><div class="plataformas"><div class="plataforma"><h4>Always</h4><ol><li>Check that your cloud service lets you restore <strong>previous versions</strong> of a file, not just the latest one.</li><li>Protect that account with two-step verification: it's the key to your backup.</li></ol></div></div></article><article class="medida deep"><h3>Encrypt the backup drive<span class="deep-tag">Deep-dive level</span></h3>
+<ul class="badges"><li class="medio">Impact: medium</li><li>Effort: low</li>
+<li>⏱ 5 min</li><li>For: advanced</li></ul>
+<p>If the drive is lost or stolen, nobody can read your backups. Pick a password you'll remember and write it down somewhere safe: without it, the backup is useless.</p><div class="plataformas"><div class="plataforma"><h4>Windows (Pro and above)</h4><ol><li>Right-click the drive in File Explorer and choose <strong>Turn on BitLocker</strong>.</li></ol></div><div class="plataforma"><h4>Mac</h4><ol><li>When adding the drive in Time Machine, leave <strong>Encrypt Backup</strong> checked and enter a password.</li></ol></div></div></article><article class="medida deep"><h3>Turn on Controlled folder access<span class="deep-tag">Deep-dive level</span></h3>
+<ul class="badges"><li class="medio">Impact: medium</li><li>Effort: medium</li>
+<li>⏱ 10 min</li><li>For: advanced</li></ul>
+<p>Windows can block programs it doesn't recognize from changing your protected folders. It's a good extra layer, but it sometimes blocks legitimate apps, and you'll have to allow them manually.</p><div class="plataformas"><div class="plataforma"><h4>Windows</h4><ol><li>Open <strong>Windows Security</strong> &gt; <strong>Virus &amp; threat protection</strong>.</li><li>Under <strong>Ransomware protection</strong>, select <strong>Manage ransomware protection</strong> and turn on <strong>Controlled folder access</strong>.</li></ol></div></div></article><article class="medida deep"><h3>NAS backups with read-only snapshots<span class="deep-tag">Deep-dive level</span></h3>
+<ul class="badges"><li class="alto">Impact: high</li><li>Effort: high</li>
+<li>⏱ 1 h</li><li>For: paranoid</li></ul>
+<p>If you back up to a NAS, turn on scheduled <button type="button" class="term" popovertarget="g-instantanea">snapshots</button> and don't store the NAS admin password on your computer. That way, even if the shared folder gets encrypted, you can roll back to an earlier snapshot.</p><div class="plataformas"><div class="plataforma"><h4>Any NAS</h4><ol><li>Turn on scheduled snapshots in the NAS dashboard and set how many days to keep them.</li><li>Use a NAS account for backups that's separate from the admin account.</li></ol></div></div></article></div></section>
+
+<section aria-labelledby="s-v"><h2 id="s-v">Check it yourself</h2><div class="filas"><div class="fila"><h3>Is the drive there right now?</h3><p>Open File Explorer or Finder. If your backup drive shows up on a normal day, when you're not backing up, it's within reach of any program that runs on your computer.</p></div><div class="fila"><h3>The date of your last backup</h3><p>Windows File History and the Time Machine settings both show when the last backup ran. If it's been longer than you'd be willing to lose, it's time to plug the drive in.</p></div><div class="fila"><h3>Restore a test file</h3><p>Restore any document from the backup and open it. If it works, your backup is good. Do it every few months: CISA recommends testing backups regularly.</p></div></div></section>
+
+<section class="innecesario" aria-labelledby="s-n"><h2 id="s-n">What you don't need to do</h2><div class="filas"><div class="fila"><h3>Buying a NAS or a professional system</h3><p>For most people, an external drive you unplug plus a cloud service with version history is enough. A NAS only pays off if you have lots of data or several computers at home.</p></div><div class="fila"><h3>Unplugging the drive every hour</h3><p>How often depends on how much work you're willing to lose. For personal photos and documents, once a week or once a month is usually plenty, with the cloud covering day-to-day changes.</p></div><div class="fila"><h3>Avoiding the cloud out of fear</h3><p>A cloud service with version history and two-step verification is a solid second backup. The problem isn't the cloud; it's when it's your only backup.</p></div><div class="fila"><h3>Buying antivirus just for this</h3><p>Windows Security already includes ransomware protection. No antivirus replaces an offline backup.</p></div></div></section>
+
+<section aria-labelledby="s-mi"><h2 id="s-mi">Myth and reality</h2>
+<div class="mito"><div class="creencia"><h3>What people think</h3><p>“I have a backup: the drive is always plugged in and backs up on its own.”</p></div>
+<div class="hecho"><h3>What actually happens</h3><p>That protects you <strong>against your internal disk failing</strong>, not against ransomware. CISA warns that many variants <strong>look for accessible backups to delete or encrypt them</strong>. For it to really work, at least one backup has to be offline.</p><p class="src"><a href="https://www.cisa.gov/stopransomware/ransomware-guide" rel="noopener noreferrer">CISA: #StopRansomware Guide</a></p></div></div></section>
+
+<section class="deep" aria-labelledby="s-t"><h2 id="s-t">For technical readers</h2><div class="tecnico prose"><h3>What a user-level process can really reach</h3><p>Consumer ransomware doesn't need admin rights to do damage: the user's write permissions are enough. It enumerates mounted drives (drive letters, volumes under <code>/Volumes</code>) and network paths reachable with the session's credentials, and encrypts whatever it can open.</p><p>That's why it isn't enough for the backup folder to be “hidden” or oddly named: if the system mounts it, the process sees it. The only reliable barrier is a volume that isn't mounted, or a session account without write access to it.</p><h3>Snapshots and versions</h3><p>Local snapshots on the computer itself help with accidental deletions, but an attacker with enough privileges can remove them. NAS snapshots or a cloud's version history live on another system, behind other credentials, so they hold up better.</p><p>In professional environments, the term is <button type="button" class="term" popovertarget="g-inmutable">immutable</button> backups: the storage refuses to change or delete a backup until its retention period ends, even if the request comes with valid credentials.</p><h3>Separate credentials for backups</h3><p>If the NAS or backup service is managed with the same password that's saved on the computer, whoever controls the computer also controls the backups. Best practice is one account that can only write backups and another, never stored on the computer, to manage and delete them.</p></div></section>
+
+<section class="deep" id="glosario" aria-labelledby="s-g"><h2 id="s-g">Glossary</h2><dl class="glos"><dt>Ransomware</dt><dd>Malware that encrypts your files or locks your computer and demands payment to give you access back.</dd><dt>Network drive</dt><dd>A folder on another computer or a NAS that shows up on your computer as if it were just another drive.</dd><dt>Snapshot</dt><dd>A record of what your files looked like at a specific moment, which you can roll back to later.</dd><dt>Immutable backup</dt><dd>A backup the storage won&#x27;t let anyone change or delete for a set period, not even with valid credentials.</dd><dt>KEV</dt><dd>The Known Exploited Vulnerabilities catalog maintained by CISA, the US cybersecurity agency. If a flaw is listed there, it&#x27;s being attacked in the real world.</dd></dl></section>
+
+<section aria-labelledby="s-s"><h2 id="s-s">Sources</h2><ol class="fuentes"><li><a href="https://www.cisa.gov/stopransomware/ransomware-guide" rel="noopener noreferrer">CISA: #StopRansomware Guide</a></li><li><a href="https://www.cisa.gov/stopransomware/ransomware-faqs" rel="noopener noreferrer">CISA: Ransomware FAQs</a></li><li><a href="https://www.cisa.gov/back-business-data" rel="noopener noreferrer">CISA: Back up business data</a></li><li><a href="https://support.microsoft.com/en-us/windows/security/protect-your-pc-from-ransomware" rel="noopener noreferrer">Microsoft: Protect your PC from ransomware</a></li></ol></section>
+</main>
+<footer><div class="wrap"><p>ZeroTrace · <a href="../../../index.html">Editions</a> · <a href="../../../alerts.html">Alert log</a> · <a href="../../../feed.xml">RSS</a></p><p>Content under CC BY 4.0. Code under MIT. No cookies, no trackers, and no third-party resources.</p></div></footer>
+<div popover id="g-ransomware" class="gl-pop"><strong>Ransomware</strong>Malware that encrypts your files or locks your computer and demands payment to give you access back.</div><div popover id="g-unidad" class="gl-pop"><strong>Network drive</strong>A folder on another computer or a NAS that shows up on your computer as if it were just another drive.</div><div popover id="g-instantanea" class="gl-pop"><strong>Snapshot</strong>A record of what your files looked like at a specific moment, which you can roll back to later.</div><div popover id="g-inmutable" class="gl-pop"><strong>Immutable backup</strong>A backup the storage won&#x27;t let anyone change or delete for a set period, not even with valid credentials.</div><div popover id="g-kev" class="gl-pop"><strong>KEV</strong>The Known Exploited Vulnerabilities catalog maintained by CISA, the US cybersecurity agency. If a flaw is listed there, it&#x27;s being attacked in the real world.</div>
+<script>
+(function(){
+  var d=document.documentElement;
+  function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function tema(t){if(t==="light"||t==="dark"){d.setAttribute("data-theme",t)}else{d.removeAttribute("data-theme")}
+    document.querySelectorAll("[data-theme-btn]").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-theme-btn")===(t||"auto")))})}
+  tema(get("zt-theme")||"auto");
+  document.querySelectorAll("[data-theme-btn]").forEach(function(b){b.addEventListener("click",function(){
+    var t=b.getAttribute("data-theme-btn");set("zt-theme",t);tema(t)})});
+  document.querySelectorAll("[data-print]").forEach(function(b){b.addEventListener("click",function(){window.print()})});
+  window.ZT={get:get,set:set};
+})();
+
+(function(){
+  var b=document.body;
+  function nivel(n){b.setAttribute("data-level",n);
+    document.querySelectorAll("[data-level-btn]").forEach(function(x){x.setAttribute("aria-pressed",String(x.getAttribute("data-level-btn")===n))})}
+  nivel(window.ZT.get("zt-level")==="deep"?"deep":"basic");
+  document.querySelectorAll("[data-level-btn]").forEach(function(x){x.addEventListener("click",function(){
+    var n=x.getAttribute("data-level-btn");window.ZT.set("zt-level",n);nivel(n)})});
+  if(!HTMLElement.prototype.hasOwnProperty("popover")){document.querySelectorAll(".term").forEach(function(t){
+    t.addEventListener("click",function(){nivel("deep");var g=document.getElementById("glosario");if(g)g.scrollIntoView()})})}
+})();
+</script>
+</body>
+</html>
