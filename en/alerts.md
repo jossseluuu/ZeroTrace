@@ -4,6 +4,9 @@ Every alert published in the daily status, by date. Each vulnerability appears o
 
 | Date | Level | Alert | CVE |
 |---|---|---|---|
+| [12/11/2026](editions/2026/12/2026-12-11.md) | Critical | Microsoft IIS: emergency patch for an exploited flaw in ASP.NET sites | CVE-2026-105519 |
+| [12/11/2026](editions/2026/12/2026-12-11.md) | Critical | FortiManager and FortiAnalyzer: critical flaw lets attackers in without a password, exploited | CVE-2026-147577 |
+| [12/11/2026](editions/2026/12/2026-12-11.md) | Heads-up | Palo Alto firewalls: SAML sign-in flaw with exploit attempts | CVE-2026-0342 |
 | [12/10/2026](editions/2026/12/2026-12-10.md) | Critical | NemesIIS: critical ASP.NET flaw in IIS servers under mass attack | CVE-2026-142748 |
 | [12/10/2026](editions/2026/12/2026-12-10.md) | Critical | F5 BIG-IP APM: critical flaw exploited on systems with a virtual desktop profile | CVE-2026-145717 |
 | [12/10/2026](editions/2026/12/2026-12-10.md) | Critical | Cisco Secure Email Gateway: anti-spam engine flaw exploited | CVE-2026-131530 |

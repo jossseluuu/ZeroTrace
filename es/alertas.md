@@ -4,6 +4,9 @@ Todas las alertas publicadas en el semáforo, por fecha. Cada vulnerabilidad apa
 
 | Fecha | Nivel | Alerta | CVE |
 |---|---|---|---|
+| [11/12/2026](ediciones/2026/12/2026-12-11.md) | Crítico | Microsoft IIS: parche de emergencia para un fallo ya explotado en webs con ASP.NET | CVE-2026-105519 |
+| [11/12/2026](ediciones/2026/12/2026-12-11.md) | Crítico | FortiManager y FortiAnalyzer: fallo crítico que permite entrar sin contraseña, ya explotado | CVE-2026-147577 |
+| [11/12/2026](ediciones/2026/12/2026-12-11.md) | Atención | Cortafuegos de Palo Alto: fallo en el inicio de sesión SAML con intentos de ataque | CVE-2026-0342 |
 | [10/12/2026](ediciones/2026/12/2026-12-10.md) | Crítico | NemesIIS: fallo crítico de ASP.NET en servidores IIS, ya atacado de forma masiva | CVE-2026-142748 |
 | [10/12/2026](ediciones/2026/12/2026-12-10.md) | Crítico | F5 BIG-IP APM: fallo crítico explotado en equipos con perfil de escritorio virtual | CVE-2026-145717 |
 | [10/12/2026](ediciones/2026/12/2026-12-10.md) | Crítico | Cisco Secure Email Gateway: fallo en el motor antispam ya explotado | CVE-2026-131530 |

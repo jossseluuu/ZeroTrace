@@ -2224,5 +2224,130 @@
         "url": "https://securityaffairs.com/205132/security/u-s-cisa-adds-whatsapp-linux-kernel-microsoft-net-framework-f5-and-cisco-secure-email-gateway-flaws-to-its-known-exploited-vulnerabilities-catalog.html"
       }
     ]
+  },
+  {
+    "id": "2026-12-11-microsoft-iis",
+    "fecha": "2026-12-11",
+    "nivel": "rojo",
+    "cves": [
+      "CVE-2026-105519"
+    ],
+    "dispositivos": [
+      "servidor",
+      "empresa"
+    ],
+    "es": {
+      "titulo": "Microsoft IIS: parche de emergencia para un fallo ya explotado en webs con ASP.NET",
+      "afecta": "Servidores Windows con IIS que publican aplicaciones ASP.NET con autenticación por formularios y restricciones de acceso en la configuración. No afecta a un PC doméstico normal, donde IIS no viene instalado.",
+      "accion": "Instalar la actualización fuera de ciclo que Microsoft publicó el 10/12 y reiniciar, empezando por los servidores expuestos a internet.",
+      "detalle": "Con una petición manipulada y sin credenciales, un atacante puede saltarse restricciones de acceso, ver información protegida y, según la configuración, ejecutar código. Microsoft lo da por explotado y CISA lo añadió el 10/12 a su catálogo [[kev|KEV]]. Es un fallo distinto de NemesIIS (avisado el 10/12): hacen falta los dos parches."
+    },
+    "en": {
+      "titulo": "Microsoft IIS: emergency patch for an exploited flaw in ASP.NET sites",
+      "afecta": "Windows servers running IIS with ASP.NET apps that use Forms authentication and configuration-based access restrictions. A typical home PC isn't affected, since IIS isn't installed by default.",
+      "accion": "Install the out-of-band update Microsoft released on December 10 and restart, starting with internet-facing servers.",
+      "detalle": "With a crafted request and no credentials, an attacker can bypass access restrictions, view protected information and, depending on the configuration, run code. Microsoft lists it as exploited, and CISA added it to its [[kev|KEV]] catalog on December 10. It's a different flaw from NemesIIS (covered on December 10): you need both patches."
+    },
+    "fuentes": [
+      {
+        "titulo": {
+          "es": "CISA: añade cuatro vulnerabilidades explotadas a su catálogo (10/12)",
+          "en": "CISA: Four Known Exploited Vulnerabilities added to catalog (Dec. 10)"
+        },
+        "url": "https://www.cisa.gov/news-events/alerts/2026/12/10/cisa-adds-four-known-exploited-vulnerabilities-catalog"
+      },
+      {
+        "titulo": {
+          "es": "Microsoft: guía de actualizaciones, CVE-2026-105519",
+          "en": "Microsoft: Security Update Guide, CVE-2026-105519"
+        },
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519"
+      },
+      {
+        "titulo": {
+          "es": "Tenable: preguntas frecuentes sobre el fallo de IIS",
+          "en": "Tenable: FAQ on the IIS zero-day"
+        },
+        "url": "https://www.tenable.com/blog/cve-2026-105519-frequently-asked-questions-about-microsoft-iis-zero-day-vulnerability-patched"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-11-fortimanager",
+    "fecha": "2026-12-11",
+    "nivel": "rojo",
+    "cves": [
+      "CVE-2026-147577"
+    ],
+    "dispositivos": [
+      "empresa"
+    ],
+    "es": {
+      "titulo": "FortiManager y FortiAnalyzer: fallo crítico que permite entrar sin contraseña, ya explotado",
+      "afecta": "Organizaciones con FortiManager o FortiAnalyzer (también en la nube) en las versiones 8.0.1 a 8.0.2 y 7.6.8. Las ramas 7.4 y 7.2 no están afectadas.",
+      "accion": "Actualizar a 8.0.3 o 7.6.9. Mientras tanto, limitar el acceso a la interfaz de administración a las IP de los administradores y buscar el archivo indicado por Fortinet.",
+      "detalle": "Un atacante sin credenciales puede ejecutar órdenes en la consola de administración con peticiones web manipuladas (gravedad 9,6 sobre 10). Fortinet confirma ataques reales contra FortiManager y publica indicadores; CISA lo añadió el 10/12 a su catálogo [[kev|KEV]]."
+    },
+    "en": {
+      "titulo": "FortiManager and FortiAnalyzer: critical flaw lets attackers in without a password, exploited",
+      "afecta": "Organizations running FortiManager or FortiAnalyzer (including Cloud) versions 8.0.1 through 8.0.2 and 7.6.8. The 7.4 and 7.2 branches aren't affected.",
+      "accion": "Upgrade to 8.0.3 or 7.6.9. In the meantime, restrict the admin interface to administrators' IP addresses and check for the file Fortinet lists.",
+      "detalle": "An unauthenticated attacker can run commands on the management console with crafted web requests (severity 9.6 out of 10). Fortinet confirms real attacks against FortiManager and has published indicators; CISA added it to its [[kev|KEV]] catalog on December 10."
+    },
+    "fuentes": [
+      {
+        "titulo": {
+          "es": "Fortinet: aviso FG-IR-26-290",
+          "en": "Fortinet: advisory FG-IR-26-290"
+        },
+        "url": "https://fortiguard.com/psirt/FG-IR-26-290"
+      },
+      {
+        "titulo": {
+          "es": "CISA: añade cuatro vulnerabilidades explotadas a su catálogo (10/12)",
+          "en": "CISA: Four Known Exploited Vulnerabilities added to catalog (Dec. 10)"
+        },
+        "url": "https://www.cisa.gov/news-events/alerts/2026/12/10/cisa-adds-four-known-exploited-vulnerabilities-catalog"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-11-pan-os-saml",
+    "fecha": "2026-12-11",
+    "nivel": "amarillo",
+    "cves": [
+      "CVE-2026-0342"
+    ],
+    "dispositivos": [
+      "empresa"
+    ],
+    "es": {
+      "titulo": "Cortafuegos de Palo Alto: fallo en el inicio de sesión SAML con intentos de ataque",
+      "afecta": "Cortafuegos PA-Series y VM-Series, Panorama y Prisma Access con un perfil de autenticación SAML activo (GlobalProtect, administración, portal cautivo). Cloud NGFW no está afectado.",
+      "accion": "Instalar la versión corregida de cada rama (algunas llegan hacia el 16/12) o, mientras tanto, sustituir el perfil SAML y limitar el acceso de administración a IP internas.",
+      "detalle": "Un atacante sin credenciales puede enviar una respuesta SAML manipulada para reiniciar el cortafuegos en modo de mantenimiento o hacer que envíe peticiones a servicios internos. Palo Alto Networks ha visto intentos de explotación y CISA lo añadió el 10/12 a su catálogo [[kev|KEV]]."
+    },
+    "en": {
+      "titulo": "Palo Alto firewalls: SAML sign-in flaw with exploit attempts",
+      "afecta": "PA-Series and VM-Series firewalls, Panorama, and Prisma Access with an active SAML authentication profile (GlobalProtect, management, Captive Portal). Cloud NGFW isn't affected.",
+      "accion": "Install the fixed version for your branch (some are due around December 16) or, in the meantime, replace the SAML profile and restrict management access to internal IP addresses.",
+      "detalle": "An unauthenticated attacker can send a crafted SAML response to reboot the firewall into maintenance mode or make it send requests to internal services. Palo Alto Networks has seen exploit attempts, and CISA added it to its [[kev|KEV]] catalog on December 10."
+    },
+    "fuentes": [
+      {
+        "titulo": {
+          "es": "Palo Alto Networks: aviso CVE-2026-0342",
+          "en": "Palo Alto Networks: CVE-2026-0342 advisory"
+        },
+        "url": "https://security.paloaltonetworks.com/CVE-2026-0342"
+      },
+      {
+        "titulo": {
+          "es": "CISA: añade cuatro vulnerabilidades explotadas a su catálogo (10/12)",
+          "en": "CISA: Four Known Exploited Vulnerabilities added to catalog (Dec. 10)"
+        },
+        "url": "https://www.cisa.gov/news-events/alerts/2026/12/10/cisa-adds-four-known-exploited-vulnerabilities-catalog"
+      }
+    ]
   }
 ]

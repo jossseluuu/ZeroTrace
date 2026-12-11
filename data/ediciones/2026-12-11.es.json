@@ -1,0 +1,324 @@
+{
+  "fecha": "2026-12-11",
+  "idioma": "es",
+  "foco": "iot",
+  "concepto": "historial-de-voz-del-altavoz-inteligente",
+  "titulo": "Tu altavoz inteligente guarda lo que le pides: decide tú cuánto tiempo",
+  "subtitulo": "El altavoz no te graba todo el día, pero cada vez que se activa (también por error) la grabación puede quedarse en tu cuenta durante meses. Cómo elegir que se borre sola y qué más merece la pena tocar.",
+  "dispositivos": [
+    "iot"
+  ],
+  "lectura": {
+    "basico": 3,
+    "fondo": 10
+  },
+  "semaforo": {
+    "nivel": "amarillo",
+    "alertas": [
+      "2026-12-11-microsoft-iis",
+      "2026-12-11-fortimanager",
+      "2026-12-11-pan-os-saml"
+    ]
+  },
+  "basico": {
+    "parrafos": [
+      "En Navidad entran en muchas casas altavoces con Alexa o con el asistente de Google. Lo primero que conviene saber es que **no graban todo el día**: escuchan en el propio aparato hasta oír la [[palabra|palabra de activación]] y solo entonces envían lo que dices a los servidores para entenderlo.",
+      "Lo que mucha gente no sabe es lo que pasa después: esa grabación **puede quedarse guardada en tu cuenta** junto a la fecha y el aparato. Y no solo cuando le hablas tú. El altavoz también se activa **por error** cuando en la tele o en una conversación suena algo parecido a su nombre, y esos fragmentos acaban en el mismo historial.",
+      "La buena noticia es que no hace falta desenchufarlo ni taparlo. Basta con **decidir cuánto tiempo se guardan** las grabaciones (o que no se guarden), echar un vistazo a lo que ya hay y cerrar las compras por voz."
+    ],
+    "esencial": [
+      "En la app del altavoz, elige que las grabaciones **se borren solas** cada 3 meses, o que no se guarden.",
+      "Abre el historial de voz una vez y borra lo que no quieras conservar.",
+      "Pon un **código** a las compras por voz, o desactívalas.",
+      "Para una conversación delicada, pulsa el botón de **apagar el micrófono**: se enciende una luz roja."
+    ]
+  },
+  "riesgo": {
+    "probabilidad": {
+      "nivel": "medio",
+      "texto": "Las activaciones por error son habituales: un estudio citado por INCIBE contó cerca de un millar en 11 aparatos de grandes fabricantes. Que alguien llegue a escuchar esas grabaciones es mucho menos probable."
+    },
+    "impacto": {
+      "nivel": "medio",
+      "texto": "Un historial de meses dice a qué hora te levantas, quién vive en casa y cuándo no hay nadie. Si alguien entra en tu cuenta, puede escucharlo y, sin código, comprar a tu nombre."
+    }
+  },
+  "fondo": [
+    {
+      "titulo": "Qué escucha el altavoz y qué envía",
+      "parrafos": [
+        "Amazon explica que sus Echo detectan la palabra de activación **reconociendo patrones acústicos en el propio aparato**, y que no se guarda ni se envía audio a la nube hasta que la detectan o pulsas el botón. INCIBE lo describe igual: el asistente está en escucha pasiva, a la espera de su nombre.",
+        "Cuando se activa, la petición viaja a los servidores para convertir la voz en texto y responder. Mientras graba, el Echo enciende el anillo de luz en azul: es la señal de que lo que dices está saliendo de casa."
+      ]
+    },
+    {
+      "titulo": "El problema de las activaciones por error",
+      "parrafos": [
+        "El reconocimiento de la palabra de activación no es perfecto: tiene que ser lo bastante sensible para oírte desde la otra punta del salón, y eso hace que a veces confunda otras palabras con su nombre. INCIBE recoge un estudio de la Universidad del Ruhr en Bochum y el Instituto Max Planck que registró **alrededor de mil activaciones accidentales** en 11 aparatos.",
+        "Cada una de esas activaciones es un fragmento de conversación que nadie quería grabar y que, con los ajustes de fábrica, puede quedarse en tu historial."
+      ]
+    },
+    {
+      "titulo": "Cuánto tiempo se guarda",
+      "parrafos": [
+        "En Alexa, la app permite **no guardar** las grabaciones o borrarlas automáticamente pasados **3 o 18 meses**. Si eliges no guardarlas, Amazon advierte de que también se borra el perfil de reconocimiento de voz, y las transcripciones se mantienen unos 30 días antes de borrarse.",
+        "En los altavoces de Google con Gemini para Home, la actividad se guarda en el **Historial de Home** y, por defecto, se borra la que tiene más de **18 meses**; puedes elegir 3 o 36 meses o que no se borre. La opción de guardar los audios para mejorar los servicios de Google viene **desactivada por defecto**."
+      ]
+    },
+    {
+      "titulo": "Por qué importa aunque «no tengas nada que esconder»",
+      "parrafos": [
+        "Un historial de voz no es solo lo que dices: es **cuándo** lo dices. Las alarmas, los recordatorios y las peticiones de música dibujan tus rutinas y los momentos en que la casa está vacía.",
+        "Además, las grabaciones no siempre se tratan con cuidado. En 2019, un colaborador externo de Google filtró grabaciones del asistente a la prensa belga, con información sensible, como recuerda INCIBE. Y en 2023 la FTC estadounidense acusó a Amazon de conservar indefinidamente grabaciones de voz de niños y de no atender siempre las peticiones de borrado de los padres; Amazon aceptó pagar una sanción civil de 25 millones de dólares. Lo que no se guarda no se puede filtrar ni usar mal."
+      ]
+    }
+  ],
+  "ataque": [
+    {
+      "titulo": "Entrada en la cuenta",
+      "texto": "Alguien consigue tu contraseña de Amazon o de Google, por ejemplo porque la repetías en otra web que sufrió una filtración."
+    },
+    {
+      "titulo": "Lectura del historial",
+      "texto": "Desde la app o la web abre el historial de voz: meses de peticiones con fecha, hora y aparato, y algún fragmento grabado por error."
+    },
+    {
+      "titulo": "Reconstrucción de rutinas",
+      "texto": "Con las alarmas y las peticiones de cada día deduce a qué hora sale la familia, cuándo vuelve y si se ha ido de vacaciones."
+    },
+    {
+      "titulo": "Abuso",
+      "texto": "Lo usa para un engaño más creíble (sabe nombres y detalles de casa) o, si las compras por voz no tienen código, para pedir algo a tu cargo desde un aparato vinculado."
+    },
+    {
+      "titulo": "Dónde se corta",
+      "texto": "Con borrado automático corto, el historial apenas tiene contenido; con verificación en dos pasos, ni siquiera llega a abrirlo."
+    }
+  ],
+  "atacante": {
+    "puede": [
+      "Escuchar las grabaciones guardadas si entra en tu cuenta.",
+      "Deducir horarios y ausencias a partir de alarmas, recordatorios y peticiones.",
+      "Comprar por voz si la función está activa y sin código, por ejemplo una visita o un niño delante del altavoz.",
+      "Aprovechar lo que oye en el historial para hacer más creíble un engaño por teléfono o mensaje."
+    ],
+    "no_puede": [
+      "Escuchar grabaciones que nunca se guardaron porque elegiste no guardarlas.",
+      "Recuperar desde la app lo que ya se borró automáticamente de tu historial.",
+      "Activar los micrófonos con el botón de silencio pulsado: en los Echo, ese botón les corta la alimentación.",
+      "Comprar por voz si exiges un código que no conoce."
+    ]
+  },
+  "medidas": [
+    {
+      "titulo": "Elige que las grabaciones se borren solas",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "3 min",
+      "para": "todos",
+      "texto": "Es la medida clave: lo que no se guarda no se puede escuchar, filtrar ni usar. Tres meses es un buen equilibrio si quieres conservar algo de historial.",
+      "pasos": {
+        "Alexa": [
+          "En la app Alexa, toca **Más** > **Privacidad de Alexa**.",
+          "Entra en el apartado de las grabaciones de voz y elige no guardarlas o borrarlas automáticamente pasados 3 meses."
+        ],
+        "Google Home (Gemini para Home)": [
+          "En la app Google Home, toca tu foto de perfil > **Configuración de la casa** > **Privacidad** > **Historial de Home**.",
+          "Pulsa **Elige una opción de eliminación automática** y selecciona 3 meses."
+        ]
+      }
+    },
+    {
+      "titulo": "Revisa y borra lo que ya está guardado",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "5 min",
+      "para": "todos",
+      "texto": "El borrado automático solo se aplica a partir de su plazo. Si nunca has tocado nada, puede haber meses de grabaciones esperando.",
+      "pasos": {
+        "Alexa": [
+          "En **Más** > **Privacidad de Alexa**, entra en **Consultar historial de voz**.",
+          "Filtra por fechas o por aparato y borra lo que no quieras conservar, o todo."
+        ],
+        "Google Home (Gemini para Home)": [
+          "En **Historial de Home**, pulsa **Eliminar** y elige el periodo: **Todo** si quieres empezar de cero."
+        ]
+      }
+    },
+    {
+      "titulo": "Código para las compras por voz",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "2 min",
+      "para": "todos",
+      "texto": "Evita pedidos de niños, visitas o de la propia tele. Si nunca compras hablando, lo más sencillo es desactivar la función.",
+      "pasos": {
+        "Alexa": [
+          "En la app Alexa, entra en **Más** > **Configuración** y busca **Compras por voz**.",
+          "Activa el código de voz de 4 dígitos o desactiva las compras por voz."
+        ]
+      }
+    },
+    {
+      "titulo": "Apaga el micrófono cuando lo necesites",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "1 min",
+      "para": "todos",
+      "texto": "No hace falta desenchufar nada. El botón de silenciar del propio altavoz desconecta los micrófonos y lo indica con una luz roja. Úsalo en una conversación delicada o si el altavoz está en el dormitorio.",
+      "pasos": {
+        "Siempre": [
+          "Localiza el botón con un micrófono tachado (o el interruptor trasero en los Nest) y comprueba que aparece la luz roja.",
+          "Vuelve a pulsarlo cuando quieras usar la voz de nuevo."
+        ]
+      }
+    },
+    {
+      "titulo": "Verificación en dos pasos en la cuenta del altavoz",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "10 min",
+      "para": "todos",
+      "texto": "Tu historial de voz está tan protegido como tu cuenta de Amazon o de Google. Con un segundo paso, una contraseña filtrada no basta para abrirlo.",
+      "pasos": {
+        "Siempre": [
+          "Activa la verificación en dos pasos en la configuración de seguridad de tu cuenta de Amazon o de Google.",
+          "Si puedes, usa una llave de acceso en lugar de códigos por SMS."
+        ]
+      }
+    },
+    {
+      "titulo": "Que tus grabaciones no se usen para mejorar el servicio",
+      "impacto": "bajo",
+      "esfuerzo": "bajo",
+      "tiempo": "2 min",
+      "para": "avanzado",
+      "texto": "Los fabricantes pueden usar grabaciones para entrenar el reconocimiento de voz, y en algunos casos las han escuchado personas. En Google viene desactivado por defecto; en Alexa, revisa la opción en el apartado de gestión de datos.",
+      "pasos": {
+        "Alexa": [
+          "En **Más** > **Privacidad de Alexa**, entra en la gestión de tus datos y desactiva el uso de grabaciones para mejorar los servicios."
+        ],
+        "Google Home (Gemini para Home)": [
+          "En **Historial de Home**, comprueba que **Mejora los servicios de Google con tus grabaciones de voz, audio y de Gemini Live** sigue desactivado."
+        ]
+      }
+    },
+    {
+      "titulo": "No guardar nada y cambiar la palabra de activación",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "5 min",
+      "para": "paranoico",
+      "texto": "Elegir no guardar las grabaciones borra también el perfil de voz, así que el altavoz dejará de distinguir quién habla. Cambiar «Alexa» por otra palabra que nadie diga en casa reduce las activaciones por error, como recomienda INCIBE.",
+      "pasos": {
+        "Alexa": [
+          "Elige no guardar las grabaciones en **Privacidad de Alexa**.",
+          "En la configuración del aparato, cambia la **palabra de activación** por una que no suene en la tele ni en las conversaciones de casa."
+        ]
+      }
+    }
+  ],
+  "comprobar": [
+    {
+      "titulo": "Escucha tu propio historial",
+      "texto": "Abre el historial de voz y busca entradas que no recuerdes haber pedido o que no tienen texto reconocible. Te dirá cuántas veces se activa por error en tu casa."
+    },
+    {
+      "titulo": "¿Qué plazo tienes puesto?",
+      "texto": "En la sección de privacidad de la app mira qué opción de conservación está marcada. Si pone que se guardan hasta que las borres tú, nunca has tocado este ajuste."
+    },
+    {
+      "titulo": "Prueba una compra",
+      "texto": "Pide al altavoz que añada algo al carrito y que lo compre. Si no te pide el código, cualquiera que esté en el salón puede hacer lo mismo."
+    }
+  ],
+  "innecesario": [
+    {
+      "titulo": "Desenchufarlo cada noche o taparlo",
+      "texto": "El botón de silenciar corta los micrófonos con una luz que lo confirma. Desenchufarlo no añade protección práctica y hace que lo uses menos."
+    },
+    {
+      "titulo": "Creer que graba todo lo que dices",
+      "texto": "Detecta la palabra de activación en el propio aparato y solo envía lo que viene después. El riesgo real son las activaciones por error y lo que se guarda, y eso se controla con los ajustes."
+    },
+    {
+      "titulo": "Deshacerte del altavoz",
+      "texto": "Con borrado automático, código para compras y una cuenta bien protegida, un altavoz inteligente es razonable para casi todo el mundo."
+    },
+    {
+      "titulo": "Comprar inhibidores o fundas «antiescucha»",
+      "texto": "No aportan nada que no haga ya el botón de silencio y pueden estropear el aparato o interferir con otros."
+    }
+  ],
+  "mito": {
+    "mito": "«Si borro la grabación, Alexa ya no se acordará de nada de lo que dije.»",
+    "realidad": "Depende de qué borres. Amazon advierte de que las **transcripciones** de lo que dices se conservan unos 30 días aunque elijas no guardar los audios, y lo que hiciste con la voz (una compra, una alarma, un recordatorio) se queda en su sitio. Borrar el audio reduce mucho lo que hay guardado, pero no lo deja a cero.",
+    "fuente": {
+      "titulo": "Amazon: Alexa hace la privacidad aún más fácil (en inglés)",
+      "url": "https://www.aboutamazon.com/devices/alexa-makes-privacy-even-easier"
+    }
+  },
+  "tecnico": [
+    {
+      "titulo": "Detección local de la palabra de activación",
+      "parrafos": [
+        "Los altavoces ejecutan un modelo pequeño de detección de palabra clave (*keyword spotting*) sobre un búfer de audio de pocos segundos que se sobrescribe continuamente. Solo cuando la puntuación del modelo supera un umbral se abre el canal con la nube y se envía el audio desde un instante antes de la palabra.",
+        "El umbral es un compromiso entre falsos rechazos (no te oye) y falsas aceptaciones (se activa sin que lo llames). Los fabricantes suelen tener un segundo filtro en la nube que descarta parte de las falsas activaciones, pero el audio ya ha salido de casa cuando se aplica."
+      ]
+    },
+    {
+      "titulo": "Qué se asocia a tu cuenta",
+      "parrafos": [
+        "Cada petición se guarda con metadatos: marca de tiempo, aparato, perfil de voz y la respuesta del asistente. El audio y la transcripción son objetos distintos con plazos de conservación distintos, por eso borrar uno no borra necesariamente el otro.",
+        "El perfil de voz es un modelo derivado de tus grabaciones que sirve para distinguir quién habla. Elegir no guardar las grabaciones en Alexa elimina también ese perfil, como avisa la ayuda de Amazon."
+      ]
+    },
+    {
+      "titulo": "El historial como superficie de ataque",
+      "parrafos": [
+        "Desde el punto de vista de un atacante, el altavoz rara vez es el objetivo: lo interesante es la **cuenta**, que da acceso remoto al historial, a los aparatos vinculados y a los medios de pago. Por eso la medida técnica más rentable no está en el altavoz, sino en proteger la cuenta con un segundo factor resistente al phishing.",
+        "Reducir la retención es minimización de datos en el sentido del RGPD: lo que no existe no se puede exfiltrar, ni por un atacante ni por un fallo del proveedor."
+      ]
+    }
+  ],
+  "glosario": {
+    "palabra": [
+      "Palabra de activación",
+      "La palabra que hace que el asistente empiece a escuchar y enviar lo que dices, como «Alexa» u «Ok Google»."
+    ],
+    "kev": [
+      "KEV",
+      "El catálogo de vulnerabilidades explotadas que mantiene CISA, la agencia de ciberseguridad de EE. UU. Si un fallo figura ahí, se está atacando en el mundo real."
+    ]
+  },
+  "fuentes": [
+    {
+      "titulo": "INCIBE: ¿pueden escuchar los asistentes virtuales nuestras conversaciones?",
+      "url": "https://www.incibe.es/ciudadania/blog/pueden-escuchar-los-asistentes-virtuales-nuestras-conversaciones"
+    },
+    {
+      "titulo": "INCIBE: configuraciones seguras para altavoces inteligentes con Alexa",
+      "url": "https://www.incibe.es/ciudadania/blog/configuraciones-seguras-para-altavoces-inteligentes-con-el-asistente"
+    },
+    {
+      "titulo": "INCIBE: configuraciones seguras para altavoces inteligentes con Google Home",
+      "url": "https://www.incibe.es/ciudadania/blog/configuraciones-seguras-para-altavoces-inteligentes-con-el-asistente-google-home"
+    },
+    {
+      "titulo": "Amazon: Alexa, los dispositivos Echo y tu privacidad (en inglés)",
+      "url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=GVP69FUJ48X9DK8V"
+    },
+    {
+      "titulo": "Amazon: borrar automáticamente las grabaciones de Alexa (en inglés)",
+      "url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=G68KUKTXN92WY3C3"
+    },
+    {
+      "titulo": "Google: gestionar y eliminar tu actividad de Gemini para Home",
+      "url": "https://support.google.com/googlehome/answer/16613583?hl=es"
+    },
+    {
+      "titulo": "FTC: la FTC dice que Amazon no protegió la privacidad de los usuarios de Alexa ni de los niños (en inglés)",
+      "url": "https://www.consumer.ftc.gov/consumer-alerts/2023/05/ftc-says-amazon-didnt-protect-alexa-users-or-childrens-privacy"
+    }
+  ]
+}

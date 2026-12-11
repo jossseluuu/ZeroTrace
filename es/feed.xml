@@ -6,7 +6,15 @@
   <atom:link href="https://jossseluuu.github.io/ZeroTrace/es/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Newsletter diaria de ciberseguridad: un concepto concreto cada día, para principiantes y para quien quiera profundizar.</description>
   <language>es-ES</language>
-  <lastBuildDate>Thu, 10 Dec 2026 10:42:31 +0100</lastBuildDate>
+  <lastBuildDate>Fri, 11 Dec 2026 11:04:01 +0100</lastBuildDate>
+  <item>
+    <title>Tu altavoz inteligente guarda lo que le pides: decide tú cuánto tiempo</title>
+    <link>https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/12/2026-12-11.html</link>
+    <guid isPermaLink="true">https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/12/2026-12-11.html</guid>
+    <pubDate>Fri, 11 Dec 2026 07:40:00 +0100</pubDate>
+    <category>Hogar conectado (IoT)</category>
+    <description>El altavoz no te graba todo el día, pero cada vez que se activa (también por error) la grabación puede quedarse en tu cuenta durante meses. Cómo elegir que se borre sola y qué más merece la pena tocar. — Crítico: Microsoft IIS: parche de emergencia para un fallo ya explotado en webs con ASP.NET | Crítico: FortiManager y FortiAnalyzer: fallo crítico que permite entrar sin contraseña, ya explotado | Atención: Cortafuegos de Palo Alto: fallo en el inicio de sesión SAML con intentos de ataque</description>
+  </item>
   <item>
     <title>El disco de copias que nunca desconectas</title>
     <link>https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/12/2026-12-10.html</link>
@@ -238,14 +246,6 @@
     <pubDate>Thu, 12 Nov 2026 07:40:00 +0100</pubDate>
     <category>Hogar conectado (IoT)</category>
     <description>Por qué quien quiere ver tus cámaras no ataca el aparato sino tu usuario y contraseña, y los tres ajustes de la app que lo frenan.</description>
-  </item>
-  <item>
-    <title>Tener tus archivos en la nube no es tener copia de seguridad</title>
-    <link>https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/11/2026-11-11.html</link>
-    <guid isPermaLink="true">https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/11/2026-11-11.html</guid>
-    <pubDate>Wed, 11 Nov 2026 07:40:00 +0100</pubDate>
-    <category>Copias y recuperación</category>
-    <description>Por qué OneDrive, iCloud Drive o Google Drive borran y cifran contigo, qué red de seguridad te dan de verdad y la copia que te falta. — Crítico: Chrome: fallo en el procesado de XML que ya se está explotando | Crítico: Outlook: un archivo manipulado entrega la huella de tu contraseña, ya explotado</description>
   </item>
 </channel>
 </rss>

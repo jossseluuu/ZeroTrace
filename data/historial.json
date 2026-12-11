@@ -1,14 +1,14 @@
 {
-  "actualizado": "2026-12-10T10:42:31+01:00",
+  "actualizado": "2026-12-11T11:04:01+01:00",
   "regla": "El foco de cada día se elige al azar entre los que no aparezcan en las 7 ediciones anteriores.",
   "focos_recientes": [
+    "iot",
     "copias",
     "transito",
     "habitos",
     "incidentes",
     "identidad",
-    "tablets",
-    "sobremesa"
+    "tablets"
   ],
   "conceptos_por_foco": {
     "smart-tv": [
@@ -141,6 +141,10 @@
       {
         "fecha": "2026-11-21",
         "concepto": "sacar-de-tu-cuenta-y-restablecer-antes-de-vender"
+      },
+      {
+        "fecha": "2026-12-11",
+        "concepto": "historial-de-voz-del-altavoz-inteligente"
       }
     ],
     "identidad": [
@@ -195,6 +199,17 @@
     ]
   },
   "ediciones": [
+    {
+      "fecha": "2026-12-11",
+      "foco": "iot",
+      "concepto": "historial-de-voz-del-altavoz-inteligente",
+      "semaforo": "amarillo",
+      "alertas": [
+        "2026-12-11-microsoft-iis",
+        "2026-12-11-fortimanager",
+        "2026-12-11-pan-os-saml"
+      ]
+    },
     {
       "fecha": "2026-12-10",
       "foco": "copias",
