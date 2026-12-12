@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-fZdrHzD+3EXvMvYRCy3F7Uswl8Pn/SJBLml3OJDHNQM='; script-src 'sha256-oxRmiRzC5fbd4cIYwolb1oCJ0HBxeyts7gXYEEf06dw='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="What that button (and the PIN on the sticker) does, why the PIN method lets someone nearby pull your Wi-Fi password, how to turn it off in five minutes, and why you don&#x27;t need to change anything else.">
+<title>Your router&#x27;s WPS can hand out your Wi-Fi password: if you don&#x27;t use it, turn it off · ZeroTrace</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%279%27 width=%2714%27 height=%2732%27 rx=%277%27 fill=%27%231a2233%27/%3E%3Ccircle cx=%2716%27 cy=%277%27 r=%274%27 fill=%27%23e0402f%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%274%27 fill=%27%23f0a817%27/%3E%3Ccircle cx=%2716%27 cy=%2725%27 r=%274%27 fill=%27%232fbf78%27/%3E%3C/svg%3E">
+<link rel="alternate" hreflang="es" href="../../../../es/ediciones/2026/12/2026-12-12.html">
+<link rel="alternate" type="application/rss+xml" title="ZeroTrace" href="../../../feed.xml">
+<style>
+:root{--paper:#f2f4f7;--surface:#fff;--sunken:#e8ecf2;--ink:#1a2233;--muted:#5a6578;--line:#d9dee6;
+--accent:#2445c8;--accent-soft:#e3e8fb;--rojo:#c33b2e;--rojo-soft:#fae6e3;--amarillo:#a86d00;--amarillo-soft:#fbefd6;
+--verde:#23855a;--verde-soft:#ddf1e6;--lamp-off:#2b3446;--housing:#1a2233;
+--serif:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;
+--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+--mono:ui-monospace,"SF Mono","Cascadia Mono",Consolas,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0f1626;--surface:#172036;--sunken:#1d2740;
+--ink:#e7ebf3;--muted:#9aa6bc;--line:#2a3552;--accent:#93a8ff;--accent-soft:#1f2b52;--rojo:#ff8577;--rojo-soft:#3b1c22;
+--amarillo:#f2be4e;--amarillo-soft:#3a2d14;--verde:#5fd39a;--verde-soft:#123327;--lamp-off:#243049;--housing:#0a0f1b;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0f1626;--surface:#172036;--sunken:#1d2740;--ink:#e7ebf3;--muted:#9aa6bc;--line:#2a3552;
+--accent:#93a8ff;--accent-soft:#1f2b52;--rojo:#ff8577;--rojo-soft:#3b1c22;--amarillo:#f2be4e;--amarillo-soft:#3a2d14;
+--verde:#5fd39a;--verde-soft:#123327;--lamp-off:#243049;--housing:#0a0f1b;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans)}
+a{color:var(--accent);text-underline-offset:3px}
+code{font:.86em var(--mono);background:var(--sunken);padding:.12em .38em;border-radius:4px;white-space:nowrap}
+strong{font-weight:650}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.measure{max-width:44rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* barra superior */
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 90%,transparent);
+backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:10px;min-height:56px;flex-wrap:wrap;padding-block:6px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.03em;font-size:1.08rem;color:var(--ink);text-decoration:none;margin-right:auto}
+.brand i{display:inline-grid;grid-auto-flow:row;gap:2px;padding:3px;border-radius:5px;background:var(--housing)}
+.brand i b{width:5px;height:5px;border-radius:50%;background:var(--lamp-off)}
+.brand i b.on{background:var(--amarillo)}
+.nav{display:flex;gap:14px;font-size:.88rem;margin-right:6px}
+.nav a{color:var(--muted);text-decoration:none}.nav a:hover,.nav a[aria-current]{color:var(--ink)}
+.controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--surface)}
+.seg button{border:0;background:none;color:var(--muted);font:600 .8rem var(--sans);padding:5px 10px;border-radius:6px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 .8rem var(--sans);
+padding:6px 10px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+
+/* cabecera de la edición */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center;padding:48px 0 28px}
+.hero .date{color:var(--muted);font-size:.92rem;margin:0}
+.hero h1{font-size:clamp(2rem,5.2vw,3.3rem);line-height:1.05;letter-spacing:-.035em;font-weight:800;margin:12px 0 14px;text-wrap:balance}
+.hero .sub{font:1.2rem/1.5 var(--serif);color:var(--muted);margin:0 0 18px;max-width:38rem;text-wrap:pretty}
+.facts{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-size:.88rem;margin:0;padding:0;list-style:none}
+.facts li{display:flex;gap:6px;align-items:center}
+
+/* el semáforo: la pieza característica */
+.light{display:flex;flex-direction:column;align-items:center;gap:12px}
+.housing{background:var(--housing);border-radius:28px;padding:14px;display:grid;gap:12px;
+box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 18px 40px -18px rgba(10,20,40,.55)}
+.lamp{width:46px;height:46px;border-radius:50%;background:var(--lamp-off)}
+.lamp.on.rojo{background:radial-gradient(circle at 35% 35%,#ffb3a8,#e0402f 60%,#a5281c);box-shadow:0 0 22px 4px rgba(224,64,47,.55)}
+.lamp.on.amarillo{background:radial-gradient(circle at 35% 35%,#ffe7a6,#f0a817 60%,#b97800);box-shadow:0 0 22px 4px rgba(240,168,23,.5)}
+.lamp.on.verde{background:radial-gradient(circle at 35% 35%,#b7f5d2,#2fbf78 60%,#1a8150);box-shadow:0 0 22px 4px rgba(47,191,120,.45)}
+.light .label{font-weight:700;font-size:.95rem;text-align:center}
+
+/* secciones */
+main section{padding:30px 0;border-top:1px solid var(--line)}
+main section:first-of-type{border-top:0}
+h2{font-size:1.4rem;letter-spacing:-.02em;line-height:1.2;margin:0 0 6px;font-weight:750}
+.lede{color:var(--muted);margin:0 0 18px;max-width:44rem}
+h3{font-size:1.08rem;letter-spacing:-.01em;margin:24px 0 6px;font-weight:700}
+.prose p{font:1.075rem/1.72 var(--serif);margin:0 0 14px;max-width:44rem;text-wrap:pretty}
+.deep-tag{display:inline-block;font:600 .72rem var(--sans);color:var(--accent);background:var(--accent-soft);
+border-radius:4px;padding:2px 7px;margin-left:8px;vertical-align:3px}
+[data-level="basic"] .deep{display:none!important}
+
+/* alertas */
+.alertas{display:grid;gap:12px}
+.alerta{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:6px 12px 12px 6px;padding:16px 20px}
+.alerta.rojo{border-left-color:var(--rojo)}.alerta.amarillo{border-left-color:var(--amarillo)}.alerta.verde{border-left-color:var(--verde)}
+.alerta header{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;margin-bottom:8px}
+.alerta h3{margin:0;font-size:1.05rem}
+.pill{font:700 .72rem var(--sans);padding:2px 8px;border-radius:99px}
+.pill.rojo{background:var(--rojo-soft);color:var(--rojo)}.pill.amarillo{background:var(--amarillo-soft);color:var(--amarillo)}
+.pill.verde{background:var(--verde-soft);color:var(--verde)}
+.alerta dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0;font-size:.95rem}
+.alerta dt{color:var(--muted)}.alerta dd{margin:0}
+.cves{display:flex;flex-wrap:wrap;gap:4px}
+.src{font-size:.84rem;color:var(--muted);margin:10px 0 0}
+.src a{color:var(--muted)}
+.calma{background:var(--verde-soft);border-radius:12px;padding:18px 20px}
+.calma p{margin:4px 0}
+.nota{font-size:.85rem;color:var(--muted);margin:14px 0 0}
+
+/* en pocas palabras */
+.resumen{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:start}
+.esencial{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.esencial h3{margin:0 0 10px}
+.esencial ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.esencial li{padding-left:28px;position:relative;font-weight:600;line-height:1.45}
+.esencial li::before{content:"";position:absolute;left:0;top:.2em;width:16px;height:16px;border-radius:50%;
+background:var(--verde-soft);box-shadow:inset 0 0 0 5px var(--verde)}
+.riesgo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:22px}
+.medidor{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.medidor .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:700}
+.barras{display:grid;grid-template-columns:repeat(3,22px);gap:3px}
+.barras i{height:8px;border-radius:2px;background:var(--sunken)}
+.barras.bajo i:nth-child(-n+1),.barras.medio i:nth-child(-n+2),.barras.alto i{background:var(--ink)}
+.medidor p{margin:0;font-size:.93rem;color:var(--muted)}
+
+/* ataque paso a paso (es una secuencia real) */
+.pasos-ataque{list-style:none;margin:0;padding:0;counter-reset:p;max-width:44rem}
+.pasos-ataque li{counter-increment:p;position:relative;padding:0 0 20px 52px}
+.pasos-ataque li::before{content:counter(p);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;
+display:grid;place-items:center;font-weight:800;background:var(--surface);border:2px solid var(--rojo);color:var(--rojo)}
+.pasos-ataque li:not(:last-child)::after{content:"";position:absolute;left:15px;top:34px;bottom:2px;width:2px;background:var(--line)}
+.pasos-ataque strong{display:block;margin-bottom:2px}
+.pasos-ataque p{margin:0;font:1rem/1.65 var(--serif)}
+
+.puede{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.puede > div{border-radius:12px;padding:16px 20px}
+.puede .si{background:var(--rojo-soft)}.puede .no{background:var(--verde-soft)}
+.puede h3{margin:0 0 8px}
+.puede ul{margin:0;padding-left:18px;display:grid;gap:6px}
+
+/* medidas */
+.medidas{display:grid;gap:14px}
+.medida{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.medida h3{margin:0 0 6px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:0;list-style:none}
+.badges li{font-size:.78rem;border-radius:4px;padding:2px 8px;background:var(--sunken);color:var(--muted)}
+.badges li.alto{background:var(--accent-soft);color:var(--accent);font-weight:650}
+.medida > p{margin:0 0 12px;max-width:44rem}
+.plataformas{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.plataforma{background:var(--sunken);border-radius:8px;padding:10px 14px}
+.plataforma h4{margin:0 0 4px;font-size:.84rem;color:var(--muted)}
+.plataforma ol{margin:0;padding-left:20px;font-size:.94rem;display:grid;gap:3px}
+
+.filas{display:grid;gap:0;max-width:52rem}
+.fila{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--line)}
+.fila:last-child{border-bottom:0}
+.fila h3{margin:0;font-size:1rem}.fila p{margin:0}
+
+.mito{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.mito > div{border-radius:12px;padding:16px 20px;background:var(--surface);border:1px solid var(--line)}
+.mito h3{margin:0 0 6px;font-size:.9rem;color:var(--muted);font-weight:600}
+.mito .creencia p{font:italic 1.15rem/1.5 var(--serif);margin:0}
+.mito .hecho{border-color:var(--verde)}
+
+.tecnico{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-top:6px}
+.tecnico h3:first-child{margin-top:0}
+
+/* glosario */
+.term{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:help;border-bottom:1.5px dotted var(--accent);line-height:inherit}
+[popover].gl-pop{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;
+padding:16px 18px;max-width:min(360px,calc(100vw - 32px));box-shadow:0 18px 50px rgba(0,0,0,.3);font-size:.96rem;line-height:1.5}
+[popover].gl-pop::backdrop{background:rgba(10,15,27,.2)}
+.gl-pop strong{display:block;margin-bottom:4px}
+dl.glos{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:10px 18px;margin:0;max-width:52rem}
+dl.glos dt{font-weight:700}dl.glos dd{margin:0;color:var(--muted)}
+.fuentes{padding-left:20px;font-size:.93rem;display:grid;gap:4px}
+
+footer{border-top:1px solid var(--line);margin-top:24px;padding:24px 0 44px;font-size:.84rem;color:var(--muted)}
+footer p{margin:4px 0}
+
+/* archivo y registro */
+.page-head{padding:44px 0 18px}
+.page-head h1{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.035em;line-height:1.05;margin:0 0 10px;font-weight:800}
+.page-head p{color:var(--muted);margin:0;max-width:40rem;font:1.1rem/1.5 var(--serif)}
+.contadores{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.contadores li{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:5px 12px 5px 6px;font-size:.88rem}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.dot.rojo{background:var(--rojo)}.dot.amarillo{background:var(--amarillo)}.dot.verde{background:var(--verde)}
+.filters{display:grid;gap:10px;margin:18px 0 8px;grid-template-columns:minmax(0,1fr) auto}
+.filters input,.filters select{width:100%;font:inherit;font-size:.95rem;padding:10px 14px;border-radius:10px;
+border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;grid-column:1/-1}
+.chips button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:99px;
+padding:5px 12px;font:600 .82rem var(--sans);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.lista{display:grid;gap:12px;padding:0;margin:14px 0;list-style:none}
+.lista a.entrada{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;text-decoration:none;color:var(--ink);
+background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.lista a.entrada:hover{border-color:var(--accent)}
+.mini{background:var(--housing);border-radius:10px;padding:5px;display:grid;gap:4px}
+.mini b{width:12px;height:12px;border-radius:50%;background:var(--lamp-off)}
+.mini b.on.rojo{background:#e0402f}.mini b.on.amarillo{background:#f0a817}.mini b.on.verde{background:#2fbf78}
+.lista h2{font-size:1.15rem;margin:2px 0 4px}
+.lista p{margin:0;color:var(--muted);font-size:.94rem}
+.lista .meta{font-size:.84rem;color:var(--muted);display:flex;gap:6px 14px;flex-wrap:wrap}
+.grupo{margin:22px 0 0}
+.grupo > h2{font-size:1rem;color:var(--muted);font-weight:650;margin:0 0 10px}
+.vacio{color:var(--muted);padding:30px 0}
+.langs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:24px 0 40px}
+.langs a{display:block;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.langs a:hover{border-color:var(--accent)}
+.langs strong{font-size:1.5rem;display:block}.langs span{color:var(--muted)}
+
+@media (max-width:760px){.hero{grid-template-columns:1fr;gap:22px;padding-top:28px}
+.light{flex-direction:row;justify-content:flex-start}.housing{grid-auto-flow:column;border-radius:22px;padding:10px}
+.lamp{width:30px;height:30px}.resumen{grid-template-columns:1fr}.fila{grid-template-columns:1fr;gap:4px}
+dl.glos{grid-template-columns:1fr;gap:2px}dl.glos dd{margin-bottom:10px}.filters{grid-template-columns:1fr}
+.nav{order:3;width:100%}.controls{flex-wrap:nowrap;gap:4px;width:100%}.seg button{padding:5px 8px}.btn{padding:6px 8px}.alerta dl{grid-template-columns:1fr}.alerta dd{margin-bottom:6px}}
+@media print{.topbar,.controls,.no-print,[popover],.filters{display:none!important}
+:root{--paper:#fff;--surface:#fff;--sunken:#f1f1f1}body{font-size:10.5pt;color:#000}
+[data-level="basic"] .deep{display:block!important}
+.medida,.alerta,.esencial,.medidor,.puede > div,.mito > div,.tecnico{break-inside:avoid;box-shadow:none}
+.lamp.on{box-shadow:none}a{color:#000}.fuentes a::after,.src a::after{content:" (" attr(href) ")";font-size:8.5pt;word-break:break-all}
+.term{border:0}main section{padding:14px 0}}
+</style>
+</head>
+<body data-level="basic">
+<div class="topbar"><div class="wrap">
+<a class="brand" href="../../../index.html"><i aria-hidden="true"><b></b><b class="on"></b><b></b></i>ZeroTrace</a>
+<nav class="nav" aria-label="ZeroTrace"><a href="../../../index.html">Editions</a>
+<a href="../../../alerts.html">Alert log</a></nav>
+<div class="controls"><div class="seg" role="group" aria-label="Reading level"><button type="button" data-level-btn="basic" aria-pressed="true">Basic</button><button type="button" data-level-btn="deep" aria-pressed="false">Deep dive</button></div>
+<div class="seg" role="group" aria-label="Theme">
+<button type="button" data-theme-btn="auto" aria-pressed="true" title="Automatic">A<span class="sr"> Automatic</span></button>
+<button type="button" data-theme-btn="light" aria-pressed="false" title="Light">☀︎<span class="sr"> Light</span></button>
+<button type="button" data-theme-btn="dark" aria-pressed="false" title="Dark">☾<span class="sr"> Dark</span></button></div>
+<button type="button" class="btn" data-print title="Print">⎙<span class="sr"> Print</span></button>
+<a class="btn" href="../../../../es/ediciones/2026/12/2026-12-12.html" hreflang="es">Español</a>
+</div></div></div>
+<main class="wrap">
+<header class="hero">
+<div><p class="date">Saturday, December 12, 2026 · 📡 Router and home network</p>
+<h1>Your router's WPS can hand out your Wi-Fi password: if you don't use it, turn it off</h1><p class="sub">What that button (and the PIN on the sticker) does, why the PIN method lets someone nearby pull your Wi-Fi password, how to turn it off in five minutes, and why you don't need to change anything else.</p>
+<ul class="facts"><li>Reading time: 3 min · Deep dive: 9 min</li><li>📡 Router</li><li>🏠 IoT</li><li>📱 Smartphone</li></ul></div>
+<div class="light" role="img" aria-label="Today's status: Heads-up day"><div class="housing"><div class="lamp rojo"></div><div class="lamp amarillo on"></div><div class="lamp verde"></div></div>
+<div class="label">Heads-up day</div></div>
+</header>
+
+<section aria-labelledby="s-sem"><h2 id="s-sem">Today's status</h2><div class="alertas"><article class="alerta amarillo" id="2026-12-12-vite">
+<header><span class="pill amarillo">Heads-up</span><h3>Vite: critical dev server flaw allows code execution, already exploited</h3></header>
+<dl><dt>Who it affects</dt><dd>Web projects using Vite 4.0.0 or later (and vite-plus up to 1.5.0) with the dev server exposed to the network (<code>--host</code> or <code>server.host</code>). With the default setup, which only listens on the local machine, it isn't exposed.</dd>
+<dt>What to do</dt><dd>Update to Vite 8.3.7, 8.2.5, 8.1.7, 7.3.8, or 6.4.6 (vite-plus 1.5.1). Projects still on Vite 4 or 5 have no fixed version in their branch and need to move to a supported one. In the meantime, don't expose the dev server beyond your machine.</dd>
+<dt class="deep">Details</dt><dd class="deep">Vite is a widely used tool for building JavaScript web apps. A crafted HTTP request can inject code into an internal module that the dev server evaluates, read files outside the allowed folders, and run code on the developer's machine. CISA added it to its catalog of known exploited vulnerabilities on December 11.<div class="cves"><code>CVE-2026-140097</code></div></dd></dl>
+<p class="src"><a href="https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7" rel="noopener noreferrer">Vite: security advisory GHSA-p4f5-76q4-ffq7</a> · <a href="https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog" rel="noopener noreferrer">CISA: One Known Exploited Vulnerability added to catalog (Dec. 11)</a></p></article></div><p class="nota">The day's color reflects the impact on the general public. Each alert has its own color for the people it affects. <a href="../../../alerts.html">See every alert we've issued</a>.</p></section>
+
+<section aria-labelledby="s-b"><h2 id="s-b">In a nutshell</h2>
+<div class="resumen"><div class="prose"><p>Many routers come with a feature called <strong><button type="button" class="term" popovertarget="g-wps">WPS</button></strong> that connects devices to Wi-Fi without typing the password: you press a button on the router or enter an eight-digit number, the <strong><button type="button" class="term" popovertarget="g-pin">PIN</button></strong> often printed on the sticker, and the router hands the password to the device.</p><p>The problem is the PIN. Because of a design flaw known since 2011, <strong>the router reveals whether the first half of the number is right on its own</strong>, so instead of a hundred million combinations there are only about 11,000. Anyone within range of your Wi-Fi (a neighbor, someone in a parked car) can try them until they hit the PIN, and with it <strong>get your Wi-Fi password no matter how long it is</strong>.</p><p>The fix is free and quick: if you don't use WPS, <strong>turn it off</strong> in your router's app or settings page. CISA recommends it, and the FTC says WPS can weaken your network's security. Devices that are already connected won't notice: they keep working with the password they've already saved.</p></div>
+<aside class="esencial"><h3>The essentials</h3><ul><li>WPS connects devices without typing the password, using a button or a PIN.</li><li>The PIN method has a design flaw: it can be guessed in about 11,000 tries and reveals your Wi-Fi password.</li><li>If you don't use it, turn WPS off in your router's app or settings page: it takes five minutes.</li><li>Turning it off doesn't disconnect anything that's already connected.</li><li>If a device needs it, use the button (not the PIN) and turn WPS off again afterward.</li></ul></aside></div>
+<h3>Real-world risk</h3><div class="riesgo"><div class="medidor"><div class="top"><span>Likelihood: low</span>
+<span class="barras bajo" aria-hidden="true"><i></i><i></i><i></i></span></div><p>The attacker has to be physically nearby, the router needs the PIN turned on, and it must not lock out failed attempts. It isn't a mass attack over the internet, but apartment buildings and busy areas mean more people within range who could try.</p></div><div class="medidor"><div class="top"><span>Impact: medium</span>
+<span class="barras medio" aria-hidden="true"><i></i><i></i><i></i></span></div><p>With your Wi-Fi password, the intruder is on your home network: they can use your connection, see what devices you have, and try their luck with network drives, cameras, or printers. CERT/CC adds that they could also change the access point's settings or knock it offline.</p></div></div></section>
+
+<section class="deep" aria-labelledby="s-c"><h2 id="s-c">How it works</h2><div class="prose"><h3>What WPS is and why it exists</h3><p>WPS (<em>Wi-Fi Protected Setup</em>) was created so that connecting a printer or an extender wouldn't require typing a long password on a device with no keyboard. It's usually used in two ways: <strong>the button</strong> (you press it on the router and, for about two minutes, it accepts whatever device asks) and <strong>the PIN</strong> (an eight-digit number, often printed on the router's sticker).</p><p>Both end up doing the same thing: the router gives the device your Wi-Fi password. The difference is how hard it is for a stranger to get the router to give it to them.</p><h3>Why the PIN is the weak spot</h3><p>According to CERT/CC's vulnerability note (VU#723755, CVE-2011-5053), when someone tries a PIN, the router's response shows <strong>whether the first half is correct</strong> without the second half being right. On top of that, the last digit is a checksum, so it can be worked out from the others. The result: 10⁸ combinations shrink to about <strong>11,000</strong> (10⁴ + 10³).</p><p>Many routers also didn't lock out failed attempts. Some manufacturers responded: TP-Link added a lockout to the firmware of one model and recommended turning WPS off on the rest, and Technicolor locks the PIN after ten failed attempts. But CERT/CC is clear: <strong>there's no practical fix</strong> other than turning that feature off.</p><h3>What about the button?</h3><p>It's much less risky. It only accepts devices during a short window after you press it, so someone would have to touch your router or happen to try during those two minutes. If you use it now and then to connect something, that's reasonable.</p><p>The catch is that on many routers <strong>the button and the PIN share the same switch</strong>: you can't turn off one without the other. That's why the general advice is to turn WPS off entirely and switch it on only while you need it.</p><h3>What U.S. agencies recommend</h3><p>CISA's home network security guidance recommends disabling WPS because of the PIN design flaw, and its Project Upskill materials say the setting “increases the likelihood that a threat actor could gain unauthorized access to your Wi-Fi network.” The FTC lists WPS alongside remote management and UPnP as features that can make your network less secure.</p><p>We touched on it briefly on November 22, along with remote router management. Today it gets the spotlight because it's a one-minute setting that a lot of people have turned on without knowing it.</p></div></section>
+
+<section class="deep" aria-labelledby="s-a"><h2 id="s-a">What an attack looks like</h2><ol class="pasos-ataque"><li><strong>The starting point</strong><p>A router with PIN-based WPS turned on and no lockout, and someone within range of its Wi-Fi: in the hallway, in the apartment next door, or in a car on the street.</p></li><li><strong>Guessing half at a time</strong><p>The intruder sends PIN after PIN. Because the router tells them when the first half is right, they find that first and then the second, with the checksum digit already solved. That's thousands of tries, not millions.</p></li><li><strong>The router hands over the password</strong><p>Once the PIN is right, the router does what it would do for a printer: it gives out the Wi-Fi password. It doesn't matter how long it is.</p></li><li><strong>They're in</strong><p>They join your network like any other device. They can use your internet and poke around the devices on your home network. And if you change the password but leave the PIN on, they can simply ask for it again.</p></li><li><strong>With WPS off</strong><p>The router doesn't answer any PIN. All the intruder can do is guess your password, and with a long, unique one that isn't realistic.</p></li></ol></section>
+
+<section class="deep" aria-labelledby="s-p"><h2 id="s-p">What an attacker can and can't do</h2>
+<div class="puede"><div class="si"><h3>Can</h3><ul><li>Guess the PIN in hours or days, from the street or next door, if the router doesn't lock out attempts.</li><li>Use it to get your Wi-Fi password, however long it is.</li><li>Get onto your <button type="button" class="term" popovertarget="g-lan">home network</button> and use your internet connection.</li><li>Get your new password again if you change it but leave the PIN on.</li></ul></div><div class="no"><h3>Can't</h3><ul><li>Do it over the internet: they have to be within range of your Wi-Fi.</li><li>Use the PIN if WPS is turned off.</li><li>Get into the router's admin page with just the Wi-Fi password, if the router has its own (non-default) admin password.</li><li>Read what's encrypted with HTTPS, like your bank or email (we covered it on December 9).</li></ul></div></div></section>
+
+<section aria-labelledby="s-m"><h2 id="s-m">What to do</h2><div class="medidas"><article class="medida"><h3>Turn off WPS on your router</h3>
+<ul class="badges"><li class="alto">Impact: high</li><li>Effort: low</li>
+<li>⏱ 5 min</li><li>For: everyone</li></ul>
+<p>This is the setting that stops the attack at the source. Devices that are already connected aren't affected.</p><div class="plataformas"><div class="plataforma"><h4>Router from your internet provider</h4><ol><li>Open your provider's app or the router's settings page (the address and login are usually on the sticker).</li><li>Look for <strong>WPS</strong> under the Wi-Fi or wireless security section (the exact name varies by model).</li><li>Turn it off and save. If the router has two bands (2.4 and 5 GHz), check both.</li></ol></div><div class="plataforma"><h4>TP-Link</h4><ol><li>Web interface &gt; <strong>System Tools &gt; System Parameters &gt; WPS</strong>.</li><li>Uncheck <strong>Enable WPS</strong> and save.</li></ol></div><div class="plataforma"><h4>Older TP-Link models</h4><ol><li>In the left-hand menu, open <strong>WPS</strong> (called <strong>QSS</strong> on some models).</li><li>Click <strong>Disable WPS</strong>.</li></ol></div></div></article><article class="medida"><h3>If a device needs it, button and back off</h3>
+<ul class="badges"><li class="medio">Impact: medium</li><li>Effort: low</li>
+<li>⏱ 5 min</li><li>For: everyone</li></ul>
+<p>Some printers and extenders are easier to set up with WPS. Used this way, it's fine.</p><div class="plataformas"><div class="plataforma"><h4>Every time</h4><ol><li>Turn WPS on in the settings right before.</li><li>Use the <strong>button</strong>, not the PIN: press it on the router and on the device within the next two minutes.</li><li>Once the device is connected, turn WPS off again.</li></ol></div></div></article><article class="medida"><h3>For new devices, password or QR code</h3>
+<ul class="badges"><li class="medio">Impact: medium</li><li>Effort: low</li>
+<li>⏱ 2 min</li><li>For: everyone</li></ul>
+<p>Phones don't use WPS anymore: Android dropped it in Android 9. To connect a phone or tablet, type the password or, if your Android phone supports it, share it with a QR code from the Wi-Fi network's settings.</p><div class="plataformas"><div class="plataforma"><h4>Every time</h4><ol><li>Type the Wi-Fi password on the new device, or share it by QR code from a phone that's already connected.</li><li>Leave WPS off: phones and tablets don't need it.</li></ol></div></div></article><article class="medida deep"><h3>If your router won't let you turn it off, update it<span class="deep-tag">Deep-dive level</span></h3>
+<ul class="badges"><li class="medio">Impact: medium</li><li>Effort: medium</li>
+<li>⏱ 15 min</li><li>For: advanced</li></ul>
+<p>Some provider routers don't show the option. Make sure the firmware is up to date (manufacturers added attempt lockouts) and ask your provider whether they can turn it off. If it's your own router with no updates and no way to turn it off, that's one more reason to retire it.</p><div class="plataformas"><div class="plataforma"><h4>Router from your internet provider</h4><ol><li>Check the firmware version in the settings or ask your provider to update it.</li><li>Ask whether they can turn off WPS on your line.</li></ol></div><div class="plataforma"><h4>Your own router</h4><ol><li>Check the manufacturer's website for new firmware for your model and install it.</li><li>If it no longer gets updates and won't let you turn off WPS, consider replacing it.</li></ol></div></div></article><article class="medida deep"><h3>Change the Wi-Fi password if the PIN was on for years<span class="deep-tag">Deep-dive level</span></h3>
+<ul class="badges"><li class="bajo">Impact: low</li><li>Effort: medium</li>
+<li>⏱ 20 min</li><li>For: paranoid</li></ul>
+<p>Turning off WPS stops anyone from getting the password from now on, but it doesn't erase one they may already have. If the PIN was on for a long time somewhere with lots of people around and you spot unknown devices on your network, change the Wi-Fi password (and reconnect your devices).</p><div class="plataformas"><div class="plataforma"><h4>Every time</h4><ol><li>Turn off WPS first; otherwise the new password could be pulled again.</li><li>Change the Wi-Fi password to a long, unique one.</li><li>Reconnect your devices with the new password.</li></ol></div></div></article></div></section>
+
+<section aria-labelledby="s-v"><h2 id="s-v">Check it yourself</h2><div class="filas"><div class="fila"><h3>In the router's app or settings page</h3><p>The WPS option should show as <strong>off</strong> on every band. If you only find the PIN, make sure it isn't active either.</p></div><div class="fila"><h3>The router's light</h3><p>Many routers have a WPS light. It being off helps, but it isn't proof: what counts is what the settings page says.</p></div><div class="fila"><h3>Your devices, same as before</h3><p>After turning it off, the printer, TV, and smart plugs should stay connected. WPS only hands out the password the first time.</p></div><div class="fila"><h3>Who's connected</h3><p>While you're in the settings, check the list of connected devices. If you see something you don't recognize, look into it before changing the password.</p></div></div></section>
+
+<section class="innecesario" aria-labelledby="s-n"><h2 id="s-n">What you don't need to do</h2><div class="filas"><div class="fila"><h3>Buying a new router</h3><p>Almost all of them let you turn off WPS. Do that first; only replace your router if it won't let you turn it off and doesn't get updates either.</p></div><div class="fila"><h3>Taping over or disabling the physical button</h3><p>What matters is the feature, not the button. With WPS off in the settings, pressing it doesn't open anything.</p></div><div class="fila"><h3>Hiding your network name or filtering by MAC address</h3><p>They don't stop this attack and they make your life harder. The setting that matters is turning off WPS.</p></div><div class="fila"><h3>Changing your Wi-Fi password as a matter of routine</h3><p>If there's no sign of intruders, turning off WPS is enough. Changing the password means reconnecting every device for almost no gain.</p></div></div></section>
+
+<section aria-labelledby="s-mi"><h2 id="s-mi">Myth and reality</h2>
+<div class="mito"><div class="creencia"><h3>What people think</h3><p>“With a long, hard Wi-Fi password, nobody can get onto my network.”</p></div>
+<div class="hecho"><h3>What actually happens</h3><p>If PIN-based WPS is on, the intruder doesn't need to guess your password: they just need the PIN, and the design flaw cuts the combinations to about 11,000. Once they get it, <strong>the router hands them your password</strong>, however long it is. A good password only fully protects you with WPS turned off.</p><p class="src"><a href="https://www.kb.cert.org/vuls/id/723755" rel="noopener noreferrer">CERT/CC: WiFi Protected Setup (WPS) PIN brute force vulnerability</a></p></div></div></section>
+
+<section class="deep" aria-labelledby="s-t"><h2 id="s-t">For technical readers</h2><div class="tecnico prose"><h3>The flaw in detail</h3><p>In the <button type="button" class="term" popovertarget="g-registrar">external registrar</button> method, the client proves it knows the access point's PIN. If it fails, the access point replies with an <code>EAP-NACK</code> at a point in the exchange that gives away whether the first half (four digits) was correct. The second half has only three meaningful digits, because the eighth is a checksum. Hence CERT/CC's 10⁴ + 10³ ≈ 11,000 attempts (CVE-2011-5053).</p><p>It's a protocol flaw, not a bug in one model, which is why the CERT/CC note offers no patch: the mitigation is to disable the external registrar, which depending on the router shows up as <em>External Registrar</em>, <em>Router PIN</em>, or simply <em>WPS</em>.</p><h3>Lockouts help, they don't solve it</h3><p>Locking out after several failed attempts turns hours into weeks, but it depends on each manufacturer and firmware version, and some lockouts clear when the device restarts. Technicolor, for example, locks after ten failures until the user resets it or reboots the router. It's an improvement, not a guarantee.</p><h3>Entering a client PIN on the router is different</h3><p>There's a third mode: the device generates or shows its own PIN and you enter it in the router's settings. There the secret comes from the device and the user authorizes it from inside the network. The attack described here targets the <strong>router's</strong> PIN, the one a stranger can try from outside.</p><h3>The successor: Wi-Fi Easy Connect</h3><p>Google deprecated WPS in Android 9 (API 28) and, starting with Android 10, offers Wi-Fi Easy Connect as its replacement, which passes credentials to another device by scanning a QR code or via Bluetooth LE or NFC. For a phone or laptop, the right way to connect is the password or that kind of provisioning, not WPS.</p><h3>If you manage other people's networks</h3><p>In small offices, vacation rentals, or shared buildings, check WPS on every access point and extender: an extender with WPS turned on can also hand out the password of the network it extends. WPS isn't used on WPA2/WPA3-Enterprise networks.</p></div></section>
+
+<section class="deep" id="glosario" aria-labelledby="s-g"><h2 id="s-g">Glossary</h2><dl class="glos"><dt>WPS</dt><dd>Wi-Fi Protected Setup: a router feature that connects devices to Wi-Fi with a button or a PIN, without typing the password.</dd><dt>WPS PIN</dt><dd>An eight-digit number, often printed on the router&#x27;s sticker, that lets a device ask the router for the Wi-Fi password.</dd><dt>External registrar</dt><dd>The WPS mode in which a device proves it knows the router&#x27;s PIN to receive the Wi-Fi settings. It&#x27;s the one with the flaw.</dd><dt>Home network (LAN)</dt><dd>The devices connected to your router at home, which can see and talk to each other.</dd></dl></section>
+
+<section aria-labelledby="s-s"><h2 id="s-s">Sources</h2><ol class="fuentes"><li><a href="https://www.cisa.gov/tips/st15-002" rel="noopener noreferrer">CISA: Home Network Security</a></li><li><a href="https://www.cisa.gov/audiences/high-risk-communities/projectupskill/module5" rel="noopener noreferrer">CISA: Project Upskill, Module 5</a></li><li><a href="https://consumer.ftc.gov/node/298690" rel="noopener noreferrer">FTC: How To Secure Your Home Wi-Fi Network</a></li><li><a href="https://www.kb.cert.org/vuls/id/723755" rel="noopener noreferrer">CERT/CC: WiFi Protected Setup (WPS) PIN brute force vulnerability, VU#723755</a></li><li><a href="https://www.tp-link.com/us/support/faq/2656/" rel="noopener noreferrer">TP-Link: WPS Button: How to Use It on a TP-Link Router</a></li><li><a href="https://www.tp-link.com/es/support/faq/382" rel="noopener noreferrer">TP-Link: How to protect WPS against PIN brute-force attacks</a></li><li><a href="https://developer.android.com/develop/connectivity/wifi/wifi-easy" rel="noopener noreferrer">Android Developers: Wi-Fi Easy Connect</a></li></ol></section>
+</main>
+<footer><div class="wrap"><p>ZeroTrace · <a href="../../../index.html">Editions</a> · <a href="../../../alerts.html">Alert log</a> · <a href="../../../feed.xml">RSS</a></p><p>Content under CC BY 4.0. Code under MIT. No cookies, no trackers, and no third-party resources.</p></div></footer>
+<div popover id="g-wps" class="gl-pop"><strong>WPS</strong>Wi-Fi Protected Setup: a router feature that connects devices to Wi-Fi with a button or a PIN, without typing the password.</div><div popover id="g-pin" class="gl-pop"><strong>WPS PIN</strong>An eight-digit number, often printed on the router&#x27;s sticker, that lets a device ask the router for the Wi-Fi password.</div><div popover id="g-registrar" class="gl-pop"><strong>External registrar</strong>The WPS mode in which a device proves it knows the router&#x27;s PIN to receive the Wi-Fi settings. It&#x27;s the one with the flaw.</div><div popover id="g-lan" class="gl-pop"><strong>Home network (LAN)</strong>The devices connected to your router at home, which can see and talk to each other.</div>
+<script>
+(function(){
+  var d=document.documentElement;
+  function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function tema(t){if(t==="light"||t==="dark"){d.setAttribute("data-theme",t)}else{d.removeAttribute("data-theme")}
+    document.querySelectorAll("[data-theme-btn]").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-theme-btn")===(t||"auto")))})}
+  tema(get("zt-theme")||"auto");
+  document.querySelectorAll("[data-theme-btn]").forEach(function(b){b.addEventListener("click",function(){
+    var t=b.getAttribute("data-theme-btn");set("zt-theme",t);tema(t)})});
+  document.querySelectorAll("[data-print]").forEach(function(b){b.addEventListener("click",function(){window.print()})});
+  window.ZT={get:get,set:set};
+})();
+
+(function(){
+  var b=document.body;
+  function nivel(n){b.setAttribute("data-level",n);
+    document.querySelectorAll("[data-level-btn]").forEach(function(x){x.setAttribute("aria-pressed",String(x.getAttribute("data-level-btn")===n))})}
+  nivel(window.ZT.get("zt-level")==="deep"?"deep":"basic");
+  document.querySelectorAll("[data-level-btn]").forEach(function(x){x.addEventListener("click",function(){
+    var n=x.getAttribute("data-level-btn");window.ZT.set("zt-level",n);nivel(n)})});
+  if(!HTMLElement.prototype.hasOwnProperty("popover")){document.querySelectorAll(".term").forEach(function(t){
+    t.addEventListener("click",function(){nivel("deep");var g=document.getElementById("glosario");if(g)g.scrollIntoView()})})}
+})();
+</script>
+</body>
+</html>

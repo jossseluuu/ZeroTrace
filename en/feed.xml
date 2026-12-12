@@ -6,7 +6,15 @@
   <atom:link href="https://jossseluuu.github.io/ZeroTrace/en/feed.xml" rel="self" type="application/rss+xml"/>
   <description>A daily cybersecurity newsletter: one concrete concept a day, for beginners and for those who want to go deeper.</description>
   <language>en-US</language>
-  <lastBuildDate>Fri, 11 Dec 2026 11:04:01 +0100</lastBuildDate>
+  <lastBuildDate>Sat, 12 Dec 2026 10:42:38 +0100</lastBuildDate>
+  <item>
+    <title>Your router&#x27;s WPS can hand out your Wi-Fi password: if you don&#x27;t use it, turn it off</title>
+    <link>https://jossseluuu.github.io/ZeroTrace/en/editions/2026/12/2026-12-12.html</link>
+    <guid isPermaLink="true">https://jossseluuu.github.io/ZeroTrace/en/editions/2026/12/2026-12-12.html</guid>
+    <pubDate>Sat, 12 Dec 2026 07:40:00 +0100</pubDate>
+    <category>Router and home network</category>
+    <description>What that button (and the PIN on the sticker) does, why the PIN method lets someone nearby pull your Wi-Fi password, how to turn it off in five minutes, and why you don&#x27;t need to change anything else. — Heads-up: Vite: critical dev server flaw allows code execution, already exploited</description>
+  </item>
   <item>
     <title>Your smart speaker keeps what you ask it: you decide for how long</title>
     <link>https://jossseluuu.github.io/ZeroTrace/en/editions/2026/12/2026-12-11.html</link>
@@ -238,14 +246,6 @@
     <pubDate>Fri, 13 Nov 2026 07:40:00 +0100</pubDate>
     <category>Smart TVs</category>
     <description>Why a smart TV needs patches just like your phone, how to let them install on their own, and what to do, without buying a new TV, when the manufacturer stops sending them.</description>
-  </item>
-  <item>
-    <title>Your home camera is only as secure as its app account</title>
-    <link>https://jossseluuu.github.io/ZeroTrace/en/editions/2026/11/2026-11-12.html</link>
-    <guid isPermaLink="true">https://jossseluuu.github.io/ZeroTrace/en/editions/2026/11/2026-11-12.html</guid>
-    <pubDate>Thu, 12 Nov 2026 07:40:00 +0100</pubDate>
-    <category>Smart home (IoT)</category>
-    <description>Why someone who wants to watch your cameras goes after your username and password, not the device, and the three app settings that stop them.</description>
   </item>
 </channel>
 </rss>

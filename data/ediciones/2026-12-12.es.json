@@ -1,0 +1,325 @@
+{
+  "fecha": "2026-12-12",
+  "idioma": "es",
+  "foco": "router",
+  "concepto": "wps-con-pin-del-router",
+  "titulo": "El WPS de tu router puede abrir tu wifi sin la contraseña: si no lo usas, apágalo",
+  "subtitulo": "Qué es ese botón (y ese PIN de la pegatina), por qué el método del PIN permite sacar la clave del wifi a quien esté cerca, cómo apagarlo en cinco minutos y por qué no hace falta cambiar nada más.",
+  "dispositivos": [
+    "router",
+    "iot",
+    "smartphone"
+  ],
+  "lectura": {
+    "basico": 3,
+    "fondo": 9
+  },
+  "semaforo": {
+    "nivel": "amarillo",
+    "alertas": [
+      "2026-12-12-vite"
+    ]
+  },
+  "basico": {
+    "parrafos": [
+      "Muchos routers traen una función llamada **[[wps|WPS]]** para conectar aparatos al wifi sin escribir la contraseña: pulsas un botón en el router o introduces un número de ocho cifras, el **[[pin|PIN]]** que suele venir en la pegatina, y el router le entrega la clave al aparato.",
+      "El problema está en el PIN. Por un fallo de diseño conocido desde 2011, **el router revela si has acertado la primera mitad del número por separado**, así que en lugar de cien millones de combinaciones quedan unas 11.000. Quien esté al alcance de tu wifi (un vecino, alguien en un coche aparcado) puede probarlas hasta dar con el PIN, y con él **obtener la contraseña del wifi aunque sea larguísima**.",
+      "La solución es gratis y rápida: si no usas WPS, **apágalo** en el panel o la app del router. INCIBE y CISA lo recomiendan. Los aparatos que ya están conectados no se enteran: siguen funcionando con la contraseña que ya tienen guardada."
+    ],
+    "esencial": [
+      "WPS sirve para conectar aparatos sin escribir la contraseña, con un botón o con un PIN.",
+      "El método del PIN tiene un fallo de diseño: se puede adivinar en unas 11.000 pruebas y revela la clave del wifi.",
+      "Si no lo usas, apaga WPS en el panel o la app del router: son cinco minutos.",
+      "Apagarlo no desconecta nada de lo que ya está conectado.",
+      "Si un aparato lo necesita, usa el botón (no el PIN) y vuelve a apagarlo después."
+    ]
+  },
+  "riesgo": {
+    "probabilidad": {
+      "nivel": "bajo",
+      "texto": "Hace falta estar físicamente cerca, que el router tenga el PIN activo y que no bloquee los intentos fallidos. No es un ataque masivo por internet, pero en pisos y zonas con mucha gente alrededor hay más candidatos a intentarlo."
+    },
+    "impacto": {
+      "nivel": "medio",
+      "texto": "Con la contraseña del wifi, el intruso entra en tu red local: puede usar tu conexión, ver qué equipos tienes y probar suerte con discos de red, cámaras o impresoras. La CERT/CC añade que también podría cambiar la configuración del punto de acceso o dejarlo sin servicio."
+    }
+  },
+  "fondo": [
+    {
+      "titulo": "Qué es WPS y para qué se inventó",
+      "parrafos": [
+        "WPS (*Wi-Fi Protected Setup*) nació para que conectar una impresora o un repetidor no exigiera teclear una contraseña larga en un aparato sin teclado. Tiene dos formas de uso habituales: **el botón** (lo pulsas en el router y, durante unos dos minutos, acepta al aparato que lo pida) y **el PIN** (un número de ocho cifras, a menudo impreso en la pegatina del router).",
+        "Las dos hacen lo mismo al final: el router le entrega al aparato la contraseña de tu wifi. La diferencia es cuánto cuesta para un extraño conseguir que se la entregue a él."
+      ]
+    },
+    {
+      "titulo": "Por qué el PIN es el punto débil",
+      "parrafos": [
+        "Según la nota de vulnerabilidad de la CERT/CC (VU#723755, CVE-2011-5053), cuando alguien prueba un PIN, la respuesta del router permite saber **si la primera mitad es correcta** sin acertar la segunda. Además, la última cifra es de control, así que se deduce de las demás. El resultado: de 10⁸ combinaciones se pasa a unas **11.000** (10⁴ + 10³).",
+        "Muchos routers, además, no bloqueaban los intentos fallidos. Algunos fabricantes reaccionaron: TP-Link añadió un bloqueo en el firmware de algún modelo y recomendó desactivar WPS en el resto, y Technicolor bloquea el PIN tras diez intentos fallidos. Pero la CERT/CC es clara: **no hay una solución práctica** más allá de desactivar esa función."
+      ]
+    },
+    {
+      "titulo": "Y el botón, ¿también es peligroso?",
+      "parrafos": [
+        "Mucho menos. Solo acepta aparatos durante una ventana corta después de pulsarlo, y para eso alguien tiene que tocar tu router o coincidir justo en esos dos minutos. Si lo usas de vez en cuando para conectar algo, es razonable.",
+        "El problema es que en muchos routers **el botón y el PIN van en el mismo interruptor**: no se puede apagar uno sin el otro. Por eso la recomendación general es apagar WPS entero y encenderlo solo el rato que lo necesites."
+      ]
+    },
+    {
+      "titulo": "Lo que recomiendan aquí",
+      "parrafos": [
+        "INCIBE, en su guía para proteger la wifi de casa, aconseja deshabilitar WPS porque «implica una nueva forma de conexión que podría ser utilizada por un atacante». En EE. UU., CISA recomienda desactivarlo por el fallo del PIN, y la FTC advierte de que WPS, como la administración remota o UPnP, puede debilitar la seguridad de tu red y recomienda desactivarlo.",
+        "Lo vimos de pasada el 22/11, junto a la administración remota del router. Hoy es la protagonista porque es un ajuste de un minuto que mucha gente tiene activado sin saberlo."
+      ]
+    }
+  ],
+  "ataque": [
+    {
+      "titulo": "El punto de partida",
+      "texto": "Un router con WPS por PIN activado y sin bloqueo de intentos, y alguien dentro del alcance de su wifi: en el rellano, en el piso de al lado o en un coche en la calle."
+    },
+    {
+      "titulo": "Prueba por mitades",
+      "texto": "El intruso envía PIN tras PIN. Como el router le dice cuándo acierta la primera mitad, la busca primero y después la segunda, con la cifra de control ya resuelta. Son miles de intentos, no millones."
+    },
+    {
+      "titulo": "El router le da la clave",
+      "texto": "Cuando acierta el PIN, el router hace lo que haría con una impresora: le entrega la contraseña del wifi. Da igual lo larga que sea."
+    },
+    {
+      "titulo": "Ya está dentro",
+      "texto": "Se conecta a tu red como un aparato más. Puede usar tu internet y curiosear en los equipos de tu red local. Y si cambias la contraseña pero dejas el PIN activo, puede volver a pedirla."
+    },
+    {
+      "titulo": "Con WPS apagado",
+      "texto": "El router no responde a ningún PIN. Al intruso solo le queda adivinar tu contraseña, y con una larga y única eso no es viable."
+    }
+  ],
+  "atacante": {
+    "puede": [
+      "Adivinar el PIN en horas o días, desde la calle o el piso de al lado, si el router no bloquea los intentos.",
+      "Obtener con él la contraseña del wifi, sea cual sea su longitud.",
+      "Entrar en tu [[lan|red local]] y usar tu conexión a internet.",
+      "Volver a obtener la contraseña nueva si la cambias pero dejas el PIN activo."
+    ],
+    "no_puede": [
+      "Hacerlo desde internet: tiene que estar al alcance de tu wifi.",
+      "Usar el PIN si WPS está desactivado.",
+      "Entrar en el panel de administración del router solo con la clave del wifi, si este tiene su propia contraseña (no la de fábrica).",
+      "Leer lo que va cifrado con HTTPS, como tu banca o tu correo (lo vimos el 09/12)."
+    ]
+  },
+  "medidas": [
+    {
+      "titulo": "Apaga WPS en el router",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "5 min",
+      "para": "todos",
+      "texto": "Es el ajuste que corta el ataque de raíz. Los aparatos que ya están conectados no se ven afectados.",
+      "pasos": {
+        "Router de tu operadora": [
+          "Entra en la app de tu operadora o en el panel del router (la dirección y los datos de acceso suelen estar en la pegatina).",
+          "Busca **WPS** en el apartado de Wi-Fi o de seguridad inalámbrica (el nombre exacto cambia según el modelo).",
+          "Desactívalo y guarda. Si el router tiene dos bandas (2,4 y 5 GHz), comprueba las dos."
+        ],
+        "TP-Link": [
+          "Panel web > **Herramientas del sistema > Parámetros del sistema > WPS**.",
+          "Desmarca **Activar WPS** y guarda."
+        ],
+        "Modelos antiguos de TP-Link": [
+          "En el menú de la izquierda, entra en **WPS** (en algunos se llama **QSS**).",
+          "Pulsa **Desactivar WPS**."
+        ]
+      }
+    },
+    {
+      "titulo": "Si un aparato lo necesita, botón y apagar",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "5 min",
+      "para": "todos",
+      "texto": "Hay impresoras o repetidores que se configuran más fácil con WPS. Úsalo así y no pasa nada.",
+      "pasos": {
+        "Siempre": [
+          "Activa WPS en el panel justo antes.",
+          "Usa el **botón**, no el PIN: púlsalo en el router y en el aparato en los dos minutos siguientes.",
+          "Cuando el aparato esté conectado, vuelve a desactivar WPS."
+        ]
+      }
+    },
+    {
+      "titulo": "Para lo nuevo, contraseña o código QR",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "2 min",
+      "para": "todos",
+      "texto": "Los móviles ya no usan WPS: Android lo abandonó en Android 9. Para conectar un móvil o una tablet, escribe la contraseña o, si tu móvil Android lo permite, compártela con un código QR desde los ajustes de la red wifi.",
+      "pasos": {
+        "Siempre": [
+          "Escribe la contraseña del wifi en el aparato nuevo, o compártela por código QR desde un móvil que ya esté conectado.",
+          "Deja WPS apagado: el móvil o la tablet no lo necesitan."
+        ]
+      }
+    },
+    {
+      "titulo": "Si tu router no deja apagarlo, actualízalo",
+      "impacto": "medio",
+      "esfuerzo": "medio",
+      "tiempo": "15 min",
+      "para": "avanzado",
+      "texto": "Algunos routers de operadora no muestran la opción. Comprueba que el firmware está al día (los fabricantes añadieron bloqueos de intentos) y pregunta a tu operadora si pueden desactivarlo. Si es un router tuyo sin actualizaciones ni opción para apagarlo, es un motivo más para jubilarlo.",
+      "pasos": {
+        "Router de tu operadora": [
+          "Comprueba en el panel la versión de firmware o pide a tu operadora que lo actualice.",
+          "Pregunta si pueden desactivar WPS en tu línea."
+        ],
+        "Router propio": [
+          "Busca en la web del fabricante si hay firmware nuevo para tu modelo e instálalo.",
+          "Si ya no recibe actualizaciones ni deja apagar WPS, plantéate sustituirlo."
+        ]
+      }
+    },
+    {
+      "titulo": "Cambia la clave del wifi si el PIN llevaba años activo",
+      "impacto": "bajo",
+      "esfuerzo": "medio",
+      "tiempo": "20 min",
+      "para": "paranoico",
+      "texto": "Apagar WPS impide que alguien obtenga la clave a partir de ahora, pero no borra la que pudiera tener ya. Si el PIN estuvo activo mucho tiempo en un sitio con mucha gente alrededor y notas aparatos desconocidos en tu red, cambia la contraseña del wifi (y reconecta tus aparatos).",
+      "pasos": {
+        "Siempre": [
+          "Primero apaga WPS; si no, la contraseña nueva se podría volver a obtener.",
+          "Cambia la contraseña del wifi por una larga y única.",
+          "Reconecta tus aparatos con la nueva contraseña."
+        ]
+      }
+    }
+  ],
+  "comprobar": [
+    {
+      "titulo": "En el panel o la app del router",
+      "texto": "La opción WPS debe aparecer **desactivada** en todas las bandas. Si solo encuentras el PIN, comprueba que tampoco está activo."
+    },
+    {
+      "titulo": "La luz del router",
+      "texto": "Muchos routers tienen un piloto WPS. Que esté apagado ayuda, pero no es prueba suficiente: lo que manda es lo que diga el panel."
+    },
+    {
+      "titulo": "Tus aparatos, igual que antes",
+      "texto": "Tras apagarlo, la impresora, la tele y los enchufes deberían seguir conectados. WPS solo sirve para entregar la contraseña la primera vez."
+    },
+    {
+      "titulo": "Quién está conectado",
+      "texto": "Aprovecha que estás en el panel: revisa la lista de dispositivos conectados. Si ves algo que no reconoces, investiga antes de cambiar la contraseña."
+    }
+  ],
+  "innecesario": [
+    {
+      "titulo": "Comprar un router nuevo",
+      "texto": "Casi todos permiten apagar WPS. Hazlo primero; cambia de router solo si el tuyo no deja apagarlo y tampoco se actualiza."
+    },
+    {
+      "titulo": "Tapar o inutilizar el botón físico",
+      "texto": "Lo que importa es la función, no el botón. Con WPS desactivado en el panel, pulsarlo no abre nada."
+    },
+    {
+      "titulo": "Esconder el nombre de la wifi o filtrar por MAC",
+      "texto": "No frenan este ataque y te complican la vida. El ajuste que importa es apagar WPS."
+    },
+    {
+      "titulo": "Cambiar la contraseña del wifi por sistema",
+      "texto": "Si no hay indicios de intrusos, apagar WPS es suficiente. Cambiar la clave obliga a reconectar todos tus aparatos sin ganar casi nada."
+    }
+  ],
+  "mito": {
+    "mito": "«Con una contraseña de wifi larga y difícil, nadie puede entrar en mi red.»",
+    "realidad": "Si el WPS por PIN está activo, el intruso no necesita adivinar tu contraseña: le basta con acertar el PIN, y el fallo de diseño reduce las combinaciones a unas 11.000. Al acertarlo, **el router le entrega la contraseña**, sea como sea de larga. Una buena contraseña solo protege del todo con WPS apagado.",
+    "fuente": {
+      "titulo": "CERT/CC: vulnerabilidad de fuerza bruta en el PIN de WPS (en inglés)",
+      "url": "https://www.kb.cert.org/vuls/id/723755"
+    }
+  },
+  "tecnico": [
+    {
+      "titulo": "El fallo, en detalle",
+      "parrafos": [
+        "En el método de [[registrador|registrador externo]], el cliente demuestra que conoce el PIN del punto de acceso. Si falla, el punto de acceso responde con un `EAP-NACK` en un momento del intercambio que delata si la primera mitad (cuatro cifras) era correcta. La segunda mitad tiene tres cifras útiles, porque la octava es una suma de control. De ahí las 10⁴ + 10³ ≈ 11.000 pruebas de la CERT/CC (CVE-2011-5053).",
+        "Es un fallo del protocolo, no de un modelo concreto, y por eso la nota de la CERT/CC no ofrece parche: la mitigación es desactivar el registrador externo, que según el router aparece como *External Registrar*, *Router PIN* o simplemente *WPS*."
+      ]
+    },
+    {
+      "titulo": "Bloqueos de intentos: ayudan, no resuelven",
+      "parrafos": [
+        "Un bloqueo tras varios intentos fallidos convierte horas en semanas, pero depende de cada fabricante y de cada versión de firmware, y algunos se levantan al reiniciar el equipo. Technicolor, por ejemplo, bloquea tras diez fallos hasta que el usuario lo restablece o reinicia el router. Es una mejora, no una garantía."
+      ]
+    },
+    {
+      "titulo": "El PIN que se configura en el router no es lo mismo",
+      "parrafos": [
+        "Hay un tercer modo: el router genera o muestra el PIN del **cliente** y tú lo introduces en el panel. Ahí el secreto lo pone el aparato y el usuario autoriza desde dentro. El ataque descrito afecta al PIN **del router**, el que un extraño puede probar desde fuera."
+      ]
+    },
+    {
+      "titulo": "El relevo: Wi-Fi Easy Connect",
+      "parrafos": [
+        "Google dejó WPS obsoleto en Android 9 (API 28) y desde Android 10 ofrece Wi-Fi Easy Connect como sustituto, que permite pasar las credenciales a otro aparato escaneando un código QR o mediante Bluetooth LE o NFC. Para un móvil o un portátil, la forma correcta de conectarse es la contraseña o ese tipo de aprovisionamiento, no WPS."
+      ]
+    },
+    {
+      "titulo": "Si administras redes de terceros",
+      "parrafos": [
+        "En oficinas pequeñas, alquileres vacacionales o comunidades, revisa WPS en cada punto de acceso y repetidor: un repetidor con WPS activo también puede entregar la clave de la red que extiende. En redes con WPA2/WPA3-Enterprise no se usa WPS."
+      ]
+    }
+  ],
+  "glosario": {
+    "wps": [
+      "WPS",
+      "Wi-Fi Protected Setup: función del router para conectar aparatos al wifi con un botón o un PIN, sin escribir la contraseña."
+    ],
+    "pin": [
+      "PIN de WPS",
+      "Número de ocho cifras, a menudo impreso en la pegatina del router, que permite a un aparato pedirle la contraseña del wifi."
+    ],
+    "registrador": [
+      "Registrador externo",
+      "Modo de WPS en el que un aparato demuestra conocer el PIN del router para recibir la configuración del wifi. Es el que tiene el fallo."
+    ],
+    "lan": [
+      "Red local (LAN)",
+      "Los equipos conectados a tu router en casa, que pueden verse y comunicarse entre sí."
+    ]
+  },
+  "fuentes": [
+    {
+      "titulo": "INCIBE: te refrescamos cómo proteger la red wifi de casa",
+      "url": "https://www.incibe.es/ciudadania/blog/te-refrescamos-como-proteger-la-red-wifi-de-casa"
+    },
+    {
+      "titulo": "FTC: cómo proteger la red wifi de su casa",
+      "url": "https://consumidor.ftc.gov/como-proteger-la-red-wi-fi-de-su-casa"
+    },
+    {
+      "titulo": "CERT/CC: vulnerabilidad de fuerza bruta en el PIN de WPS, VU#723755 (en inglés)",
+      "url": "https://www.kb.cert.org/vuls/id/723755"
+    },
+    {
+      "titulo": "CISA: seguridad de la red doméstica (en inglés)",
+      "url": "https://www.cisa.gov/tips/st15-002"
+    },
+    {
+      "titulo": "TP-Link: cómo usar la función WPS en un router TP-Link",
+      "url": "https://www.tp-link.com/es/support/faq/2656/"
+    },
+    {
+      "titulo": "TP-Link: cómo proteger WPS frente a ataques de fuerza bruta al PIN",
+      "url": "https://www.tp-link.com/es/support/faq/382"
+    },
+    {
+      "titulo": "Android Developers: Wi-Fi Easy Connect (en inglés)",
+      "url": "https://developer.android.com/develop/connectivity/wifi/wifi-easy"
+    }
+  ]
+}

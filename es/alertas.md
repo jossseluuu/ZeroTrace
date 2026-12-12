@@ -4,6 +4,7 @@ Todas las alertas publicadas en el semáforo, por fecha. Cada vulnerabilidad apa
 
 | Fecha | Nivel | Alerta | CVE |
 |---|---|---|---|
+| [12/12/2026](ediciones/2026/12/2026-12-12.md) | Atención | Vite: fallo crítico en el servidor de desarrollo que permite ejecutar código, ya explotado | CVE-2026-140097 |
 | [11/12/2026](ediciones/2026/12/2026-12-11.md) | Crítico | Microsoft IIS: parche de emergencia para un fallo ya explotado en webs con ASP.NET | CVE-2026-105519 |
 | [11/12/2026](ediciones/2026/12/2026-12-11.md) | Crítico | FortiManager y FortiAnalyzer: fallo crítico que permite entrar sin contraseña, ya explotado | CVE-2026-147577 |
 | [11/12/2026](ediciones/2026/12/2026-12-11.md) | Atención | Cortafuegos de Palo Alto: fallo en el inicio de sesión SAML con intentos de ataque | CVE-2026-0342 |

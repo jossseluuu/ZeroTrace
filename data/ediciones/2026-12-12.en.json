@@ -1,0 +1,325 @@
+{
+  "fecha": "2026-12-12",
+  "idioma": "en",
+  "foco": "router",
+  "concepto": "router-wps-pin",
+  "titulo": "Your router's WPS can hand out your Wi-Fi password: if you don't use it, turn it off",
+  "subtitulo": "What that button (and the PIN on the sticker) does, why the PIN method lets someone nearby pull your Wi-Fi password, how to turn it off in five minutes, and why you don't need to change anything else.",
+  "dispositivos": [
+    "router",
+    "iot",
+    "smartphone"
+  ],
+  "lectura": {
+    "basico": 3,
+    "fondo": 9
+  },
+  "semaforo": {
+    "nivel": "amarillo",
+    "alertas": [
+      "2026-12-12-vite"
+    ]
+  },
+  "basico": {
+    "parrafos": [
+      "Many routers come with a feature called **[[wps|WPS]]** that connects devices to Wi-Fi without typing the password: you press a button on the router or enter an eight-digit number, the **[[pin|PIN]]** often printed on the sticker, and the router hands the password to the device.",
+      "The problem is the PIN. Because of a design flaw known since 2011, **the router reveals whether the first half of the number is right on its own**, so instead of a hundred million combinations there are only about 11,000. Anyone within range of your Wi-Fi (a neighbor, someone in a parked car) can try them until they hit the PIN, and with it **get your Wi-Fi password no matter how long it is**.",
+      "The fix is free and quick: if you don't use WPS, **turn it off** in your router's app or settings page. CISA recommends it, and the FTC says WPS can weaken your network's security. Devices that are already connected won't notice: they keep working with the password they've already saved."
+    ],
+    "esencial": [
+      "WPS connects devices without typing the password, using a button or a PIN.",
+      "The PIN method has a design flaw: it can be guessed in about 11,000 tries and reveals your Wi-Fi password.",
+      "If you don't use it, turn WPS off in your router's app or settings page: it takes five minutes.",
+      "Turning it off doesn't disconnect anything that's already connected.",
+      "If a device needs it, use the button (not the PIN) and turn WPS off again afterward."
+    ]
+  },
+  "riesgo": {
+    "probabilidad": {
+      "nivel": "bajo",
+      "texto": "The attacker has to be physically nearby, the router needs the PIN turned on, and it must not lock out failed attempts. It isn't a mass attack over the internet, but apartment buildings and busy areas mean more people within range who could try."
+    },
+    "impacto": {
+      "nivel": "medio",
+      "texto": "With your Wi-Fi password, the intruder is on your home network: they can use your connection, see what devices you have, and try their luck with network drives, cameras, or printers. CERT/CC adds that they could also change the access point's settings or knock it offline."
+    }
+  },
+  "fondo": [
+    {
+      "titulo": "What WPS is and why it exists",
+      "parrafos": [
+        "WPS (*Wi-Fi Protected Setup*) was created so that connecting a printer or an extender wouldn't require typing a long password on a device with no keyboard. It's usually used in two ways: **the button** (you press it on the router and, for about two minutes, it accepts whatever device asks) and **the PIN** (an eight-digit number, often printed on the router's sticker).",
+        "Both end up doing the same thing: the router gives the device your Wi-Fi password. The difference is how hard it is for a stranger to get the router to give it to them."
+      ]
+    },
+    {
+      "titulo": "Why the PIN is the weak spot",
+      "parrafos": [
+        "According to CERT/CC's vulnerability note (VU#723755, CVE-2011-5053), when someone tries a PIN, the router's response shows **whether the first half is correct** without the second half being right. On top of that, the last digit is a checksum, so it can be worked out from the others. The result: 10⁸ combinations shrink to about **11,000** (10⁴ + 10³).",
+        "Many routers also didn't lock out failed attempts. Some manufacturers responded: TP-Link added a lockout to the firmware of one model and recommended turning WPS off on the rest, and Technicolor locks the PIN after ten failed attempts. But CERT/CC is clear: **there's no practical fix** other than turning that feature off."
+      ]
+    },
+    {
+      "titulo": "What about the button?",
+      "parrafos": [
+        "It's much less risky. It only accepts devices during a short window after you press it, so someone would have to touch your router or happen to try during those two minutes. If you use it now and then to connect something, that's reasonable.",
+        "The catch is that on many routers **the button and the PIN share the same switch**: you can't turn off one without the other. That's why the general advice is to turn WPS off entirely and switch it on only while you need it."
+      ]
+    },
+    {
+      "titulo": "What U.S. agencies recommend",
+      "parrafos": [
+        "CISA's home network security guidance recommends disabling WPS because of the PIN design flaw, and its Project Upskill materials say the setting “increases the likelihood that a threat actor could gain unauthorized access to your Wi-Fi network.” The FTC lists WPS alongside remote management and UPnP as features that can make your network less secure.",
+        "We touched on it briefly on November 22, along with remote router management. Today it gets the spotlight because it's a one-minute setting that a lot of people have turned on without knowing it."
+      ]
+    }
+  ],
+  "ataque": [
+    {
+      "titulo": "The starting point",
+      "texto": "A router with PIN-based WPS turned on and no lockout, and someone within range of its Wi-Fi: in the hallway, in the apartment next door, or in a car on the street."
+    },
+    {
+      "titulo": "Guessing half at a time",
+      "texto": "The intruder sends PIN after PIN. Because the router tells them when the first half is right, they find that first and then the second, with the checksum digit already solved. That's thousands of tries, not millions."
+    },
+    {
+      "titulo": "The router hands over the password",
+      "texto": "Once the PIN is right, the router does what it would do for a printer: it gives out the Wi-Fi password. It doesn't matter how long it is."
+    },
+    {
+      "titulo": "They're in",
+      "texto": "They join your network like any other device. They can use your internet and poke around the devices on your home network. And if you change the password but leave the PIN on, they can simply ask for it again."
+    },
+    {
+      "titulo": "With WPS off",
+      "texto": "The router doesn't answer any PIN. All the intruder can do is guess your password, and with a long, unique one that isn't realistic."
+    }
+  ],
+  "atacante": {
+    "puede": [
+      "Guess the PIN in hours or days, from the street or next door, if the router doesn't lock out attempts.",
+      "Use it to get your Wi-Fi password, however long it is.",
+      "Get onto your [[lan|home network]] and use your internet connection.",
+      "Get your new password again if you change it but leave the PIN on."
+    ],
+    "no_puede": [
+      "Do it over the internet: they have to be within range of your Wi-Fi.",
+      "Use the PIN if WPS is turned off.",
+      "Get into the router's admin page with just the Wi-Fi password, if the router has its own (non-default) admin password.",
+      "Read what's encrypted with HTTPS, like your bank or email (we covered it on December 9)."
+    ]
+  },
+  "medidas": [
+    {
+      "titulo": "Turn off WPS on your router",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "5 min",
+      "para": "todos",
+      "texto": "This is the setting that stops the attack at the source. Devices that are already connected aren't affected.",
+      "pasos": {
+        "Router from your internet provider": [
+          "Open your provider's app or the router's settings page (the address and login are usually on the sticker).",
+          "Look for **WPS** under the Wi-Fi or wireless security section (the exact name varies by model).",
+          "Turn it off and save. If the router has two bands (2.4 and 5 GHz), check both."
+        ],
+        "TP-Link": [
+          "Web interface > **System Tools > System Parameters > WPS**.",
+          "Uncheck **Enable WPS** and save."
+        ],
+        "Older TP-Link models": [
+          "In the left-hand menu, open **WPS** (called **QSS** on some models).",
+          "Click **Disable WPS**."
+        ]
+      }
+    },
+    {
+      "titulo": "If a device needs it, button and back off",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "5 min",
+      "para": "todos",
+      "texto": "Some printers and extenders are easier to set up with WPS. Used this way, it's fine.",
+      "pasos": {
+        "Every time": [
+          "Turn WPS on in the settings right before.",
+          "Use the **button**, not the PIN: press it on the router and on the device within the next two minutes.",
+          "Once the device is connected, turn WPS off again."
+        ]
+      }
+    },
+    {
+      "titulo": "For new devices, password or QR code",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "2 min",
+      "para": "todos",
+      "texto": "Phones don't use WPS anymore: Android dropped it in Android 9. To connect a phone or tablet, type the password or, if your Android phone supports it, share it with a QR code from the Wi-Fi network's settings.",
+      "pasos": {
+        "Every time": [
+          "Type the Wi-Fi password on the new device, or share it by QR code from a phone that's already connected.",
+          "Leave WPS off: phones and tablets don't need it."
+        ]
+      }
+    },
+    {
+      "titulo": "If your router won't let you turn it off, update it",
+      "impacto": "medio",
+      "esfuerzo": "medio",
+      "tiempo": "15 min",
+      "para": "avanzado",
+      "texto": "Some provider routers don't show the option. Make sure the firmware is up to date (manufacturers added attempt lockouts) and ask your provider whether they can turn it off. If it's your own router with no updates and no way to turn it off, that's one more reason to retire it.",
+      "pasos": {
+        "Router from your internet provider": [
+          "Check the firmware version in the settings or ask your provider to update it.",
+          "Ask whether they can turn off WPS on your line."
+        ],
+        "Your own router": [
+          "Check the manufacturer's website for new firmware for your model and install it.",
+          "If it no longer gets updates and won't let you turn off WPS, consider replacing it."
+        ]
+      }
+    },
+    {
+      "titulo": "Change the Wi-Fi password if the PIN was on for years",
+      "impacto": "bajo",
+      "esfuerzo": "medio",
+      "tiempo": "20 min",
+      "para": "paranoico",
+      "texto": "Turning off WPS stops anyone from getting the password from now on, but it doesn't erase one they may already have. If the PIN was on for a long time somewhere with lots of people around and you spot unknown devices on your network, change the Wi-Fi password (and reconnect your devices).",
+      "pasos": {
+        "Every time": [
+          "Turn off WPS first; otherwise the new password could be pulled again.",
+          "Change the Wi-Fi password to a long, unique one.",
+          "Reconnect your devices with the new password."
+        ]
+      }
+    }
+  ],
+  "comprobar": [
+    {
+      "titulo": "In the router's app or settings page",
+      "texto": "The WPS option should show as **off** on every band. If you only find the PIN, make sure it isn't active either."
+    },
+    {
+      "titulo": "The router's light",
+      "texto": "Many routers have a WPS light. It being off helps, but it isn't proof: what counts is what the settings page says."
+    },
+    {
+      "titulo": "Your devices, same as before",
+      "texto": "After turning it off, the printer, TV, and smart plugs should stay connected. WPS only hands out the password the first time."
+    },
+    {
+      "titulo": "Who's connected",
+      "texto": "While you're in the settings, check the list of connected devices. If you see something you don't recognize, look into it before changing the password."
+    }
+  ],
+  "innecesario": [
+    {
+      "titulo": "Buying a new router",
+      "texto": "Almost all of them let you turn off WPS. Do that first; only replace your router if it won't let you turn it off and doesn't get updates either."
+    },
+    {
+      "titulo": "Taping over or disabling the physical button",
+      "texto": "What matters is the feature, not the button. With WPS off in the settings, pressing it doesn't open anything."
+    },
+    {
+      "titulo": "Hiding your network name or filtering by MAC address",
+      "texto": "They don't stop this attack and they make your life harder. The setting that matters is turning off WPS."
+    },
+    {
+      "titulo": "Changing your Wi-Fi password as a matter of routine",
+      "texto": "If there's no sign of intruders, turning off WPS is enough. Changing the password means reconnecting every device for almost no gain."
+    }
+  ],
+  "mito": {
+    "mito": "“With a long, hard Wi-Fi password, nobody can get onto my network.”",
+    "realidad": "If PIN-based WPS is on, the intruder doesn't need to guess your password: they just need the PIN, and the design flaw cuts the combinations to about 11,000. Once they get it, **the router hands them your password**, however long it is. A good password only fully protects you with WPS turned off.",
+    "fuente": {
+      "titulo": "CERT/CC: WiFi Protected Setup (WPS) PIN brute force vulnerability",
+      "url": "https://www.kb.cert.org/vuls/id/723755"
+    }
+  },
+  "tecnico": [
+    {
+      "titulo": "The flaw in detail",
+      "parrafos": [
+        "In the [[registrar|external registrar]] method, the client proves it knows the access point's PIN. If it fails, the access point replies with an `EAP-NACK` at a point in the exchange that gives away whether the first half (four digits) was correct. The second half has only three meaningful digits, because the eighth is a checksum. Hence CERT/CC's 10⁴ + 10³ ≈ 11,000 attempts (CVE-2011-5053).",
+        "It's a protocol flaw, not a bug in one model, which is why the CERT/CC note offers no patch: the mitigation is to disable the external registrar, which depending on the router shows up as *External Registrar*, *Router PIN*, or simply *WPS*."
+      ]
+    },
+    {
+      "titulo": "Lockouts help, they don't solve it",
+      "parrafos": [
+        "Locking out after several failed attempts turns hours into weeks, but it depends on each manufacturer and firmware version, and some lockouts clear when the device restarts. Technicolor, for example, locks after ten failures until the user resets it or reboots the router. It's an improvement, not a guarantee."
+      ]
+    },
+    {
+      "titulo": "Entering a client PIN on the router is different",
+      "parrafos": [
+        "There's a third mode: the device generates or shows its own PIN and you enter it in the router's settings. There the secret comes from the device and the user authorizes it from inside the network. The attack described here targets the **router's** PIN, the one a stranger can try from outside."
+      ]
+    },
+    {
+      "titulo": "The successor: Wi-Fi Easy Connect",
+      "parrafos": [
+        "Google deprecated WPS in Android 9 (API 28) and, starting with Android 10, offers Wi-Fi Easy Connect as its replacement, which passes credentials to another device by scanning a QR code or via Bluetooth LE or NFC. For a phone or laptop, the right way to connect is the password or that kind of provisioning, not WPS."
+      ]
+    },
+    {
+      "titulo": "If you manage other people's networks",
+      "parrafos": [
+        "In small offices, vacation rentals, or shared buildings, check WPS on every access point and extender: an extender with WPS turned on can also hand out the password of the network it extends. WPS isn't used on WPA2/WPA3-Enterprise networks."
+      ]
+    }
+  ],
+  "glosario": {
+    "wps": [
+      "WPS",
+      "Wi-Fi Protected Setup: a router feature that connects devices to Wi-Fi with a button or a PIN, without typing the password."
+    ],
+    "pin": [
+      "WPS PIN",
+      "An eight-digit number, often printed on the router's sticker, that lets a device ask the router for the Wi-Fi password."
+    ],
+    "registrar": [
+      "External registrar",
+      "The WPS mode in which a device proves it knows the router's PIN to receive the Wi-Fi settings. It's the one with the flaw."
+    ],
+    "lan": [
+      "Home network (LAN)",
+      "The devices connected to your router at home, which can see and talk to each other."
+    ]
+  },
+  "fuentes": [
+    {
+      "titulo": "CISA: Home Network Security",
+      "url": "https://www.cisa.gov/tips/st15-002"
+    },
+    {
+      "titulo": "CISA: Project Upskill, Module 5",
+      "url": "https://www.cisa.gov/audiences/high-risk-communities/projectupskill/module5"
+    },
+    {
+      "titulo": "FTC: How To Secure Your Home Wi-Fi Network",
+      "url": "https://consumer.ftc.gov/node/298690"
+    },
+    {
+      "titulo": "CERT/CC: WiFi Protected Setup (WPS) PIN brute force vulnerability, VU#723755",
+      "url": "https://www.kb.cert.org/vuls/id/723755"
+    },
+    {
+      "titulo": "TP-Link: WPS Button: How to Use It on a TP-Link Router",
+      "url": "https://www.tp-link.com/us/support/faq/2656/"
+    },
+    {
+      "titulo": "TP-Link: How to protect WPS against PIN brute-force attacks",
+      "url": "https://www.tp-link.com/es/support/faq/382"
+    },
+    {
+      "titulo": "Android Developers: Wi-Fi Easy Connect",
+      "url": "https://developer.android.com/develop/connectivity/wifi/wifi-easy"
+    }
+  ]
+}

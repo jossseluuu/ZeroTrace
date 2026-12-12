@@ -4,6 +4,7 @@ Every alert published in the daily status, by date. Each vulnerability appears o
 
 | Date | Level | Alert | CVE |
 |---|---|---|---|
+| [12/12/2026](editions/2026/12/2026-12-12.md) | Heads-up | Vite: critical dev server flaw allows code execution, already exploited | CVE-2026-140097 |
 | [12/11/2026](editions/2026/12/2026-12-11.md) | Critical | Microsoft IIS: emergency patch for an exploited flaw in ASP.NET sites | CVE-2026-105519 |
 | [12/11/2026](editions/2026/12/2026-12-11.md) | Critical | FortiManager and FortiAnalyzer: critical flaw lets attackers in without a password, exploited | CVE-2026-147577 |
 | [12/11/2026](editions/2026/12/2026-12-11.md) | Heads-up | Palo Alto firewalls: SAML sign-in flaw with exploit attempts | CVE-2026-0342 |

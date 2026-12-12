@@ -6,7 +6,15 @@
   <atom:link href="https://jossseluuu.github.io/ZeroTrace/es/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Newsletter diaria de ciberseguridad: un concepto concreto cada día, para principiantes y para quien quiera profundizar.</description>
   <language>es-ES</language>
-  <lastBuildDate>Fri, 11 Dec 2026 11:04:01 +0100</lastBuildDate>
+  <lastBuildDate>Sat, 12 Dec 2026 10:42:38 +0100</lastBuildDate>
+  <item>
+    <title>El WPS de tu router puede abrir tu wifi sin la contraseña: si no lo usas, apágalo</title>
+    <link>https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/12/2026-12-12.html</link>
+    <guid isPermaLink="true">https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/12/2026-12-12.html</guid>
+    <pubDate>Sat, 12 Dec 2026 07:40:00 +0100</pubDate>
+    <category>Router y red doméstica</category>
+    <description>Qué es ese botón (y ese PIN de la pegatina), por qué el método del PIN permite sacar la clave del wifi a quien esté cerca, cómo apagarlo en cinco minutos y por qué no hace falta cambiar nada más. — Atención: Vite: fallo crítico en el servidor de desarrollo que permite ejecutar código, ya explotado</description>
+  </item>
   <item>
     <title>Tu altavoz inteligente guarda lo que le pides: decide tú cuánto tiempo</title>
     <link>https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/12/2026-12-11.html</link>
@@ -238,14 +246,6 @@
     <pubDate>Fri, 13 Nov 2026 07:40:00 +0100</pubDate>
     <category>Smart TV</category>
     <description>Por qué la smart TV necesita parches como el móvil, cómo dejar que se instalen solos y qué hacer, sin cambiar de tele, cuando el fabricante deja de enviarlos.</description>
-  </item>
-  <item>
-    <title>Tu cámara de casa es tan segura como la cuenta de su app</title>
-    <link>https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/11/2026-11-12.html</link>
-    <guid isPermaLink="true">https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/11/2026-11-12.html</guid>
-    <pubDate>Thu, 12 Nov 2026 07:40:00 +0100</pubDate>
-    <category>Hogar conectado (IoT)</category>
-    <description>Por qué quien quiere ver tus cámaras no ataca el aparato sino tu usuario y contraseña, y los tres ajustes de la app que lo frenan.</description>
   </item>
 </channel>
 </rss>
