@@ -1,0 +1,332 @@
+{
+  "fecha": "2026-12-13",
+  "idioma": "es",
+  "foco": "wearables",
+  "concepto": "reloj-gps-infantil-antes-de-regalarlo",
+  "titulo": "Antes de regalar un reloj con GPS a un niño, decide quién más puede localizarlo y llamarlo",
+  "subtitulo": "Los relojes con GPS y tarjeta SIM para niños son uno de los regalos estrella de estas fechas. Por qué la seguridad no depende del reloj sino de la app y del fabricante, qué fallos se han encontrado en modelos baratos y los cuatro ajustes que conviene hacer antes de envolverlo.",
+  "dispositivos": [
+    "wearable",
+    "smartphone"
+  ],
+  "lectura": {
+    "basico": 3,
+    "fondo": 9
+  },
+  "semaforo": {
+    "nivel": "verde",
+    "alertas": []
+  },
+  "basico": {
+    "parrafos": [
+      "Un reloj con GPS para niños es, en la práctica, **un pequeño móvil con localizador y micrófono** que lleva tu hijo en la muñeca. Tú lo controlas desde una app en tu teléfono: ves dónde está, decides quién puede llamarle y recibes avisos si sale de una zona.",
+      "Lo que lo hace seguro o peligroso **no es el reloj, sino la cuenta de la app y el fabricante que hay detrás**. Se han vendido modelos baratos con contraseñas de fábrica que nadie cambia, con filtros de contactos que no funcionaban y con fabricantes imposibles de localizar. En esos casos, un desconocido podía llegar a ver dónde estaba el niño o hablar con él.",
+      "Algunos relojes incluyen además una función de **[[escucha|escucha a distancia]]**: el reloj llama en silencio a un número y deja oír todo lo que pasa alrededor, también en clase. En Alemania se prohibió su venta en 2017 por ese motivo. Si tu modelo la tiene, no la necesitas."
+    ],
+    "esencial": [
+      "Compra un modelo de un fabricante identificable, con app en las tiendas oficiales y que se actualice.",
+      "Protege la cuenta de la app con una contraseña larga y única, y cambia cualquier contraseña de fábrica del reloj.",
+      "Deja que solo puedan llamar y escribir al reloj los contactos que tú apruebes.",
+      "No actives la escucha a distancia ni la llamada silenciosa."
+    ]
+  },
+  "riesgo": {
+    "probabilidad": {
+      "nivel": "bajo",
+      "texto": "Con un modelo de marca conocida y la cuenta bien protegida es poco probable. Sube mucho con relojes genéricos de fabricante desconocido, contraseñas de fábrica sin cambiar o una contraseña repetida en la cuenta de la app."
+    },
+    "impacto": {
+      "nivel": "alto",
+      "texto": "Quien controle el reloj o la cuenta puede saber dónde está un menor, contactar con él haciéndose pasar por alguien de confianza o escuchar su entorno."
+    }
+  },
+  "fondo": [
+    {
+      "titulo": "Tres piezas: reloj, servidor y app",
+      "parrafos": [
+        "El reloj lleva un GPS, una [[sim|tarjeta SIM]] con datos y llamadas, un micrófono y un altavoz. Cada cierto tiempo envía su posición a los **servidores del fabricante**, y tu app consulta esos servidores para mostrarte el mapa, los mensajes de voz y las alertas.",
+        "Esto significa que la ubicación de tu hijo **no viaja solo entre el reloj y tu móvil**: pasa por la nube de una empresa. Si esa empresa protege mal sus servidores o su app, el fallo afecta a todos los relojes a la vez, por bien que tú lo configures.",
+        "Por eso lo más importante se decide **antes de comprar**: quién fabrica el reloj, si publica una política de privacidad clara, si la app recibe actualizaciones y si puedes borrar la cuenta y los datos cuando dejes de usarlo."
+      ]
+    },
+    {
+      "titulo": "Lo que encontraron los análisis",
+      "parrafos": [
+        "En octubre de 2017, el Consejo de Consumidores de Noruega analizó cuatro relojes infantiles con la empresa de seguridad Mnemonic. En varios, un desconocido podía **tomar el control con pocos pasos**: seguir al niño, escucharlo, hablar con él y hacer que pareciera que estaba en otro sitio. Además, algunos datos viajaban y se guardaban sin cifrar, las alertas de [[geovalla|zona segura]] no eran fiables y en algunas apps no se podía borrar la cuenta.",
+        "En diciembre de 2019, Rapid7 analizó tres relojes genéricos comprados en Amazon. Se configuraban por SMS con una contraseña de fábrica, **123456**, que los manuales apenas mencionaban. El filtro que debía aceptar solo los números autorizados no funcionaba, y no pudieron contactar con ningún fabricante para avisarle.",
+        "Son estudios de hace años, pero el patrón sigue vigente: muchos relojes baratos comparten el mismo hardware y la misma plataforma de fabricantes genéricos, y su seguridad depende de un servicio en la nube que el comprador no puede revisar."
+      ]
+    },
+    {
+      "titulo": "La escucha a distancia",
+      "parrafos": [
+        "Muchos relojes genéricos tienen una función, a veces llamada *monitor*, *escucha* o *devolución de llamada*, que hace que el reloj llame a un número sin que suene ni se note nada en la pantalla. Quien contesta oye todo lo que ocurre alrededor del niño.",
+        "En noviembre de 2017, la Agencia Federal de Redes de Alemania (Bundesnetzagentur) prohibió vender relojes infantiles con esta función por considerarlos un **emisor no autorizado**, pidió a los padres que los inutilizaran y contó que algunos los habían usado para escuchar a los profesores en clase.",
+        "Aunque la uses con buena intención, captura conversaciones de otras personas, y si alguien se hace con tu cuenta, **el micrófono queda a su disposición**."
+      ]
+    },
+    {
+      "titulo": "El modelo de marca también se configura",
+      "parrafos": [
+        "Un reloj de un gran fabricante no te libra de configurarlo, pero te da herramientas fiables. El Apple Watch, por ejemplo, tiene un modo para niños (*Apple Watch para tus Peques*, antes *Configuración familiar*): el adulto lo gestiona desde su iPhone, elige los contactos de confianza y activa **Clase**, que limita el reloj en horario escolar.",
+        "Necesita un Apple Watch Series 4 o SE (o posterior) con datos móviles, watchOS 7 o posterior y un iPhone 6s o posterior con iOS 14 o posterior. La función no está disponible en todos los países."
+      ]
+    }
+  ],
+  "ataque": [
+    {
+      "titulo": "El punto de entrada",
+      "texto": "El atacante busca la forma más fácil de llegar al reloj: la contraseña de la cuenta de la app (si se ha usado en otra web y se ha filtrado), el número de la SIM del reloj o una contraseña de fábrica que nadie cambió."
+    },
+    {
+      "titulo": "El control",
+      "texto": "Con la cuenta o la configuración del reloj en su mano, ve la ubicación en tiempo real y el historial de lugares, y puede añadirse como contacto autorizado."
+    },
+    {
+      "titulo": "El contacto",
+      "texto": "Puede llamar o mandar mensajes de voz al niño desde un contacto que el reloj acepta, o activar la escucha a distancia si el modelo la tiene."
+    },
+    {
+      "titulo": "Por qué funciona",
+      "texto": "El niño confía en lo que suena en su reloj porque sabe que solo le llama la familia. Y el adulto rara vez revisa quién está vinculado a la app una vez configurada."
+    }
+  ],
+  "atacante": {
+    "puede": [
+      "Ver la ubicación y el historial de lugares si entra en la cuenta de la app.",
+      "Llamar o escribir al reloj si consigue figurar como contacto autorizado o si el filtro de contactos falla.",
+      "Escuchar el entorno del niño si el reloj tiene escucha a distancia y controla la configuración.",
+      "Aprovechar un fallo del servidor del fabricante que afecte a todos los relojes de esa marca."
+    ],
+    "no_puede": [
+      "Entrar en una cuenta protegida con una contraseña única y verificación en dos pasos solo porque tenga una filtración de otra web.",
+      "Llamar a un reloj cuyo filtro de contactos funciona si no está en la lista que tú has aprobado.",
+      "Usar una escucha a distancia que el reloj no tiene o que nunca se ha configurado con su número.",
+      "Ver la ubicación a través de la app de un reloj apagado o sin cobertura: verá, como mucho, la última posición enviada."
+    ]
+  },
+  "medidas": [
+    {
+      "titulo": "Elige el fabricante antes que el reloj",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "10 min",
+      "para": "todos",
+      "texto": "Es la decisión que más pesa, y solo se toma una vez. Un reloj genérico muy barato puede depender de un servicio en la nube del que nadie responde.",
+      "pasos": {
+        "Antes de comprar": [
+          "Comprueba que el fabricante tiene web, contacto y una **política de privacidad** que explique qué datos guarda y dónde.",
+          "Busca su app en App Store o Google Play y mira cuándo se actualizó por última vez.",
+          "Confirma que permite **borrar la cuenta y los datos** desde la app o pidiéndolo al fabricante.",
+          "Si el reloj trae una función de escucha o llamada silenciosa, descártalo."
+        ]
+      }
+    },
+    {
+      "titulo": "Blinda la cuenta de la app y cambia las contraseñas de fábrica",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "5 min",
+      "para": "todos",
+      "texto": "Quien entra en la cuenta de la app tiene el reloj. Y una contraseña de fábrica es una contraseña que conoce cualquiera que lea el manual.",
+      "pasos": {
+        "Siempre": [
+          "Crea la cuenta con una contraseña **larga y que no uses en ningún otro sitio**, y activa la verificación en dos pasos si la app la ofrece.",
+          "Si el manual menciona una contraseña o PIN de fábrica del reloj (por ejemplo, para configurarlo por SMS), cámbiala el primer día.",
+          "Si no hay forma de cambiarla, devuélvelo: es el fallo que encontraron los análisis."
+        ]
+      }
+    },
+    {
+      "titulo": "Solo contactos aprobados",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "5 min",
+      "para": "todos",
+      "texto": "La [[lista-blanca|lista de contactos autorizados]] es la barrera que impide que un desconocido llame o escriba al niño. Configúrala desde tu app y compruébala.",
+      "pasos": {
+        "Relojes con app propia": [
+          "En la app, busca la sección de contactos o agenda del reloj y añade solo a las personas que tú quieras.",
+          "Si hay una opción para rechazar llamadas de números desconocidos, actívala.",
+          "Haz la prueba: llama al reloj desde un número que no esté en la lista y comprueba que no entra."
+        ],
+        "Apple Watch": [
+          "Activa **Contactos de iCloud** en tu iPhone y, durante la configuración, elige los contactos de confianza.",
+          "Después, cambia los contactos y restricciones desde **Tiempo de uso** en tu iPhone."
+        ]
+      }
+    },
+    {
+      "titulo": "Apaga la escucha a distancia",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "2 min",
+      "para": "todos",
+      "texto": "No hace falta para cuidar de un niño y convierte el reloj en un micrófono oculto, para ti o para quien entre en tu cuenta.",
+      "pasos": {
+        "Siempre": [
+          "En la app, busca funciones con nombres como *monitor*, *escucha*, *devolución de llamada* o *llamada silenciosa* y deja vacío el número asociado.",
+          "Si no se puede desactivar, no la uses y plantéate devolver el reloj."
+        ]
+      }
+    },
+    {
+      "titulo": "Revisa quién más está vinculado",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "3 min",
+      "para": "todos",
+      "texto": "Muchas apps permiten que varios adultos gestionen el mismo reloj. Cada uno es una cuenta más que puede ver la ubicación.",
+      "pasos": {
+        "Cada pocos meses": [
+          "En la app, revisa la lista de familiares o usuarios vinculados al reloj y quita a quien ya no deba estar.",
+          "Si el reloj era de otro niño o de segunda mano, desvincúlalo de la cuenta anterior antes de usarlo."
+        ]
+      }
+    },
+    {
+      "titulo": "Usa el modo para niños del fabricante",
+      "impacto": "medio",
+      "esfuerzo": "medio",
+      "tiempo": "15 min",
+      "para": "avanzado",
+      "texto": "Si el reloj es un Apple Watch, configúralo como reloj de un niño y no con tu cuenta: así controlas contactos, compras y el horario de clase.",
+      "pasos": {
+        "Apple Watch": [
+          "Acerca el reloj a tu iPhone y toca **Configurar para un miembro de la familia**. Si no aparece, abre la app Apple Watch > **Todos los relojes** > **Añadir reloj**.",
+          "Al final, configura un código de Tiempo de uso para el reloj y activa **Clase**.",
+          "Para cambiar algo después: app Apple Watch > **Todos los relojes** > el reloj en **Relojes de la familia** > **Listo**."
+        ]
+      }
+    },
+    {
+      "titulo": "Borra los datos cuando deje de usarlo",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "5 min",
+      "para": "avanzado",
+      "texto": "El historial de ubicaciones de un niño no debería quedarse años en el servidor de un fabricante.",
+      "pasos": {
+        "Al retirar el reloj": [
+          "Desvincula el reloj de la app y elimina la cuenta, o pide al fabricante que borre los datos.",
+          "Da de baja o retira la SIM antes de regalarlo o venderlo."
+        ]
+      }
+    }
+  ],
+  "comprobar": [
+    {
+      "titulo": "La prueba del desconocido",
+      "texto": "Llama o envía un mensaje al número del reloj desde un teléfono que no esté entre los contactos autorizados. Si entra, el filtro no funciona: revisa la configuración y, si sigue entrando, devuélvelo."
+    },
+    {
+      "titulo": "La lista de adultos de la app",
+      "texto": "Abre la app y busca quién está vinculado al reloj. Debe haber solo las personas que tú sepas."
+    },
+    {
+      "titulo": "Las funciones que no recuerdas haber activado",
+      "texto": "Repasa los menús de la app buscando escucha, monitor o llamada silenciosa. Si hay un número configurado y no lo pusiste tú, bórralo y cambia la contraseña de la cuenta."
+    }
+  ],
+  "innecesario": [
+    {
+      "titulo": "Renunciar al reloj",
+      "texto": "Un reloj de un fabricante serio, bien configurado, es una herramienta razonable para que un niño pueda llamar a casa y para que tú sepas que ha llegado. El riesgo está en los modelos opacos y en dejar la configuración de fábrica."
+    },
+    {
+      "titulo": "Comprar el más caro",
+      "texto": "El precio no garantiza nada. Lo que cuenta es que el fabricante sea identificable, actualice la app y te deje borrar los datos."
+    },
+    {
+      "titulo": "Mirar el mapa a todas horas",
+      "texto": "La localización sirve para momentos concretos: la salida del cole, una excursión. Las alertas de zona segura bastan para el día a día."
+    },
+    {
+      "titulo": "Instalar antivirus o VPN en el reloj",
+      "texto": "Ni existen de forma útil para estos relojes ni resuelven el problema, que está en la cuenta y en el servidor del fabricante."
+    }
+  ],
+  "mito": {
+    "mito": "«Si es un reloj para niños, ya vendrá configurado de forma segura.»",
+    "realidad": "En los relojes genéricos que analizó Rapid7, la contraseña de configuración de fábrica era **123456**, el manual apenas la mencionaba y el filtro que debía aceptar solo números autorizados no funcionaba. Lo seguro de fábrica depende del fabricante: **compruébalo, no lo des por hecho**.",
+    "fuente": {
+      "titulo": "Rapid7: vulnerabilidades en relojes GPS infantiles (en inglés)",
+      "url": "https://www.rapid7.com/blog/post/2019/12/11/iot-vuln-disclosure-childrens-gps-smart-watches-r7-2019-57/"
+    }
+  },
+  "tecnico": [
+    {
+      "titulo": "Configuración por SMS: autenticación por número de origen",
+      "parrafos": [
+        "Muchos relojes genéricos aceptan órdenes de configuración por SMS: cambiar la frecuencia de envío de posición, los números autorizados o el servidor al que se conectan. La protección es una contraseña compartida y un filtro por número de origen.",
+        "Rapid7 documentó que el filtro no se aplicaba y recordó que el número de origen de un SMS es **falsificable**. Con la contraseña de fábrica, cualquiera que conociera el número del reloj podía leer y modificar la configuración."
+      ]
+    },
+    {
+      "titulo": "El servidor como punto único de fallo",
+      "parrafos": [
+        "La app y el reloj hablan con una API del fabricante. Si esa API no comprueba bien que quien pide la posición de un reloj es su dueño, o si los datos viajan sin cifrar, el problema es **de todos los relojes a la vez**. Es el tipo de fallo que el estudio noruego describió como tomar el control «con pocos pasos».",
+        "Muchos relojes de marcas distintas usan la misma plataforma de fabricantes genéricos. Un fallo en ella se hereda en todas las marcas que la revenden."
+      ]
+    },
+    {
+      "titulo": "Datos de menores y consentimiento",
+      "parrafos": [
+        "La ubicación precisa de un menor es un dato especialmente delicado. La AEPD recomienda saber qué recogen el micrófono y el resto de sensores, dónde se guardan los datos, cómo se protegen y si se comparten con terceros antes de llevar a casa un dispositivo conectado.",
+        "INCIBE aconseja además comprobar si el fabricante está acogido a la legislación europea: es lo que te da derechos efectivos para pedir el acceso y el borrado de esos datos."
+      ]
+    }
+  ],
+  "glosario": {
+    "sim": [
+      "Tarjeta SIM",
+      "Tarjeta (física o integrada) que da al dispositivo un número de teléfono y conexión de datos móviles."
+    ],
+    "geovalla": [
+      "Zona segura (geovalla)",
+      "Área que defines en un mapa para recibir un aviso cuando el reloj entra o sale de ella."
+    ],
+    "lista-blanca": [
+      "Lista de contactos autorizados",
+      "Lista de números que pueden llamar o escribir al reloj. Todo lo que no esté en ella debería rechazarse."
+    ],
+    "escucha": [
+      "Escucha a distancia",
+      "Función que hace que el reloj llame en silencio a un número para oír lo que pasa alrededor. Prohibida en Alemania en relojes infantiles."
+    ]
+  },
+  "fuentes": [
+    {
+      "titulo": "Consejo de Consumidores de Noruega: fallos graves de seguridad en relojes para niños (en inglés)",
+      "url": "https://www.forbrukerradet.no/side/significant-security-flaws-in-smartwatches-for-children/"
+    },
+    {
+      "titulo": "Rapid7: vulnerabilidades en relojes GPS infantiles (en inglés)",
+      "url": "https://www.rapid7.com/blog/post/2019/12/11/iot-vuln-disclosure-childrens-gps-smart-watches-r7-2019-57/"
+    },
+    {
+      "titulo": "Gobierno federal alemán: prohibición de relojes infantiles con función de escucha (en alemán)",
+      "url": "https://www.bundesregierung.de/breg-de/service/archiv-bundesregierung/mehr-kontrolle-aber-auch-mehr-risiken-320542"
+    },
+    {
+      "titulo": "INCIBE: juguetes conectados",
+      "url": "https://www.incibe.es/index.php/menores/tematicas/juguetes-conectados"
+    },
+    {
+      "titulo": "INCIBE: riesgos de los dispositivos wearables",
+      "url": "https://www.incibe.es/ciudadania/blog/equipado-y-vulnerable-los-riesgos-de-los-dispositivos-wearables"
+    },
+    {
+      "titulo": "INCIBE: control parental en el smartwatch Xplora",
+      "url": "https://www.incibe.es/menores/familias/control-parental/xplora"
+    },
+    {
+      "titulo": "AEPD: ¿el año comienza con un juguete conectado en casa?",
+      "url": "https://www.aepd.es/prensa-y-comunicacion/blog/el-ano-comienza-con-un-juguete-conectado-en-casa"
+    },
+    {
+      "titulo": "Apple: configurar un Apple Watch para un miembro de la familia",
+      "url": "https://support.apple.com/es-es/109036"
+    }
+  ]
+}

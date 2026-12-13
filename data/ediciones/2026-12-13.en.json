@@ -1,0 +1,324 @@
+{
+  "fecha": "2026-12-13",
+  "idioma": "en",
+  "foco": "wearables",
+  "concepto": "kids-gps-watch-before-you-gift-it",
+  "titulo": "Before you give a kid a GPS watch, decide who else can find and call them",
+  "subtitulo": "GPS watches with a SIM card for kids are one of this season's top gifts. Why their security depends on the app and the company behind it rather than the watch, what researchers found in cheap models, and the four settings to fix before you wrap it.",
+  "dispositivos": [
+    "wearable",
+    "smartphone"
+  ],
+  "lectura": {
+    "basico": 3,
+    "fondo": 9
+  },
+  "semaforo": {
+    "nivel": "verde",
+    "alertas": []
+  },
+  "basico": {
+    "parrafos": [
+      "A kids' GPS watch is really **a small phone with a tracker and a microphone** that your child wears on their wrist. You control it from an app on your phone: you see where they are, decide who can call them, and get alerts if they leave an area.",
+      "What makes it safe or risky **isn't the watch itself, but the app account and the company behind it**. Cheap models have been sold with factory passwords nobody changes, contact filters that didn't work, and manufacturers no one could reach. In those cases, a stranger could see where the child was or talk to them.",
+      "Some watches also include a **[[escucha|remote listening]]** feature: the watch silently calls a number and lets the other end hear everything around it, including in class. Germany banned their sale in 2017 for that reason. If your model has it, you don't need it."
+    ],
+    "esencial": [
+      "Buy from a company you can identify, with an app in the official stores that gets updates.",
+      "Protect the app account with a long, unique password, and change any factory password on the watch.",
+      "Only let contacts you approve call or message the watch.",
+      "Don't turn on remote listening or silent call-back."
+    ]
+  },
+  "riesgo": {
+    "probabilidad": {
+      "nivel": "bajo",
+      "texto": "With a well-known brand and a well-protected account, it's unlikely. It goes up sharply with generic watches from unknown manufacturers, unchanged factory passwords, or a reused password on the app account."
+    },
+    "impacto": {
+      "nivel": "alto",
+      "texto": "Whoever controls the watch or the account can learn where a child is, contact them while posing as someone they trust, or listen to their surroundings."
+    }
+  },
+  "fondo": [
+    {
+      "titulo": "Three parts: watch, server, and app",
+      "parrafos": [
+        "The watch has GPS, a [[sim|SIM card]] with data and calling, a microphone, and a speaker. Every so often it sends its location to the **manufacturer's servers**, and your app checks those servers to show you the map, voice messages, and alerts.",
+        "That means your child's location **doesn't just travel between the watch and your phone**: it goes through a company's cloud. If that company secures its servers or app poorly, the flaw affects every watch at once, no matter how carefully you set yours up.",
+        "That's why the most important decisions happen **before you buy**: who makes the watch, whether they publish a clear privacy policy, whether the app gets updates, and whether you can delete the account and data when you stop using it."
+      ]
+    },
+    {
+      "titulo": "What researchers found",
+      "parrafos": [
+        "In October 2017, the Norwegian Consumer Council tested four kids' watches with security firm Mnemonic. On several of them, a stranger could **take control in a few simple steps**: track the child, eavesdrop, talk to them, and make it look like they were somewhere else. Some data was also sent and stored unencrypted, [[geovalla|safe zone]] alerts were unreliable, and some apps didn't let you delete your account.",
+        "In December 2019, Rapid7 tested three generic watches bought on Amazon. They were configured by text message with a factory password, **123456**, that the manuals barely mentioned. The filter meant to accept only approved numbers didn't work, and the researchers couldn't reach any manufacturer to report it.",
+        "In 2018, the FTC warned two kids' watch makers, Gator Group and Tinitell, that their services appeared to collect children's precise location without the parental notice and consent that COPPA requires. These findings are a few years old, but the pattern still holds: many cheap watches share the same generic hardware and platform, and their security depends on a cloud service the buyer can't inspect."
+      ]
+    },
+    {
+      "titulo": "Remote listening",
+      "parrafos": [
+        "Many generic watches have a feature, sometimes called *monitor*, *listen*, or *call-back*, that makes the watch call a number without ringing or showing anything on screen. Whoever answers hears everything around the child.",
+        "In November 2017, Germany's Federal Network Agency (Bundesnetzagentur) banned the sale of kids' watches with this feature, classifying them as an **unauthorized transmitting device**. It asked parents to disable them and said some had been used to listen in on teachers in class.",
+        "Even with good intentions, it captures other people's conversations, and if someone gets into your account, **the microphone is theirs to use**."
+      ]
+    },
+    {
+      "titulo": "Name-brand watches still need setup",
+      "parrafos": [
+        "A watch from a major manufacturer doesn't excuse you from setting it up, but it gives you reliable tools. Apple Watch, for example, has a mode for kids (*Apple Watch For Your Kids*, formerly *Family Setup*): the adult manages it from their iPhone, chooses trusted contacts, and turns on **Schooltime**, which limits the watch during school hours.",
+        "It requires an Apple Watch Series 4 or SE (or later) with cellular, watchOS 7 or later, and an iPhone 6s or later with iOS 14 or later. It isn't available in every country."
+      ]
+    }
+  ],
+  "ataque": [
+    {
+      "titulo": "The way in",
+      "texto": "The attacker looks for the easiest route to the watch: the app account password (if it was reused on another site that got breached), the watch's SIM number, or a factory password nobody changed."
+    },
+    {
+      "titulo": "Taking control",
+      "texto": "With the account or the watch's settings in hand, they can see real-time location and location history, and add themselves as an approved contact."
+    },
+    {
+      "titulo": "Making contact",
+      "texto": "They can call or send voice messages to the child from a contact the watch accepts, or turn on remote listening if the model has it."
+    },
+    {
+      "titulo": "Why it works",
+      "texto": "Kids trust whatever rings on their watch because they know only family calls it. And adults rarely check who's linked to the app once it's set up."
+    }
+  ],
+  "atacante": {
+    "puede": [
+      "See location and location history if they get into the app account.",
+      "Call or message the watch if they become an approved contact or the contact filter fails.",
+      "Listen to the child's surroundings if the watch has remote listening and they control its settings.",
+      "Exploit a flaw in the manufacturer's server that affects every watch of that brand."
+    ],
+    "no_puede": [
+      "Get into an account protected by a unique password and two-step verification just because they have a breach from another site.",
+      "Call a watch with a working contact filter if they're not on the list you approved.",
+      "Use remote listening on a watch that doesn't have it or where it was never set up with their number.",
+      "See the location of a watch that's off or has no signal through the app: at most, they'll see the last position it sent."
+    ]
+  },
+  "medidas": [
+    {
+      "titulo": "Pick the company before the watch",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "10 min",
+      "para": "todos",
+      "texto": "This is the decision that matters most, and you only make it once. A very cheap generic watch can rely on a cloud service nobody is accountable for.",
+      "pasos": {
+        "Before you buy": [
+          "Check that the manufacturer has a website, contact details, and a **privacy policy** explaining what data it keeps and where.",
+          "Find its app on the App Store or Google Play and see when it was last updated.",
+          "Confirm you can **delete the account and data** from the app or by asking the company.",
+          "If the watch has a listening or silent-call feature, pass on it."
+        ]
+      }
+    },
+    {
+      "titulo": "Lock down the app account and change factory passwords",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "5 min",
+      "para": "todos",
+      "texto": "Whoever gets into the app account has the watch. And a factory password is a password anyone who reads the manual knows.",
+      "pasos": {
+        "Always": [
+          "Create the account with a **long password you don't use anywhere else**, and turn on two-step verification if the app offers it.",
+          "If the manual mentions a factory password or PIN for the watch (for example, to configure it by text message), change it on day one.",
+          "If there's no way to change it, return the watch: that's exactly the flaw researchers found."
+        ]
+      }
+    },
+    {
+      "titulo": "Approved contacts only",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "5 min",
+      "para": "todos",
+      "texto": "The [[lista-blanca|approved contacts list]] is what stops a stranger from calling or messaging the child. Set it up from your app and test it.",
+      "pasos": {
+        "Watches with their own app": [
+          "In the app, find the watch's contacts or phonebook section and add only the people you want.",
+          "If there's an option to reject calls from unknown numbers, turn it on.",
+          "Test it: call the watch from a number that's not on the list and make sure it doesn't get through."
+        ],
+        "Apple Watch": [
+          "Turn on **Contacts** in iCloud on your iPhone and choose trusted contacts during setup.",
+          "Later, change contacts and restrictions in **Screen Time** on your iPhone."
+        ]
+      }
+    },
+    {
+      "titulo": "Turn off remote listening",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "2 min",
+      "para": "todos",
+      "texto": "You don't need it to look after a child, and it turns the watch into a hidden microphone, for you or for anyone who gets into your account.",
+      "pasos": {
+        "Always": [
+          "In the app, look for features named something like *monitor*, *listen*, *call-back*, or *silent call* and leave the linked number blank.",
+          "If it can't be turned off, don't use it and consider returning the watch."
+        ]
+      }
+    },
+    {
+      "titulo": "Check who else is linked",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "3 min",
+      "para": "todos",
+      "texto": "Many apps let several adults manage the same watch. Each one is another account that can see the location.",
+      "pasos": {
+        "Every few months": [
+          "In the app, review the list of family members or users linked to the watch and remove anyone who shouldn't be there.",
+          "If the watch belonged to another child or was bought used, unlink it from the previous account before using it."
+        ]
+      }
+    },
+    {
+      "titulo": "Use the manufacturer's kids mode",
+      "impacto": "medio",
+      "esfuerzo": "medio",
+      "tiempo": "15 min",
+      "para": "avanzado",
+      "texto": "If it's an Apple Watch, set it up as a child's watch rather than with your account: that way you control contacts, purchases, and school hours.",
+      "pasos": {
+        "Apple Watch": [
+          "Hold the watch near your iPhone and tap **Set Up for a Family Member**. If it doesn't appear, open the Apple Watch app > **All Watches** > **Add Watch**.",
+          "At the end, set a Screen Time passcode for the watch and turn on **Schooltime**.",
+          "To change something later: Apple Watch app > **All Watches** > the watch under **Family Watches** > **Done**."
+        ]
+      }
+    },
+    {
+      "titulo": "Delete the data when it's retired",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "5 min",
+      "para": "avanzado",
+      "texto": "A child's location history shouldn't sit on a manufacturer's server for years.",
+      "pasos": {
+        "When the watch is retired": [
+          "Unlink the watch from the app and delete the account, or ask the company to delete the data.",
+          "Cancel or remove the SIM before giving it away or selling it."
+        ]
+      }
+    }
+  ],
+  "comprobar": [
+    {
+      "titulo": "The stranger test",
+      "texto": "Call or text the watch's number from a phone that isn't an approved contact. If it gets through, the filter isn't working: check the settings and, if it still gets through, return it."
+    },
+    {
+      "titulo": "The app's list of adults",
+      "texto": "Open the app and look for who's linked to the watch. It should only be people you know about."
+    },
+    {
+      "titulo": "Features you don't remember turning on",
+      "texto": "Go through the app's menus looking for listen, monitor, or silent call. If a number is set and you didn't put it there, delete it and change the account password."
+    }
+  ],
+  "innecesario": [
+    {
+      "titulo": "Giving up on the watch",
+      "texto": "A watch from a reputable company, set up properly, is a reasonable way for a kid to call home and for you to know they've arrived. The risk lies in opaque models and factory settings."
+    },
+    {
+      "titulo": "Buying the most expensive one",
+      "texto": "Price guarantees nothing. What matters is that the company is identifiable, updates the app, and lets you delete the data."
+    },
+    {
+      "titulo": "Checking the map all day",
+      "texto": "Location is for specific moments: school pickup, a field trip. Safe zone alerts are enough day to day."
+    },
+    {
+      "titulo": "Installing antivirus or a VPN on the watch",
+      "texto": "There's nothing useful of that kind for these watches, and it wouldn't fix the problem, which lives in the account and the manufacturer's server."
+    }
+  ],
+  "mito": {
+    "mito": "\"It's a watch for kids, so it must come set up securely.\"",
+    "realidad": "On the generic watches Rapid7 tested, the factory configuration password was **123456**, the manual barely mentioned it, and the filter meant to accept only approved numbers didn't work. Secure-by-default depends on the manufacturer: **check it, don't assume it**.",
+    "fuente": {
+      "titulo": "Rapid7: vulnerabilities in children's GPS smartwatches",
+      "url": "https://www.rapid7.com/blog/post/2019/12/11/iot-vuln-disclosure-childrens-gps-smart-watches-r7-2019-57/"
+    }
+  },
+  "tecnico": [
+    {
+      "titulo": "SMS configuration: authentication by sender number",
+      "parrafos": [
+        "Many generic watches accept configuration commands by text message: changing how often they report location, the approved numbers, or the server they connect to. The protection is a shared password plus a filter on the sender's number.",
+        "Rapid7 documented that the filter wasn't enforced and pointed out that an SMS sender number is **spoofable**. With the factory password, anyone who knew the watch's number could read and change its configuration."
+      ]
+    },
+    {
+      "titulo": "The server as a single point of failure",
+      "parrafos": [
+        "The app and the watch talk to a manufacturer API. If that API doesn't properly check that whoever requests a watch's location is its owner, or if data travels unencrypted, the problem hits **every watch at once**. That's the kind of flaw the Norwegian study described as taking control \"in a few simple steps.\"",
+        "Many watches sold under different brands run on the same generic platform. A flaw in it carries over to every brand that resells it."
+      ]
+    },
+    {
+      "titulo": "Children's data and COPPA",
+      "parrafos": [
+        "In the U.S., if a connected device collects personal information from a child under 13, the company must disclose its privacy practices, get a parent's consent, protect the data, and let the parent have it deleted. The FTC suggests asking before you buy whether the company gives parents a way to see and delete that data.",
+        "That right is only useful if the company can be reached: another reason to pick a manufacturer you can identify."
+      ]
+    }
+  ],
+  "glosario": {
+    "sim": [
+      "SIM card",
+      "A card (physical or built-in) that gives a device a phone number and a cellular data connection."
+    ],
+    "geovalla": [
+      "Safe zone (geofence)",
+      "An area you draw on a map to get an alert when the watch enters or leaves it."
+    ],
+    "lista-blanca": [
+      "Approved contacts list",
+      "The list of numbers allowed to call or message the watch. Anything not on it should be rejected."
+    ],
+    "escucha": [
+      "Remote listening",
+      "A feature that makes the watch silently call a number so the other end can hear what's happening around it. Banned in kids' watches in Germany."
+    ]
+  },
+  "fuentes": [
+    {
+      "titulo": "Norwegian Consumer Council: Significant security flaws in smartwatches for children",
+      "url": "https://www.forbrukerradet.no/side/significant-security-flaws-in-smartwatches-for-children/"
+    },
+    {
+      "titulo": "Rapid7: vulnerabilities in children's GPS smartwatches",
+      "url": "https://www.rapid7.com/blog/post/2019/12/11/iot-vuln-disclosure-childrens-gps-smart-watches-r7-2019-57/"
+    },
+    {
+      "titulo": "FTC: FTC Warns Gator Group, Tinitell that Online Services Might Violate COPPA",
+      "url": "https://www.ftc.gov/node/45625"
+    },
+    {
+      "titulo": "FTC: What to ask before buying internet-connected toys",
+      "url": "https://consumer.ftc.gov/consumer-alerts/2019/12/what-ask-buying-internet-connected-toys"
+    },
+    {
+      "titulo": "German Federal Government: ban on kids' watches with a listening feature (in German)",
+      "url": "https://www.bundesregierung.de/breg-de/service/archiv-bundesregierung/mehr-kontrolle-aber-auch-mehr-risiken-320542"
+    },
+    {
+      "titulo": "Apple: Set up Apple Watch for a family member",
+      "url": "https://support.apple.com/109036"
+    }
+  ]
+}

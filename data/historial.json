@@ -1,14 +1,14 @@
 {
-  "actualizado": "2026-12-12T10:42:38+01:00",
+  "actualizado": "2026-12-13T10:40:56+01:00",
   "regla": "El foco de cada día se elige al azar entre los que no aparezcan en las 7 ediciones anteriores.",
   "focos_recientes": [
+    "wearables",
     "router",
     "iot",
     "copias",
     "transito",
     "habitos",
-    "incidentes",
-    "identidad"
+    "incidentes"
   ],
   "conceptos_por_foco": {
     "smart-tv": [
@@ -179,6 +179,10 @@
       {
         "fecha": "2026-11-29",
         "concepto": "rutas-deportivas-que-revelan-tu-casa"
+      },
+      {
+        "fecha": "2026-12-13",
+        "concepto": "reloj-gps-infantil-antes-de-regalarlo"
       }
     ],
     "router": [
@@ -203,6 +207,13 @@
     ]
   },
   "ediciones": [
+    {
+      "fecha": "2026-12-13",
+      "foco": "wearables",
+      "concepto": "reloj-gps-infantil-antes-de-regalarlo",
+      "semaforo": "verde",
+      "alertas": []
+    },
     {
       "fecha": "2026-12-12",
       "foco": "router",
