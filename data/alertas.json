@@ -2390,5 +2390,43 @@
         "url": "https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog"
       }
     ]
+  },
+  {
+    "id": "2026-12-14-hcp-terraform",
+    "fecha": "2026-12-14",
+    "nivel": "amarillo",
+    "cves": [],
+    "dispositivos": [
+      "servidor",
+      "empresa"
+    ],
+    "es": {
+      "titulo": "HCP Terraform, suspendido tras un acceso no autorizado: HashiCorp pide no actualizar en automático",
+      "afecta": "Organizaciones que usan HCP Terraform (antes Terraform Cloud) o HCP Waypoint. Según HashiCorp, las versiones autogestionadas de Terraform, Vault, Packer, Boundary, Consul y Nomad no están afectadas.",
+      "accion": "Comprobar si HashiCorp te ha avisado directamente y revisar los registros de actividad con los indicadores del boletín HCSEC-2026-64. Fijar las dependencias con el archivo de bloqueo (`.terraform.lock.hcl`), descargar proveedores solo de canales oficiales como el Terraform Registry y, por ahora, no actualizar en automático Terraform, sus proveedores ni otro software de HashiCorp.",
+      "detalle": "El 05/12 HashiCorp detectó actividad maliciosa en sus sistemas de integración continua, los que compilan, firman y distribuyen su software, y el 09/12 un acceso no autorizado dentro de HCP Terraform, que sigue suspendido sin fecha de vuelta. En su actualización del 11/12 indica que afecta a un pequeño grupo de clientes, a los que ha avisado, y que no ha encontrado indicios de que su clave de firma de versiones se viera comprometida ni de versiones publicadas alteradas. La investigación sigue abierta."
+    },
+    "en": {
+      "titulo": "HCP Terraform suspended after unauthorized access: HashiCorp advises pausing automatic upgrades",
+      "afecta": "Organizations using HCP Terraform (formerly Terraform Cloud) or HCP Waypoint. According to HashiCorp, self-managed Terraform, Vault, Packer, Boundary, Consul, and Nomad are not affected.",
+      "accion": "Check whether HashiCorp contacted you directly and review activity logs against the indicators in bulletin HCSEC-2026-64. Pin dependencies with the lock file (`.terraform.lock.hcl`), get providers only from official channels such as the Terraform Registry, and for now avoid automatic upgrades of Terraform, its providers, and other HashiCorp software.",
+      "detalle": "On December 5, HashiCorp detected malicious activity in its CI systems, which build, sign, and distribute its software, and on December 9 it found unauthorized access inside HCP Terraform, which remains suspended with no restoration date. In its December 11 update, it says a small subset of customers was affected and notified, and that it found no evidence its release signing key was compromised or that published releases were altered. The investigation is ongoing."
+    },
+    "fuentes": [
+      {
+        "titulo": {
+          "es": "HashiCorp: boletín HCSEC-2026-64 sobre sus sistemas de CI (en inglés)",
+          "en": "HashiCorp: HCSEC-2026-64, security update regarding HashiCorp CI systems"
+        },
+        "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-11-2026/78844"
+      },
+      {
+        "titulo": {
+          "es": "HashiCorp: estado del incidente de HCP Terraform (en inglés)",
+          "en": "HashiCorp Status: HCP Terraform incident"
+        },
+        "url": "https://status.hashicorp.com/incidents/01M9DS6RZCX399J3JDHHHVJ65W"
+      }
+    ]
   }
 ]

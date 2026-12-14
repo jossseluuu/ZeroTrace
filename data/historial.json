@@ -1,14 +1,14 @@
 {
-  "actualizado": "2026-12-13T10:40:56+01:00",
+  "actualizado": "2026-12-14T09:01:49+01:00",
   "regla": "El foco de cada día se elige al azar entre los que no aparezcan en las 7 ediciones anteriores.",
   "focos_recientes": [
+    "smartphones",
     "wearables",
     "router",
     "iot",
     "copias",
     "transito",
-    "habitos",
-    "incidentes"
+    "habitos"
   ],
   "conceptos_por_foco": {
     "smart-tv": [
@@ -75,6 +75,10 @@
       {
         "fecha": "2026-11-07",
         "concepto": "proteccion-en-caso-de-robo"
+      },
+      {
+        "fecha": "2026-12-14",
+        "concepto": "permiso-de-accesibilidad-en-android"
       }
     ],
     "habitos": [
@@ -207,6 +211,15 @@
     ]
   },
   "ediciones": [
+    {
+      "fecha": "2026-12-14",
+      "foco": "smartphones",
+      "concepto": "permiso-de-accesibilidad-en-android",
+      "semaforo": "amarillo",
+      "alertas": [
+        "2026-12-14-hcp-terraform"
+      ]
+    },
     {
       "fecha": "2026-12-13",
       "foco": "wearables",

@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-fZdrHzD+3EXvMvYRCy3F7Uswl8Pn/SJBLml3OJDHNQM='; script-src 'sha256-oxRmiRzC5fbd4cIYwolb1oCJ0HBxeyts7gXYEEf06dw='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="What that Android permission really allows, why banking trojans love it, and how to check in two minutes which apps have it on your phone.">
+<title>If an app asks you to turn on accessibility, it&#x27;s asking for control of your phone · ZeroTrace</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%279%27 width=%2714%27 height=%2732%27 rx=%277%27 fill=%27%231a2233%27/%3E%3Ccircle cx=%2716%27 cy=%277%27 r=%274%27 fill=%27%23e0402f%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%274%27 fill=%27%23f0a817%27/%3E%3Ccircle cx=%2716%27 cy=%2725%27 r=%274%27 fill=%27%232fbf78%27/%3E%3C/svg%3E">
+<link rel="alternate" hreflang="es" href="../../../../es/ediciones/2026/12/2026-12-14.html">
+<link rel="alternate" type="application/rss+xml" title="ZeroTrace" href="../../../feed.xml">
+<style>
+:root{--paper:#f2f4f7;--surface:#fff;--sunken:#e8ecf2;--ink:#1a2233;--muted:#5a6578;--line:#d9dee6;
+--accent:#2445c8;--accent-soft:#e3e8fb;--rojo:#c33b2e;--rojo-soft:#fae6e3;--amarillo:#a86d00;--amarillo-soft:#fbefd6;
+--verde:#23855a;--verde-soft:#ddf1e6;--lamp-off:#2b3446;--housing:#1a2233;
+--serif:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;
+--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+--mono:ui-monospace,"SF Mono","Cascadia Mono",Consolas,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0f1626;--surface:#172036;--sunken:#1d2740;
+--ink:#e7ebf3;--muted:#9aa6bc;--line:#2a3552;--accent:#93a8ff;--accent-soft:#1f2b52;--rojo:#ff8577;--rojo-soft:#3b1c22;
+--amarillo:#f2be4e;--amarillo-soft:#3a2d14;--verde:#5fd39a;--verde-soft:#123327;--lamp-off:#243049;--housing:#0a0f1b;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0f1626;--surface:#172036;--sunken:#1d2740;--ink:#e7ebf3;--muted:#9aa6bc;--line:#2a3552;
+--accent:#93a8ff;--accent-soft:#1f2b52;--rojo:#ff8577;--rojo-soft:#3b1c22;--amarillo:#f2be4e;--amarillo-soft:#3a2d14;
+--verde:#5fd39a;--verde-soft:#123327;--lamp-off:#243049;--housing:#0a0f1b;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans)}
+a{color:var(--accent);text-underline-offset:3px}
+code{font:.86em var(--mono);background:var(--sunken);padding:.12em .38em;border-radius:4px;white-space:nowrap}
+strong{font-weight:650}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.measure{max-width:44rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* barra superior */
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 90%,transparent);
+backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:10px;min-height:56px;flex-wrap:wrap;padding-block:6px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.03em;font-size:1.08rem;color:var(--ink);text-decoration:none;margin-right:auto}
+.brand i{display:inline-grid;grid-auto-flow:row;gap:2px;padding:3px;border-radius:5px;background:var(--housing)}
+.brand i b{width:5px;height:5px;border-radius:50%;background:var(--lamp-off)}
+.brand i b.on{background:var(--amarillo)}
+.nav{display:flex;gap:14px;font-size:.88rem;margin-right:6px}
+.nav a{color:var(--muted);text-decoration:none}.nav a:hover,.nav a[aria-current]{color:var(--ink)}
+.controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--surface)}
+.seg button{border:0;background:none;color:var(--muted);font:600 .8rem var(--sans);padding:5px 10px;border-radius:6px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 .8rem var(--sans);
+padding:6px 10px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+
+/* cabecera de la edición */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center;padding:48px 0 28px}
+.hero .date{color:var(--muted);font-size:.92rem;margin:0}
+.hero h1{font-size:clamp(2rem,5.2vw,3.3rem);line-height:1.05;letter-spacing:-.035em;font-weight:800;margin:12px 0 14px;text-wrap:balance}
+.hero .sub{font:1.2rem/1.5 var(--serif);color:var(--muted);margin:0 0 18px;max-width:38rem;text-wrap:pretty}
+.facts{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-size:.88rem;margin:0;padding:0;list-style:none}
+.facts li{display:flex;gap:6px;align-items:center}
+
+/* el semáforo: la pieza característica */
+.light{display:flex;flex-direction:column;align-items:center;gap:12px}
+.housing{background:var(--housing);border-radius:28px;padding:14px;display:grid;gap:12px;
+box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 18px 40px -18px rgba(10,20,40,.55)}
+.lamp{width:46px;height:46px;border-radius:50%;background:var(--lamp-off)}
+.lamp.on.rojo{background:radial-gradient(circle at 35% 35%,#ffb3a8,#e0402f 60%,#a5281c);box-shadow:0 0 22px 4px rgba(224,64,47,.55)}
+.lamp.on.amarillo{background:radial-gradient(circle at 35% 35%,#ffe7a6,#f0a817 60%,#b97800);box-shadow:0 0 22px 4px rgba(240,168,23,.5)}
+.lamp.on.verde{background:radial-gradient(circle at 35% 35%,#b7f5d2,#2fbf78 60%,#1a8150);box-shadow:0 0 22px 4px rgba(47,191,120,.45)}
+.light .label{font-weight:700;font-size:.95rem;text-align:center}
+
+/* secciones */
+main section{padding:30px 0;border-top:1px solid var(--line)}
+main section:first-of-type{border-top:0}
+h2{font-size:1.4rem;letter-spacing:-.02em;line-height:1.2;margin:0 0 6px;font-weight:750}
+.lede{color:var(--muted);margin:0 0 18px;max-width:44rem}
+h3{font-size:1.08rem;letter-spacing:-.01em;margin:24px 0 6px;font-weight:700}
+.prose p{font:1.075rem/1.72 var(--serif);margin:0 0 14px;max-width:44rem;text-wrap:pretty}
+.deep-tag{display:inline-block;font:600 .72rem var(--sans);color:var(--accent);background:var(--accent-soft);
+border-radius:4px;padding:2px 7px;margin-left:8px;vertical-align:3px}
+[data-level="basic"] .deep{display:none!important}
+
+/* alertas */
+.alertas{display:grid;gap:12px}
+.alerta{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:6px 12px 12px 6px;padding:16px 20px}
+.alerta.rojo{border-left-color:var(--rojo)}.alerta.amarillo{border-left-color:var(--amarillo)}.alerta.verde{border-left-color:var(--verde)}
+.alerta header{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;margin-bottom:8px}
+.alerta h3{margin:0;font-size:1.05rem}
+.pill{font:700 .72rem var(--sans);padding:2px 8px;border-radius:99px}
+.pill.rojo{background:var(--rojo-soft);color:var(--rojo)}.pill.amarillo{background:var(--amarillo-soft);color:var(--amarillo)}
+.pill.verde{background:var(--verde-soft);color:var(--verde)}
+.alerta dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0;font-size:.95rem}
+.alerta dt{color:var(--muted)}.alerta dd{margin:0}
+.cves{display:flex;flex-wrap:wrap;gap:4px}
+.src{font-size:.84rem;color:var(--muted);margin:10px 0 0}
+.src a{color:var(--muted)}
+.calma{background:var(--verde-soft);border-radius:12px;padding:18px 20px}
+.calma p{margin:4px 0}
+.nota{font-size:.85rem;color:var(--muted);margin:14px 0 0}
+
+/* en pocas palabras */
+.resumen{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:start}
+.esencial{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.esencial h3{margin:0 0 10px}
+.esencial ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.esencial li{padding-left:28px;position:relative;font-weight:600;line-height:1.45}
+.esencial li::before{content:"";position:absolute;left:0;top:.2em;width:16px;height:16px;border-radius:50%;
+background:var(--verde-soft);box-shadow:inset 0 0 0 5px var(--verde)}
+.riesgo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:22px}
+.medidor{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.medidor .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:700}
+.barras{display:grid;grid-template-columns:repeat(3,22px);gap:3px}
+.barras i{height:8px;border-radius:2px;background:var(--sunken)}
+.barras.bajo i:nth-child(-n+1),.barras.medio i:nth-child(-n+2),.barras.alto i{background:var(--ink)}
+.medidor p{margin:0;font-size:.93rem;color:var(--muted)}
+
+/* ataque paso a paso (es una secuencia real) */
+.pasos-ataque{list-style:none;margin:0;padding:0;counter-reset:p;max-width:44rem}
+.pasos-ataque li{counter-increment:p;position:relative;padding:0 0 20px 52px}
+.pasos-ataque li::before{content:counter(p);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;
+display:grid;place-items:center;font-weight:800;background:var(--surface);border:2px solid var(--rojo);color:var(--rojo)}
+.pasos-ataque li:not(:last-child)::after{content:"";position:absolute;left:15px;top:34px;bottom:2px;width:2px;background:var(--line)}
+.pasos-ataque strong{display:block;margin-bottom:2px}
+.pasos-ataque p{margin:0;font:1rem/1.65 var(--serif)}
+
+.puede{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.puede > div{border-radius:12px;padding:16px 20px}
+.puede .si{background:var(--rojo-soft)}.puede .no{background:var(--verde-soft)}
+.puede h3{margin:0 0 8px}
+.puede ul{margin:0;padding-left:18px;display:grid;gap:6px}
+
+/* medidas */
+.medidas{display:grid;gap:14px}
+.medida{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.medida h3{margin:0 0 6px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:0;list-style:none}
+.badges li{font-size:.78rem;border-radius:4px;padding:2px 8px;background:var(--sunken);color:var(--muted)}
+.badges li.alto{background:var(--accent-soft);color:var(--accent);font-weight:650}
+.medida > p{margin:0 0 12px;max-width:44rem}
+.plataformas{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.plataforma{background:var(--sunken);border-radius:8px;padding:10px 14px}
+.plataforma h4{margin:0 0 4px;font-size:.84rem;color:var(--muted)}
+.plataforma ol{margin:0;padding-left:20px;font-size:.94rem;display:grid;gap:3px}
+
+.filas{display:grid;gap:0;max-width:52rem}
+.fila{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--line)}
+.fila:last-child{border-bottom:0}
+.fila h3{margin:0;font-size:1rem}.fila p{margin:0}
+
+.mito{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.mito > div{border-radius:12px;padding:16px 20px;background:var(--surface);border:1px solid var(--line)}
+.mito h3{margin:0 0 6px;font-size:.9rem;color:var(--muted);font-weight:600}
+.mito .creencia p{font:italic 1.15rem/1.5 var(--serif);margin:0}
+.mito .hecho{border-color:var(--verde)}
+
+.tecnico{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-top:6px}
+.tecnico h3:first-child{margin-top:0}
+
+/* glosario */
+.term{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:help;border-bottom:1.5px dotted var(--accent);line-height:inherit}
+[popover].gl-pop{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;
+padding:16px 18px;max-width:min(360px,calc(100vw - 32px));box-shadow:0 18px 50px rgba(0,0,0,.3);font-size:.96rem;line-height:1.5}
+[popover].gl-pop::backdrop{background:rgba(10,15,27,.2)}
+.gl-pop strong{display:block;margin-bottom:4px}
+dl.glos{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:10px 18px;margin:0;max-width:52rem}
+dl.glos dt{font-weight:700}dl.glos dd{margin:0;color:var(--muted)}
+.fuentes{padding-left:20px;font-size:.93rem;display:grid;gap:4px}
+
+footer{border-top:1px solid var(--line);margin-top:24px;padding:24px 0 44px;font-size:.84rem;color:var(--muted)}
+footer p{margin:4px 0}
+
+/* archivo y registro */
+.page-head{padding:44px 0 18px}
+.page-head h1{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.035em;line-height:1.05;margin:0 0 10px;font-weight:800}
+.page-head p{color:var(--muted);margin:0;max-width:40rem;font:1.1rem/1.5 var(--serif)}
+.contadores{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.contadores li{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:5px 12px 5px 6px;font-size:.88rem}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.dot.rojo{background:var(--rojo)}.dot.amarillo{background:var(--amarillo)}.dot.verde{background:var(--verde)}
+.filters{display:grid;gap:10px;margin:18px 0 8px;grid-template-columns:minmax(0,1fr) auto}
+.filters input,.filters select{width:100%;font:inherit;font-size:.95rem;padding:10px 14px;border-radius:10px;
+border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;grid-column:1/-1}
+.chips button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:99px;
+padding:5px 12px;font:600 .82rem var(--sans);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.lista{display:grid;gap:12px;padding:0;margin:14px 0;list-style:none}
+.lista a.entrada{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;text-decoration:none;color:var(--ink);
+background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.lista a.entrada:hover{border-color:var(--accent)}
+.mini{background:var(--housing);border-radius:10px;padding:5px;display:grid;gap:4px}
+.mini b{width:12px;height:12px;border-radius:50%;background:var(--lamp-off)}
+.mini b.on.rojo{background:#e0402f}.mini b.on.amarillo{background:#f0a817}.mini b.on.verde{background:#2fbf78}
+.lista h2{font-size:1.15rem;margin:2px 0 4px}
+.lista p{margin:0;color:var(--muted);font-size:.94rem}
+.lista .meta{font-size:.84rem;color:var(--muted);display:flex;gap:6px 14px;flex-wrap:wrap}
+.grupo{margin:22px 0 0}
+.grupo > h2{font-size:1rem;color:var(--muted);font-weight:650;margin:0 0 10px}
+.vacio{color:var(--muted);padding:30px 0}
+.langs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:24px 0 40px}
+.langs a{display:block;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.langs a:hover{border-color:var(--accent)}
+.langs strong{font-size:1.5rem;display:block}.langs span{color:var(--muted)}
+
+@media (max-width:760px){.hero{grid-template-columns:1fr;gap:22px;padding-top:28px}
+.light{flex-direction:row;justify-content:flex-start}.housing{grid-auto-flow:column;border-radius:22px;padding:10px}
+.lamp{width:30px;height:30px}.resumen{grid-template-columns:1fr}.fila{grid-template-columns:1fr;gap:4px}
+dl.glos{grid-template-columns:1fr;gap:2px}dl.glos dd{margin-bottom:10px}.filters{grid-template-columns:1fr}
+.nav{order:3;width:100%}.controls{flex-wrap:nowrap;gap:4px;width:100%}.seg button{padding:5px 8px}.btn{padding:6px 8px}.alerta dl{grid-template-columns:1fr}.alerta dd{margin-bottom:6px}}
+@media print{.topbar,.controls,.no-print,[popover],.filters{display:none!important}
+:root{--paper:#fff;--surface:#fff;--sunken:#f1f1f1}body{font-size:10.5pt;color:#000}
+[data-level="basic"] .deep{display:block!important}
+.medida,.alerta,.esencial,.medidor,.puede > div,.mito > div,.tecnico{break-inside:avoid;box-shadow:none}
+.lamp.on{box-shadow:none}a{color:#000}.fuentes a::after,.src a::after{content:" (" attr(href) ")";font-size:8.5pt;word-break:break-all}
+.term{border:0}main section{padding:14px 0}}
+</style>
+</head>
+<body data-level="basic">
+<div class="topbar"><div class="wrap">
+<a class="brand" href="../../../index.html"><i aria-hidden="true"><b></b><b class="on"></b><b></b></i>ZeroTrace</a>
+<nav class="nav" aria-label="ZeroTrace"><a href="../../../index.html">Editions</a>
+<a href="../../../alerts.html">Alert log</a></nav>
+<div class="controls"><div class="seg" role="group" aria-label="Reading level"><button type="button" data-level-btn="basic" aria-pressed="true">Basic</button><button type="button" data-level-btn="deep" aria-pressed="false">Deep dive</button></div>
+<div class="seg" role="group" aria-label="Theme">
+<button type="button" data-theme-btn="auto" aria-pressed="true" title="Automatic">A<span class="sr"> Automatic</span></button>
+<button type="button" data-theme-btn="light" aria-pressed="false" title="Light">☀︎<span class="sr"> Light</span></button>
+<button type="button" data-theme-btn="dark" aria-pressed="false" title="Dark">☾<span class="sr"> Dark</span></button></div>
+<button type="button" class="btn" data-print title="Print">⎙<span class="sr"> Print</span></button>
+<a class="btn" href="../../../../es/ediciones/2026/12/2026-12-14.html" hreflang="es">Español</a>
+</div></div></div>
+<main class="wrap">
+<header class="hero">
+<div><p class="date">Monday, December 14, 2026 · 📱 Smartphones</p>
+<h1>If an app asks you to turn on accessibility, it's asking for control of your phone</h1><p class="sub">What that Android permission really allows, why banking trojans love it, and how to check in two minutes which apps have it on your phone.</p>
+<ul class="facts"><li>Reading time: 3 min · Deep dive: 9 min</li><li>📱 Smartphone</li><li>📲 Tablet</li></ul></div>
+<div class="light" role="img" aria-label="Today's status: Heads-up day"><div class="housing"><div class="lamp rojo"></div><div class="lamp amarillo on"></div><div class="lamp verde"></div></div>
+<div class="label">Heads-up day</div></div>
+</header>
+
+<section aria-labelledby="s-sem"><h2 id="s-sem">Today's status</h2><div class="alertas"><article class="alerta amarillo" id="2026-12-14-hcp-terraform">
+<header><span class="pill amarillo">Heads-up</span><h3>HCP Terraform suspended after unauthorized access: HashiCorp advises pausing automatic upgrades</h3></header>
+<dl><dt>Who it affects</dt><dd>Organizations using HCP Terraform (formerly Terraform Cloud) or HCP Waypoint. According to HashiCorp, self-managed Terraform, Vault, Packer, Boundary, Consul, and Nomad are not affected.</dd>
+<dt>What to do</dt><dd>Check whether HashiCorp contacted you directly and review activity logs against the indicators in bulletin HCSEC-2026-64. Pin dependencies with the lock file (<code>.terraform.lock.hcl</code>), get providers only from official channels such as the Terraform Registry, and for now avoid automatic upgrades of Terraform, its providers, and other HashiCorp software.</dd>
+<dt class="deep">Details</dt><dd class="deep">On December 5, HashiCorp detected malicious activity in its CI systems, which build, sign, and distribute its software, and on December 9 it found unauthorized access inside HCP Terraform, which remains suspended with no restoration date. In its December 11 update, it says a small subset of customers was affected and notified, and that it found no evidence its release signing key was compromised or that published releases were altered. The investigation is ongoing.<div class="cves"></div></dd></dl>
+<p class="src"><a href="https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-11-2026/78844" rel="noopener noreferrer">HashiCorp: HCSEC-2026-64, security update regarding HashiCorp CI systems</a> · <a href="https://status.hashicorp.com/incidents/01M9DS6RZCX399J3JDHHHVJ65W" rel="noopener noreferrer">HashiCorp Status: HCP Terraform incident</a></p></article></div><p class="nota">The day's color reflects the impact on the general public. Each alert has its own color for the people it affects. <a href="../../../alerts.html">See every alert we've issued</a>.</p></section>
+
+<section aria-labelledby="s-b"><h2 id="s-b">In a nutshell</h2>
+<div class="resumen"><div class="prose"><p>Android has a permission designed for people with disabilities: <strong><button type="button" class="term" popovertarget="g-accessibility">accessibility</button></strong>. It's what makes screen readers and voice control work, because it lets an app <strong>read what's on the screen and act on your behalf</strong>: tap buttons, type, go back.</p><p>That's exactly why <button type="button" class="term" popovertarget="g-trojan">banking trojans</button> go after it. With it, a malicious app can see your messages and codes, wait for you to open your banking app, and tap for you. It doesn't need to break anything: <strong>you hand it over</strong>.</p><p>The scam almost always starts the same way: a text, a WhatsApp message, or a call gets you to install an app <strong>from outside Google Play</strong>, and as soon as you open it, it asks you to turn on its "service" in Accessibility. Your bank, a delivery company, or a sports streaming app doesn't need that permission to work.</p></div>
+<aside class="esencial"><h3>The essentials</h3><ul><li>Don't turn on accessibility for any app that isn't an accessibility tool you went looking for yourself.</li><li>Check today which apps have it turned on: Settings &gt; Accessibility.</li><li>If someone walks you to "Allow restricted settings," it's a scam: stop there.</li><li>Install apps only from Google Play or your phone maker's store, and keep Play Protect on.</li></ul></aside></div>
+<h3>Real-world risk</h3><div class="riesgo"><div class="medidor"><div class="top"><span>Likelihood: medium</span>
+<span class="barras medio" aria-hidden="true"><i></i><i></i><i></i></span></div><p>You have to install an app from outside the store and turn on the permission yourself, so it doesn't happen by accident. But it's the standard technique in banking fraud campaigns by text, WhatsApp, or phone, and those campaigns never stop.</p></div><div class="medidor"><div class="top"><span>Impact: high</span>
+<span class="barras alto" aria-hidden="true"><i></i><i></i><i></i></span></div><p>Whoever controls that permission can read your verification codes, get into your bank from your own phone, and make transactions as if they were you.</p></div></div></section>
+
+<section class="deep" aria-labelledby="s-c"><h2 id="s-c">How it works</h2><div class="prose"><h3>What this permission actually grants</h3><p>An accessibility service gets notified about everything that changes on screen and can ask the system for the contents of the active window: text, buttons, fields. It can also perform global actions (back, home, open notifications), simulate gestures on the screen, and, on recent versions, take screenshots.</p><p>Google sums it up in its help page on restricted settings: an app with accessibility turned on <strong>can read on-screen content and act on your behalf</strong>. For a screen reader, that's essential. For a malicious app, it's like holding your phone.</p><h3>Why the system can't protect you if you grant it</h3><p>Android only starts an accessibility service when <strong>the user turns it on manually in settings</strong>: an app can't switch it on by itself. That's a solid technical barrier, but it turns the attack into a persuasion problem. The whole scam is about getting you to take that step.</p><p>Once it's on, the app can tap "Allow" on other permission prompts for you. That's why, in practice, whoever gets accessibility usually ends up with much more.</p><h3>Restricted settings: the barrier they try to get you past</h3><p>Since Android 13, when you install an app from outside the store, the system <strong>blocks certain sensitive settings by default</strong>, accessibility among them. If the app asks for it, you'll see the option grayed out.</p><p>Unlocking it means going to Settings &gt; Apps &gt; the app &gt; <strong>More</strong> (⋮) &gt; <strong>Allow restricted settings</strong>. That menu is hidden on purpose. If a person on the phone, a chat, or the app itself is guiding you there step by step, that's the clearest sign you're being scammed.</p><h3>What about iPhone</h3><p>This edition is about Android, which is where this trick is used: it's the system that lets you install apps from outside the store and give a third-party app this kind of control. If you use an iPhone, the underlying rule still applies: <strong>no legitimate organization asks you to install something from a link to "protect" your account</strong>.</p></div></section>
+
+<section class="deep" aria-labelledby="s-a"><h2 id="s-a">What an attack looks like</h2><ol class="pasos-ataque"><li><strong>The bait</strong><p>You get a text or WhatsApp message from your "bank" about a supposed charge, a call from a fake tech support agent, or an ad for an app to stream sports or shows for free. They all end the same way: a link to download an app (an <button type="button" class="term" popovertarget="g-apk">APK</button> file) from outside Google Play.</p></li><li><strong>The install</strong><p>Android warns you that you're installing an app from an unknown source. The scammer reassures you: "That's normal, it's the bank's security app."</p></li><li><strong>The request</strong><p>When you open it, the app shows a screen asking you to turn on its "service" in Accessibility so it can work. If Android blocks it, they walk you step by step to "Allow restricted settings."</p></li><li><strong>The takeover</strong><p>Once the permission is granted, the app reads what's on screen, including the codes you receive, grants itself other permissions by tapping for you, and can hide its icon.</p></li><li><strong>The theft</strong><p>It waits for you to open your banking app to capture what you type or what's displayed, or it makes transactions directly from your phone, a device your bank already trusts.</p></li></ol></section>
+
+<section class="deep" aria-labelledby="s-p"><h2 id="s-p">What an attacker can and can't do</h2>
+<div class="puede"><div class="si"><h3>Can</h3><ul><li>Read what's on your screen: messages, notifications, balances, and verification codes.</li><li>Tap buttons, type, and navigate for you, including "Allow" prompts for other permissions.</li><li>Make transactions from your own phone, which your bank recognizes as yours.</li><li>Take screenshots on Android versions that allow it.</li></ul></div><div class="no"><h3>Can't</h3><ul><li>Turn itself on: only a person can enable the permission from settings.</li><li>Get onto your phone unless you install the app; on an up-to-date phone, it won't install itself just because you opened a link.</li><li>Read fields that apps mark as sensitive on recent Android versions, unless it's a verified accessibility tool.</li><li>Stay on your phone after a factory reset, if it's an app you installed yourself.</li></ul></div></div></section>
+
+<section aria-labelledby="s-m"><h2 id="s-m">What to do</h2><div class="medidas"><article class="medida"><h3>Don't give accessibility to an app that doesn't need it</h3>
+<ul class="badges"><li class="alto">Impact: high</li><li>Effort: low</li>
+<li>⏱ habit</li><li>For: everyone</li></ul>
+<p>Legitimate accessibility apps are the ones you look for because you need them: screen readers, voice control, switch access. If any other app asks you to turn it on "to work," "to verify your identity," or "to protect your account," the answer is no.</p><div class="plataformas"><div class="plataforma"><h4>Always</h4><ol><li>If a newly installed app asks you to go to <strong>Accessibility</strong>, cancel and uninstall it.</li><li>If someone on the phone or in a chat asks you to, <strong>hang up</strong> and call your bank yourself at the number on its website or your card.</li></ol></div></div></article><article class="medida"><h3>Check who already has it</h3>
+<ul class="badges"><li class="alto">Impact: high</li><li>Effort: low</li>
+<li>⏱ 2 min</li><li>For: everyone</li></ul>
+<p>This is the most useful check in this edition. Normally there's no app there, or only the accessibility tools you use.</p><div class="plataformas"><div class="plataforma"><h4>Android</h4><ol><li>Settings &gt; <strong>Accessibility</strong>.</li><li>Look for the section with downloaded or installed apps (the name varies by manufacturer).</li><li>If there's an app you don't recognize or that isn't an accessibility tool, turn it off and uninstall it.</li></ol></div></div></article><article class="medida"><h3>Treat "Allow restricted settings" as an alarm</h3>
+<ul class="badges"><li class="alto">Impact: high</li><li>Effort: low</li>
+<li>⏱ habit</li><li>For: everyone</li></ul>
+<p>It's the unlock Android hides so that an app installed from outside the store can request accessibility. Almost nobody ever needs it.</p><div class="plataformas"><div class="plataforma"><h4>Android</h4><ol><li>If someone leads you to Settings &gt; Apps &gt; the app &gt; <strong>More</strong> (⋮) &gt; <strong>Allow restricted settings</strong>, stop.</li><li>It only makes sense if you installed an accessibility tool you need yourself, from its developer's official website.</li></ol></div></div></article><article class="medida"><h3>Store apps only, with Play Protect on</h3>
+<ul class="badges"><li class="alto">Impact: high</li><li>Effort: low</li>
+<li>⏱ 1 min</li><li>For: everyone</li></ul>
+<p>Almost all of these attacks start with an app from outside the store. Play Protect is on by default and scans apps when you install them; it's worth making sure nobody has turned it off.</p><div class="plataformas"><div class="plataforma"><h4>Android</h4><ol><li>Open <strong>Google Play Store</strong> &gt; your profile icon &gt; <strong>Play Protect</strong> &gt; Settings.</li><li>Keep <strong>Scan apps with Play Protect</strong> turned on.</li><li>Don't install apps from links in texts, WhatsApp messages, or emails, even if they claim to be from your bank.</li></ol></div></div></article><article class="medida"><h3>If you already granted it</h3>
+<ul class="badges"><li class="alto">Impact: high</li><li>Effort: medium</li>
+<li>⏱ 15 min</li><li>For: everyone</li></ul>
+<p>Act fast and in this order: first cut off access to your money, then clean up the phone.</p><div class="plataformas"><div class="plataforma"><h4>Right now</h4><ol><li>Call your bank from another phone, at its official number, and ask them to block transactions and cards.</li><li>Put your phone in <strong>airplane mode</strong>.</li><li>Turn the app off in Settings &gt; Accessibility and uninstall it in Settings &gt; Apps.</li><li>If it won't let you uninstall it, back up your photos and factory reset the phone.</li><li>From another device, change your bank and email passwords. Then report it at <strong>ReportFraud.ftc.gov</strong>.</li></ol></div></div></article><article class="medida deep"><h3>Turn on Android's Advanced Protection<span class="deep-tag">Deep-dive level</span></h3>
+<ul class="badges"><li class="alto">Impact: high</li><li>Effort: low</li>
+<li>⏱ 5 min</li><li>For: advanced</li></ul>
+<p>If your phone offers it, it bundles Android's strongest protections: it blocks installing apps from unknown sources, restricts accessibility services to verified accessibility tools, and keeps Play Protect from being turned off. The trade-off: you won't be able to install anything from outside the store.</p><div class="plataformas"><div class="plataforma"><h4>Android</h4><ol><li>Settings &gt; <strong>Security &amp; privacy</strong> &gt; Other settings &gt; <strong>Advanced Protection</strong>.</li><li>Or: Settings &gt; Google &gt; All services &gt; Personal and device safety &gt; <strong>Advanced Protection</strong>.</li><li>Turn on <strong>Device protection</strong>. You need a screen lock, and it may ask you to restart.</li></ol></div></div></article></div></section>
+
+<section aria-labelledby="s-v"><h2 id="s-v">Check it yourself</h2><div class="filas"><div class="fila"><h3>The Accessibility list</h3><p>In Settings &gt; Accessibility, the section with downloaded or installed apps should be empty or show only tools you use. A delivery, banking, "cleaner," or TV app showing up there is a reason to uninstall it.</p></div><div class="fila"><h3>Play Protect results</h3><p>In Google Play Store &gt; profile &gt; Play Protect, you'll see when the last scan ran and whether it found anything. You can run one manually with <strong>Scan</strong>.</p></div><div class="fila"><h3>Signs something is wrong</h3><p>Screens that tap by themselves, an app that won't let you leave a screen or disappears from your app icons, or a phone that jumps back every time you try to open Accessibility. If you see any of these, follow "If you already granted it."</p></div></div></section>
+
+<section class="innecesario" aria-labelledby="s-n"><h2 id="s-n">What you don't need to do</h2><div class="filas"><div class="fila"><h3>Distrusting real accessibility apps</h3><p>TalkBack, Switch Access, and voice control exist for exactly this. If you need them, use them without worry: the problem is apps that ask for the permission without being accessibility tools.</p></div><div class="fila"><h3>Giving up mobile banking</h3><p>Your banking app isn't the risk; the risk is another app controlling your screen. With the steps above, banking on your phone is reasonably safe.</p></div><div class="fila"><h3>Buying antivirus for this</h3><p>Play Protect comes built in and scans apps when you install them. What really protects you is not installing from links and not granting this permission.</p></div><div class="fila"><h3>Reviewing permissions every week</h3><p>Checking today is enough, plus any time you install something that asks for special settings.</p></div></div></section>
+
+<section aria-labelledby="s-mi"><h2 id="s-mi">Myth and reality</h2>
+<div class="mito"><div class="creencia"><h3>What people think</h3><p>"The accessibility permission is for people with disabilities; it doesn't give access to anything important."</p></div>
+<div class="hecho"><h3>What actually happens</h3><p>It's the opposite: it's one of the most powerful permissions on Android. According to Google, an app with accessibility turned on <strong>can read on-screen content and act on your behalf</strong>, which is why it recommends allowing restricted settings only if you trust the developer.</p><p class="src"><a href="https://support.google.com/android/answer/12623953?hl=en" rel="noopener noreferrer">Android Help: Learn about restricted settings</a></p></div></div></section>
+
+<section class="deep" aria-labelledby="s-t"><h2 id="s-t">For technical readers</h2><div class="tecnico prose"><h3>What the AccessibilityService API exposes</h3><p>A service that declares <code>canRetrieveWindowContent</code> can walk the view tree with <code>getRootInActiveWindow()</code> or <code>getWindows()</code> and receives content-change events. With <code>performGlobalAction()</code> it triggers back, home, or open notifications; with <code>dispatchGesture()</code> it injects gestures into the touch screen; and with <code>takeScreenshot()</code> it captures the display.</p><p>The service only starts when the user explicitly turns it on in device settings, and it stops when the user turns it off or when the service itself calls <code>disableSelf()</code>.</p><h3>If you build apps: protect your sensitive views</h3><p>Mark views that show passwords, codes, or financial data with <code>accessibilityDataSensitive</code>: the system denies access to any service that hasn't declared itself an accessibility tool (<code>isAccessibilityTool</code>). If you already use <code>setFilterTouchesWhenObscured(true)</code> against <button type="button" class="term" popovertarget="g-tapjacking">tapjacking</button>, those views are automatically treated as sensitive.</p><p>Google Play rejects apps that claim to be accessibility tools when they aren't, and Play Protect blocks them on devices.</p><h3>What Google Play requires</h3><p>Only apps whose primary purpose is helping people with disabilities can declare themselves accessibility tools. Antivirus apps, automation tools, assistants, password managers, and launchers don't qualify.</p><p>Other apps that use the API must complete a Play Console declaration and show an in-app prominent disclosure, with affirmative consent, explaining what data they access and why. The policy also prohibits apps from autonomously initiating, planning, and executing actions.</p></div></section>
+
+<section class="deep" id="glosario" aria-labelledby="s-g"><h2 id="s-g">Glossary</h2><dl class="glos"><dt>Accessibility service</dt><dd>Android permission that lets an app read what&#x27;s on screen and act for the user. It&#x27;s designed for screen readers and voice or switch control.</dd><dt>Banking trojan</dt><dd>Malicious app posing as a legitimate one to steal credentials or make banking transactions from the victim&#x27;s phone.</dd><dt>APK</dt><dd>The install file format for Android apps. Installing an APK downloaded from a website or chat means installing from outside the store.</dd><dt>Tapjacking</dt><dd>A trick where an overlay makes you tap something other than what you think you&#x27;re tapping.</dd></dl></section>
+
+<section aria-labelledby="s-s"><h2 id="s-s">Sources</h2><ol class="fuentes"><li><a href="https://support.google.com/android/answer/12623953?hl=en" rel="noopener noreferrer">Android Help: Learn about restricted settings</a></li><li><a href="https://support.google.com/android/answer/16339980?hl=en" rel="noopener noreferrer">Android Help: Advanced Protection for Android</a></li><li><a href="https://support.google.com/googleplay/answer/2812853?hl=en" rel="noopener noreferrer">Google Play Help: Use Google Play Protect</a></li><li><a href="https://www.cisa.gov/sites/default/files/2024-12/guidance-mobile-communications-best-practices.pdf" rel="noopener noreferrer">CISA: Mobile Communications Best Practice Guidance (PDF)</a></li><li><a href="https://consumer.ftc.gov/node/78347" rel="noopener noreferrer">FTC: Malware: How to protect against, detect, and remove it</a></li><li><a href="https://developer.android.com/reference/android/accessibilityservice/AccessibilityService" rel="noopener noreferrer">Android Developers: AccessibilityService reference</a></li><li><a href="https://android-developers.googleblog.com/2025/12/enhancing-android-security-stop-malware.html" rel="noopener noreferrer">Android Developers Blog: Stop malware from snooping on your app data</a></li><li><a href="https://support.google.com/googleplay/android-developer/answer/10964491?hl=en" rel="noopener noreferrer">Google Play: Use of the AccessibilityService API (developer policy)</a></li></ol></section>
+</main>
+<footer><div class="wrap"><p>ZeroTrace · <a href="../../../index.html">Editions</a> · <a href="../../../alerts.html">Alert log</a> · <a href="../../../feed.xml">RSS</a></p><p>Content under CC BY 4.0. Code under MIT. No cookies, no trackers, and no third-party resources.</p></div></footer>
+<div popover id="g-accessibility" class="gl-pop"><strong>Accessibility service</strong>Android permission that lets an app read what&#x27;s on screen and act for the user. It&#x27;s designed for screen readers and voice or switch control.</div><div popover id="g-trojan" class="gl-pop"><strong>Banking trojan</strong>Malicious app posing as a legitimate one to steal credentials or make banking transactions from the victim&#x27;s phone.</div><div popover id="g-apk" class="gl-pop"><strong>APK</strong>The install file format for Android apps. Installing an APK downloaded from a website or chat means installing from outside the store.</div><div popover id="g-tapjacking" class="gl-pop"><strong>Tapjacking</strong>A trick where an overlay makes you tap something other than what you think you&#x27;re tapping.</div>
+<script>
+(function(){
+  var d=document.documentElement;
+  function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function tema(t){if(t==="light"||t==="dark"){d.setAttribute("data-theme",t)}else{d.removeAttribute("data-theme")}
+    document.querySelectorAll("[data-theme-btn]").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-theme-btn")===(t||"auto")))})}
+  tema(get("zt-theme")||"auto");
+  document.querySelectorAll("[data-theme-btn]").forEach(function(b){b.addEventListener("click",function(){
+    var t=b.getAttribute("data-theme-btn");set("zt-theme",t);tema(t)})});
+  document.querySelectorAll("[data-print]").forEach(function(b){b.addEventListener("click",function(){window.print()})});
+  window.ZT={get:get,set:set};
+})();
+
+(function(){
+  var b=document.body;
+  function nivel(n){b.setAttribute("data-level",n);
+    document.querySelectorAll("[data-level-btn]").forEach(function(x){x.setAttribute("aria-pressed",String(x.getAttribute("data-level-btn")===n))})}
+  nivel(window.ZT.get("zt-level")==="deep"?"deep":"basic");
+  document.querySelectorAll("[data-level-btn]").forEach(function(x){x.addEventListener("click",function(){
+    var n=x.getAttribute("data-level-btn");window.ZT.set("zt-level",n);nivel(n)})});
+  if(!HTMLElement.prototype.hasOwnProperty("popover")){document.querySelectorAll(".term").forEach(function(t){
+    t.addEventListener("click",function(){nivel("deep");var g=document.getElementById("glosario");if(g)g.scrollIntoView()})})}
+})();
+</script>
+</body>
+</html>
