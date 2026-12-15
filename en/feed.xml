@@ -6,7 +6,15 @@
   <atom:link href="https://jossseluuu.github.io/ZeroTrace/en/feed.xml" rel="self" type="application/rss+xml"/>
   <description>A daily cybersecurity newsletter: one concrete concept a day, for beginners and for those who want to go deeper.</description>
   <language>en-US</language>
-  <lastBuildDate>Mon, 14 Dec 2026 09:01:49 +0100</lastBuildDate>
+  <lastBuildDate>Tue, 15 Dec 2026 09:03:02 +0100</lastBuildDate>
+  <item>
+    <title>Turn on Find My Device on your laptop before you lose it, because afterward it&#x27;s too late</title>
+    <link>https://jossseluuu.github.io/ZeroTrace/en/editions/2026/12/2026-12-15.html</link>
+    <guid isPermaLink="true">https://jossseluuu.github.io/ZeroTrace/en/editions/2026/12/2026-12-15.html</guid>
+    <pubDate>Tue, 15 Dec 2026 07:40:00 +0100</pubDate>
+    <category>Laptops</category>
+    <description>What Windows and macOS can really do if your laptop is stolen or left on a train, what they can&#x27;t do, and the two minutes worth spending on it before holiday travel. — Heads-up: Ledger: if you sent bitcoin from a Taproot account with a Bitcoin app older than 2.6.0, update and move your funds | Heads-up: Mailbird Next for Windows: some 4.38.2 installers and updates carried malware</description>
+  </item>
   <item>
     <title>If an app asks you to turn on accessibility, it&#x27;s asking for control of your phone</title>
     <link>https://jossseluuu.github.io/ZeroTrace/en/editions/2026/12/2026-12-14.html</link>
@@ -238,14 +246,6 @@
     <pubDate>Mon, 16 Nov 2026 07:40:00 +0100</pubDate>
     <category>Habits and privacy</category>
     <description>Sharing your location is handy, but it&#x27;s easy to forget. How to check in five minutes who can see you on the map and cut off what no longer makes sense, without drama.</description>
-  </item>
-  <item>
-    <title>Your PC shouldn&#x27;t run on the admin account every day</title>
-    <link>https://jossseluuu.github.io/ZeroTrace/en/editions/2026/11/2026-11-15.html</link>
-    <guid isPermaLink="true">https://jossseluuu.github.io/ZeroTrace/en/editions/2026/11/2026-11-15.html</guid>
-    <pubDate>Sun, 15 Nov 2026 07:40:00 +0100</pubDate>
-    <category>Desktop computers</category>
-    <description>Why the account you browse, read email and game on should be a standard account, how to switch without locking yourself out, and what it won&#x27;t fix.</description>
   </item>
 </channel>
 </rss>

@@ -1,0 +1,318 @@
+{
+  "fecha": "2026-12-15",
+  "idioma": "en",
+  "foco": "portatiles",
+  "concepto": "find-my-device-on-your-laptop",
+  "titulo": "Turn on Find My Device on your laptop before you lose it, because afterward it's too late",
+  "subtitulo": "What Windows and macOS can really do if your laptop is stolen or left on a train, what they can't do, and the two minutes worth spending on it before holiday travel.",
+  "dispositivos": [
+    "portatil"
+  ],
+  "lectura": {
+    "basico": 3,
+    "fondo": 9
+  },
+  "semaforo": {
+    "nivel": "amarillo",
+    "alertas": [
+      "2026-12-15-ledger-taproot",
+      "2026-12-15-mailbird-next"
+    ]
+  },
+  "basico": {
+    "parrafos": [
+      "Your phone probably already has the feature that lets you locate it if you lose it. Your laptop may not. And with laptops there's one rule with no way around it: **the feature has to be turned on beforehand**. If it wasn't on when you lost the laptop, neither Microsoft nor Apple can locate it afterward.",
+      "Windows calls it **Find my device**, and macOS calls it **Find My Mac**. Both are built in and free. They show the computer's location on a map and let you **lock it remotely** with a message on the screen. On a Mac, you can also erase it, and [[bloqueo|Activation Lock]] keeps a thief from using it again without your password.",
+      "It helps to set realistic expectations: it isn't a foolproof tracker, and it isn't meant for you to go get the laptop back yourself. What protects your files is [[cifrado|disk encryption]] and your password. What this feature gives you is **a chance to get the laptop back, lock it, and make it worthless to whoever took it**."
+    ],
+    "esencial": [
+      "Turn on Find my device (Windows) or Find My Mac today, not when you lose it.",
+      "Check that the laptop shows up in your Microsoft account or in the Find My app.",
+      "Write down the serial number somewhere other than the laptop: police and your insurer will ask for it.",
+      "If you lose it: locate it, lock it, change your passwords, and report it. Don't go after it yourself."
+    ]
+  },
+  "riesgo": {
+    "probabilidad": {
+      "nivel": "medio",
+      "texto": "Laptops are mostly forgotten or stolen away from home: trains, airports, coffee shops, and hotels. During travel seasons like the holidays, the opportunities multiply."
+    },
+    "impacto": {
+      "nivel": "alto",
+      "texto": "You lose an expensive device and, if it isn't encrypted or has no password, access to your email, documents, and sessions left open in the browser."
+    }
+  },
+  "fondo": [
+    {
+      "titulo": "What Find my device actually does on Windows",
+      "parrafos": [
+        "It works on Windows 10 and 11 with a **personal Microsoft account** that has the *Administrator* account type, and it requires location to be turned on for the device. Once set up, it keeps working even if other users on the computer have turned off location for apps.",
+        "At account.microsoft.com/devices, on the **Find my device** tab, you select the laptop and choose **Find**: the map shows its most recent known location. Each time you locate it, whoever is using the computer sees a notification.",
+        "With **Lock**, you can write a message for whoever finds it (a contact phone number, for example), and afterward Microsoft recommends resetting your account password. The feature Microsoft describes for personal accounts lets you locate and lock; **it doesn't include remote erase**."
+      ]
+    },
+    {
+      "titulo": "Find My Mac and Activation Lock",
+      "parrafos": [
+        "On a Mac with Find My turned on, you can see the computer in the **Find My** app on another Apple device or at icloud.com/find, play a sound if it's nearby, and turn on **Lost Mode**. According to Apple, a Mac with Apple silicon that's marked as lost is locked with your Apple Account password.",
+        "If you give up on getting it back, you can **erase it remotely**. Keep in mind that after erasing it, Find My can no longer locate it. What does stay in place is [[bloqueo|Activation Lock]]: even after an erase, nobody can turn off Find My, erase it again, or reactivate it without your Apple Account password.",
+        "To lock or erase it, Apple says the Mac **must be turned on and connected to the internet**."
+      ]
+    },
+    {
+      "titulo": "Locating it isn't the same as protecting your data",
+      "parrafos": [
+        "A thief can shut the laptop down, close the lid, or never connect it to Wi-Fi. During that time, a Windows PC can't report where it is. Location helps you recover the laptop; it's not a guarantee.",
+        "What keeps someone from reading your files is **disk encryption** (BitLocker or Device encryption on Windows, FileVault on Mac) plus a sign-in password. We covered it in the November 4 edition: with both in place, losing your laptop means losing a device, not your data.",
+        "There's a third front: **open sessions**. If the laptop was unlocked when it was taken, the browser may have your email and social media open. That's why, after locking it, you should change passwords and sign out of sessions from another device."
+      ]
+    },
+    {
+      "titulo": "Why it has to be on beforehand",
+      "parrafos": [
+        "Microsoft puts it plainly: the feature **needs to be turned on before you can use it**. Apple goes further: if Find My Mac wasn't set up, it's the only Apple service that could have helped, and what's left is changing passwords and reporting the loss.",
+        "There's no workaround after the fact: not the store, not tech support, not the police can locate a laptop that was never registered for it. It's two minutes now versus nothing later."
+      ]
+    }
+  ],
+  "ataque": [
+    {
+      "titulo": "The slip",
+      "texto": "You leave your laptop on the train seat or on the coffee shop table while you order. Someone walks off with it in seconds, or you realize you left it behind once you're in another city."
+    },
+    {
+      "titulo": "It gets shut down",
+      "texto": "The first thing whoever took it usually does is close it or shut it down. If a Windows PC doesn't connect, it doesn't report its location. A Mac may still show up thanks to Apple's [[sinconexion|offline finding]], which uses other nearby Apple devices."
+    },
+    {
+      "titulo": "They try to get in",
+      "texto": "Without your password and with an encrypted disk, they can't read your files. If the computer had no password or was unlocked, what they're after is your open sessions: email, social media, shopping sites."
+    },
+    {
+      "titulo": "They try to resell it",
+      "texto": "They wipe the disk to sell it as new. On a Mac with Activation Lock, reactivating it asks for your Apple Account, so the computer is worth little. On a PC, reinstalling Windows unlinks the computer from your account and the trail goes cold."
+    },
+    {
+      "titulo": "Your advantage",
+      "texto": "If you had it turned on, you see where it was last, lock it with a message for whoever finds it, and change your passwords before anyone can use your sessions."
+    }
+  ],
+  "atacante": {
+    "puede": [
+      "Shut the laptop down or keep it offline so it doesn't report its location.",
+      "Use the sessions you left open if the computer was unlocked or had no password.",
+      "Read your files if the disk wasn't encrypted.",
+      "Wipe a PC and reinstall Windows, so the computer no longer shows up in your account."
+    ],
+    "no_puede": [
+      "Read your files if the disk is encrypted and they don't know your password.",
+      "Reactivate a Mac with Activation Lock without your Apple Account password, even after erasing it.",
+      "Unlock a laptop you've locked remotely without your account password.",
+      "Learn who helped locate your Mac: the location that nearby devices send is encrypted, and only you can read it."
+    ]
+  },
+  "medidas": [
+    {
+      "titulo": "Turn on location finding today",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "2 min",
+      "para": "todos",
+      "texto": "This is the one step you can't take later. Do it before your next trip.",
+      "pasos": {
+        "Windows 10 / 11": [
+          "Sign in with your **personal Microsoft account**, which must have the *Administrator* account type.",
+          "Open **Settings**, type \"Find my device\" in the search box, and turn it on.",
+          "Make sure **location** is turned on for the device: the feature needs it."
+        ],
+        "Mac": [
+          "Apple menu > **System Settings** > your name > **iCloud**.",
+          "Click **See All** (or *Show More Apps*) > **Find My Mac** and turn it on."
+        ]
+      }
+    },
+    {
+      "titulo": "Check that it really shows up",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "1 min",
+      "para": "todos",
+      "texto": "Turning it on without checking is the most common way to find out on the worst possible day that it wasn't working.",
+      "pasos": {
+        "Windows 10 / 11": [
+          "From your phone, go to **account.microsoft.com/devices** with the same account.",
+          "On the **Find my device** tab, select the laptop and choose **Find**: it should appear on the map."
+        ],
+        "Mac": [
+          "On your iPhone, open the **Find My** app (or go to icloud.com/find) and check that the Mac appears under *Devices*."
+        ]
+      }
+    },
+    {
+      "titulo": "Write down the serial number somewhere other than the laptop",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "2 min",
+      "para": "todos",
+      "texto": "Police and your insurer will ask for it, and if the laptop is gone, you can't look it up on it.",
+      "pasos": {
+        "Windows 10 / 11": [
+          "At account.microsoft.com/devices, the serial number appears under the computer's **Info & support**."
+        ],
+        "Mac": [
+          "Apple says it's on the **original box** or the **receipt**."
+        ],
+        "Always": [
+          "Save it in your **password manager** or with the receipt, not only on the laptop itself."
+        ]
+      }
+    },
+    {
+      "titulo": "Know the plan in case you lose it",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "hábito",
+      "para": "todos",
+      "texto": "It's hard to think clearly in the moment. The order is: locate, lock, sign out of sessions, report.",
+      "pasos": {
+        "Windows 10 / 11": [
+          "account.microsoft.com/devices > **Find my device** > **Find**.",
+          "**Lock** > *Next*, type a message with a contact phone number, and confirm.",
+          "Then **reset your Microsoft account password**, as Microsoft recommends."
+        ],
+        "Mac": [
+          "**Find My** app or icloud.com/find: turn on **Lost Mode**.",
+          "If it's nearby, use **Play Sound**."
+        ],
+        "Always": [
+          "From another device, **change the passwords** for your email, bank, and social media, and sign out of open sessions.",
+          "**Report** the theft with the serial number. Don't try to recover it yourself: if the map shows it somewhere, tell the police."
+        ]
+      }
+    },
+    {
+      "titulo": "Decide in advance when erasing is worth it",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "hábito",
+      "para": "avanzado",
+      "texto": "On a Mac, remote erase protects your data but ends the trail: afterward you can no longer locate it. If the disk is encrypted and password-protected, it usually makes sense to keep it in Lost Mode while there's a chance of recovery and erase it only once you give up on it.",
+      "pasos": {
+        "Mac": [
+          "In the **Find My** app or at icloud.com/find, select the Mac and use the **Erase** option.",
+          "Activation Lock keeps protecting it after the erase, as long as Find My was turned on."
+        ],
+        "Windows 10 / 11": [
+          "Personal accounts have no remote erase: your protection is **disk encryption** and a strong sign-in password."
+        ]
+      }
+    }
+  ],
+  "comprobar": [
+    {
+      "titulo": "Your laptop in your account",
+      "texto": "At account.microsoft.com/devices (Windows) or in the **Find My** app (Mac), your laptop should appear with its location. If it doesn't, the feature isn't on or the computer uses a different account."
+    },
+    {
+      "titulo": "Disk encryption",
+      "texto": "Settings > **Privacy & security** > **Device encryption** on Windows 11, or System Settings > **Privacy & Security** > **FileVault** on Mac. That's what protects your files if you don't get the laptop back."
+    },
+    {
+      "titulo": "Your account password",
+      "texto": "Anyone who gets into your Microsoft or Apple account can see where your laptop is and lock it. Protect it with two-step verification or a passkey (we covered it on November 14)."
+    }
+  ],
+  "innecesario": [
+    {
+      "titulo": "Paying for an anti-theft app",
+      "texto": "For a personal laptop, Windows and macOS already include locate and lock for free. Third-party tools can make sense for company fleets or specific features, not as a requirement."
+    },
+    {
+      "titulo": "Playing detective",
+      "texto": "If the map puts your laptop at an address, don't go there. CISA's advice is to report a lost or stolen device to law enforcement; let them handle it."
+    },
+    {
+      "titulo": "Giving location to all your apps",
+      "texto": "Windows needs device location turned on, but Microsoft says the feature keeps working even if location is turned off for apps. You can deny it to apps that don't need it."
+    },
+    {
+      "titulo": "Keeping it online \"just in case\"",
+      "texto": "You don't need to leave your laptop on or connected at home for it to be protected. The feature acts when the computer connects; the rest of the time, encryption is what protects you."
+    }
+  ],
+  "mito": {
+    "mito": "\"If it gets stolen, I'll just find it on Apple's or Microsoft's website.\"",
+    "realidad": "Only if you turned it on beforehand. Apple explains that **Find My Mac is the only Apple service** that can help locate a lost Mac: if it wasn't set up, what's left is changing passwords and reporting the loss. Microsoft also warns that the feature needs to be turned on before you can use it.",
+    "fuente": {
+      "titulo": "Apple: If your Mac is lost or stolen",
+      "url": "https://support.apple.com/en-us/102481"
+    }
+  },
+  "tecnico": [
+    {
+      "titulo": "How Apple finds an offline Mac without knowing where it is",
+      "parrafos": [
+        "With offline finding turned on, the Mac generates an elliptic-curve **P-224** key pair. The private key never leaves your devices and syncs only through iCloud Keychain. From it, the device derives a temporary public key that **changes approximately every 15 minutes**.",
+        "The missing device broadcasts that public key over Bluetooth. Nearby Apple devices acting as finders encrypt their own location with it and send it to iCloud. According to Apple, **it doesn't know who the finder is or whose device was found**: the owner receives only the encrypted location and decrypts it on their own devices. Apple says it works even with a Mac that's offline and asleep."
+      ]
+    },
+    {
+      "titulo": "Activation Lock requirements on Mac",
+      "parrafos": [
+        "It's available on Macs with Apple silicon and on Intel Macs with the Apple **T2** Security Chip, running macOS Catalina 10.15 or later. Apple silicon Macs require the *Full Security* boot policy (the default) and two-factor authentication for the Apple Account. T2 Macs require *Secure Boot* with booting from external media disallowed (both defaults), plus two-factor authentication.",
+        "Before selling or giving away a Mac, turn off **Find My Mac** with your password. If you no longer have it at hand, Apple lets you remove it from your account at icloud.com/find. Otherwise, the buyer ends up with a computer they can't activate."
+      ]
+    },
+    {
+      "titulo": "The weak spot on Windows: the account, not the laptop",
+      "parrafos": [
+        "On Windows, location and locking depend entirely on your **personal Microsoft account**: anyone who gets into it can see where the laptop is and lock it. That's why protecting that account with a passkey or two-step verification is part of this step.",
+        "The notification that appears on the computer each time it's located has a useful side effect: whoever is using the laptop knows someone has located it. On a shared computer, everyone should know the feature is on."
+      ]
+    }
+  ],
+  "glosario": {
+    "bloqueo": [
+      "Activation Lock",
+      "Apple protection tied to Find My: it prevents turning off Find My, erasing, or reactivating the device without the owner's Apple Account password."
+    ],
+    "cifrado": [
+      "Disk encryption",
+      "Protection that turns the disk's contents into unreadable data without the password or key. On Windows it's called BitLocker or Device encryption; on Mac, FileVault."
+    ],
+    "sinconexion": [
+      "Offline finding",
+      "Apple feature that can locate a device without internet: it broadcasts a Bluetooth signal that nearby Apple devices pick up and relay in encrypted form."
+    ],
+    "serie": [
+      "Serial number",
+      "Unique identifier the manufacturer assigns to the computer. You use it to report a theft, file an insurance claim, or identify the device if it turns up."
+    ]
+  },
+  "fuentes": [
+    {
+      "titulo": "Microsoft: Find or lock a lost Windows device",
+      "url": "https://support.microsoft.com/en-us/help/11579"
+    },
+    {
+      "titulo": "Microsoft: Find and lock a lost Windows PC",
+      "url": "https://support.microsoft.com/en-US/accounts-billing/manage/find-and-lock-a-lost-windows-pc"
+    },
+    {
+      "titulo": "Apple: If your Mac is lost or stolen",
+      "url": "https://support.apple.com/en-us/102481"
+    },
+    {
+      "titulo": "Apple: Activation Lock for Mac",
+      "url": "https://support.apple.com/102541"
+    },
+    {
+      "titulo": "Apple Platform Security: Find My offline finding",
+      "url": "https://support.apple.com/guide/security/sec6cbc80fd0/web"
+    },
+    {
+      "titulo": "CISA: Protecting Portable Devices: Physical Security",
+      "url": "https://us-cert.cisa.gov/ncas/tips/ST04-017"
+    }
+  ]
+}

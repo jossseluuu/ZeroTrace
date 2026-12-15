@@ -4,6 +4,8 @@ Every alert published in the daily status, by date. Each vulnerability appears o
 
 | Date | Level | Alert | CVE |
 |---|---|---|---|
+| [12/15/2026](editions/2026/12/2026-12-15.md) | Heads-up | Ledger: if you sent bitcoin from a Taproot account with a Bitcoin app older than 2.6.0, update and move your funds |  |
+| [12/15/2026](editions/2026/12/2026-12-15.md) | Heads-up | Mailbird Next for Windows: some 4.38.2 installers and updates carried malware |  |
 | [12/14/2026](editions/2026/12/2026-12-14.md) | Heads-up | HCP Terraform suspended after unauthorized access: HashiCorp advises pausing automatic upgrades |  |
 | [12/12/2026](editions/2026/12/2026-12-12.md) | Heads-up | Vite: critical dev server flaw allows code execution, already exploited | CVE-2026-140097 |
 | [12/11/2026](editions/2026/12/2026-12-11.md) | Critical | Microsoft IIS: emergency patch for an exploited flaw in ASP.NET sites | CVE-2026-105519 |

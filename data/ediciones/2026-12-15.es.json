@@ -1,0 +1,318 @@
+{
+  "fecha": "2026-12-15",
+  "idioma": "es",
+  "foco": "portatiles",
+  "concepto": "encontrar-mi-dispositivo-en-el-portatil",
+  "titulo": "Activa «Encontrar mi dispositivo» en tu portátil antes de perderlo, porque después ya no se puede",
+  "subtitulo": "Qué pueden hacer de verdad Windows y macOS si te lo roban o se te olvida en el tren, qué no pueden hacer y los dos minutos que conviene dedicarle antes de viajar estas fiestas.",
+  "dispositivos": [
+    "portatil"
+  ],
+  "lectura": {
+    "basico": 3,
+    "fondo": 9
+  },
+  "semaforo": {
+    "nivel": "amarillo",
+    "alertas": [
+      "2026-12-15-ledger-taproot",
+      "2026-12-15-mailbird-next"
+    ]
+  },
+  "basico": {
+    "parrafos": [
+      "Tu móvil seguramente ya tiene activada la función para localizarlo si lo pierdes. Tu portátil, quizá no. Y con el portátil hay una regla que no tiene vuelta atrás: **la función hay que activarla antes**. Si no estaba encendida cuando lo perdiste, ni Microsoft ni Apple pueden localizarlo después.",
+      "Windows la llama **Encontrar mi dispositivo** y macOS, **Buscar mi Mac**. Las dos vienen incluidas y son gratis. Permiten ver en un mapa dónde está el equipo y **bloquearlo a distancia** con un mensaje en la pantalla. En el Mac, además, puedes borrarlo y el [[bloqueo|Bloqueo de activación]] impide que el ladrón lo vuelva a usar sin tu contraseña.",
+      "Conviene tener las expectativas claras: no es un rastreador infalible ni sirve para que vayas tú a recuperarlo. Lo que protege tus archivos es el [[cifrado|cifrado]] del disco y tu contraseña. Lo que te da esta función es **la oportunidad de recuperarlo, bloquearlo y dejarlo sin valor para quien se lo lleve**."
+    ],
+    "esencial": [
+      "Activa «Encontrar mi dispositivo» (Windows) o «Buscar mi Mac» hoy, no cuando lo pierdas.",
+      "Comprueba que el portátil aparece en tu cuenta de Microsoft o en la app Buscar.",
+      "Apunta el número de serie fuera del portátil: te lo pedirán la policía y el seguro.",
+      "Si lo pierdes: localízalo, bloquéalo, cambia tus contraseñas y denuncia. No vayas tú a por él."
+    ]
+  },
+  "riesgo": {
+    "probabilidad": {
+      "nivel": "medio",
+      "texto": "Los portátiles se olvidan y se roban sobre todo fuera de casa: trenes, aeropuertos, cafeterías y hoteles. En épocas de viajes, como estas fiestas, la ocasión se multiplica."
+    },
+    "impacto": {
+      "nivel": "alto",
+      "texto": "Pierdes un aparato caro y, si no está cifrado o no tiene contraseña, también el acceso a tu correo, tus documentos y las sesiones abiertas en el navegador."
+    }
+  },
+  "fondo": [
+    {
+      "titulo": "Qué hace exactamente «Encontrar mi dispositivo» en Windows",
+      "parrafos": [
+        "Funciona en Windows 10 y 11 con una **cuenta personal de Microsoft** que sea de tipo *Administrador*, y necesita que la ubicación del equipo esté activada. Una vez configurada, sigue funcionando aunque otros usuarios del equipo hayan desactivado la ubicación para las apps.",
+        "Desde account.microsoft.com/devices, en la pestaña **Encontrar mi dispositivo**, eliges el portátil y pulsas **Buscar**: el mapa muestra la ubicación más reciente que se conoce. Cada vez que lo buscas, quien esté usando el equipo ve una notificación.",
+        "Con **Bloquear** puedes escribir un mensaje para quien lo encuentre (un teléfono de contacto, por ejemplo) y, después, Microsoft recomienda restablecer la contraseña de tu cuenta. La función que Microsoft describe para cuentas personales permite localizar y bloquear; **no incluye borrar el equipo a distancia**."
+      ]
+    },
+    {
+      "titulo": "Buscar mi Mac y el Bloqueo de activación",
+      "parrafos": [
+        "En el Mac, con Buscar activado, puedes ver el equipo en la app **Buscar** de otro dispositivo Apple o en icloud.com/find, hacer que suene si está cerca y activar el **Modo Perdido**. Según Apple, un Mac con chip de Apple marcado como perdido queda bloqueado con la contraseña de tu cuenta de Apple.",
+        "Si das el equipo por perdido, puedes **borrarlo a distancia**. Ojo: después de borrarlo, Buscar ya no puede localizarlo. Lo que sí sigue en pie es el [[bloqueo|Bloqueo de activación]]: aunque esté borrado, nadie puede desactivar Buscar, volver a borrarlo ni reactivarlo sin tu contraseña de la cuenta de Apple.",
+        "Para bloquear o borrar, Apple indica que el Mac **debe estar encendido y conectado a internet**."
+      ]
+    },
+    {
+      "titulo": "Localizar no es lo mismo que proteger tus datos",
+      "parrafos": [
+        "Un ladrón puede apagar el portátil, cerrarlo o no conectarlo nunca a una wifi. Durante ese tiempo, un PC con Windows no puede decir dónde está. La localización es una ayuda para recuperarlo, no una garantía.",
+        "Lo que impide que alguien lea tus archivos es que el disco esté **cifrado** (BitLocker o Cifrado de dispositivo en Windows, FileVault en Mac) y que el equipo tenga contraseña. Lo contamos en la edición del 04/11: si tienes las dos cosas, perder el portátil es perder un aparato, no tus datos.",
+        "Y queda un tercer frente: las **sesiones abiertas**. Si el portátil estaba desbloqueado cuando se lo llevaron, el navegador puede tener tu correo y tus redes sociales abiertos. Por eso, tras bloquearlo, toca cambiar contraseñas y cerrar sesiones desde otro dispositivo."
+      ]
+    },
+    {
+      "titulo": "Por qué tiene que estar activado antes",
+      "parrafos": [
+        "Microsoft lo dice sin rodeos: la función **debe activarse para poder usarla**. Apple va más allá: si Buscar mi Mac no estaba configurado, es el único servicio de Apple que podría haberte ayudado y lo que te queda es cambiar contraseñas y denunciar.",
+        "No hay truco posterior: ni la tienda, ni el servicio técnico ni la policía pueden localizar un portátil que nunca se registró para ello. Son dos minutos ahora frente a nada después."
+      ]
+    }
+  ],
+  "ataque": [
+    {
+      "titulo": "El descuido",
+      "texto": "Dejas el portátil en el asiento del tren o en la mesa de la cafetería mientras pides. Alguien se lo lleva en segundos o lo encuentras olvidado ya en otra ciudad."
+    },
+    {
+      "titulo": "Lo apaga",
+      "texto": "Lo primero que suele hacer quien se lo lleva es cerrarlo o apagarlo. Si un Windows no se conecta, no informa de dónde está. Un Mac puede seguir apareciendo gracias a la [[sinconexion|búsqueda sin conexión]] de Apple, que usa otros dispositivos Apple cercanos."
+    },
+    {
+      "titulo": "Intenta entrar",
+      "texto": "Sin tu contraseña y con el disco cifrado, no puede leer tus archivos. Si el equipo no tenía contraseña o estaba desbloqueado, lo que busca son tus sesiones abiertas: correo, redes, tiendas."
+    },
+    {
+      "titulo": "Intenta revenderlo",
+      "texto": "Borra el disco para venderlo como nuevo. En un Mac con Bloqueo de activación, al reactivarlo le pedirá tu cuenta de Apple, así que el equipo vale poco. En un PC, al reinstalar Windows, el equipo deja de estar ligado a tu cuenta y se pierde el rastro."
+    },
+    {
+      "titulo": "Tu ventaja",
+      "texto": "Si lo tenías activado, ves dónde estuvo por última vez, lo bloqueas con un mensaje para quien lo encuentre y cambias tus contraseñas antes de que nadie pueda usar tus sesiones."
+    }
+  ],
+  "atacante": {
+    "puede": [
+      "Apagar el portátil o no conectarlo a internet para que no informe de su ubicación.",
+      "Usar las sesiones que dejaste abiertas si el equipo estaba desbloqueado o no tenía contraseña.",
+      "Leer tus archivos si el disco no estaba cifrado.",
+      "Borrar e instalar de nuevo Windows en un PC, con lo que el equipo deja de aparecer en tu cuenta."
+    ],
+    "no_puede": [
+      "Leer tus archivos si el disco está cifrado y no conoce tu contraseña.",
+      "Reactivar un Mac con Bloqueo de activación sin tu contraseña de la cuenta de Apple, ni siquiera tras borrarlo.",
+      "Desbloquear un portátil que has bloqueado a distancia sin la contraseña de tu cuenta.",
+      "Saber quién ha ayudado a localizar tu Mac: la ubicación que envían los dispositivos cercanos va cifrada y solo la puedes leer tú."
+    ]
+  },
+  "medidas": [
+    {
+      "titulo": "Activa la función de localización hoy",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "2 min",
+      "para": "todos",
+      "texto": "Es la medida que no se puede hacer después. Hazla antes de tu próximo viaje.",
+      "pasos": {
+        "Windows 10 / 11": [
+          "Inicia sesión con tu **cuenta personal de Microsoft**, que debe ser de tipo *Administrador*.",
+          "Abre **Configuración**, escribe «Encontrar mi dispositivo» en el buscador y activa la opción.",
+          "Comprueba que la **ubicación** del equipo está activada: la función la necesita."
+        ],
+        "Mac": [
+          "Menú Apple > **Ajustes del Sistema** > tu nombre > **iCloud**.",
+          "Pulsa **Ver todo** (o *Mostrar más apps*) > **Buscar mi Mac** y actívalo."
+        ]
+      }
+    },
+    {
+      "titulo": "Comprueba que de verdad aparece",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "1 min",
+      "para": "todos",
+      "texto": "Activarlo y no comprobarlo es la forma más habitual de descubrir el día del susto que no funcionaba.",
+      "pasos": {
+        "Windows 10 / 11": [
+          "Desde el móvil, entra en **account.microsoft.com/devices** con la misma cuenta.",
+          "En la pestaña **Encontrar mi dispositivo**, elige el portátil y pulsa **Buscar**: debe salir en el mapa."
+        ],
+        "Mac": [
+          "En el iPhone, abre la app **Buscar** (o entra en icloud.com/find) y comprueba que el Mac aparece en *Dispositivos*."
+        ]
+      }
+    },
+    {
+      "titulo": "Apunta el número de serie fuera del portátil",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "2 min",
+      "para": "todos",
+      "texto": "La policía y el seguro te lo pedirán, y si el portátil ha desaparecido no podrás mirarlo en él.",
+      "pasos": {
+        "Windows 10 / 11": [
+          "En account.microsoft.com/devices, el número de serie aparece en **Información y soporte técnico** del equipo."
+        ],
+        "Mac": [
+          "Apple indica que está en la **caja original** o en la **factura**."
+        ],
+        "Siempre": [
+          "Guárdalo en tu **gestor de contraseñas** o junto a la factura, no solo en el propio portátil."
+        ]
+      }
+    },
+    {
+      "titulo": "Ten claro el plan por si lo pierdes",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "hábito",
+      "para": "todos",
+      "texto": "En el momento del susto cuesta pensar. El orden es: localizar, bloquear, cerrar sesiones, denunciar.",
+      "pasos": {
+        "Windows 10 / 11": [
+          "account.microsoft.com/devices > **Encontrar mi dispositivo** > **Buscar**.",
+          "**Bloquear** > *Siguiente*, escribe un mensaje con un teléfono de contacto y confirma.",
+          "Después, **restablece la contraseña** de tu cuenta de Microsoft, como recomienda Microsoft."
+        ],
+        "Mac": [
+          "App **Buscar** o icloud.com/find: activa el **Modo Perdido** (en iCloud.com, *Mac perdido*).",
+          "Si está cerca, usa **Reproducir Sonido**."
+        ],
+        "Siempre": [
+          "Desde otro dispositivo, **cambia las contraseñas** del correo, el banco y las redes, y cierra las sesiones abiertas.",
+          "**Denuncia** el robo con el número de serie. No intentes recuperarlo tú: si el mapa lo sitúa en algún sitio, díselo a la policía."
+        ]
+      }
+    },
+    {
+      "titulo": "Decide antes cuándo merece la pena borrarlo",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "hábito",
+      "para": "avanzado",
+      "texto": "En el Mac, borrar a distancia protege los datos, pero apaga el rastro: después ya no podrás localizarlo. Si el disco está cifrado y tiene contraseña, lo razonable suele ser mantenerlo en Modo Perdido mientras haya opciones de recuperarlo y borrarlo solo cuando lo des por perdido.",
+      "pasos": {
+        "Mac": [
+          "En la app **Buscar** o en icloud.com/find, elige el Mac y usa la opción **Borrar**.",
+          "El Bloqueo de activación sigue protegiéndolo tras el borrado mientras Buscar estuviera activado."
+        ],
+        "Windows 10 / 11": [
+          "Con una cuenta personal no hay borrado remoto: tu protección es el **cifrado** del disco y una contraseña de inicio robusta."
+        ]
+      }
+    }
+  ],
+  "comprobar": [
+    {
+      "titulo": "Tu portátil en la cuenta",
+      "texto": "En account.microsoft.com/devices (Windows) o en la app **Buscar** (Mac) debe aparecer tu portátil con su ubicación. Si no sale, la función no está activa o el equipo usa otra cuenta."
+    },
+    {
+      "titulo": "El cifrado del disco",
+      "texto": "Configuración > **Privacidad y seguridad** > **Cifrado de dispositivo** en Windows 11, o Ajustes del Sistema > **Privacidad y seguridad** > **FileVault** en Mac. Es lo que protege tus archivos si no lo recuperas."
+    },
+    {
+      "titulo": "La contraseña de tu cuenta",
+      "texto": "Quien entre en tu cuenta de Microsoft o de Apple puede ver dónde está tu portátil y bloquearlo. Protégela con verificación en dos pasos o con una llave de acceso (lo vimos el 14/11)."
+    }
+  ],
+  "innecesario": [
+    {
+      "titulo": "Pagar una app antirrobo",
+      "texto": "Para un portátil personal, Windows y macOS ya incluyen localizar y bloquear de forma gratuita. Las herramientas de terceros pueden tener sentido en flotas de empresa o para funciones concretas, no como requisito."
+    },
+    {
+      "titulo": "Hacer de detective",
+      "texto": "Si el mapa sitúa tu portátil en una dirección, no vayas a buscarlo. La propia OSI lo recomienda: en caso de robo, no intentes recuperarlo tú; pasa la información a la policía."
+    },
+    {
+      "titulo": "Dar la ubicación a todas tus apps",
+      "texto": "Windows necesita la ubicación del equipo activada, pero Microsoft indica que la función sigue funcionando aunque se desactive la ubicación para las apps. Puedes negársela a las que no la necesiten."
+    },
+    {
+      "titulo": "Tenerlo siempre conectado «por si acaso»",
+      "texto": "No hace falta dejar el portátil encendido ni con la wifi activa en casa para que esté protegido. La función actúa cuando el equipo se conecta; el resto del tiempo, lo que te protege es el cifrado."
+    }
+  ],
+  "mito": {
+    "mito": "«Si me lo roban, ya lo localizaré desde la web de Apple o de Microsoft.»",
+    "realidad": "Solo si lo activaste antes. Apple explica que **Buscar mi Mac es el único servicio de Apple** que puede ayudar a localizar un Mac perdido: si no estaba configurado, lo que te queda es cambiar contraseñas y denunciar. Microsoft también advierte de que la función debe activarse para poder usarla.",
+    "fuente": {
+      "titulo": "Apple: si has perdido el Mac o te lo han robado",
+      "url": "https://support.apple.com/es-es/102481"
+    }
+  },
+  "tecnico": [
+    {
+      "titulo": "Cómo encuentra Apple un Mac sin conexión sin saber dónde está",
+      "parrafos": [
+        "Con la búsqueda sin conexión activada, el Mac genera un par de claves de curva elíptica **P-224**. La clave privada no sale de tus dispositivos y solo se sincroniza mediante el llavero de iCloud. A partir de ella se deriva una clave pública temporal que **cambia aproximadamente cada 15 minutos**.",
+        "El dispositivo perdido emite por Bluetooth esa clave pública. Los dispositivos Apple cercanos que actúan como buscadores cifran su propia ubicación con ella y la envían a iCloud. Según Apple, **no sabe quién es el buscador ni de quién es el dispositivo encontrado**: el propietario recibe solo la ubicación cifrada y la descifra en sus propios dispositivos. Apple indica que funciona incluso con un Mac sin conexión y en reposo."
+      ]
+    },
+    {
+      "titulo": "Requisitos del Bloqueo de activación en Mac",
+      "parrafos": [
+        "Está disponible en Macs con chip de Apple y en Macs Intel con chip de seguridad **T2**, con macOS Catalina 10.15 o posterior. En los de chip de Apple exige la política de arranque *Seguridad completa* (la predeterminada) y la verificación en dos pasos de la cuenta de Apple. En los T2, *Arranque seguro* y no permitir arrancar desde medios externos (ambos por defecto), además de la verificación en dos pasos.",
+        "Antes de vender o regalar un Mac, desactiva **Buscar mi Mac** con tu contraseña. Si ya no lo tienes a mano, Apple permite quitarlo de tu cuenta desde icloud.com/find. Si no lo haces, el comprador se encontrará un equipo que no puede activar."
+      ]
+    },
+    {
+      "titulo": "El punto débil de Windows: la cuenta, no el portátil",
+      "parrafos": [
+        "En Windows, la localización y el bloqueo dependen por completo de tu **cuenta personal de Microsoft**: cualquiera que entre en ella puede ver dónde está el portátil y bloquearlo. Por eso, proteger esa cuenta con una llave de acceso o con verificación en dos pasos forma parte de esta medida.",
+        "La notificación que aparece en el equipo con cada búsqueda tiene una consecuencia útil: quien use el portátil sabe que alguien lo ha localizado. En un equipo compartido, conviene que todos sepan que la función está activa."
+      ]
+    }
+  ],
+  "glosario": {
+    "bloqueo": [
+      "Bloqueo de activación",
+      "Protección de Apple ligada a Buscar: impide desactivar Buscar, borrar o reactivar el dispositivo sin la contraseña de la cuenta de Apple de su dueño."
+    ],
+    "cifrado": [
+      "Cifrado del disco",
+      "Protección que convierte el contenido del disco en datos ilegibles sin la contraseña o la clave. En Windows se llama BitLocker o Cifrado de dispositivo; en Mac, FileVault."
+    ],
+    "sinconexion": [
+      "Búsqueda sin conexión",
+      "Función de Apple que permite localizar un dispositivo sin internet: emite una señal Bluetooth que otros dispositivos Apple cercanos recogen y envían cifrada."
+    ],
+    "serie": [
+      "Número de serie",
+      "Identificador único del equipo que asigna el fabricante. Sirve para denunciar un robo, reclamar al seguro o identificarlo si aparece."
+    ]
+  },
+  "fuentes": [
+    {
+      "titulo": "Microsoft: encontrar o bloquear un dispositivo Windows perdido",
+      "url": "https://support.microsoft.com/es-es/accounts-billing/security/find-and-lock-a-lost-windows-device"
+    },
+    {
+      "titulo": "Apple: si has perdido el Mac o te lo han robado",
+      "url": "https://support.apple.com/es-es/102481"
+    },
+    {
+      "titulo": "Apple: Bloqueo de activación para el Mac",
+      "url": "https://support.apple.com/es-es/102541"
+    },
+    {
+      "titulo": "Apple: seguridad de la búsqueda sin conexión de Buscar (en inglés)",
+      "url": "https://support.apple.com/guide/security/sec6cbc80fd0/web"
+    },
+    {
+      "titulo": "INCIBE-OSI: herramientas de antirrobo, seguridad y protección de acceso",
+      "url": "https://www.incibe.es/ciudadania/blog/usa-las-herramientas-de-antirrobo-seguridad-y-proteccion-de-acceso-para"
+    },
+    {
+      "titulo": "INCIBE-OSI: ¿has perdido el móvil? Cierra sesión en tus cuentas por prevención",
+      "url": "https://www.incibe.es/ciudadania/blog/has-perdido-el-movil-cierra-sesion-en-tus-cuentas-por-prevencion"
+    }
+  ]
+}

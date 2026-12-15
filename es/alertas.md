@@ -4,6 +4,8 @@ Todas las alertas publicadas en el semáforo, por fecha. Cada vulnerabilidad apa
 
 | Fecha | Nivel | Alerta | CVE |
 |---|---|---|---|
+| [15/12/2026](ediciones/2026/12/2026-12-15.md) | Atención | Ledger: si enviaste bitcoin desde una cuenta Taproot con la app de Bitcoin anterior a la 2.6.0, actualiza y mueve los fondos |  |
+| [15/12/2026](ediciones/2026/12/2026-12-15.md) | Atención | Mailbird Next para Windows: algunos instaladores y actualizaciones de la versión 4.38.2 llevaban malware |  |
 | [14/12/2026](ediciones/2026/12/2026-12-14.md) | Atención | HCP Terraform, suspendido tras un acceso no autorizado: HashiCorp pide no actualizar en automático |  |
 | [12/12/2026](ediciones/2026/12/2026-12-12.md) | Atención | Vite: fallo crítico en el servidor de desarrollo que permite ejecutar código, ya explotado | CVE-2026-140097 |
 | [11/12/2026](ediciones/2026/12/2026-12-11.md) | Crítico | Microsoft IIS: parche de emergencia para un fallo ya explotado en webs con ASP.NET | CVE-2026-105519 |

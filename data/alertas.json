@@ -2428,5 +2428,75 @@
         "url": "https://status.hashicorp.com/incidents/01M9DS6RZCX399J3JDHHHVJ65W"
       }
     ]
+  },
+  {
+    "id": "2026-12-15-ledger-taproot",
+    "fecha": "2026-12-15",
+    "nivel": "amarillo",
+    "cves": [],
+    "dispositivos": [
+      "portatil",
+      "sobremesa",
+      "smartphone"
+    ],
+    "es": {
+      "titulo": "Ledger: si enviaste bitcoin desde una cuenta Taproot con la app de Bitcoin anterior a la 2.6.0, actualiza y mueve los fondos",
+      "afecta": "Quien use una cartera física Ledger con cuentas Bitcoin **Taproot** (direcciones que empiezan por `bc1p`) y haya **enviado** bitcoin desde ellas con una versión de la app de Bitcoin anterior a la 2.6.0. Según Ledger, no están en riesgo las direcciones `bc1q`, las que empiezan por `3` o por `1`, ni las cuentas Taproot que solo han recibido. La frase de recuperación no está afectada.",
+      "accion": "Actualiza primero el sistema del dispositivo y después la app de Bitcoin a la **2.6.0**, siempre desde Ledger Wallet. Luego mueve los fondos de esa cuenta Taproot, mejor a una frase de recuperación nueva creada en el dispositivo ya actualizado o, como mínimo, a otra cuenta o a una dirección `bc1q`: Ledger avisa de que **no basta con la siguiente dirección de la misma cuenta Taproot**. Quien tenga un Nano S debe pasar los fondos Taproot a una cuenta `bc1q` cuanto antes. Comprueba siempre la dirección en la pantalla del dispositivo.",
+      "detalle": "Ledger lo confirmó el 11/12: en las versiones antiguas, el valor aleatorio que se usa en cada firma Taproot era lo bastante débil como para que, tras muchas firmas desde la misma dirección, alguien pudiera calcular la clave privada a partir de la cadena de bloques. La versión 2.6.0, publicada en noviembre como mejora general, cerró esa vía. En una actualización provisional, Ledger cifró en torno a 1 BTC las transacciones compatibles con una posible explotación. Afirma además que otras siete apps comparten el problema (Kaspa, Qtum, Acre, Babylon Vault, Core, Hashi y Solar) y pide reinstalarlas tras actualizar el sistema del dispositivo y mover los fondos de las direcciones con muchas firmas."
+    },
+    "en": {
+      "titulo": "Ledger: if you sent bitcoin from a Taproot account with a Bitcoin app older than 2.6.0, update and move your funds",
+      "afecta": "Anyone using a Ledger hardware wallet with Bitcoin **Taproot** accounts (addresses starting with `bc1p`) who **sent** bitcoin from them with a Bitcoin app version older than 2.6.0. According to Ledger, `bc1q` addresses, addresses starting with `3` or `1`, and Taproot accounts that have only received funds are not at risk. Recovery phrases are not affected.",
+      "accion": "First update the device OS, then update the Bitcoin app to **2.6.0**, always through Ledger Wallet. Then move the funds out of that Taproot account, ideally to a new recovery phrase generated on the updated device or, at minimum, to a different account or a `bc1q` address: Ledger warns that **the next address in the same Taproot account is not enough**. Nano S owners should move Taproot funds to a `bc1q` account as soon as possible. Always verify the address on the device screen.",
+      "detalle": "Ledger confirmed the issue on December 11: in older versions, the random value used in each Taproot signature was weak enough that, after many signatures from the same address, someone could derive the private key from the blockchain. Version 2.6.0, released in November as general hardening, closed that path. In an interim update, Ledger put transactions consistent with potential exploitation at about 1 BTC. It also says seven other apps share the problem (Kaspa, Qtum, Acre, Babylon Vault, Core, Hashi, and Solar) and asks users to reinstall them after updating the device OS and to move funds from addresses with many signatures."
+    },
+    "fuentes": [
+      {
+        "titulo": {
+          "es": "Ledger: actualización de seguridad sobre Bitcoin Taproot (en inglés)",
+          "en": "Ledger Support: security update on Bitcoin Taproot"
+        },
+        "url": "https://support.ledger.com/article/Ledger-security-update-Bitcoin-Taproot"
+      },
+      {
+        "titulo": {
+          "es": "The Block: Ledger confirma el fallo e insta a mover los fondos Taproot (en inglés)",
+          "en": "The Block: Ledger confirms flaw in older Bitcoin app versions, urges affected Taproot users to move funds"
+        },
+        "url": "https://theblock.co/news/business/2026-12-11-ledger-confirms-flaw-in-older-bitcoin-app-versions-urges-affected-taproot-users-to-move-funds-today-454711"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-15-mailbird-next",
+    "fecha": "2026-12-15",
+    "nivel": "amarillo",
+    "cves": [],
+    "dispositivos": [
+      "portatil",
+      "sobremesa"
+    ],
+    "es": {
+      "titulo": "Mailbird Next para Windows: algunos instaladores y actualizaciones de la versión 4.38.2 llevaban malware",
+      "afecta": "Quien use el gestor de correo Mailbird Next en Windows y haya instalado o actualizado a la versión **4.38.2**, tanto descargándola de la web como desde la propia app. Según Mailbird, afecta a un número limitado de usuarios y no a Mac ni a móviles.",
+      "accion": "Actualiza a la **4.39.1** o posterior, actualiza el antivirus y haz un análisis completo, aunque no veas ningún aviso. No reinstales la 4.38.2 ni reutilices un instalador antiguo. Si se detecta malware, cambia **desde otro dispositivo de confianza** las contraseñas del correo y de las cuentas importantes, cierra las sesiones abiertas, revoca las contraseñas de aplicación y activa la verificación en dos pasos. Mailbird aconseja valorar una reinstalación limpia de Windows en los equipos afectados.",
+      "detalle": "Los instaladores modificados para Windows de 64 bits mostraban el mismo número de versión que los legítimos, así que tener la 4.38.2 no significa estar infectado, pero el número tampoco sirve para descartarlo. Según el aviso de Mailbird, era un malware de acceso amplio que daba a un atacante una vía de entrada al equipo, sin ir específicamente a por los datos de Mailbird, y la empresa no puede confirmar si alguien llegó a usarla. La versión 4.39.1 detecta y elimina el malware identificado y muestra un aviso si lo encuentra. Mailbird no ha dicho desde cuándo circulaban los paquetes alterados."
+    },
+    "en": {
+      "titulo": "Mailbird Next for Windows: some 4.38.2 installers and updates carried malware",
+      "afecta": "Anyone using the Mailbird Next email client on Windows who installed or updated to version **4.38.2**, whether downloaded from the website or through the app itself. According to Mailbird, a limited number of users were affected, and Mac and mobile users were not.",
+      "accion": "Update to **4.39.1** or later, update your antivirus, and run a full scan even if you see no alert. Don't reinstall 4.38.2 or reuse an old installer. If malware is detected, use **a separate trusted device** to change your email and other important passwords, sign out of active sessions, revoke app passwords, and turn on multifactor authentication. Mailbird recommends considering a clean Windows reinstall on affected computers.",
+      "detalle": "The tampered Windows x64 installers showed the same version number as the genuine ones, so having 4.38.2 doesn't mean you're infected, but the number can't rule it out either. According to Mailbird's notice, it was broad-access malware that gave an attacker a way into the computer, without specifically targeting Mailbird data, and the company can't confirm whether anyone used that access. Version 4.39.1 detects and removes the identified malware and shows an alert if it finds it. Mailbird hasn't said when the tampered packages first appeared."
+    },
+    "fuentes": [
+      {
+        "titulo": {
+          "es": "Mailbird: aviso de seguridad sobre Mailbird Next 4.38.2 para Windows (en inglés)",
+          "en": "Mailbird: security notice for Mailbird Next for Windows 4.38.2"
+        },
+        "url": "https://nextsupport.getmailbird.com/hc/en-us/articles/45749954894359-Security-notice-Mailbird-Next-for-Windows-4-38-2"
+      }
+    ]
   }
 ]
