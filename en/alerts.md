@@ -4,6 +4,9 @@ Every alert published in the daily status, by date. Each vulnerability appears o
 
 | Date | Level | Alert | CVE |
 |---|---|---|---|
+| [12/16/2026](editions/2026/12/2026-12-16.md) | Critical | VMware vCenter: second login-bypass flaw, patched November 24, now exploited | CVE-2026-123903 |
+| [12/16/2026](editions/2026/12/2026-12-16.md) | Critical | ONLYOFFICE Workspace: critical login-page flaw lets attackers take over the server, exploited | CVE-2026-142119 |
+| [12/16/2026](editions/2026/12/2026-12-16.md) | For your information | Apple: iOS 27.3 and macOS 27.3 fix more than a hundred flaws, none exploited | CVE-2026-145401, CVE-2026-132409 |
 | [12/15/2026](editions/2026/12/2026-12-15.md) | Heads-up | Ledger: if you sent bitcoin from a Taproot account with a Bitcoin app older than 2.6.0, update and move your funds |  |
 | [12/15/2026](editions/2026/12/2026-12-15.md) | Heads-up | Mailbird Next for Windows: some 4.38.2 installers and updates carried malware |  |
 | [12/14/2026](editions/2026/12/2026-12-14.md) | Heads-up | HCP Terraform suspended after unauthorized access: HashiCorp advises pausing automatic upgrades |  |

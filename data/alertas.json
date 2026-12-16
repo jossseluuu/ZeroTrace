@@ -2498,5 +2498,135 @@
         "url": "https://nextsupport.getmailbird.com/hc/en-us/articles/45749954894359-Security-notice-Mailbird-Next-for-Windows-4-38-2"
       }
     ]
+  },
+  {
+    "id": "2026-12-16-vmware-vcenter-vmdir",
+    "fecha": "2026-12-16",
+    "nivel": "rojo",
+    "cves": [
+      "CVE-2026-123903"
+    ],
+    "dispositivos": [
+      "servidor",
+      "empresa"
+    ],
+    "es": {
+      "titulo": "VMware vCenter: el segundo fallo para saltarse el inicio de sesión, parcheado el 24/11, ya se está explotando",
+      "afecta": "Organizaciones con vCenter Server 9.1, 9.0, 8.0 o 7.0 (también dentro de VMware Cloud Foundation) que no hayan aplicado el aviso VMSA-2026-0011. Es un fallo distinto del CVE-2026-123890 del que avisamos el 20/11.",
+      "accion": "Actualizar a vCenter **9.1.2**, **9.0.2.0300** u **8.0 U3m** (VCF 5.2.5). En 7.0, contactar con Broadcom si hay soporte extendido. Mientras tanto, limitar el acceso de red a vCenter a la red de administración.",
+      "detalle": "Fallo en el servicio de directorio de VMware (vmdir) con gravedad 9,8 sobre 10: quien tenga acceso de red al vCenter puede saltarse la autenticación y entrar sin permiso. Broadcom no indica soluciones alternativas. CISA lo añadió el 15/12 a su catálogo [[kev|KEV]], lo que confirma ataques reales."
+    },
+    "en": {
+      "titulo": "VMware vCenter: second login-bypass flaw, patched November 24, now exploited",
+      "afecta": "Organizations running vCenter Server 9.1, 9.0, 8.0 or 7.0 (including within VMware Cloud Foundation) that haven't applied advisory VMSA-2026-0011. This is a different flaw from CVE-2026-123890, which we flagged on November 20.",
+      "accion": "Upgrade to vCenter **9.1.2**, **9.0.2.0300** or **8.0 U3m** (VCF 5.2.5). On 7.0, contact Broadcom if you have extended support. In the meantime, restrict network access to vCenter to the management network.",
+      "detalle": "A flaw in the VMware Directory Service (vmdir), severity 9.8 out of 10: anyone with network access to vCenter can bypass authentication and get in without permission. Broadcom lists no workarounds. CISA added it to its [[kev|KEV]] catalog on December 15, confirming real attacks."
+    },
+    "fuentes": [
+      {
+        "titulo": {
+          "es": "Broadcom: aviso VMSA-2026-0011 (en inglés)",
+          "en": "Broadcom: advisory VMSA-2026-0011"
+        },
+        "url": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39626"
+      },
+      {
+        "titulo": {
+          "es": "CISA: añade dos vulnerabilidades explotadas a su catálogo (15/12)",
+          "en": "CISA: Two Known Exploited Vulnerabilities added to catalog (Dec. 15)"
+        },
+        "url": "https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-16-onlyoffice-workspace",
+    "fecha": "2026-12-16",
+    "nivel": "rojo",
+    "cves": [
+      "CVE-2026-142119"
+    ],
+    "dispositivos": [
+      "servidor",
+      "empresa"
+    ],
+    "es": {
+      "titulo": "ONLYOFFICE Workspace: fallo crítico en la página de inicio de sesión que permite tomar el servidor, ya explotado",
+      "afecta": "Organizaciones con ONLYOFFICE Workspace (la suite colaborativa que se instala en servidor propio) en la versión 12.8 o anterior funcionando sobre Mono.",
+      "accion": "Actualizar a **Workspace 12.9.0** (publicada el 18/11) tras hacer copia de los datos del portal. Los usuarios tendrán que volver a iniciar sesión. Si el portal estuvo expuesto a internet sin actualizar, revisar el servidor en busca de actividad extraña.",
+      "detalle": "La página de autenticación no comprobaba la integridad de los datos *ViewState*, y un atacante sin credenciales podía ejecutar órdenes con la cuenta del servicio de ONLYOFFICE (gravedad 9,8 sobre 10). La 12.9.0 activa esa comprobación con una clave propia de cada instalación. CISA lo añadió el 15/12 a su catálogo [[kev|KEV]]."
+    },
+    "en": {
+      "titulo": "ONLYOFFICE Workspace: critical login-page flaw lets attackers take over the server, exploited",
+      "afecta": "Organizations running ONLYOFFICE Workspace (the self-hosted collaboration suite) version 12.8 or earlier on Mono.",
+      "accion": "Upgrade to **Workspace 12.9.0** (released November 18) after backing up portal data. Users will need to sign in again. If the portal was exposed to the internet while unpatched, check the server for unusual activity.",
+      "detalle": "The authentication page didn't verify the integrity of *ViewState* data, so an unauthenticated attacker could run commands as the ONLYOFFICE service account (severity 9.8 out of 10). Version 12.9.0 turns that check on with a key unique to each installation. CISA added it to its [[kev|KEV]] catalog on December 15."
+    },
+    "fuentes": [
+      {
+        "titulo": {
+          "es": "ONLYOFFICE: novedades de Workspace 12.9 (en inglés)",
+          "en": "ONLYOFFICE: what's new in Workspace 12.9"
+        },
+        "url": "https://www.onlyoffice.com/blog/2026/11/onlyoffice-workspace-12-9"
+      },
+      {
+        "titulo": {
+          "es": "CISA: añade dos vulnerabilidades explotadas a su catálogo (15/12)",
+          "en": "CISA: Two Known Exploited Vulnerabilities added to catalog (Dec. 15)"
+        },
+        "url": "https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-16-apple-27-3",
+    "fecha": "2026-12-16",
+    "nivel": "verde",
+    "cves": [
+      "CVE-2026-145401",
+      "CVE-2026-132409"
+    ],
+    "dispositivos": [
+      "smartphone",
+      "tablet",
+      "portatil",
+      "sobremesa"
+    ],
+    "es": {
+      "titulo": "Apple: iOS 27.3 y macOS 27.3 corrigen más de un centenar de fallos, ninguno explotado",
+      "afecta": "iPhone, iPad y Mac. Quien no pueda pasar a la versión 27 tiene iOS y iPadOS 26.7.4 (iPhone 11 y posteriores) y macOS Tahoe 26.7.4 y Sequoia 15.8.4.",
+      "accion": "Instala la actualización cuando puedas: en el iPhone o iPad, Ajustes > General > **Actualización de software**; en el Mac, Ajustes del Sistema > General > **Actualización de software**.",
+      "detalle": "Publicadas el 14/12. iOS 27.3 corrige 137 fallos, entre ellos uno que permitía a una app sin privilegios registrar lo que se teclea en otras apps (CVE-2026-145401) y otro que daba privilegios de administrador a una app (CVE-2026-132409). Apple no indica que se esté explotando ninguno: es una actualización a instalar sin prisas, pero sin olvidarla."
+    },
+    "en": {
+      "titulo": "Apple: iOS 27.3 and macOS 27.3 fix more than a hundred flaws, none exploited",
+      "afecta": "iPhone, iPad and Mac. If you can't move to version 27, there's iOS and iPadOS 26.7.4 (iPhone 11 and later) and macOS Tahoe 26.7.4 and Sequoia 15.8.4.",
+      "accion": "Install the update when you can: on iPhone or iPad, Settings > General > **Software Update**; on a Mac, System Settings > General > **Software Update**.",
+      "detalle": "Released December 14. iOS 27.3 fixes 137 flaws, including one that let an unprivileged app log keystrokes typed in other apps (CVE-2026-145401) and another that could give an app root privileges (CVE-2026-132409). Apple doesn't say any of them are being exploited, so install it without rushing, but don't forget it."
+    },
+    "fuentes": [
+      {
+        "titulo": {
+          "es": "Apple: contenido de seguridad de iOS 27.3 y iPadOS 27.3",
+          "en": "Apple: About the security content of iOS 27.3 and iPadOS 27.3"
+        },
+        "url": "https://support.apple.com/150141"
+      },
+      {
+        "titulo": {
+          "es": "Apple: contenido de seguridad de iOS 26.7.4 y iPadOS 26.7.4",
+          "en": "Apple: About the security content of iOS 26.7.4 and iPadOS 26.7.4"
+        },
+        "url": "https://support.apple.com/150142"
+      },
+      {
+        "titulo": {
+          "es": "Apple: contenido de seguridad de macOS Golden Gate 27.3",
+          "en": "Apple: About the security content of macOS Golden Gate 27.3"
+        },
+        "url": "https://support.apple.com/150143"
+      }
+    ]
   }
 ]

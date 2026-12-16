@@ -6,7 +6,15 @@
   <atom:link href="https://jossseluuu.github.io/ZeroTrace/es/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Newsletter diaria de ciberseguridad: un concepto concreto cada día, para principiantes y para quien quiera profundizar.</description>
   <language>es-ES</language>
-  <lastBuildDate>Tue, 15 Dec 2026 09:03:02 +0100</lastBuildDate>
+  <lastBuildDate>Wed, 16 Dec 2026 09:04:08 +0100</lastBuildDate>
+  <item>
+    <title>Si inicias sesión en la tele del hotel o del apartamento, ciérrala al irte (y si se te olvida, desde el móvil)</title>
+    <link>https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/12/2026-12-16.html</link>
+    <guid isPermaLink="true">https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/12/2026-12-16.html</guid>
+    <pubDate>Wed, 16 Dec 2026 07:40:00 +0100</pubDate>
+    <category>Smart TV</category>
+    <description>Lo que puede hacer el siguiente huésped con tu Netflix o tu YouTube abiertos, cómo entrar sin teclear tu contraseña con el mando y cómo echar a esa tele de tu cuenta desde casa en un minuto. — Crítico: VMware vCenter: el segundo fallo para saltarse el inicio de sesión, parcheado el 24/11, ya se está explotando | Crítico: ONLYOFFICE Workspace: fallo crítico en la página de inicio de sesión que permite tomar el servidor, ya explotado | Informativo: Apple: iOS 27.3 y macOS 27.3 corrigen más de un centenar de fallos, ninguno explotado</description>
+  </item>
   <item>
     <title>Activa «Encontrar mi dispositivo» en tu portátil antes de perderlo, porque después ya no se puede</title>
     <link>https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/12/2026-12-15.html</link>
@@ -238,14 +246,6 @@
     <pubDate>Tue, 17 Nov 2026 07:40:00 +0100</pubDate>
     <category>Datos en tránsito</category>
     <description>Qué revela la «guía telefónica» de internet, quién la ve en casa o en una wifi pública y cómo cifrarla en dos minutos sin pagar nada.</description>
-  </item>
-  <item>
-    <title>¿Quién puede ver ahora mismo dónde estás?</title>
-    <link>https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/11/2026-11-16.html</link>
-    <guid isPermaLink="true">https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/11/2026-11-16.html</guid>
-    <pubDate>Mon, 16 Nov 2026 07:40:00 +0100</pubDate>
-    <category>Hábitos y privacidad</category>
-    <description>Compartir la ubicación con alguien es útil, pero se olvida. Cómo revisar en cinco minutos quién te ve en el mapa y cortar lo que ya no toca, sin dramas.</description>
   </item>
 </channel>
 </rss>

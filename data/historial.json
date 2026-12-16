@@ -1,14 +1,14 @@
 {
-  "actualizado": "2026-12-15T09:03:02+01:00",
+  "actualizado": "2026-12-16T09:04:08+01:00",
   "regla": "El foco de cada día se elige al azar entre los que no aparezcan en las 7 ediciones anteriores.",
   "focos_recientes": [
+    "smart-tv",
     "portatiles",
     "smartphones",
     "wearables",
     "router",
     "iot",
-    "copias",
-    "transito"
+    "copias"
   ],
   "conceptos_por_foco": {
     "smart-tv": [
@@ -19,6 +19,10 @@
       {
         "fecha": "2026-11-13",
         "concepto": "actualizaciones-y-fin-de-soporte-de-la-tele"
+      },
+      {
+        "fecha": "2026-12-16",
+        "concepto": "cerrar-sesion-en-la-tele-del-alojamiento"
       }
     ],
     "portatiles": [
@@ -215,6 +219,17 @@
     ]
   },
   "ediciones": [
+    {
+      "fecha": "2026-12-16",
+      "foco": "smart-tv",
+      "concepto": "cerrar-sesion-en-la-tele-del-alojamiento",
+      "semaforo": "amarillo",
+      "alertas": [
+        "2026-12-16-vmware-vcenter-vmdir",
+        "2026-12-16-onlyoffice-workspace",
+        "2026-12-16-apple-27-3"
+      ]
+    },
     {
       "fecha": "2026-12-15",
       "foco": "portatiles",

@@ -6,7 +6,15 @@
   <atom:link href="https://jossseluuu.github.io/ZeroTrace/en/feed.xml" rel="self" type="application/rss+xml"/>
   <description>A daily cybersecurity newsletter: one concrete concept a day, for beginners and for those who want to go deeper.</description>
   <language>en-US</language>
-  <lastBuildDate>Tue, 15 Dec 2026 09:03:02 +0100</lastBuildDate>
+  <lastBuildDate>Wed, 16 Dec 2026 09:04:08 +0100</lastBuildDate>
+  <item>
+    <title>If you sign in on the hotel or vacation rental TV, sign out before you leave (or from your phone if you forget)</title>
+    <link>https://jossseluuu.github.io/ZeroTrace/en/editions/2026/12/2026-12-16.html</link>
+    <guid isPermaLink="true">https://jossseluuu.github.io/ZeroTrace/en/editions/2026/12/2026-12-16.html</guid>
+    <pubDate>Wed, 16 Dec 2026 07:40:00 +0100</pubDate>
+    <category>Smart TVs</category>
+    <description>What the next guest can do with your Netflix or YouTube still signed in, how to sign in without typing your password with the remote, and how to kick that TV off your account from home in a minute. — Critical: VMware vCenter: second login-bypass flaw, patched November 24, now exploited | Critical: ONLYOFFICE Workspace: critical login-page flaw lets attackers take over the server, exploited | For your information: Apple: iOS 27.3 and macOS 27.3 fix more than a hundred flaws, none exploited</description>
+  </item>
   <item>
     <title>Turn on Find My Device on your laptop before you lose it, because afterward it&#x27;s too late</title>
     <link>https://jossseluuu.github.io/ZeroTrace/en/editions/2026/12/2026-12-15.html</link>
@@ -238,14 +246,6 @@
     <pubDate>Tue, 17 Nov 2026 07:40:00 +0100</pubDate>
     <category>Data in transit</category>
     <description>What the internet&#x27;s &quot;phone book&quot; gives away, who sees it at home or on public Wi-Fi, and how to encrypt it in two minutes for free.</description>
-  </item>
-  <item>
-    <title>Who can see where you are right now?</title>
-    <link>https://jossseluuu.github.io/ZeroTrace/en/editions/2026/11/2026-11-16.html</link>
-    <guid isPermaLink="true">https://jossseluuu.github.io/ZeroTrace/en/editions/2026/11/2026-11-16.html</guid>
-    <pubDate>Mon, 16 Nov 2026 07:40:00 +0100</pubDate>
-    <category>Habits and privacy</category>
-    <description>Sharing your location is handy, but it&#x27;s easy to forget. How to check in five minutes who can see you on the map and cut off what no longer makes sense, without drama.</description>
   </item>
 </channel>
 </rss>

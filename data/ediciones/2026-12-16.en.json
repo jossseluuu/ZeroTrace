@@ -1,0 +1,326 @@
+{
+  "fecha": "2026-12-16",
+  "idioma": "en",
+  "foco": "smart-tv",
+  "concepto": "sign-out-of-hotel-and-rental-tvs",
+  "titulo": "If you sign in on the hotel or vacation rental TV, sign out before you leave (or from your phone if you forget)",
+  "subtitulo": "What the next guest can do with your Netflix or YouTube still signed in, how to sign in without typing your password with the remote, and how to kick that TV off your account from home in a minute.",
+  "dispositivos": [
+    "tv",
+    "smartphone"
+  ],
+  "lectura": {
+    "basico": 3,
+    "fondo": 8
+  },
+  "semaforo": {
+    "nivel": "amarillo",
+    "alertas": [
+      "2026-12-16-vmware-vcenter-vmdir",
+      "2026-12-16-onlyoffice-workspace",
+      "2026-12-16-apple-27-3"
+    ]
+  },
+  "basico": {
+    "parrafos": [
+      "Lots of people sleep away from home over the holidays: hotels, vacation rentals, the family's place out of town. Almost all of them have a smart TV, and the temptation is obvious: you sign in to your Netflix, YouTube or Prime Video and watch your own stuff. Nothing wrong with that.",
+      "The problem comes when you leave. That TV **doesn't forget you when it's turned off**: the [[sesion|session]] stays open until someone ends it. The next guest may find your account ready to go, with your history, your profiles and, depending on the service, the ability to rent or buy on your dime.",
+      "The fix has two parts and takes a minute: **sign in with the code or QR code** the TV shows instead of typing your password with the remote, and **sign out before you leave**. And if you forget, it's not a big deal: Netflix, Google and most services let you **kick that TV off your account from your phone**."
+    ],
+    "esencial": [
+      "To sign in, use the QR code or the code on the TV screen, so your password never goes through the remote.",
+      "Before you leave, sign out of every app you used.",
+      "Forgot? Sign out from your phone: on Netflix, under \"Manage Access and Devices\"; on YouTube, from your Google Account.",
+      "Never approve a sign-in code on your phone unless you can see it on the TV right in front of you."
+    ]
+  },
+  "riesgo": {
+    "probabilidad": {
+      "nivel": "medio",
+      "texto": "No attacker needed: all it takes is the next guest turning on the TV. During travel season, hotel and rental TVs change hands every few days."
+    },
+    "impacto": {
+      "nivel": "medio",
+      "texto": "Usually someone just watches shows on your account and clutters your history. What costs money is rentals and purchases if the service doesn't ask for a PIN. Your email password isn't exposed if you signed in with a code."
+    }
+  },
+  "fondo": [
+    {
+      "titulo": "Why the TV stays signed in even when it's off",
+      "parrafos": [
+        "When you sign in to a TV app, the service doesn't hand it your password: it gives it a kind of **long-lived pass** that the app stores and presents every time it opens. That's why it doesn't ask you to sign in every day at home, and it's also why it won't ask the next guest.",
+        "That pass stops working in two cases: when someone selects **Sign out** on the TV itself, or when you revoke it from your account. Turning the TV off, unplugging it or checking out doesn't revoke it. Some properties reset their TVs between stays, but that's not something you can count on."
+      ]
+    },
+    {
+      "titulo": "The code or QR code: signing in without typing your password",
+      "parrafos": [
+        "TV keyboards are clunky and you don't know what's been installed on that set. That's why services let you sign in from your phone: the TV shows a **QR code** or a [[vinculacion|sign-in code]] and you approve it on your phone, where you're already signed in.",
+        "On Netflix, you can scan the QR code or go to netflix.com/tv2 and check that the codes match; on YouTube, scan the QR code or go to yt.be/activate. Your password **never touches the TV**, and the code expires shortly, so it's useless to anyone who sees it later."
+      ]
+    },
+    {
+      "titulo": "Signing out remotely: your safety net",
+      "parrafos": [
+        "If you're already home and remember you left your account signed in, you can end it from your phone. On Netflix, the **Manage Access and Devices** page lists the TVs and phones on your account and lets you sign out of one or all of them. Netflix notes that devices can take **up to 48 hours** to show up on that page; if you don't see the hotel TV, use *Sign Out of All Devices*.",
+        "On YouTube, the TV session shows up in your Google Account: you can sign it out from device activity or remove access for **YouTube on TV**, which signs out every TV using YouTube with that account. Most video and music services have a similar option to sign out of all devices."
+      ]
+    },
+    {
+      "titulo": "The money part: purchases and rentals from the TV",
+      "parrafos": [
+        "Someone watching a show on your account is a nuisance; someone renting movies on your card isn't. On Prime Video you can create an **Account PIN**: Amazon says it applies across all your devices and is required to purchase or create subscriptions. With it, even if you forget to sign out, nobody buys anything without that number.",
+        "Check whether the services you use on TVs have something similar. It's a one-minute step that also helps at home if kids get hold of the remote."
+      ]
+    }
+  ],
+  "ataque": [
+    {
+      "titulo": "You arrive and sign in",
+      "texto": "The rental has a TV with Netflix and YouTube. You sign in with the remote, typing your email and password, and spend a few nights watching your own shows."
+    },
+    {
+      "titulo": "You leave in a hurry",
+      "texto": "On checkout day you turn off the TV, pack up and go. Both apps are still signed in."
+    },
+    {
+      "titulo": "The next guest",
+      "texto": "They turn on the TV and find your profile. They see your history, use your subscription and, if the service allows it without a PIN, rent a movie you pay for."
+    },
+    {
+      "titulo": "The less innocent case",
+      "texto": "Someone with bad intentions can see your profile names and, in some apps, the account email, and later use them for a more convincing phishing email (\"We found a problem with your subscription\")."
+    },
+    {
+      "titulo": "Your advantage",
+      "texto": "If you signed in with the QR code, your password was never on that TV. And as soon as you sign out of all devices from your phone, the TV's pass stops working and the guest is locked out."
+    }
+  ],
+  "atacante": {
+    "puede": [
+      "Use your subscription and see your history and profiles while the session stays open.",
+      "Rent or buy content on your account if the service doesn't ask for a PIN or password.",
+      "See your profile names and, in some apps, the account email, and use them for a later scam.",
+      "Trick you into approving a sign-in code from their own TV on your phone, getting into your account."
+    ],
+    "no_puede": [
+      "Learn your password if you signed in with the QR code or the code: it never touched the TV.",
+      "Reuse the sign-in code later: it expires shortly.",
+      "Stay signed in after you sign out of all devices or remove access from your account.",
+      "Buy on Prime Video if you've set an Account PIN and they don't know it."
+    ]
+  },
+  "medidas": [
+    {
+      "titulo": "Sign in with the QR code or code, not the remote",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "1 min",
+      "para": "todos",
+      "texto": "It's just as fast, and your password never goes through a TV you don't control.",
+      "pasos": {
+        "Netflix": [
+          "On the TV, choose **Sign In** and scan the QR code with your phone's camera.",
+          "Or go to **netflix.com/tv2** on your phone, check that the codes match, and confirm."
+        ],
+        "YouTube": [
+          "On the TV, choose to sign in and scan the QR code.",
+          "Or go to **yt.be/activate** on your phone and enter the code shown on the screen."
+        ]
+      }
+    },
+    {
+      "titulo": "Sign out before you leave",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "2 min",
+      "para": "todos",
+      "texto": "Do it while you pack, in every app you used. If you find another guest's account signed in when you arrive, sign it out without using it.",
+      "pasos": {
+        "YouTube": [
+          "Open the left menu and select your profile picture.",
+          "Select your account and choose **Sign out**."
+        ],
+        "Other apps": [
+          "Look for **Sign out** in the app's settings or your profile. If you can't find it, use the next step from your phone."
+        ]
+      }
+    },
+    {
+      "titulo": "Forgot? Sign out from your phone",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "2 min",
+      "para": "todos",
+      "texto": "It works even after you're home. If you don't see the rental's TV on the list, sign out of all devices and sign back in on your own.",
+      "pasos": {
+        "Netflix": [
+          "In your account, open **Manage Access and Devices**.",
+          "Select the arrow next to the TV and choose **Sign Out**, or scroll to **Sign Out of All Devices** and confirm."
+        ],
+        "YouTube": [
+          "Go to **myaccount.google.com/device-activity**, select the TV and choose **Sign out**.",
+          "Or at **myaccount.google.com/permissions**, select **YouTube on TV** > **Remove Access** (signs out every TV on that account)."
+        ]
+      }
+    },
+    {
+      "titulo": "Don't approve codes you can't see on your screen",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "habit",
+      "para": "todos",
+      "texto": "A sign-in code gives your account to whatever TV is showing it. If someone texts you one (\"enter this code to claim your gift\"), you'd be adding their TV to your account.",
+      "pasos": {
+        "Always": [
+          "Only enter a code at netflix.com/tv2 or yt.be/activate if it's showing on the TV in front of you.",
+          "If you already entered someone else's code, sign out of all devices as in the previous step."
+        ]
+      }
+    },
+    {
+      "titulo": "Set a PIN for purchases",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "2 min",
+      "para": "avanzado",
+      "texto": "It's your backup for the day you forget to sign out: without the PIN, nobody buys or subscribes on your account.",
+      "pasos": {
+        "Prime Video": [
+          "On the Prime Video website, go to Your Profiles, select **Edit profile**, choose the account holder's profile and select **Manage** next to **Account PIN and locks**.",
+          "Select **Create** next to **Prime Video Account PIN**. Amazon says it applies across all your devices."
+        ],
+        "Other services": [
+          "Look in your account settings for a PIN or purchase control for rentals and purchases."
+        ]
+      }
+    },
+    {
+      "titulo": "Review your device list after every trip",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "3 min",
+      "para": "avanzado",
+      "texto": "Hotel TVs, friends' TVs, the old one you gave away: the list fills up without you noticing. Sign out of anything you don't recognize or use.",
+      "pasos": {
+        "Netflix": [
+          "**Manage Access and Devices**: review the list and sign out of what you don't need. Netflix says devices not active in the last 90 days may not be listed."
+        ],
+        "Google": [
+          "Review **myaccount.google.com/device-activity** and sign out of anything you don't recognize."
+        ]
+      }
+    }
+  ],
+  "comprobar": [
+    {
+      "titulo": "The TVs on your Netflix",
+      "texto": "Under **Manage Access and Devices** you should see only devices you recognize. If there's a TV that isn't yours, sign it out."
+    },
+    {
+      "titulo": "Your devices in Google",
+      "texto": "myaccount.google.com/device-activity shows the devices signed in to your Google Account, including TVs with YouTube."
+    },
+    {
+      "titulo": "YouTube on TV access",
+      "texto": "At myaccount.google.com/permissions you'll see whether **YouTube on TV** has access to your account. If you no longer use YouTube on any TV, you can remove it."
+    }
+  ],
+  "innecesario": [
+    {
+      "titulo": "Swearing off hotel TVs",
+      "texto": "You don't have to watch everything on your phone. Using your account on someone else's TV is reasonable if you sign in with a code and sign out when you leave."
+    },
+    {
+      "titulo": "Changing your password every time",
+      "texto": "If you signed in with the QR code or code, the TV never saw your password: signing out is enough. If you typed it with the remote and changing it makes you feel better, go ahead, but signing out of all devices is what actually kicks the TV out."
+    },
+    {
+      "titulo": "A VPN or antivirus for the TV",
+      "texto": "The risk isn't the network or a virus: it's a session left open. Neither tool closes it for you."
+    },
+    {
+      "titulo": "Factory resetting the rental's TV",
+      "texto": "It isn't yours and it isn't necessary. Signing out of the apps you used (or doing it remotely) is enough."
+    }
+  ],
+  "mito": {
+    "mito": "\"When I check out, the TV wipes itself.\"",
+    "realidad": "Turning off the TV doesn't end anything: the session stays open until someone signs out on the TV or you revoke it from your account. That's why Netflix lets you sign out of **a device you no longer have access to** from its device management page.",
+    "fuente": {
+      "titulo": "Netflix: How to sign out of a device",
+      "url": "https://help.netflix.com/en/node/128180"
+    }
+  },
+  "tecnico": [
+    {
+      "titulo": "The device authorization grant (RFC 8628)",
+      "parrafos": [
+        "Code-based sign-in follows the OAuth 2.0 [[flujo|device authorization grant]], which RFC 8628 defines for internet-connected devices with limited input and which names smart TVs as an example. The TV asks the server for a `device_code` (never shown) and a short `user_code`, which is the one on screen; you approve it on your phone, and the TV, which has been polling the server, receives its credentials.",
+        "The RFC recommends a very high-entropy `device_code`, rate-limiting attempts on the `user_code`, and an expiry for both (`expires_in`). What the TV receives is an access token, usually alongside a refresh token that lets it renew access without asking you again. That's the session that \"survives\" being turned off: until it's revoked, it keeps working."
+      ]
+    },
+    {
+      "titulo": "Device code phishing",
+      "parrafos": [
+        "Section 5.4 of the same RFC warns about the risk: the flow can be started on a device **in an attacker's possession**. If they convince you to approve their `user_code`, their TV (or their script) is authorized on your account without needing your password or your second factor, because you're the one approving it.",
+        "That's why the standard recommends that the service tell users they're authorizing a device and ask them to confirm it's in their possession, and that the code last only as long as needed. The practical rule for users is the same: only approve the code shown on the screen in front of you."
+      ]
+    },
+    {
+      "titulo": "Revoking: what \"sign out of all devices\" does",
+      "parrafos": [
+        "Signing out remotely invalidates the tokens the service issued to those devices; the next time the TV tries to use them, the server rejects them and asks it to sign in again. In Google, each grant is listed separately: removing **YouTube on TV** on the permissions page signs out every TV using YouTube with your account without touching your other sessions.",
+        "One useful caveat: Netflix's device list can take up to 48 hours to show a new device and doesn't include ones inactive for more than 90 days. If you're looking for a specific TV and it isn't there, the all-devices option is the one that always works."
+      ]
+    }
+  ],
+  "glosario": {
+    "sesion": [
+      "Session",
+      "The state of being signed in to an account on a device. It's kept alive by a digital pass (token) the service issues at sign-in, which keeps working until it's ended or revoked."
+    ],
+    "vinculacion": [
+      "Sign-in code",
+      "A short code the TV displays so you can approve its access from another device where you're already signed in. It expires shortly."
+    ],
+    "flujo": [
+      "Device authorization grant",
+      "A standard OAuth 2.0 method (RFC 8628) for signing in on devices that are hard to type on, like TVs or game consoles, by approving access from your phone or computer."
+    ],
+    "kev": [
+      "KEV",
+      "The catalog of exploited vulnerabilities maintained by CISA, the U.S. cybersecurity agency. If a flaw is on it, it's being attacked in the real world."
+    ]
+  },
+  "fuentes": [
+    {
+      "titulo": "Netflix: How to sign out of a device",
+      "url": "https://help.netflix.com/en/node/128180"
+    },
+    {
+      "titulo": "Netflix: How to sign in to Netflix (QR code and TV code)",
+      "url": "https://help.netflix.com/en/node/311830241325668"
+    },
+    {
+      "titulo": "YouTube: Sign out or remove an account from YouTube on your TV or game console",
+      "url": "https://support.google.com/youtube/answer/7612539?hl=en"
+    },
+    {
+      "titulo": "YouTube: Sign in to the YouTube app on your smart TV or game console",
+      "url": "https://support.google.com/youtube/answer/3015415?hl=en"
+    },
+    {
+      "titulo": "Amazon: Set up a Prime Video Account PIN on Web",
+      "url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=G2NLF42JTSS9SDK3"
+    },
+    {
+      "titulo": "National Cybersecurity Alliance: Public computers and Wi-Fi",
+      "url": "https://staysafeonline.org/resources/public-computers-and-wi-fi/"
+    },
+    {
+      "titulo": "IETF: RFC 8628, OAuth 2.0 Device Authorization Grant",
+      "url": "https://www.rfc-editor.org/rfc/rfc8628"
+    }
+  ]
+}

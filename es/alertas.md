@@ -4,6 +4,9 @@ Todas las alertas publicadas en el semáforo, por fecha. Cada vulnerabilidad apa
 
 | Fecha | Nivel | Alerta | CVE |
 |---|---|---|---|
+| [16/12/2026](ediciones/2026/12/2026-12-16.md) | Crítico | VMware vCenter: el segundo fallo para saltarse el inicio de sesión, parcheado el 24/11, ya se está explotando | CVE-2026-123903 |
+| [16/12/2026](ediciones/2026/12/2026-12-16.md) | Crítico | ONLYOFFICE Workspace: fallo crítico en la página de inicio de sesión que permite tomar el servidor, ya explotado | CVE-2026-142119 |
+| [16/12/2026](ediciones/2026/12/2026-12-16.md) | Informativo | Apple: iOS 27.3 y macOS 27.3 corrigen más de un centenar de fallos, ninguno explotado | CVE-2026-145401, CVE-2026-132409 |
 | [15/12/2026](ediciones/2026/12/2026-12-15.md) | Atención | Ledger: si enviaste bitcoin desde una cuenta Taproot con la app de Bitcoin anterior a la 2.6.0, actualiza y mueve los fondos |  |
 | [15/12/2026](ediciones/2026/12/2026-12-15.md) | Atención | Mailbird Next para Windows: algunos instaladores y actualizaciones de la versión 4.38.2 llevaban malware |  |
 | [14/12/2026](ediciones/2026/12/2026-12-14.md) | Atención | HCP Terraform, suspendido tras un acceso no autorizado: HashiCorp pide no actualizar en automático |  |
