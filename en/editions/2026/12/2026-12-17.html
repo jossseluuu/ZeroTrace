@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-fZdrHzD+3EXvMvYRCy3F7Uswl8Pn/SJBLml3OJDHNQM='; script-src 'sha256-oxRmiRzC5fbd4cIYwolb1oCJ0HBxeyts7gXYEEf06dw='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="That prompt shows up when someone has passed the first step, almost always your password, and only needs your OK. Why attackers keep sending it until someone accepts out of fatigue, what to do in the next five minutes, and what you don&#x27;t need to do.">
+<title>If your phone asks &quot;Trying to sign in?&quot; and it isn&#x27;t you, tap No and change your password · ZeroTrace</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%279%27 width=%2714%27 height=%2732%27 rx=%277%27 fill=%27%231a2233%27/%3E%3Ccircle cx=%2716%27 cy=%277%27 r=%274%27 fill=%27%23e0402f%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%274%27 fill=%27%23f0a817%27/%3E%3Ccircle cx=%2716%27 cy=%2725%27 r=%274%27 fill=%27%232fbf78%27/%3E%3C/svg%3E">
+<link rel="alternate" hreflang="es" href="../../../../es/ediciones/2026/12/2026-12-17.html">
+<link rel="alternate" type="application/rss+xml" title="ZeroTrace" href="../../../feed.xml">
+<style>
+:root{--paper:#f2f4f7;--surface:#fff;--sunken:#e8ecf2;--ink:#1a2233;--muted:#5a6578;--line:#d9dee6;
+--accent:#2445c8;--accent-soft:#e3e8fb;--rojo:#c33b2e;--rojo-soft:#fae6e3;--amarillo:#a86d00;--amarillo-soft:#fbefd6;
+--verde:#23855a;--verde-soft:#ddf1e6;--lamp-off:#2b3446;--housing:#1a2233;
+--serif:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;
+--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+--mono:ui-monospace,"SF Mono","Cascadia Mono",Consolas,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0f1626;--surface:#172036;--sunken:#1d2740;
+--ink:#e7ebf3;--muted:#9aa6bc;--line:#2a3552;--accent:#93a8ff;--accent-soft:#1f2b52;--rojo:#ff8577;--rojo-soft:#3b1c22;
+--amarillo:#f2be4e;--amarillo-soft:#3a2d14;--verde:#5fd39a;--verde-soft:#123327;--lamp-off:#243049;--housing:#0a0f1b;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0f1626;--surface:#172036;--sunken:#1d2740;--ink:#e7ebf3;--muted:#9aa6bc;--line:#2a3552;
+--accent:#93a8ff;--accent-soft:#1f2b52;--rojo:#ff8577;--rojo-soft:#3b1c22;--amarillo:#f2be4e;--amarillo-soft:#3a2d14;
+--verde:#5fd39a;--verde-soft:#123327;--lamp-off:#243049;--housing:#0a0f1b;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans)}
+a{color:var(--accent);text-underline-offset:3px}
+code{font:.86em var(--mono);background:var(--sunken);padding:.12em .38em;border-radius:4px;white-space:nowrap}
+strong{font-weight:650}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.measure{max-width:44rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* barra superior */
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 90%,transparent);
+backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:10px;min-height:56px;flex-wrap:wrap;padding-block:6px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.03em;font-size:1.08rem;color:var(--ink);text-decoration:none;margin-right:auto}
+.brand i{display:inline-grid;grid-auto-flow:row;gap:2px;padding:3px;border-radius:5px;background:var(--housing)}
+.brand i b{width:5px;height:5px;border-radius:50%;background:var(--lamp-off)}
+.brand i b.on{background:var(--amarillo)}
+.nav{display:flex;gap:14px;font-size:.88rem;margin-right:6px}
+.nav a{color:var(--muted);text-decoration:none}.nav a:hover,.nav a[aria-current]{color:var(--ink)}
+.controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--surface)}
+.seg button{border:0;background:none;color:var(--muted);font:600 .8rem var(--sans);padding:5px 10px;border-radius:6px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 .8rem var(--sans);
+padding:6px 10px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+
+/* cabecera de la edición */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center;padding:48px 0 28px}
+.hero .date{color:var(--muted);font-size:.92rem;margin:0}
+.hero h1{font-size:clamp(2rem,5.2vw,3.3rem);line-height:1.05;letter-spacing:-.035em;font-weight:800;margin:12px 0 14px;text-wrap:balance}
+.hero .sub{font:1.2rem/1.5 var(--serif);color:var(--muted);margin:0 0 18px;max-width:38rem;text-wrap:pretty}
+.facts{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-size:.88rem;margin:0;padding:0;list-style:none}
+.facts li{display:flex;gap:6px;align-items:center}
+
+/* el semáforo: la pieza característica */
+.light{display:flex;flex-direction:column;align-items:center;gap:12px}
+.housing{background:var(--housing);border-radius:28px;padding:14px;display:grid;gap:12px;
+box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 18px 40px -18px rgba(10,20,40,.55)}
+.lamp{width:46px;height:46px;border-radius:50%;background:var(--lamp-off)}
+.lamp.on.rojo{background:radial-gradient(circle at 35% 35%,#ffb3a8,#e0402f 60%,#a5281c);box-shadow:0 0 22px 4px rgba(224,64,47,.55)}
+.lamp.on.amarillo{background:radial-gradient(circle at 35% 35%,#ffe7a6,#f0a817 60%,#b97800);box-shadow:0 0 22px 4px rgba(240,168,23,.5)}
+.lamp.on.verde{background:radial-gradient(circle at 35% 35%,#b7f5d2,#2fbf78 60%,#1a8150);box-shadow:0 0 22px 4px rgba(47,191,120,.45)}
+.light .label{font-weight:700;font-size:.95rem;text-align:center}
+
+/* secciones */
+main section{padding:30px 0;border-top:1px solid var(--line)}
+main section:first-of-type{border-top:0}
+h2{font-size:1.4rem;letter-spacing:-.02em;line-height:1.2;margin:0 0 6px;font-weight:750}
+.lede{color:var(--muted);margin:0 0 18px;max-width:44rem}
+h3{font-size:1.08rem;letter-spacing:-.01em;margin:24px 0 6px;font-weight:700}
+.prose p{font:1.075rem/1.72 var(--serif);margin:0 0 14px;max-width:44rem;text-wrap:pretty}
+.deep-tag{display:inline-block;font:600 .72rem var(--sans);color:var(--accent);background:var(--accent-soft);
+border-radius:4px;padding:2px 7px;margin-left:8px;vertical-align:3px}
+[data-level="basic"] .deep{display:none!important}
+
+/* alertas */
+.alertas{display:grid;gap:12px}
+.alerta{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:6px 12px 12px 6px;padding:16px 20px}
+.alerta.rojo{border-left-color:var(--rojo)}.alerta.amarillo{border-left-color:var(--amarillo)}.alerta.verde{border-left-color:var(--verde)}
+.alerta header{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;margin-bottom:8px}
+.alerta h3{margin:0;font-size:1.05rem}
+.pill{font:700 .72rem var(--sans);padding:2px 8px;border-radius:99px}
+.pill.rojo{background:var(--rojo-soft);color:var(--rojo)}.pill.amarillo{background:var(--amarillo-soft);color:var(--amarillo)}
+.pill.verde{background:var(--verde-soft);color:var(--verde)}
+.alerta dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0;font-size:.95rem}
+.alerta dt{color:var(--muted)}.alerta dd{margin:0}
+.cves{display:flex;flex-wrap:wrap;gap:4px}
+.src{font-size:.84rem;color:var(--muted);margin:10px 0 0}
+.src a{color:var(--muted)}
+.calma{background:var(--verde-soft);border-radius:12px;padding:18px 20px}
+.calma p{margin:4px 0}
+.nota{font-size:.85rem;color:var(--muted);margin:14px 0 0}
+
+/* en pocas palabras */
+.resumen{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:start}
+.esencial{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.esencial h3{margin:0 0 10px}
+.esencial ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.esencial li{padding-left:28px;position:relative;font-weight:600;line-height:1.45}
+.esencial li::before{content:"";position:absolute;left:0;top:.2em;width:16px;height:16px;border-radius:50%;
+background:var(--verde-soft);box-shadow:inset 0 0 0 5px var(--verde)}
+.riesgo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:22px}
+.medidor{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.medidor .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:700}
+.barras{display:grid;grid-template-columns:repeat(3,22px);gap:3px}
+.barras i{height:8px;border-radius:2px;background:var(--sunken)}
+.barras.bajo i:nth-child(-n+1),.barras.medio i:nth-child(-n+2),.barras.alto i{background:var(--ink)}
+.medidor p{margin:0;font-size:.93rem;color:var(--muted)}
+
+/* ataque paso a paso (es una secuencia real) */
+.pasos-ataque{list-style:none;margin:0;padding:0;counter-reset:p;max-width:44rem}
+.pasos-ataque li{counter-increment:p;position:relative;padding:0 0 20px 52px}
+.pasos-ataque li::before{content:counter(p);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;
+display:grid;place-items:center;font-weight:800;background:var(--surface);border:2px solid var(--rojo);color:var(--rojo)}
+.pasos-ataque li:not(:last-child)::after{content:"";position:absolute;left:15px;top:34px;bottom:2px;width:2px;background:var(--line)}
+.pasos-ataque strong{display:block;margin-bottom:2px}
+.pasos-ataque p{margin:0;font:1rem/1.65 var(--serif)}
+
+.puede{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.puede > div{border-radius:12px;padding:16px 20px}
+.puede .si{background:var(--rojo-soft)}.puede .no{background:var(--verde-soft)}
+.puede h3{margin:0 0 8px}
+.puede ul{margin:0;padding-left:18px;display:grid;gap:6px}
+
+/* medidas */
+.medidas{display:grid;gap:14px}
+.medida{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.medida h3{margin:0 0 6px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:0;list-style:none}
+.badges li{font-size:.78rem;border-radius:4px;padding:2px 8px;background:var(--sunken);color:var(--muted)}
+.badges li.alto{background:var(--accent-soft);color:var(--accent);font-weight:650}
+.medida > p{margin:0 0 12px;max-width:44rem}
+.plataformas{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.plataforma{background:var(--sunken);border-radius:8px;padding:10px 14px}
+.plataforma h4{margin:0 0 4px;font-size:.84rem;color:var(--muted)}
+.plataforma ol{margin:0;padding-left:20px;font-size:.94rem;display:grid;gap:3px}
+
+.filas{display:grid;gap:0;max-width:52rem}
+.fila{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--line)}
+.fila:last-child{border-bottom:0}
+.fila h3{margin:0;font-size:1rem}.fila p{margin:0}
+
+.mito{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.mito > div{border-radius:12px;padding:16px 20px;background:var(--surface);border:1px solid var(--line)}
+.mito h3{margin:0 0 6px;font-size:.9rem;color:var(--muted);font-weight:600}
+.mito .creencia p{font:italic 1.15rem/1.5 var(--serif);margin:0}
+.mito .hecho{border-color:var(--verde)}
+
+.tecnico{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-top:6px}
+.tecnico h3:first-child{margin-top:0}
+
+/* glosario */
+.term{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:help;border-bottom:1.5px dotted var(--accent);line-height:inherit}
+[popover].gl-pop{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;
+padding:16px 18px;max-width:min(360px,calc(100vw - 32px));box-shadow:0 18px 50px rgba(0,0,0,.3);font-size:.96rem;line-height:1.5}
+[popover].gl-pop::backdrop{background:rgba(10,15,27,.2)}
+.gl-pop strong{display:block;margin-bottom:4px}
+dl.glos{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:10px 18px;margin:0;max-width:52rem}
+dl.glos dt{font-weight:700}dl.glos dd{margin:0;color:var(--muted)}
+.fuentes{padding-left:20px;font-size:.93rem;display:grid;gap:4px}
+
+footer{border-top:1px solid var(--line);margin-top:24px;padding:24px 0 44px;font-size:.84rem;color:var(--muted)}
+footer p{margin:4px 0}
+
+/* archivo y registro */
+.page-head{padding:44px 0 18px}
+.page-head h1{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.035em;line-height:1.05;margin:0 0 10px;font-weight:800}
+.page-head p{color:var(--muted);margin:0;max-width:40rem;font:1.1rem/1.5 var(--serif)}
+.contadores{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.contadores li{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:5px 12px 5px 6px;font-size:.88rem}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.dot.rojo{background:var(--rojo)}.dot.amarillo{background:var(--amarillo)}.dot.verde{background:var(--verde)}
+.filters{display:grid;gap:10px;margin:18px 0 8px;grid-template-columns:minmax(0,1fr) auto}
+.filters input,.filters select{width:100%;font:inherit;font-size:.95rem;padding:10px 14px;border-radius:10px;
+border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;grid-column:1/-1}
+.chips button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:99px;
+padding:5px 12px;font:600 .82rem var(--sans);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.lista{display:grid;gap:12px;padding:0;margin:14px 0;list-style:none}
+.lista a.entrada{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;text-decoration:none;color:var(--ink);
+background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.lista a.entrada:hover{border-color:var(--accent)}
+.mini{background:var(--housing);border-radius:10px;padding:5px;display:grid;gap:4px}
+.mini b{width:12px;height:12px;border-radius:50%;background:var(--lamp-off)}
+.mini b.on.rojo{background:#e0402f}.mini b.on.amarillo{background:#f0a817}.mini b.on.verde{background:#2fbf78}
+.lista h2{font-size:1.15rem;margin:2px 0 4px}
+.lista p{margin:0;color:var(--muted);font-size:.94rem}
+.lista .meta{font-size:.84rem;color:var(--muted);display:flex;gap:6px 14px;flex-wrap:wrap}
+.grupo{margin:22px 0 0}
+.grupo > h2{font-size:1rem;color:var(--muted);font-weight:650;margin:0 0 10px}
+.vacio{color:var(--muted);padding:30px 0}
+.langs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:24px 0 40px}
+.langs a{display:block;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.langs a:hover{border-color:var(--accent)}
+.langs strong{font-size:1.5rem;display:block}.langs span{color:var(--muted)}
+
+@media (max-width:760px){.hero{grid-template-columns:1fr;gap:22px;padding-top:28px}
+.light{flex-direction:row;justify-content:flex-start}.housing{grid-auto-flow:column;border-radius:22px;padding:10px}
+.lamp{width:30px;height:30px}.resumen{grid-template-columns:1fr}.fila{grid-template-columns:1fr;gap:4px}
+dl.glos{grid-template-columns:1fr;gap:2px}dl.glos dd{margin-bottom:10px}.filters{grid-template-columns:1fr}
+.nav{order:3;width:100%}.controls{flex-wrap:nowrap;gap:4px;width:100%}.seg button{padding:5px 8px}.btn{padding:6px 8px}.alerta dl{grid-template-columns:1fr}.alerta dd{margin-bottom:6px}}
+@media print{.topbar,.controls,.no-print,[popover],.filters{display:none!important}
+:root{--paper:#fff;--surface:#fff;--sunken:#f1f1f1}body{font-size:10.5pt;color:#000}
+[data-level="basic"] .deep{display:block!important}
+.medida,.alerta,.esencial,.medidor,.puede > div,.mito > div,.tecnico{break-inside:avoid;box-shadow:none}
+.lamp.on{box-shadow:none}a{color:#000}.fuentes a::after,.src a::after{content:" (" attr(href) ")";font-size:8.5pt;word-break:break-all}
+.term{border:0}main section{padding:14px 0}}
+</style>
+</head>
+<body data-level="basic">
+<div class="topbar"><div class="wrap">
+<a class="brand" href="../../../index.html"><i aria-hidden="true"><b></b><b class="on"></b><b></b></i>ZeroTrace</a>
+<nav class="nav" aria-label="ZeroTrace"><a href="../../../index.html">Editions</a>
+<a href="../../../alerts.html">Alert log</a></nav>
+<div class="controls"><div class="seg" role="group" aria-label="Reading level"><button type="button" data-level-btn="basic" aria-pressed="true">Basic</button><button type="button" data-level-btn="deep" aria-pressed="false">Deep dive</button></div>
+<div class="seg" role="group" aria-label="Theme">
+<button type="button" data-theme-btn="auto" aria-pressed="true" title="Automatic">A<span class="sr"> Automatic</span></button>
+<button type="button" data-theme-btn="light" aria-pressed="false" title="Light">☀︎<span class="sr"> Light</span></button>
+<button type="button" data-theme-btn="dark" aria-pressed="false" title="Dark">☾<span class="sr"> Dark</span></button></div>
+<button type="button" class="btn" data-print title="Print">⎙<span class="sr"> Print</span></button>
+<a class="btn" href="../../../../es/ediciones/2026/12/2026-12-17.html" hreflang="es">Español</a>
+</div></div></div>
+<main class="wrap">
+<header class="hero">
+<div><p class="date">Thursday, December 17, 2026 · 🔑 Identity and accounts</p>
+<h1>If your phone asks "Trying to sign in?" and it isn't you, tap No and change your password</h1><p class="sub">That prompt shows up when someone has passed the first step, almost always your password, and only needs your OK. Why attackers keep sending it until someone accepts out of fatigue, what to do in the next five minutes, and what you don't need to do.</p>
+<ul class="facts"><li>Reading time: 3 min · Deep dive: 8 min</li><li>📱 Smartphone</li><li>📲 Tablet</li><li>💻 Laptop</li><li>🖥️ Desktop</li></ul></div>
+<div class="light" role="img" aria-label="Today's status: Heads-up day"><div class="housing"><div class="lamp rojo"></div><div class="lamp amarillo on"></div><div class="lamp verde"></div></div>
+<div class="label">Heads-up day</div></div>
+</header>
+
+<section aria-labelledby="s-sem"><h2 id="s-sem">Today's status</h2><div class="alertas"><article class="alerta rojo" id="2026-12-17-cisco-asa-ftd-vpn">
+<header><span class="pill rojo">Critical</span><h3>Cisco ASA and FTD firewalls: maximum-severity VPN flaw, already exploited and with no workaround</h3></header>
+<dl><dt>Who it affects</dt><dd>Businesses and organizations with <strong>Cisco Secure Firewall ASA or FTD</strong> firewalls that have SSL VPN or IKEv2 remote access VPN with client services enabled. Your home devices aren't affected.</dd>
+<dt>What to do</dt><dd>If you manage one, check your release in the <strong>Cisco Software Checker</strong> and install the fixed one as soon as possible: Cisco says <strong>there are no workarounds</strong>. Then check whether the device was exposed, because updating doesn't remove anyone who already got in.</dd>
+<dt class="deep">Details</dt><dd class="deep">Cisco published the advisory on December 16 (CVE-2026-131524, CVSS 10.0): a heap overflow in the VPN web server lets an unauthenticated attacker run code as root or reload the device. Cisco's PSIRT learned of real attacks in November. CISA added it to its Known Exploited Vulnerabilities catalog the same day.<div class="cves"><code>CVE-2026-131524</code></div></dd></dl>
+<p class="src"><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV" rel="noopener noreferrer">Cisco: Security advisory cisco-sa-asaftd-vpn-rce-r4rHZ4QV</a> · <a href="https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html" rel="noopener noreferrer">The Hacker News: Cisco discloses actively exploited CVSS 10.0 VPN RCE flaw in ASA and FTD firewalls</a></p></article><article class="alerta rojo" id="2026-12-17-windows-http-sys-iis2bleed">
+<header><span class="pill rojo">Critical</span><h3>IIS2Bleed: the HTTP.sys flaw in Windows servers running IIS is now seeing attack attempts</h3></header>
+<dl><dt>Who it affects</dt><dd>Windows servers running IIS with HTTP/2 or HTTP/3 enabled that don't have the December update yet, especially if they host ASP.NET apps. HTTP/1.1 isn't affected. You don't need to do anything special on your home computer.</dd>
+<dt>What to do</dt><dd>Install the December Windows security update and restart. If you can't yet, <strong>disable HTTP/2 and HTTP/3 in HTTP.sys</strong>. If the server was exposed before patching, rotate the ASP.NET <code>machineKey</code> and any passwords stored in <code>web.config</code>: the patch doesn't invalidate anything already stolen.</dd>
+<dt class="deep">Details</dt><dd class="deep">Microsoft fixed it on December 8 (CVE-2026-145705) and rates it as an information disclosure (CVSS 7.5): without signing in, an attacker can read chunks of server memory, which may hold keys and passwords. With the ASP.NET <code>machineKey</code>, the researchers reached code execution. CISA added it to its Known Exploited Vulnerabilities catalog on December 16, and a security firm has logged exploitation attempts against its honeypots.<div class="cves"><code>CVE-2026-145705</code></div></dd></dl>
+<p class="src"><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705" rel="noopener noreferrer">Microsoft: Security Update Guide, CVE-2026-145705</a> · <a href="https://thehackernews.com/2026/12/hackers-begin-probing-microsoft.html" rel="noopener noreferrer">The Hacker News: Hackers begin probing Microsoft IIS2Bleed flaw</a> · <a href="https://bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce" rel="noopener noreferrer">BleepingComputer: Windows IIS2Bleed flaw lets hackers steal ASP.NET keys, gain RCE</a></p></article><article class="alerta amarillo" id="2026-12-17-chrome-159-0-8154-107">
+<header><span class="pill amarillo">Heads-up</span><h3>Chrome 159.0.8154.107 fixes 236 flaws, 22 of them critical</h3></header>
+<dl><dt>Who it affects</dt><dd>Anyone using Google Chrome on Windows, Mac, Linux, or Android.</dd>
+<dt>What to do</dt><dd>On a computer, go to <strong>Help &gt; About Google Chrome</strong> until you see <strong>159.0.8154.107</strong> (or .108 on Windows and Mac) and <strong>relaunch the browser</strong>. On Android, update Chrome from Google Play.</dd>
+<dt class="deep">Details</dt><dd class="deep">Google shipped the release on December 15, just a week after Chrome 159. Of the 236 security fixes, 22 are critical: almost all use-after-free bugs in components such as Tint and Dawn (graphics), Network, SVG, Layout, or Core (including CVE-2026-153134, CVE-2026-153268, CVE-2026-153270, CVE-2026-153124, CVE-2026-153260, and CVE-2026-153226). Google doesn't say any of them is being exploited, but that's too many critical bugs to let slide.<div class="cves"><code>CVE-2026-153134</code><code>CVE-2026-153268</code><code>CVE-2026-153270</code><code>CVE-2026-153124</code><code>CVE-2026-153260</code><code>CVE-2026-153226</code></div></dd></dl>
+<p class="src"><a href="https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html" rel="noopener noreferrer">Google: Stable Channel Update for Desktop, Chrome 159.0.8154.107 (Dec 15)</a></p></article><article class="alerta verde" id="2026-12-17-firefox-162-0-1">
+<header><span class="pill verde">For your information</span><h3>Firefox 162.0.1 fixes a high-impact flaw</h3></header>
+<dl><dt>Who it affects</dt><dd>Anyone using Firefox on a computer.</dd>
+<dt>What to do</dt><dd>Open <strong>Menu &gt; Help &gt; About Firefox</strong>: it will download <strong>162.0.1</strong> and ask you to restart.</dd>
+<dt class="deep">Details</dt><dd class="deep">Mozilla published advisory MFSA 2026-142 on December 15: it fixes an invalid pointer in the layout component for generated content, lists, and counters (CVE-2026-151049), rated high impact. Mozilla doesn't say it's being exploited.<div class="cves"><code>CVE-2026-151049</code></div></dd></dl>
+<p class="src"><a href="https://www.mozilla.org/en-US/security/advisories/mfsa2026-142/" rel="noopener noreferrer">Mozilla: Security advisory MFSA 2026-142</a></p></article></div><p class="nota">The day's color reflects the impact on the general public. Each alert has its own color for the people it affects. <a href="../../../alerts.html">See every alert we've issued</a>.</p></section>
+
+<section aria-labelledby="s-b"><h2 id="s-b">In a nutshell</h2>
+<div class="resumen"><div class="prose"><p>You have <button type="button" class="term" popovertarget="g-2fa">two-step verification</button> turned on and, out of nowhere, your phone shows an <button type="button" class="term" popovertarget="g-push">approval prompt</button>: "Trying to sign in?", with a device, a time, and a place. You weren't signing in to anything. <strong>That prompt isn't a glitch: it's a sign that someone just typed your password correctly</strong> on another device and is waiting for you to let them in.</p><p>The answer is always the same: <strong>tap No</strong>. As long as you don't approve, they don't get in. What matters comes next: if someone else has your password, change it today, because they'll try again. And if prompts keep coming one after another, it's not a bug: it's a technique meant to get you to accept one by mistake or just to make them stop. It's called <button type="button" class="term" popovertarget="g-fatiga">MFA fatigue</button>.</p><p>Sometimes the prompt comes with a text or a call from someone claiming to be "from support" who asks you to approve it or read them the code on your screen. <strong>No legitimate person needs you to approve a sign-in you didn't start</strong>, or to read them a code.</p></div>
+<aside class="esencial"><h3>The essentials</h3><ul><li>If you weren't signing in, tap No (or don't tap Allow). Every time.</li><li>The prompt almost always means your password is no longer secret: change it from the official app or website, not from a link.</li><li>A string of prompts is an attack, not a phone problem. Don't accept one to make them stop.</li><li>Never approve or read out a code because someone asks you to by phone, text, or chat.</li></ul></aside></div>
+<h3>Real-world risk</h3><div class="riesgo"><div class="medidor"><div class="top"><span>Likelihood: medium</span>
+<span class="barras medio" aria-hidden="true"><i></i><i></i><i></i></span></div><p>It only happens if someone already has your password (from a data breach, a fake website, or malware). It's not the most common scenario, but when it happens, the prompt is your last chance to stop it.</p></div><div class="medidor"><div class="top"><span>Impact: high</span>
+<span class="barras alto" aria-hidden="true"><i></i><i></i><i></i></span></div><p>If you approve by mistake, the other person gets in as you. If it's your email or your Google, Apple, or Microsoft account, they can recover the rest of your accounts from there.</p></div></div></section>
+
+<section class="deep" aria-labelledby="s-c"><h2 id="s-c">How it works</h2><div class="prose"><h3>What that prompt is actually telling you</h3><p>For most accounts, the approval prompt is the <strong>second step</strong>: it only appears once someone has passed the first, usually the password. Google shows it with the title <strong>"Trying to sign in?"</strong> and includes the device, location, and time of the attempt. Its own help page is blunt: if you didn't try to sign in, tap <strong>No</strong> to protect your account, and if someone accessed it without permission, change your password.</p><p>In other words, the prompt doesn't tell you someone got in. It tells you <strong>someone is at the door with your key</strong> and only needs your permission. That's why tapping No works, but isn't enough: they still have the password.</p><h3>Fatigue: asking until you say yes</h3><p>The Cybersecurity and Infrastructure Security Agency (CISA) describes the attack like this: someone with your password repeatedly triggers approval requests to your phone, sometimes hundreds in a short time, hoping you'll accept one by accident, to make them stop, or because it looks legitimate. It calls this "MFA fatigue" or push bombing.</p><p>It's not theoretical. In September 2022, Uber explained that an attacker had likely bought a contractor's password after the contractor's personal device was infected. Each attempt sent an approval request that initially blocked access, <strong>until the contractor accepted one</strong> and the attacker got in.</p><h3>The number you have to match</h3><p>The defense vendors have adopted is <button type="button" class="term" popovertarget="g-emparejamiento">number matching</button>: the screen where the sign-in is happening shows a number, and you have to type or tap that same number on your phone. If you're not looking at that screen, <strong>you don't know the number and can't approve by accident</strong>. Microsoft now applies it to every Microsoft Authenticator notification for work or school accounts, and Google asks for it on some sign-ins.</p><p>If a prompt ever asks you for a number you can't see on any screen of yours, you have your answer: it isn't you.</p><h3>Apple works differently: Allow shows you a code</h3><p>On an Apple Account with two-factor authentication, the prompt goes to your trusted devices and may include a map of the <strong>approximate location</strong> of the attempt. Apple notes that location is based on the new device's IP address, so it may reflect the network rather than the exact place. If you tap <strong>Allow</strong>, your device shows a six-digit code that has to be entered on the other device.</p><p>So with Apple, the real risk is different: someone talking you into <strong>reading them that code</strong>. The Federal Trade Commission (FTC) sums it up in one rule: don't share your verification code with someone if you didn't contact them first.</p></div></section>
+
+<section class="deep" aria-labelledby="s-a"><h2 id="s-a">What an attack looks like</h2><ol class="pasos-ataque"><li><strong>The password is already out</strong><p>The attacker got it from another site's breach where you reused it, from a fake page, or from malware on one of your devices.</p></li><li><strong>The sign-in attempt</strong><p>They enter it on your email or account sign-in page. The service asks for the second step, and you get the prompt with their device and approximate location.</p></li><li><strong>The persistence</strong><p>If you say no, they try again. They may do it in the middle of the night, when it's easier to accept half asleep, or in bursts so your phone won't stop buzzing.</p></li><li><strong>The nudge</strong><p>Sometimes they add a text or a call: "This is tech support, approve the notification to stop the problem" or "Read me the code you just got."</p></li><li><strong>The accidental yes</strong><p>If you accept even once, they get in with a valid session. The first thing they usually try is changing the recovery email or phone so you can't kick them out.</p></li></ol></section>
+
+<section class="deep" aria-labelledby="s-p"><h2 id="s-p">What an attacker can and can't do</h2>
+<div class="puede"><div class="si"><h3>Can</h3><ul><li>Send you as many prompts as the service allows, at any hour.</li><li>See which accounts use that password and try it on other sites.</li><li>Text or call you pretending to be tech support so you approve or read them a code.</li><li>Get into your account if you approve a single request or give them the code.</li></ul></div><div class="no"><h3>Can't</h3><ul><li>Get in as long as you tap No or don't tap Allow: they're missing the second step.</li><li>Guess the number you have to match if you're not looking at their screen.</li><li>Use the stolen password after you change it, or sessions you've signed out.</li><li>Take over your phone just by sending you prompts.</li></ul></div></div></section>
+
+<section aria-labelledby="s-m"><h2 id="s-m">What to do</h2><div class="medidas"><article class="medida"><h3>Tap No on a prompt you didn't expect</h3>
+<ul class="badges"><li class="alto">Impact: high</li><li>Effort: low</li>
+<li>⏱ 10 sec</li><li>For: everyone</li></ul>
+<p>It's the right answer even if you're unsure: if it really was you, just try again.</p><div class="plataformas"><div class="plataforma"><h4>Google Account</h4><ol><li>On the <strong>"Trying to sign in?"</strong> prompt, tap <strong>No, don't allow</strong>.</li></ol></div><div class="plataforma"><h4>Apple Account</h4><ol><li>Don't tap <strong>Allow</strong>: dismiss the prompt.</li><li>If you already tapped it, don't read the code to anyone.</li></ol></div><div class="plataforma"><h4>Microsoft Authenticator and other authenticator apps</h4><ol><li>Deny the request and don't enter any number you can't see on a screen of your own.</li></ol></div></div></article><article class="medida"><h3>Change that account's password</h3>
+<ul class="badges"><li class="alto">Impact: high</li><li>Effort: low</li>
+<li>⏱ 5 min</li><li>For: everyone</li></ul>
+<p>The prompt means your password is in someone else's hands. Replace it with a new, unique one generated by your password manager. If you used it on other sites, change it there too, starting with your email.</p><div class="plataformas"><div class="plataforma"><h4>Google Account</h4><ol><li>If you get the <strong>"Did you just sign in?"</strong> alert, tap <strong>No, it's not me</strong> (it signs your account out on all other devices), then <strong>Change password</strong>.</li></ol></div><div class="plataforma"><h4>Microsoft account</h4><ol><li>Go to <code>account.microsoft.com/security</code> &gt; <strong>Security basics</strong> &gt; <strong>Change password</strong>.</li></ol></div><div class="plataforma"><h4>Apple Account</h4><ol><li>On iPhone: <strong>Settings</strong> &gt; your name &gt; <strong>Sign-In &amp; Security</strong> &gt; <strong>Change Password</strong>.</li></ol></div></div></article><article class="medida"><h3>Check recent activity and sign out of anything you don't recognize</h3>
+<ul class="badges"><li class="medio">Impact: medium</li><li>Effort: low</li>
+<li>⏱ 5 min</li><li>For: everyone</li></ul>
+<p>Make sure nobody actually got in and that your recovery email or phone hasn't been changed.</p><div class="plataformas"><div class="plataforma"><h4>Google Account</h4><ol><li>Open <code>myaccount.google.com/security-checkup</code> (Security Checkup) and review devices, recent activity, and recovery methods.</li></ol></div><div class="plataforma"><h4>Microsoft account</h4><ol><li>In <strong>Security basics</strong>, select <strong>Review activity</strong>.</li><li>If a sign-in is under <strong>Unusual activity</strong>, expand it and select <strong>This wasn't me</strong>; if it's under <strong>Recent activity</strong>, select <strong>Secure your account</strong>.</li></ol></div></div></article><article class="medida"><h3>Never approve or read out codes because someone asks</h3>
+<ul class="badges"><li class="alto">Impact: high</li><li>Effort: low</li>
+<li>⏱ habit</li><li>For: everyone</li></ul>
+<p>No bank, carrier, or tech support team needs you to approve a sign-in you didn't start or to read them a code. If someone calls asking for that, hang up and contact them yourself through the official channel.</p><div class="plataformas"><div class="plataforma"><h4>Always</h4><ol><li>Only approve what you just started yourself, right now, on a device in front of you.</li><li>When in doubt, deny: you can always try again.</li></ol></div></div></article><article class="medida deep"><h3>Switch your main accounts to a passkey<span class="deep-tag">Deep-dive level</span></h3>
+<ul class="badges"><li class="alto">Impact: high</li><li>Effort: medium</li>
+<li>⏱ 10 min</li><li>For: advanced</li></ul>
+<p>With a <button type="button" class="term" popovertarget="g-passkey">passkey</button> there's no password to steal and no prompt to accept out of fatigue: your device only signs the sign-in on the legitimate site. CISA recommends this kind of phishing-resistant verification as the primary protection against fatigue attacks.</p><div class="plataformas"><div class="plataforma"><h4>Email and main account</h4><ol><li>In your Google, Apple, or Microsoft account security settings, look for <strong>Passkeys</strong> and create one on your phone.</li><li>Keep another recovery method in case you lose the device.</li></ol></div></div></article><article class="medida deep"><h3>If you manage work accounts: number matching and watching denials<span class="deep-tag">Deep-dive level</span></h3>
+<ul class="badges"><li class="alto">Impact: high</li><li>Effort: medium</li>
+<li>⏱ 1 hr</li><li>For: advanced</li></ul>
+<p>For organizations still using approval prompts, CISA calls number matching one of the best interim mitigations and recommends investigating denied requests, since they may mean a password has been compromised.</p><div class="plataformas"><div class="plataforma"><h4>In your identity console</h4><ol><li>Confirm number matching is on for every notification.</li><li>Set up an alert when a user denies several requests in a row, and force a password reset.</li><li>Tell employees to report any request they didn't start.</li></ol></div></div></article></div></section>
+
+<section aria-labelledby="s-v"><h2 id="s-v">Check it yourself</h2><div class="filas"><div class="fila"><h3>Which verification methods you have</h3><p>In your account's security settings, check which phones, apps, and keys are listed. If there's one you don't recognize, remove it and change your password.</p></div><div class="fila"><h3>Where sign-ins came from</h3><p>The device and recent activity lists from Google, Apple, or Microsoft tell you whether someone actually got in. Remember the location is approximate and based on the IP address.</p></div><div class="fila"><h3>Whether the prompts stop</h3><p>After you change the password, approval prompts should stop. If they keep coming, your account may allow passwordless sign-in or the new password may also have leaked: review your methods and activity again.</p></div></div></section>
+
+<section class="innecesario" aria-labelledby="s-n"><h2 id="s-n">What you don't need to do</h2><div class="filas"><div class="fila"><h3>Turning off two-step verification because it's annoying</h3><p>It's exactly what stopped the attacker. Removing it would let them in with just the password.</p></div><div class="fila"><h3>Wiping your phone or changing your number</h3><p>Getting prompts doesn't mean your phone is infected: the attempt is coming from another device. What needs changing is the account password.</p></div><div class="fila"><h3>Panicking over the city on the map</h3><p>The location is estimated from the IP address and is approximate. It might be a nearby city, your carrier's, or a VPN's. Wherever it is, if it wasn't you, the answer is No.</p></div><div class="fila"><h3>Responding to or reporting every prompt one by one</h3><p>Denying them and changing your password is enough. You don't need to reply to messages or call anyone who contacted you.</p></div></div></section>
+
+<section aria-labelledby="s-mi"><h2 id="s-mi">Myth and reality</h2>
+<div class="mito"><div class="creencia"><h3>What people think</h3><p>"I have two-step verification turned on, so nobody can get into my account."</p></div>
+<div class="hecho"><h3>What actually happens</h3><p>Two-step verification only works if you're the one taking the second step and you know what you're approving. CISA documents attacks that send request after request until the person accepts one by mistake or out of fatigue. <strong>The second step protects you as long as you say No: it's your decision, not an automatic shield.</strong></p><p class="src"><a href="https://www.cisa.gov/sites/default/files/publications/fact-sheet-implement-number-matching-in-mfa-applications-508c.pdf" rel="noopener noreferrer">CISA: Implementing number matching in MFA applications</a></p></div></div></section>
+
+<section class="deep" aria-labelledby="s-t"><h2 id="s-t">For technical readers</h2><div class="tecnico prose"><h3>What NIST now says about one-tap approvals</h3><p>Revision 4 of NIST's Digital Identity Guidelines (SP 800-63B-4, section 3.1.3) no longer accepts out-of-band authenticators where the user just approves on the secondary channel, and explains why: fatigue attacks, where the attacker generates many requests and the subscriber may approve one to eliminate the annoyance. It adds that <strong>presenting a list of secrets to compare isn't sufficient either</strong>: the secret has to be transferred from the primary channel to bind the approval to that specific transaction.</p><p>Section 3.1.3.2 also asks verifiers to set a reasonable limit on the number of push notifications since the last successful authentication, says generating a new secret <strong>shall not reset</strong> the failed-attempt counter, and treats authentication as invalid unless completed within 10 minutes.</p><h3>How far number matching goes</h3><p>Number matching closes off blind approval: without seeing the sign-in screen, you can't know the number. But CISA presents it as an interim measure, "not as strong" as phishing-resistant MFA. The reason is the mechanism: if the victim is on a fake page that relays what they type to the real site in real time, the number shows up on the fake page and the victim matches it, believing it's their own sign-in.</p><p>Passkeys and FIDO2 security keys don't have that problem because the signature is bound to the domain: the device won't sign for a domain other than the legitimate one.</p><h3>If you build an approval flow</h3><p>Show useful context in the prompt (device, approximate location, app) and require entering a value that only appears on the sign-in screen. Rate-limit requests per account and per time window, and don't allow approval from the lock screen without unlocking.</p><p>Treat every denial as a signal: CISA recommends investigating denied push requests because they may indicate a compromised password. Give users a way to report that it wasn't them, force a password reset in that case, and notify them through another channel.</p></div></section>
+
+<section class="deep" id="glosario" aria-labelledby="s-g"><h2 id="s-g">Glossary</h2><dl class="glos"><dt>Two-step verification</dt><dd>A sign-in that asks for more than the password: a code, a prompt on your phone, or a key. Also called two-factor authentication or MFA.</dd><dt>Approval prompt</dt><dd>A notification an app or the system shows on your phone so you can confirm with one tap that you&#x27;re the one signing in (a push notification).</dd><dt>MFA fatigue</dt><dd>An attack that sends many approval requests in a row so the victim accepts one by mistake or out of fatigue (also called push bombing).</dd><dt>Number matching</dt><dd>A protection that makes you enter on your phone the number shown on the screen where the sign-in is happening.</dd><dt>Passkey</dt><dd>A credential stored on your device that replaces the password and only works on the legitimate site.</dd></dl></section>
+
+<section aria-labelledby="s-s"><h2 id="s-s">Sources</h2><ol class="fuentes"><li><a href="https://www.consumer.ftc.gov/articles/use-two-factor-authentication-protect-your-accounts" rel="noopener noreferrer">FTC: Use two-factor authentication to protect your accounts</a></li><li><a href="https://www.cisa.gov/sites/default/files/publications/fact-sheet-implement-number-matching-in-mfa-applications-508c.pdf" rel="noopener noreferrer">CISA: Implementing number matching in MFA applications</a></li><li><a href="https://cisa.gov/news-events/alerts/2022/10/31/cisa-releases-guidance-phishing-resistant-and-numbers-matching" rel="noopener noreferrer">CISA: Guidance on phishing-resistant and numbers matching MFA</a></li><li><a href="https://pages.nist.gov/800-63-4/sp800-63b/authenticators" rel="noopener noreferrer">NIST SP 800-63B-4: Authenticators</a></li><li><a href="https://support.google.com/accounts/answer/7026266?hl=en" rel="noopener noreferrer">Google: Sign in with Google prompts</a></li><li><a href="https://support.google.com/accounts/answer/7305876?hl=en" rel="noopener noreferrer">Google: Protect your account if there&#x27;s unfamiliar activity</a></li><li><a href="https://support.apple.com/en-us/HT204974" rel="noopener noreferrer">Apple: Get a verification code and sign in with two-factor authentication</a></li><li><a href="https://support.microsoft.com/account-billing/what-happens-if-there-s-an-unusual-sign-in-to-your-account-eba43e04-d348-b914-1e95-fb5052d3d8f0" rel="noopener noreferrer">Microsoft: What happens if there&#x27;s an unusual sign-in to your account</a></li><li><a href="https://learn.microsoft.com/en-gb/entra/identity/authentication/how-to-mfa-number-match" rel="noopener noreferrer">Microsoft Learn: Number matching in Authenticator notifications</a></li><li><a href="https://uber.com/newsroom/security-update" rel="noopener noreferrer">Uber: Security update (September 2022)</a></li></ol></section>
+</main>
+<footer><div class="wrap"><p>ZeroTrace · <a href="../../../index.html">Editions</a> · <a href="../../../alerts.html">Alert log</a> · <a href="../../../feed.xml">RSS</a></p><p>Content under CC BY 4.0. Code under MIT. No cookies, no trackers, and no third-party resources.</p></div></footer>
+<div popover id="g-2fa" class="gl-pop"><strong>Two-step verification</strong>A sign-in that asks for more than the password: a code, a prompt on your phone, or a key. Also called two-factor authentication or MFA.</div><div popover id="g-push" class="gl-pop"><strong>Approval prompt</strong>A notification an app or the system shows on your phone so you can confirm with one tap that you&#x27;re the one signing in (a push notification).</div><div popover id="g-fatiga" class="gl-pop"><strong>MFA fatigue</strong>An attack that sends many approval requests in a row so the victim accepts one by mistake or out of fatigue (also called push bombing).</div><div popover id="g-emparejamiento" class="gl-pop"><strong>Number matching</strong>A protection that makes you enter on your phone the number shown on the screen where the sign-in is happening.</div><div popover id="g-passkey" class="gl-pop"><strong>Passkey</strong>A credential stored on your device that replaces the password and only works on the legitimate site.</div>
+<script>
+(function(){
+  var d=document.documentElement;
+  function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function tema(t){if(t==="light"||t==="dark"){d.setAttribute("data-theme",t)}else{d.removeAttribute("data-theme")}
+    document.querySelectorAll("[data-theme-btn]").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-theme-btn")===(t||"auto")))})}
+  tema(get("zt-theme")||"auto");
+  document.querySelectorAll("[data-theme-btn]").forEach(function(b){b.addEventListener("click",function(){
+    var t=b.getAttribute("data-theme-btn");set("zt-theme",t);tema(t)})});
+  document.querySelectorAll("[data-print]").forEach(function(b){b.addEventListener("click",function(){window.print()})});
+  window.ZT={get:get,set:set};
+})();
+
+(function(){
+  var b=document.body;
+  function nivel(n){b.setAttribute("data-level",n);
+    document.querySelectorAll("[data-level-btn]").forEach(function(x){x.setAttribute("aria-pressed",String(x.getAttribute("data-level-btn")===n))})}
+  nivel(window.ZT.get("zt-level")==="deep"?"deep":"basic");
+  document.querySelectorAll("[data-level-btn]").forEach(function(x){x.addEventListener("click",function(){
+    var n=x.getAttribute("data-level-btn");window.ZT.set("zt-level",n);nivel(n)})});
+  if(!HTMLElement.prototype.hasOwnProperty("popover")){document.querySelectorAll(".term").forEach(function(t){
+    t.addEventListener("click",function(){nivel("deep");var g=document.getElementById("glosario");if(g)g.scrollIntoView()})})}
+})();
+</script>
+</body>
+</html>

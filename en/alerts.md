@@ -4,6 +4,10 @@ Every alert published in the daily status, by date. Each vulnerability appears o
 
 | Date | Level | Alert | CVE |
 |---|---|---|---|
+| [12/17/2026](editions/2026/12/2026-12-17.md) | Critical | Cisco ASA and FTD firewalls: maximum-severity VPN flaw, already exploited and with no workaround | CVE-2026-131524 |
+| [12/17/2026](editions/2026/12/2026-12-17.md) | Critical | IIS2Bleed: the HTTP.sys flaw in Windows servers running IIS is now seeing attack attempts | CVE-2026-145705 |
+| [12/17/2026](editions/2026/12/2026-12-17.md) | Heads-up | Chrome 159.0.8154.107 fixes 236 flaws, 22 of them critical | CVE-2026-153134, CVE-2026-153268, CVE-2026-153270, CVE-2026-153124, CVE-2026-153260, CVE-2026-153226 |
+| [12/17/2026](editions/2026/12/2026-12-17.md) | For your information | Firefox 162.0.1 fixes a high-impact flaw | CVE-2026-151049 |
 | [12/16/2026](editions/2026/12/2026-12-16.md) | Critical | VMware vCenter: second login-bypass flaw, patched November 24, now exploited | CVE-2026-123903 |
 | [12/16/2026](editions/2026/12/2026-12-16.md) | Critical | ONLYOFFICE Workspace: critical login-page flaw lets attackers take over the server, exploited | CVE-2026-142119 |
 | [12/16/2026](editions/2026/12/2026-12-16.md) | For your information | Apple: iOS 27.3 and macOS 27.3 fix more than a hundred flaws, none exploited | CVE-2026-145401, CVE-2026-132409 |

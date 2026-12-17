@@ -1,14 +1,14 @@
 {
-  "actualizado": "2026-12-16T09:04:08+01:00",
+  "actualizado": "2026-12-17T08:59:55+01:00",
   "regla": "El foco de cada día se elige al azar entre los que no aparezcan en las 7 ediciones anteriores.",
   "focos_recientes": [
+    "identidad",
     "smart-tv",
     "portatiles",
     "smartphones",
     "wearables",
     "router",
-    "iot",
-    "copias"
+    "iot"
   ],
   "conceptos_por_foco": {
     "smart-tv": [
@@ -171,6 +171,10 @@
       {
         "fecha": "2026-12-06",
         "concepto": "contrasena-repetida-y-relleno-de-credenciales"
+      },
+      {
+        "fecha": "2026-12-17",
+        "concepto": "aviso-de-inicio-de-sesion-que-no-has-pedido"
       }
     ],
     "programacion": [
@@ -219,6 +223,18 @@
     ]
   },
   "ediciones": [
+    {
+      "fecha": "2026-12-17",
+      "foco": "identidad",
+      "concepto": "aviso-de-inicio-de-sesion-que-no-has-pedido",
+      "semaforo": "amarillo",
+      "alertas": [
+        "2026-12-17-cisco-asa-ftd-vpn",
+        "2026-12-17-windows-http-sys-iis2bleed",
+        "2026-12-17-chrome-159-0-8154-107",
+        "2026-12-17-firefox-162-0-1"
+      ]
+    },
     {
       "fecha": "2026-12-16",
       "foco": "smart-tv",

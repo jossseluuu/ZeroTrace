@@ -1,0 +1,348 @@
+{
+  "fecha": "2026-12-17",
+  "idioma": "es",
+  "foco": "identidad",
+  "concepto": "aviso-de-inicio-de-sesion-que-no-has-pedido",
+  "titulo": "Si tu móvil te pregunta «¿Estás intentando iniciar sesión?» y no eres tú, pulsa «No» y cambia la contraseña",
+  "subtitulo": "Ese aviso aparece cuando alguien ha superado el primer paso, casi siempre tu contraseña, y solo le falta tu permiso. Por qué los atacantes lo repiten hasta que alguien acepta por cansancio, qué hacer en los cinco minutos siguientes y qué no hace falta hacer.",
+  "dispositivos": [
+    "smartphone",
+    "tablet",
+    "portatil",
+    "sobremesa"
+  ],
+  "lectura": {
+    "basico": 3,
+    "fondo": 8
+  },
+  "semaforo": {
+    "nivel": "amarillo",
+    "alertas": [
+      "2026-12-17-cisco-asa-ftd-vpn",
+      "2026-12-17-windows-http-sys-iis2bleed",
+      "2026-12-17-chrome-159-0-8154-107",
+      "2026-12-17-firefox-162-0-1"
+    ]
+  },
+  "basico": {
+    "parrafos": [
+      "Tienes activada la [[2fa|verificación en dos pasos]] y, de repente, el móvil te enseña una [[push|notificación de aprobación]]: «¿Estás intentando iniciar sesión?», con un dispositivo, una hora y un lugar. Tú no estabas entrando en ningún sitio. **Esa notificación no es un fallo: es la señal de que alguien acaba de escribir bien tu contraseña** en otro dispositivo y está esperando a que le abras la puerta.",
+      "La respuesta es siempre la misma: **pulsa «No»**. Mientras no apruebes, no entra. Lo importante viene después: si la contraseña ya está en manos de otra persona, cámbiala hoy, porque volverá a intentarlo. Y si te llegan avisos seguidos, uno detrás de otro, no es una avería: es una técnica que busca que aceptes uno por error o para que paren. Se llama [[fatiga|fatiga de notificaciones]].",
+      "A veces el aviso viene acompañado de un mensaje o una llamada de alguien que dice ser «del soporte» y te pide que aceptes o que le dictes el código que te aparece. **Nadie legítimo necesita que apruebes un acceso que tú no has iniciado**, ni que le leas un código."
+    ],
+    "esencial": [
+      "Si no estabas iniciando sesión tú, pulsa «No» (o no pulses «Permitir»). Siempre.",
+      "El aviso significa casi siempre que tu contraseña ya no es secreta: cámbiala desde la app o la web oficial, no desde un enlace.",
+      "Muchos avisos seguidos son un ataque, no un fallo del móvil. No aceptes ninguno para que paren.",
+      "Nunca apruebes ni dictes un código porque alguien te lo pida por teléfono, SMS o chat."
+    ]
+  },
+  "riesgo": {
+    "probabilidad": {
+      "nivel": "medio",
+      "texto": "Solo te pasará si alguien ha conseguido antes tu contraseña (por una filtración, una web falsa o un programa malicioso). No es lo más frecuente, pero cuando ocurre, el aviso es tu última oportunidad de pararlo."
+    },
+    "impacto": {
+      "nivel": "alto",
+      "texto": "Si apruebas por error, la otra persona entra como si fueras tú. Si es tu correo o tu cuenta de Google, Apple o Microsoft, desde ahí puede recuperar el resto de tus cuentas."
+    }
+  },
+  "fondo": [
+    {
+      "titulo": "Qué te está diciendo exactamente ese aviso",
+      "parrafos": [
+        "En la mayoría de cuentas, la notificación de aprobación es el **segundo paso**: solo aparece cuando alguien ya ha superado el primero, que suele ser la contraseña. Google la muestra con el título **«¿Estás intentando iniciar sesión?»** e incluye el dispositivo, la ubicación y la hora del intento. Su propia ayuda lo dice sin rodeos: si no has intentado iniciar sesión, toca **No** para proteger tu cuenta y, si alguien ha accedido sin permiso, cambia la contraseña.",
+        "Es decir: el aviso no te dice que te hayan entrado, sino que **alguien está en la puerta con tu llave** y solo le falta tu permiso. Por eso pulsar «No» sirve, pero no basta: la contraseña sigue en sus manos."
+      ]
+    },
+    {
+      "titulo": "La fatiga: pedir permiso hasta que digas que sí",
+      "parrafos": [
+        "La agencia de ciberseguridad de EE. UU. (CISA) describe el ataque así: quien tiene tu contraseña lanza una y otra vez solicitudes de aprobación a tu móvil, a veces cientos en poco tiempo, con la esperanza de que aceptes una por error, para que paren o porque te parezca legítima. Lo llama «fatiga de MFA» o *push bombing*.",
+        "No es teoría. En septiembre de 2022, Uber explicó que un atacante había comprado probablemente la contraseña de un trabajador externo, cuyo dispositivo personal estaba infectado. Cada intento le enviaba una solicitud de aprobación que al principio frenó el acceso, **hasta que el trabajador aceptó una** y el atacante entró."
+      ]
+    },
+    {
+      "titulo": "El número que tienes que emparejar",
+      "parrafos": [
+        "La defensa que han adoptado los fabricantes es el [[emparejamiento|emparejamiento de números]]: la pantalla donde se inicia sesión muestra un número y tienes que escribir o tocar ese mismo número en el móvil. Si no estás delante de esa pantalla, **no sabes qué número es y no puedes aprobar sin querer**. Microsoft ya lo aplica a todas las notificaciones de Microsoft Authenticator en cuentas de trabajo o estudio, y Google lo pide en algunos inicios de sesión.",
+        "Si alguna vez una notificación te pide un número que no estás viendo en ninguna pantalla tuya, ya tienes la respuesta: no eres tú."
+      ]
+    },
+    {
+      "titulo": "Apple funciona distinto: «Permitir» te enseña un código",
+      "parrafos": [
+        "En una cuenta de Apple con autenticación de doble factor, el aviso llega a tus dispositivos de confianza y puede incluir un mapa con la **ubicación aproximada** del intento. Apple advierte de que esa ubicación se calcula por la dirección IP del nuevo dispositivo, así que puede reflejar la red y no el sitio exacto. Si pulsas **«Permitir»**, el dispositivo te enseña un código de seis cifras que hay que escribir en el otro dispositivo.",
+        "Por eso, con Apple, el riesgo real es otro: que alguien te convenza de que le **dictes ese código**. La FTC, la agencia de consumo de EE. UU., lo resume en una regla: no compartas un código de verificación con nadie si no fuiste tú quien contactó primero."
+      ]
+    }
+  ],
+  "ataque": [
+    {
+      "titulo": "La contraseña ya está fuera",
+      "texto": "El atacante la ha sacado de una filtración de otra web donde la repetías, de una página falsa o de un programa malicioso en uno de tus dispositivos."
+    },
+    {
+      "titulo": "El intento de inicio de sesión",
+      "texto": "La escribe en la web de tu correo o de tu cuenta. El servicio le pide el segundo paso y a ti te llega la notificación con su dispositivo y su ubicación aproximada."
+    },
+    {
+      "titulo": "La insistencia",
+      "texto": "Si dices que no, repite. Puede hacerlo de madrugada, cuando es más fácil aceptar medio dormido, o en ráfagas para que el móvil no deje de sonar."
+    },
+    {
+      "titulo": "El empujón",
+      "texto": "A veces añade un mensaje o una llamada: «Somos del soporte técnico, acepte la notificación para detener el problema» o «Léame el código que le acaba de llegar»."
+    },
+    {
+      "titulo": "El sí por error",
+      "texto": "Si aceptas una sola vez, entra con una sesión válida. Lo primero que suele intentar es cambiar el correo o el teléfono de recuperación para que no puedas echarle."
+    }
+  ],
+  "atacante": {
+    "puede": [
+      "Enviarte tantas notificaciones como el servicio le deje, a cualquier hora.",
+      "Ver qué cuentas tienes con esa contraseña y probarla en otras webs.",
+      "Escribirte o llamarte haciéndose pasar por soporte técnico para que aceptes o le dictes un código.",
+      "Entrar en tu cuenta si apruebas una sola solicitud o le das el código."
+    ],
+    "no_puede": [
+      "Entrar mientras pulses «No» o no pulses «Permitir»: le falta el segundo paso.",
+      "Adivinar el número que tienes que emparejar si no estás mirando su pantalla.",
+      "Usar la contraseña robada después de que la cambies, ni las sesiones que cierres.",
+      "Tomar el control de tu móvil por el hecho de enviarte notificaciones."
+    ]
+  },
+  "medidas": [
+    {
+      "titulo": "Pulsa «No» en el aviso que no esperas",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "10 s",
+      "para": "todos",
+      "texto": "Es la respuesta correcta aunque dudes: si de verdad eras tú, te bastará con volver a intentarlo.",
+      "pasos": {
+        "Cuenta de Google": [
+          "En la notificación **«¿Estás intentando iniciar sesión?»**, toca **No, no permitir**."
+        ],
+        "Cuenta de Apple": [
+          "No toques **Permitir**: cierra el aviso.",
+          "Si ya lo pulsaste, no le dictes a nadie el código que aparece."
+        ],
+        "Microsoft Authenticator y otras apps de autenticación": [
+          "Rechaza la solicitud y no escribas ningún número que no estés viendo en una pantalla tuya."
+        ]
+      }
+    },
+    {
+      "titulo": "Cambia la contraseña de esa cuenta",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "5 min",
+      "para": "todos",
+      "texto": "El aviso significa que tu contraseña está en otras manos. Cámbiala por una nueva y única, generada por tu gestor de contraseñas. Si la usabas en otras webs, cámbiala también allí, empezando por el correo.",
+      "pasos": {
+        "Cuenta de Google": [
+          "Si te llega el aviso **«¿Acabas de iniciar sesión?»**, toca **No, no soy yo** (cierra la sesión en todos los demás dispositivos) y después **Cambiar contraseña**."
+        ],
+        "Cuenta de Microsoft": [
+          "Entra en `account.microsoft.com/security` > **Conceptos básicos sobre seguridad** > **Cambiar contraseña**."
+        ],
+        "Cuenta de Apple": [
+          "En el iPhone: **Ajustes** > tu nombre > **Inicio de sesión y seguridad** > **Cambiar contraseña**."
+        ]
+      }
+    },
+    {
+      "titulo": "Revisa la actividad reciente y cierra lo que no reconozcas",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "5 min",
+      "para": "todos",
+      "texto": "Comprueba que nadie llegó a entrar y que no te han cambiado el correo o el teléfono de recuperación.",
+      "pasos": {
+        "Cuenta de Google": [
+          "Abre `myaccount.google.com/security-checkup` (Revisión de seguridad) y revisa dispositivos, actividad reciente y métodos de recuperación."
+        ],
+        "Cuenta de Microsoft": [
+          "En **Conceptos básicos sobre seguridad**, elige **Revisar actividad**.",
+          "Si un inicio aparece en **Actividad inusual**, despliégalo y pulsa **No he sido yo**; si está en **Actividad reciente**, pulsa **Proteger la cuenta**."
+        ]
+      }
+    },
+    {
+      "titulo": "Ni aprobar ni dictar códigos a petición de nadie",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "hábito",
+      "para": "todos",
+      "texto": "Ningún banco, operadora ni soporte técnico necesita que apruebes un acceso que no iniciaste ni que le leas un código. Si te llaman con esa petición, cuelga y contacta tú por el canal oficial.",
+      "pasos": {
+        "Siempre": [
+          "Aprueba solo lo que acabas de iniciar tú, en ese momento y en un dispositivo que tienes delante.",
+          "Si dudas, rechaza: siempre puedes volver a intentarlo."
+        ]
+      }
+    },
+    {
+      "titulo": "Pasa a llave de acceso en tus cuentas principales",
+      "impacto": "alto",
+      "esfuerzo": "medio",
+      "tiempo": "10 min",
+      "para": "avanzado",
+      "texto": "Con una [[passkey|llave de acceso]] no hay contraseña que robar ni notificación que aceptar por cansancio: el dispositivo solo firma el inicio de sesión en la web legítima. CISA recomienda este tipo de verificación resistente al phishing como la protección principal frente a la fatiga.",
+      "pasos": {
+        "Correo y cuenta principal": [
+          "En los ajustes de seguridad de tu cuenta de Google, Apple o Microsoft, busca **Llaves de acceso** y crea una en tu móvil.",
+          "Mantén otro método de recuperación por si pierdes el dispositivo."
+        ]
+      }
+    },
+    {
+      "titulo": "Si administras cuentas de empresa: emparejamiento de números y vigilancia de rechazos",
+      "impacto": "alto",
+      "esfuerzo": "medio",
+      "tiempo": "1 h",
+      "para": "avanzado",
+      "texto": "Para organizaciones que aún usan notificaciones de aprobación, CISA considera el emparejamiento de números una de las mejores medidas provisionales y recomienda investigar los rechazos, porque pueden indicar una contraseña comprometida.",
+      "pasos": {
+        "En la consola de identidad": [
+          "Comprueba que el emparejamiento de números está activo para todas las notificaciones.",
+          "Crea una alerta cuando un usuario rechace varias solicitudes seguidas y fuerza el cambio de contraseña.",
+          "Explica a la plantilla que debe avisar de cualquier solicitud que no haya iniciado."
+        ]
+      }
+    }
+  ],
+  "comprobar": [
+    {
+      "titulo": "Qué métodos de verificación tienes",
+      "texto": "En la seguridad de tu cuenta, revisa qué teléfonos, apps y llaves aparecen. Si hay uno que no reconoces, quítalo y cambia la contraseña."
+    },
+    {
+      "titulo": "Desde dónde se ha entrado",
+      "texto": "La lista de dispositivos y actividad reciente de Google, Apple o Microsoft te dice si alguien llegó a entrar. Recuerda que la ubicación es aproximada y se basa en la IP."
+    },
+    {
+      "titulo": "Si los avisos paran",
+      "texto": "Tras cambiar la contraseña, los avisos de aprobación deberían dejar de llegar. Si siguen, puede que tu cuenta permita iniciar sesión sin contraseña o que la nueva también se haya filtrado: revisa los métodos y la actividad otra vez."
+    }
+  ],
+  "innecesario": [
+    {
+      "titulo": "Desactivar la verificación en dos pasos porque molesta",
+      "texto": "Es justo lo que ha frenado al atacante. Quitarla le dejaría entrar solo con la contraseña."
+    },
+    {
+      "titulo": "Formatear el móvil o cambiar de número",
+      "texto": "Que te lleguen avisos no significa que tu móvil esté infectado: el intento se hace desde otro dispositivo. Lo que hay que cambiar es la contraseña de la cuenta."
+    },
+    {
+      "titulo": "Asustarte por la ciudad del mapa",
+      "texto": "La ubicación se calcula por la dirección IP y es aproximada. Puede ser una ciudad cercana, la de tu operadora o la de una VPN. Da igual dónde esté: si no eras tú, la respuesta es «No»."
+    },
+    {
+      "titulo": "Contestar o denunciar cada aviso uno a uno",
+      "texto": "Basta con rechazarlos y cambiar la contraseña. No hace falta responder a mensajes ni llamar a nadie que te haya contactado."
+    }
+  ],
+  "mito": {
+    "mito": "«Como tengo activada la verificación en dos pasos, no pueden entrar en mi cuenta.»",
+    "realidad": "La verificación en dos pasos solo funciona si el segundo paso lo das tú y sabes lo que apruebas. CISA documenta ataques en los que se envían solicitudes una y otra vez hasta que la persona acepta una por error o por cansancio. **El segundo paso te protege mientras digas «No»: es tu decisión, no un escudo automático.**",
+    "fuente": {
+      "titulo": "CISA: implementar el emparejamiento de números en apps de MFA (en inglés)",
+      "url": "https://www.cisa.gov/sites/default/files/publications/fact-sheet-implement-number-matching-in-mfa-applications-508c.pdf"
+    }
+  },
+  "tecnico": [
+    {
+      "titulo": "Lo que dice ahora el NIST de las aprobaciones de un toque",
+      "parrafos": [
+        "La revisión 4 de la guía de identidad digital del NIST (SP 800-63B-4, apartado 3.1.3) deja de aceptar los autenticadores fuera de banda en los que el usuario solo aprueba en el segundo canal, y explica el motivo: los ataques de fatiga, en los que el atacante genera muchas solicitudes y la persona puede aprobar una para quitarse la molestia. Añade que **mostrar una lista de códigos para comparar tampoco basta**: el secreto tiene que transferirse desde el canal principal para ligar la aprobación a esa transacción concreta.",
+        "El apartado 3.1.3.2 pide además a los verificadores un límite razonable al número de notificaciones desde el último inicio de sesión correcto, que generar un secreto nuevo **no reinicie** el contador de intentos fallidos y que la autenticación caduque si no se completa en 10 minutos."
+      ]
+    },
+    {
+      "titulo": "Hasta dónde llega el emparejamiento de números",
+      "parrafos": [
+        "El emparejamiento cierra la aprobación a ciegas: sin ver la pantalla del intento no se conoce el número. Pero CISA lo presenta como medida provisional, «no tan fuerte» como la MFA resistente al phishing. El motivo es el mecanismo: si la víctima está en una página falsa que reenvía en tiempo real lo que escribe a la web legítima, el número aparece en esa página falsa y la víctima lo empareja convencida de que es su propio inicio de sesión.",
+        "Las llaves de acceso y las llaves de seguridad FIDO2 no tienen ese problema porque la firma va ligada al dominio: el dispositivo no firma para un dominio distinto del legítimo."
+      ]
+    },
+    {
+      "titulo": "Para quien desarrolla un sistema de aprobación",
+      "parrafos": [
+        "Muestra en la notificación el contexto útil (dispositivo, ubicación aproximada, aplicación) y exige escribir un valor que solo está en la pantalla del intento. Limita el número de solicitudes por cuenta y por periodo, y no permitas aprobar desde la pantalla de bloqueo sin desbloquear.",
+        "Trata cada rechazo como una señal: CISA recomienda investigar las solicitudes rechazadas porque pueden indicar que la contraseña está comprometida. Ofrece al usuario un botón para informar de que no fue él, fuerza el cambio de contraseña en ese caso y avisa por otro canal."
+      ]
+    }
+  ],
+  "glosario": {
+    "2fa": [
+      "Verificación en dos pasos",
+      "Inicio de sesión que pide algo más que la contraseña: un código, una notificación en el móvil o una llave. También se llama autenticación de doble factor o MFA."
+    ],
+    "push": [
+      "Notificación de aprobación",
+      "Aviso que una app o el sistema muestra en tu móvil para que confirmes con un toque que eres tú quien inicia sesión (en inglés, push)."
+    ],
+    "fatiga": [
+      "Fatiga de notificaciones",
+      "Ataque que envía muchas solicitudes de aprobación seguidas para que la víctima acepte una por error o por cansancio (en inglés, MFA fatigue o push bombing)."
+    ],
+    "emparejamiento": [
+      "Emparejamiento de números",
+      "Protección que obliga a escribir en el móvil el número que muestra la pantalla donde se inicia sesión (en inglés, number matching)."
+    ],
+    "passkey": [
+      "Llave de acceso",
+      "Credencial guardada en tu dispositivo que sustituye a la contraseña y solo funciona en la web legítima (en inglés, passkey)."
+    ]
+  },
+  "fuentes": [
+    {
+      "titulo": "INCIBE: protege el acceso a tus cuentas activando la autenticación en dos pasos",
+      "url": "https://www.incibe.es/ciudadania/blog/protege-el-acceso-tus-cuentas-activando-la-autenticacion-en-dos-pasos"
+    },
+    {
+      "titulo": "Google: notificaciones de inicio de sesión de Google",
+      "url": "https://support.google.com/accounts/answer/7026266?hl=es"
+    },
+    {
+      "titulo": "Google: proteger tu cuenta si detectas actividad desconocida",
+      "url": "https://support.google.com/accounts/answer/7305876?hl=es"
+    },
+    {
+      "titulo": "Apple: recibir un código de verificación e iniciar sesión con la autenticación de doble factor",
+      "url": "https://support.apple.com/es-es/102606"
+    },
+    {
+      "titulo": "Microsoft: ¿qué sucede si se produce un inicio de sesión inusual en su cuenta?",
+      "url": "https://support.microsoft.com/es-es/account-billing/what-happens-if-there-s-an-unusual-sign-in-to-your-account-eba43e04-d348-b914-1e95-fb5052d3d8f0"
+    },
+    {
+      "titulo": "Microsoft Learn: emparejamiento de números en las notificaciones de Authenticator (en inglés)",
+      "url": "https://learn.microsoft.com/en-gb/entra/identity/authentication/how-to-mfa-number-match"
+    },
+    {
+      "titulo": "CISA: implementar el emparejamiento de números en apps de MFA (en inglés)",
+      "url": "https://www.cisa.gov/sites/default/files/publications/fact-sheet-implement-number-matching-in-mfa-applications-508c.pdf"
+    },
+    {
+      "titulo": "CISA: guía sobre MFA resistente al phishing y emparejamiento de números (en inglés)",
+      "url": "https://cisa.gov/news-events/alerts/2022/10/31/cisa-releases-guidance-phishing-resistant-and-numbers-matching"
+    },
+    {
+      "titulo": "NIST SP 800-63B-4: autenticadores (en inglés)",
+      "url": "https://pages.nist.gov/800-63-4/sp800-63b/authenticators"
+    },
+    {
+      "titulo": "FTC: usa la autenticación de dos factores para proteger tus cuentas (en inglés)",
+      "url": "https://www.consumer.ftc.gov/articles/use-two-factor-authentication-protect-your-accounts"
+    },
+    {
+      "titulo": "Uber: actualización de seguridad de septiembre de 2022 (en inglés)",
+      "url": "https://uber.com/newsroom/security-update"
+    }
+  ]
+}

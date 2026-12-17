@@ -1,0 +1,344 @@
+{
+  "fecha": "2026-12-17",
+  "idioma": "en",
+  "foco": "identidad",
+  "concepto": "unexpected-sign-in-approval-request",
+  "titulo": "If your phone asks \"Trying to sign in?\" and it isn't you, tap No and change your password",
+  "subtitulo": "That prompt shows up when someone has passed the first step, almost always your password, and only needs your OK. Why attackers keep sending it until someone accepts out of fatigue, what to do in the next five minutes, and what you don't need to do.",
+  "dispositivos": [
+    "smartphone",
+    "tablet",
+    "portatil",
+    "sobremesa"
+  ],
+  "lectura": {
+    "basico": 3,
+    "fondo": 8
+  },
+  "semaforo": {
+    "nivel": "amarillo",
+    "alertas": [
+      "2026-12-17-cisco-asa-ftd-vpn",
+      "2026-12-17-windows-http-sys-iis2bleed",
+      "2026-12-17-chrome-159-0-8154-107",
+      "2026-12-17-firefox-162-0-1"
+    ]
+  },
+  "basico": {
+    "parrafos": [
+      "You have [[2fa|two-step verification]] turned on and, out of nowhere, your phone shows an [[push|approval prompt]]: \"Trying to sign in?\", with a device, a time, and a place. You weren't signing in to anything. **That prompt isn't a glitch: it's a sign that someone just typed your password correctly** on another device and is waiting for you to let them in.",
+      "The answer is always the same: **tap No**. As long as you don't approve, they don't get in. What matters comes next: if someone else has your password, change it today, because they'll try again. And if prompts keep coming one after another, it's not a bug: it's a technique meant to get you to accept one by mistake or just to make them stop. It's called [[fatiga|MFA fatigue]].",
+      "Sometimes the prompt comes with a text or a call from someone claiming to be \"from support\" who asks you to approve it or read them the code on your screen. **No legitimate person needs you to approve a sign-in you didn't start**, or to read them a code."
+    ],
+    "esencial": [
+      "If you weren't signing in, tap No (or don't tap Allow). Every time.",
+      "The prompt almost always means your password is no longer secret: change it from the official app or website, not from a link.",
+      "A string of prompts is an attack, not a phone problem. Don't accept one to make them stop.",
+      "Never approve or read out a code because someone asks you to by phone, text, or chat."
+    ]
+  },
+  "riesgo": {
+    "probabilidad": {
+      "nivel": "medio",
+      "texto": "It only happens if someone already has your password (from a data breach, a fake website, or malware). It's not the most common scenario, but when it happens, the prompt is your last chance to stop it."
+    },
+    "impacto": {
+      "nivel": "alto",
+      "texto": "If you approve by mistake, the other person gets in as you. If it's your email or your Google, Apple, or Microsoft account, they can recover the rest of your accounts from there."
+    }
+  },
+  "fondo": [
+    {
+      "titulo": "What that prompt is actually telling you",
+      "parrafos": [
+        "For most accounts, the approval prompt is the **second step**: it only appears once someone has passed the first, usually the password. Google shows it with the title **\"Trying to sign in?\"** and includes the device, location, and time of the attempt. Its own help page is blunt: if you didn't try to sign in, tap **No** to protect your account, and if someone accessed it without permission, change your password.",
+        "In other words, the prompt doesn't tell you someone got in. It tells you **someone is at the door with your key** and only needs your permission. That's why tapping No works, but isn't enough: they still have the password."
+      ]
+    },
+    {
+      "titulo": "Fatigue: asking until you say yes",
+      "parrafos": [
+        "The Cybersecurity and Infrastructure Security Agency (CISA) describes the attack like this: someone with your password repeatedly triggers approval requests to your phone, sometimes hundreds in a short time, hoping you'll accept one by accident, to make them stop, or because it looks legitimate. It calls this \"MFA fatigue\" or push bombing.",
+        "It's not theoretical. In September 2022, Uber explained that an attacker had likely bought a contractor's password after the contractor's personal device was infected. Each attempt sent an approval request that initially blocked access, **until the contractor accepted one** and the attacker got in."
+      ]
+    },
+    {
+      "titulo": "The number you have to match",
+      "parrafos": [
+        "The defense vendors have adopted is [[emparejamiento|number matching]]: the screen where the sign-in is happening shows a number, and you have to type or tap that same number on your phone. If you're not looking at that screen, **you don't know the number and can't approve by accident**. Microsoft now applies it to every Microsoft Authenticator notification for work or school accounts, and Google asks for it on some sign-ins.",
+        "If a prompt ever asks you for a number you can't see on any screen of yours, you have your answer: it isn't you."
+      ]
+    },
+    {
+      "titulo": "Apple works differently: Allow shows you a code",
+      "parrafos": [
+        "On an Apple Account with two-factor authentication, the prompt goes to your trusted devices and may include a map of the **approximate location** of the attempt. Apple notes that location is based on the new device's IP address, so it may reflect the network rather than the exact place. If you tap **Allow**, your device shows a six-digit code that has to be entered on the other device.",
+        "So with Apple, the real risk is different: someone talking you into **reading them that code**. The Federal Trade Commission (FTC) sums it up in one rule: don't share your verification code with someone if you didn't contact them first."
+      ]
+    }
+  ],
+  "ataque": [
+    {
+      "titulo": "The password is already out",
+      "texto": "The attacker got it from another site's breach where you reused it, from a fake page, or from malware on one of your devices."
+    },
+    {
+      "titulo": "The sign-in attempt",
+      "texto": "They enter it on your email or account sign-in page. The service asks for the second step, and you get the prompt with their device and approximate location."
+    },
+    {
+      "titulo": "The persistence",
+      "texto": "If you say no, they try again. They may do it in the middle of the night, when it's easier to accept half asleep, or in bursts so your phone won't stop buzzing."
+    },
+    {
+      "titulo": "The nudge",
+      "texto": "Sometimes they add a text or a call: \"This is tech support, approve the notification to stop the problem\" or \"Read me the code you just got.\""
+    },
+    {
+      "titulo": "The accidental yes",
+      "texto": "If you accept even once, they get in with a valid session. The first thing they usually try is changing the recovery email or phone so you can't kick them out."
+    }
+  ],
+  "atacante": {
+    "puede": [
+      "Send you as many prompts as the service allows, at any hour.",
+      "See which accounts use that password and try it on other sites.",
+      "Text or call you pretending to be tech support so you approve or read them a code.",
+      "Get into your account if you approve a single request or give them the code."
+    ],
+    "no_puede": [
+      "Get in as long as you tap No or don't tap Allow: they're missing the second step.",
+      "Guess the number you have to match if you're not looking at their screen.",
+      "Use the stolen password after you change it, or sessions you've signed out.",
+      "Take over your phone just by sending you prompts."
+    ]
+  },
+  "medidas": [
+    {
+      "titulo": "Tap No on a prompt you didn't expect",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "10 sec",
+      "para": "todos",
+      "texto": "It's the right answer even if you're unsure: if it really was you, just try again.",
+      "pasos": {
+        "Google Account": [
+          "On the **\"Trying to sign in?\"** prompt, tap **No, don't allow**."
+        ],
+        "Apple Account": [
+          "Don't tap **Allow**: dismiss the prompt.",
+          "If you already tapped it, don't read the code to anyone."
+        ],
+        "Microsoft Authenticator and other authenticator apps": [
+          "Deny the request and don't enter any number you can't see on a screen of your own."
+        ]
+      }
+    },
+    {
+      "titulo": "Change that account's password",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "5 min",
+      "para": "todos",
+      "texto": "The prompt means your password is in someone else's hands. Replace it with a new, unique one generated by your password manager. If you used it on other sites, change it there too, starting with your email.",
+      "pasos": {
+        "Google Account": [
+          "If you get the **\"Did you just sign in?\"** alert, tap **No, it's not me** (it signs your account out on all other devices), then **Change password**."
+        ],
+        "Microsoft account": [
+          "Go to `account.microsoft.com/security` > **Security basics** > **Change password**."
+        ],
+        "Apple Account": [
+          "On iPhone: **Settings** > your name > **Sign-In & Security** > **Change Password**."
+        ]
+      }
+    },
+    {
+      "titulo": "Check recent activity and sign out of anything you don't recognize",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "5 min",
+      "para": "todos",
+      "texto": "Make sure nobody actually got in and that your recovery email or phone hasn't been changed.",
+      "pasos": {
+        "Google Account": [
+          "Open `myaccount.google.com/security-checkup` (Security Checkup) and review devices, recent activity, and recovery methods."
+        ],
+        "Microsoft account": [
+          "In **Security basics**, select **Review activity**.",
+          "If a sign-in is under **Unusual activity**, expand it and select **This wasn't me**; if it's under **Recent activity**, select **Secure your account**."
+        ]
+      }
+    },
+    {
+      "titulo": "Never approve or read out codes because someone asks",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "habit",
+      "para": "todos",
+      "texto": "No bank, carrier, or tech support team needs you to approve a sign-in you didn't start or to read them a code. If someone calls asking for that, hang up and contact them yourself through the official channel.",
+      "pasos": {
+        "Always": [
+          "Only approve what you just started yourself, right now, on a device in front of you.",
+          "When in doubt, deny: you can always try again."
+        ]
+      }
+    },
+    {
+      "titulo": "Switch your main accounts to a passkey",
+      "impacto": "alto",
+      "esfuerzo": "medio",
+      "tiempo": "10 min",
+      "para": "avanzado",
+      "texto": "With a [[passkey|passkey]] there's no password to steal and no prompt to accept out of fatigue: your device only signs the sign-in on the legitimate site. CISA recommends this kind of phishing-resistant verification as the primary protection against fatigue attacks.",
+      "pasos": {
+        "Email and main account": [
+          "In your Google, Apple, or Microsoft account security settings, look for **Passkeys** and create one on your phone.",
+          "Keep another recovery method in case you lose the device."
+        ]
+      }
+    },
+    {
+      "titulo": "If you manage work accounts: number matching and watching denials",
+      "impacto": "alto",
+      "esfuerzo": "medio",
+      "tiempo": "1 hr",
+      "para": "avanzado",
+      "texto": "For organizations still using approval prompts, CISA calls number matching one of the best interim mitigations and recommends investigating denied requests, since they may mean a password has been compromised.",
+      "pasos": {
+        "In your identity console": [
+          "Confirm number matching is on for every notification.",
+          "Set up an alert when a user denies several requests in a row, and force a password reset.",
+          "Tell employees to report any request they didn't start."
+        ]
+      }
+    }
+  ],
+  "comprobar": [
+    {
+      "titulo": "Which verification methods you have",
+      "texto": "In your account's security settings, check which phones, apps, and keys are listed. If there's one you don't recognize, remove it and change your password."
+    },
+    {
+      "titulo": "Where sign-ins came from",
+      "texto": "The device and recent activity lists from Google, Apple, or Microsoft tell you whether someone actually got in. Remember the location is approximate and based on the IP address."
+    },
+    {
+      "titulo": "Whether the prompts stop",
+      "texto": "After you change the password, approval prompts should stop. If they keep coming, your account may allow passwordless sign-in or the new password may also have leaked: review your methods and activity again."
+    }
+  ],
+  "innecesario": [
+    {
+      "titulo": "Turning off two-step verification because it's annoying",
+      "texto": "It's exactly what stopped the attacker. Removing it would let them in with just the password."
+    },
+    {
+      "titulo": "Wiping your phone or changing your number",
+      "texto": "Getting prompts doesn't mean your phone is infected: the attempt is coming from another device. What needs changing is the account password."
+    },
+    {
+      "titulo": "Panicking over the city on the map",
+      "texto": "The location is estimated from the IP address and is approximate. It might be a nearby city, your carrier's, or a VPN's. Wherever it is, if it wasn't you, the answer is No."
+    },
+    {
+      "titulo": "Responding to or reporting every prompt one by one",
+      "texto": "Denying them and changing your password is enough. You don't need to reply to messages or call anyone who contacted you."
+    }
+  ],
+  "mito": {
+    "mito": "\"I have two-step verification turned on, so nobody can get into my account.\"",
+    "realidad": "Two-step verification only works if you're the one taking the second step and you know what you're approving. CISA documents attacks that send request after request until the person accepts one by mistake or out of fatigue. **The second step protects you as long as you say No: it's your decision, not an automatic shield.**",
+    "fuente": {
+      "titulo": "CISA: Implementing number matching in MFA applications",
+      "url": "https://www.cisa.gov/sites/default/files/publications/fact-sheet-implement-number-matching-in-mfa-applications-508c.pdf"
+    }
+  },
+  "tecnico": [
+    {
+      "titulo": "What NIST now says about one-tap approvals",
+      "parrafos": [
+        "Revision 4 of NIST's Digital Identity Guidelines (SP 800-63B-4, section 3.1.3) no longer accepts out-of-band authenticators where the user just approves on the secondary channel, and explains why: fatigue attacks, where the attacker generates many requests and the subscriber may approve one to eliminate the annoyance. It adds that **presenting a list of secrets to compare isn't sufficient either**: the secret has to be transferred from the primary channel to bind the approval to that specific transaction.",
+        "Section 3.1.3.2 also asks verifiers to set a reasonable limit on the number of push notifications since the last successful authentication, says generating a new secret **shall not reset** the failed-attempt counter, and treats authentication as invalid unless completed within 10 minutes."
+      ]
+    },
+    {
+      "titulo": "How far number matching goes",
+      "parrafos": [
+        "Number matching closes off blind approval: without seeing the sign-in screen, you can't know the number. But CISA presents it as an interim measure, \"not as strong\" as phishing-resistant MFA. The reason is the mechanism: if the victim is on a fake page that relays what they type to the real site in real time, the number shows up on the fake page and the victim matches it, believing it's their own sign-in.",
+        "Passkeys and FIDO2 security keys don't have that problem because the signature is bound to the domain: the device won't sign for a domain other than the legitimate one."
+      ]
+    },
+    {
+      "titulo": "If you build an approval flow",
+      "parrafos": [
+        "Show useful context in the prompt (device, approximate location, app) and require entering a value that only appears on the sign-in screen. Rate-limit requests per account and per time window, and don't allow approval from the lock screen without unlocking.",
+        "Treat every denial as a signal: CISA recommends investigating denied push requests because they may indicate a compromised password. Give users a way to report that it wasn't them, force a password reset in that case, and notify them through another channel."
+      ]
+    }
+  ],
+  "glosario": {
+    "2fa": [
+      "Two-step verification",
+      "A sign-in that asks for more than the password: a code, a prompt on your phone, or a key. Also called two-factor authentication or MFA."
+    ],
+    "push": [
+      "Approval prompt",
+      "A notification an app or the system shows on your phone so you can confirm with one tap that you're the one signing in (a push notification)."
+    ],
+    "fatiga": [
+      "MFA fatigue",
+      "An attack that sends many approval requests in a row so the victim accepts one by mistake or out of fatigue (also called push bombing)."
+    ],
+    "emparejamiento": [
+      "Number matching",
+      "A protection that makes you enter on your phone the number shown on the screen where the sign-in is happening."
+    ],
+    "passkey": [
+      "Passkey",
+      "A credential stored on your device that replaces the password and only works on the legitimate site."
+    ]
+  },
+  "fuentes": [
+    {
+      "titulo": "FTC: Use two-factor authentication to protect your accounts",
+      "url": "https://www.consumer.ftc.gov/articles/use-two-factor-authentication-protect-your-accounts"
+    },
+    {
+      "titulo": "CISA: Implementing number matching in MFA applications",
+      "url": "https://www.cisa.gov/sites/default/files/publications/fact-sheet-implement-number-matching-in-mfa-applications-508c.pdf"
+    },
+    {
+      "titulo": "CISA: Guidance on phishing-resistant and numbers matching MFA",
+      "url": "https://cisa.gov/news-events/alerts/2022/10/31/cisa-releases-guidance-phishing-resistant-and-numbers-matching"
+    },
+    {
+      "titulo": "NIST SP 800-63B-4: Authenticators",
+      "url": "https://pages.nist.gov/800-63-4/sp800-63b/authenticators"
+    },
+    {
+      "titulo": "Google: Sign in with Google prompts",
+      "url": "https://support.google.com/accounts/answer/7026266?hl=en"
+    },
+    {
+      "titulo": "Google: Protect your account if there's unfamiliar activity",
+      "url": "https://support.google.com/accounts/answer/7305876?hl=en"
+    },
+    {
+      "titulo": "Apple: Get a verification code and sign in with two-factor authentication",
+      "url": "https://support.apple.com/en-us/HT204974"
+    },
+    {
+      "titulo": "Microsoft: What happens if there's an unusual sign-in to your account",
+      "url": "https://support.microsoft.com/account-billing/what-happens-if-there-s-an-unusual-sign-in-to-your-account-eba43e04-d348-b914-1e95-fb5052d3d8f0"
+    },
+    {
+      "titulo": "Microsoft Learn: Number matching in Authenticator notifications",
+      "url": "https://learn.microsoft.com/en-gb/entra/identity/authentication/how-to-mfa-number-match"
+    },
+    {
+      "titulo": "Uber: Security update (September 2022)",
+      "url": "https://uber.com/newsroom/security-update"
+    }
+  ]
+}

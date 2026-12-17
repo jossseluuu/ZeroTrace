@@ -4,6 +4,10 @@ Todas las alertas publicadas en el semáforo, por fecha. Cada vulnerabilidad apa
 
 | Fecha | Nivel | Alerta | CVE |
 |---|---|---|---|
+| [17/12/2026](ediciones/2026/12/2026-12-17.md) | Crítico | Cortafuegos Cisco ASA y FTD: fallo de gravedad máxima en la VPN, ya explotado y sin solución alternativa | CVE-2026-131524 |
+| [17/12/2026](ediciones/2026/12/2026-12-17.md) | Crítico | IIS2Bleed: el fallo de HTTP.sys en servidores Windows con IIS ya tiene intentos de ataque | CVE-2026-145705 |
+| [17/12/2026](ediciones/2026/12/2026-12-17.md) | Atención | Chrome 159.0.8154.107 corrige 236 fallos, 22 de ellos críticos | CVE-2026-153134, CVE-2026-153268, CVE-2026-153270, CVE-2026-153124, CVE-2026-153260, CVE-2026-153226 |
+| [17/12/2026](ediciones/2026/12/2026-12-17.md) | Informativo | Firefox 162.0.1 corrige un fallo de impacto alto | CVE-2026-151049 |
 | [16/12/2026](ediciones/2026/12/2026-12-16.md) | Crítico | VMware vCenter: el segundo fallo para saltarse el inicio de sesión, parcheado el 24/11, ya se está explotando | CVE-2026-123903 |
 | [16/12/2026](ediciones/2026/12/2026-12-16.md) | Crítico | ONLYOFFICE Workspace: fallo crítico en la página de inicio de sesión que permite tomar el servidor, ya explotado | CVE-2026-142119 |
 | [16/12/2026](ediciones/2026/12/2026-12-16.md) | Informativo | Apple: iOS 27.3 y macOS 27.3 corrigen más de un centenar de fallos, ninguno explotado | CVE-2026-145401, CVE-2026-132409 |

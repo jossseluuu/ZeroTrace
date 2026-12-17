@@ -6,7 +6,15 @@
   <atom:link href="https://jossseluuu.github.io/ZeroTrace/en/feed.xml" rel="self" type="application/rss+xml"/>
   <description>A daily cybersecurity newsletter: one concrete concept a day, for beginners and for those who want to go deeper.</description>
   <language>en-US</language>
-  <lastBuildDate>Wed, 16 Dec 2026 09:04:08 +0100</lastBuildDate>
+  <lastBuildDate>Thu, 17 Dec 2026 08:59:55 +0100</lastBuildDate>
+  <item>
+    <title>If your phone asks &quot;Trying to sign in?&quot; and it isn&#x27;t you, tap No and change your password</title>
+    <link>https://jossseluuu.github.io/ZeroTrace/en/editions/2026/12/2026-12-17.html</link>
+    <guid isPermaLink="true">https://jossseluuu.github.io/ZeroTrace/en/editions/2026/12/2026-12-17.html</guid>
+    <pubDate>Thu, 17 Dec 2026 07:40:00 +0100</pubDate>
+    <category>Identity and accounts</category>
+    <description>That prompt shows up when someone has passed the first step, almost always your password, and only needs your OK. Why attackers keep sending it until someone accepts out of fatigue, what to do in the next five minutes, and what you don&#x27;t need to do. — Critical: Cisco ASA and FTD firewalls: maximum-severity VPN flaw, already exploited and with no workaround | Critical: IIS2Bleed: the HTTP.sys flaw in Windows servers running IIS is now seeing attack attempts | Heads-up: Chrome 159.0.8154.107 fixes 236 flaws, 22 of them critical | For your information: Firefox 162.0.1 fixes a high-impact flaw</description>
+  </item>
   <item>
     <title>If you sign in on the hotel or vacation rental TV, sign out before you leave (or from your phone if you forget)</title>
     <link>https://jossseluuu.github.io/ZeroTrace/en/editions/2026/12/2026-12-16.html</link>
@@ -238,14 +246,6 @@
     <pubDate>Wed, 18 Nov 2026 07:40:00 +0100</pubDate>
     <category>Secure coding</category>
     <description>Analytics, A/B testing, chat widgets, ad pixels: every line you paste into your site runs with the same permissions as your own code. What happens when that vendor gets hit, and what&#x27;s enough to keep it from taking you down with it. — Heads-up: Optimizely: websites of 178 organizations served code that stole cards and attacked out-of-date iPhones | Heads-up: Chrome 158 fixes 204 flaws, six of them critical</description>
-  </item>
-  <item>
-    <title>Even with the padlock, the network can see which sites you visit</title>
-    <link>https://jossseluuu.github.io/ZeroTrace/en/editions/2026/11/2026-11-17.html</link>
-    <guid isPermaLink="true">https://jossseluuu.github.io/ZeroTrace/en/editions/2026/11/2026-11-17.html</guid>
-    <pubDate>Tue, 17 Nov 2026 07:40:00 +0100</pubDate>
-    <category>Data in transit</category>
-    <description>What the internet&#x27;s &quot;phone book&quot; gives away, who sees it at home or on public Wi-Fi, and how to encrypt it in two minutes for free.</description>
   </item>
 </channel>
 </rss>

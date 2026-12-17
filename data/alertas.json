@@ -2628,5 +2628,163 @@
         "url": "https://support.apple.com/150143"
       }
     ]
+  },
+  {
+    "id": "2026-12-17-cisco-asa-ftd-vpn",
+    "fecha": "2026-12-17",
+    "nivel": "rojo",
+    "cves": [
+      "CVE-2026-131524"
+    ],
+    "dispositivos": [
+      "empresa"
+    ],
+    "es": {
+      "titulo": "Cortafuegos Cisco ASA y FTD: fallo de gravedad máxima en la VPN, ya explotado y sin solución alternativa",
+      "afecta": "Empresas y organizaciones con cortafuegos **Cisco Secure Firewall ASA o FTD** que tengan activada la VPN SSL o la VPN de acceso remoto IKEv2 con servicios de cliente. No afecta a tus dispositivos de casa.",
+      "accion": "Si administras uno, comprueba tu versión en el **Cisco Software Checker** e instala la corregida cuanto antes: Cisco indica que **no hay solución alternativa**. Después revisa si el equipo estuvo expuesto, porque actualizar no expulsa a quien ya hubiera entrado.",
+      "detalle": "Cisco publicó el aviso el 16/12 (CVE-2026-131524, CVSS 10,0): un desbordamiento de memoria en el servidor web de la VPN permite a un atacante sin credenciales ejecutar código como *root* o reiniciar el equipo. Su equipo de respuesta supo de ataques reales en noviembre. CISA lo añadió el mismo día a su catálogo de vulnerabilidades explotadas."
+    },
+    "en": {
+      "titulo": "Cisco ASA and FTD firewalls: maximum-severity VPN flaw, already exploited and with no workaround",
+      "afecta": "Businesses and organizations with **Cisco Secure Firewall ASA or FTD** firewalls that have SSL VPN or IKEv2 remote access VPN with client services enabled. Your home devices aren't affected.",
+      "accion": "If you manage one, check your release in the **Cisco Software Checker** and install the fixed one as soon as possible: Cisco says **there are no workarounds**. Then check whether the device was exposed, because updating doesn't remove anyone who already got in.",
+      "detalle": "Cisco published the advisory on December 16 (CVE-2026-131524, CVSS 10.0): a heap overflow in the VPN web server lets an unauthenticated attacker run code as root or reload the device. Cisco's PSIRT learned of real attacks in November. CISA added it to its Known Exploited Vulnerabilities catalog the same day."
+    },
+    "fuentes": [
+      {
+        "titulo": {
+          "es": "Cisco: aviso de seguridad cisco-sa-asaftd-vpn-rce-r4rHZ4QV (en inglés)",
+          "en": "Cisco: Security advisory cisco-sa-asaftd-vpn-rce-r4rHZ4QV"
+        },
+        "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV"
+      },
+      {
+        "titulo": {
+          "es": "The Hacker News: Cisco revela un fallo de CVSS 10 en la VPN de ASA y FTD, ya explotado (en inglés)",
+          "en": "The Hacker News: Cisco discloses actively exploited CVSS 10.0 VPN RCE flaw in ASA and FTD firewalls"
+        },
+        "url": "https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-17-windows-http-sys-iis2bleed",
+    "fecha": "2026-12-17",
+    "nivel": "rojo",
+    "cves": [
+      "CVE-2026-145705"
+    ],
+    "dispositivos": [
+      "servidor"
+    ],
+    "es": {
+      "titulo": "IIS2Bleed: el fallo de HTTP.sys en servidores Windows con IIS ya tiene intentos de ataque",
+      "afecta": "Servidores Windows con IIS y HTTP/2 o HTTP/3 activado que aún no tengan la actualización de diciembre, sobre todo si alojan aplicaciones ASP.NET. HTTP/1.1 no está afectado. En tu ordenador de casa no tienes que hacer nada especial.",
+      "accion": "Instala la actualización de seguridad de diciembre de Windows y reinicia. Si todavía no puedes, **desactiva HTTP/2 y HTTP/3 en HTTP.sys**. Si el servidor estuvo expuesto sin el parche, cambia la `machineKey` de ASP.NET y las contraseñas guardadas en `web.config`: el parche no invalida lo que ya se haya robado.",
+      "detalle": "Microsoft lo corrigió el 08/12 (CVE-2026-145705) y lo califica como fuga de información (CVSS 7,5): sin iniciar sesión, un atacante lee trozos de la memoria del servidor, donde puede haber claves y contraseñas. Con la `machineKey` de ASP.NET, los investigadores llegaron a ejecutar código. CISA lo incluyó el 16/12 en su catálogo de vulnerabilidades explotadas, y una empresa de seguridad ha registrado intentos de ataque en sus señuelos."
+    },
+    "en": {
+      "titulo": "IIS2Bleed: the HTTP.sys flaw in Windows servers running IIS is now seeing attack attempts",
+      "afecta": "Windows servers running IIS with HTTP/2 or HTTP/3 enabled that don't have the December update yet, especially if they host ASP.NET apps. HTTP/1.1 isn't affected. You don't need to do anything special on your home computer.",
+      "accion": "Install the December Windows security update and restart. If you can't yet, **disable HTTP/2 and HTTP/3 in HTTP.sys**. If the server was exposed before patching, rotate the ASP.NET `machineKey` and any passwords stored in `web.config`: the patch doesn't invalidate anything already stolen.",
+      "detalle": "Microsoft fixed it on December 8 (CVE-2026-145705) and rates it as an information disclosure (CVSS 7.5): without signing in, an attacker can read chunks of server memory, which may hold keys and passwords. With the ASP.NET `machineKey`, the researchers reached code execution. CISA added it to its Known Exploited Vulnerabilities catalog on December 16, and a security firm has logged exploitation attempts against its honeypots."
+    },
+    "fuentes": [
+      {
+        "titulo": {
+          "es": "Microsoft: guía de actualizaciones de seguridad, CVE-2026-145705 (en inglés)",
+          "en": "Microsoft: Security Update Guide, CVE-2026-145705"
+        },
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705"
+      },
+      {
+        "titulo": {
+          "es": "The Hacker News: empiezan los intentos de ataque contra IIS2Bleed (en inglés)",
+          "en": "The Hacker News: Hackers begin probing Microsoft IIS2Bleed flaw"
+        },
+        "url": "https://thehackernews.com/2026/12/hackers-begin-probing-microsoft.html"
+      },
+      {
+        "titulo": {
+          "es": "BleepingComputer: el fallo IIS2Bleed permite robar claves de ASP.NET (en inglés)",
+          "en": "BleepingComputer: Windows IIS2Bleed flaw lets hackers steal ASP.NET keys, gain RCE"
+        },
+        "url": "https://bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-17-chrome-159-0-8154-107",
+    "fecha": "2026-12-17",
+    "nivel": "amarillo",
+    "cves": [
+      "CVE-2026-153134",
+      "CVE-2026-153268",
+      "CVE-2026-153270",
+      "CVE-2026-153124",
+      "CVE-2026-153260",
+      "CVE-2026-153226"
+    ],
+    "dispositivos": [
+      "sobremesa",
+      "portatil",
+      "smartphone",
+      "tablet"
+    ],
+    "es": {
+      "titulo": "Chrome 159.0.8154.107 corrige 236 fallos, 22 de ellos críticos",
+      "afecta": "Cualquiera que use Google Chrome en Windows, Mac, Linux o Android.",
+      "accion": "En el ordenador, ve a **Ayuda > Información de Google Chrome** hasta ver la **159.0.8154.107** (o la .108 en Windows y Mac) y **reinicia el navegador**. En Android, actualiza Chrome desde Google Play.",
+      "detalle": "Google publicó la versión el 15/12, solo una semana después de Chrome 159. De los 236 fallos de seguridad, 22 son críticos: casi todos usos de memoria liberada en componentes como Tint y Dawn (gráficos), Network, SVG, Layout o Core (entre ellos CVE-2026-153134, CVE-2026-153268, CVE-2026-153270, CVE-2026-153124, CVE-2026-153260 y CVE-2026-153226). Google no indica que se esté explotando ninguno, pero son demasiados críticos para dejarlo pasar."
+    },
+    "en": {
+      "titulo": "Chrome 159.0.8154.107 fixes 236 flaws, 22 of them critical",
+      "afecta": "Anyone using Google Chrome on Windows, Mac, Linux, or Android.",
+      "accion": "On a computer, go to **Help > About Google Chrome** until you see **159.0.8154.107** (or .108 on Windows and Mac) and **relaunch the browser**. On Android, update Chrome from Google Play.",
+      "detalle": "Google shipped the release on December 15, just a week after Chrome 159. Of the 236 security fixes, 22 are critical: almost all use-after-free bugs in components such as Tint and Dawn (graphics), Network, SVG, Layout, or Core (including CVE-2026-153134, CVE-2026-153268, CVE-2026-153270, CVE-2026-153124, CVE-2026-153260, and CVE-2026-153226). Google doesn't say any of them is being exploited, but that's too many critical bugs to let slide."
+    },
+    "fuentes": [
+      {
+        "titulo": {
+          "es": "Google: Stable Channel Update for Desktop, Chrome 159.0.8154.107 (15/12, en inglés)",
+          "en": "Google: Stable Channel Update for Desktop, Chrome 159.0.8154.107 (Dec 15)"
+        },
+        "url": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-17-firefox-162-0-1",
+    "fecha": "2026-12-17",
+    "nivel": "verde",
+    "cves": [
+      "CVE-2026-151049"
+    ],
+    "dispositivos": [
+      "sobremesa",
+      "portatil"
+    ],
+    "es": {
+      "titulo": "Firefox 162.0.1 corrige un fallo de impacto alto",
+      "afecta": "Quien use Firefox en el ordenador.",
+      "accion": "Abre **Menú > Ayuda > Acerca de Firefox**: descargará la **162.0.1** y te pedirá reiniciar.",
+      "detalle": "Mozilla publicó el 15/12 el aviso MFSA 2026-142: corrige un puntero no válido en el componente de maquetación de contenido generado, listas y contadores (CVE-2026-151049), de impacto alto. Mozilla no indica que se esté explotando."
+    },
+    "en": {
+      "titulo": "Firefox 162.0.1 fixes a high-impact flaw",
+      "afecta": "Anyone using Firefox on a computer.",
+      "accion": "Open **Menu > Help > About Firefox**: it will download **162.0.1** and ask you to restart.",
+      "detalle": "Mozilla published advisory MFSA 2026-142 on December 15: it fixes an invalid pointer in the layout component for generated content, lists, and counters (CVE-2026-151049), rated high impact. Mozilla doesn't say it's being exploited."
+    },
+    "fuentes": [
+      {
+        "titulo": {
+          "es": "Mozilla: aviso de seguridad MFSA 2026-142 (en inglés)",
+          "en": "Mozilla: Security advisory MFSA 2026-142"
+        },
+        "url": "https://www.mozilla.org/en-US/security/advisories/mfsa2026-142/"
+      }
+    ]
   }
 ]
