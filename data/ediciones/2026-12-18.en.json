@@ -1,0 +1,199 @@
+{
+  "fecha": "2026-12-18",
+  "idioma": "en",
+  "foco": "sobremesa",
+  "concepto": "fake-verification-that-asks-you-to-paste-a-command",
+  "titulo": "If a website asks you to press Windows + R and paste something to \"verify you're human,\" close it",
+  "subtitulo": "No \"I'm not a robot\" check ever asks you to open a window on your computer and paste text. How this trick works, why your antivirus doesn't always stop it, and what to do if you already pasted it.",
+  "dispositivos": ["sobremesa", "portatil"],
+  "lectura": {"basico": 3, "fondo": 8},
+  "semaforo": {
+    "nivel": "amarillo",
+    "alertas": ["2026-12-18-barracuda-esg", "2026-12-18-drupal-jsonapi", "2026-12-18-nodejs-26-json-parse", "2026-12-18-php-diciembre"]
+  },
+  "basico": {
+    "parrafos": [
+      "You land on a website (sometimes a normal site someone has hacked, sometimes an ad or a link in an email) and a **\"Verify you are human\"** box appears. When you check it, instead of pictures of traffic lights you get instructions: **press Windows + R, then Ctrl + V, then Enter**.",
+      "It looks like a formality, but it's an attack. When you checked the box, the site copied a command to your [[portapapeles|clipboard]]. What it's asking is for you to paste it into the Windows **Run** box (or the Mac Terminal) and launch it yourself. That command downloads a program that steals the passwords saved in your browser, your signed-in sessions, and your crypto wallets.",
+      "The rule is simple and has no exceptions: **no CAPTCHA, no download, and no \"fix\" from a legitimate website will ever ask you to paste anything into Run, PowerShell, or Terminal**. If one does, close the tab."
+    ],
+    "esencial": [
+      "If a website asks you to press Windows + R or Windows + X, or to open Terminal or PowerShell, close it without pasting anything.",
+      "Copying to the clipboard is harmless: the danger starts when you paste and press Enter.",
+      "If you already pasted it: disconnect the computer from the internet and, from another device, change your passwords and sign out of all sessions.",
+      "Keep Windows Security's reputation-based protection turned on: it blocks many of these pages."
+    ]
+  },
+  "riesgo": {
+    "probabilidad": {"nivel": "medio", "texto": "Microsoft first spotted it in 2024 and describes campaigns targeting thousands of devices around the world every day. The FTC issued a specific consumer alert in June 2026. It spreads through hacked legitimate websites, malicious ads, and email. But it only works if you paste and run the command."},
+    "impacto": {"nivel": "alto", "texto": "If you run it, the program grabs your browser's saved passwords and signed-in sessions within seconds, which can let someone into your email, bank, or social media even if you use two-step verification."}
+  },
+  "fondo": [
+    {
+      "titulo": "Why it's called ClickFix and where it comes from",
+      "parrafos": [
+        "Researchers call it [[clickfix|ClickFix]] because the first versions pretended there was an error (\"this document isn't displaying correctly, click here to fix it\"). Today the most common version imitates a Cloudflare, Google reCAPTCHA, or Discord check, because we're all used to clicking through those boxes without thinking.",
+        "According to Microsoft, it arrives three ways: **phishing emails**, **malicious ads** in search engines and on websites, and **compromised legitimate websites** where the attacker has slipped in a piece of code. That's why you might see it on a restaurant's or a sports club's site, not just on sketchy ones."
+      ]
+    },
+    {
+      "titulo": "What happens when you check the box",
+      "parrafos": [
+        "The click on the box serves a very specific purpose: browsers only let a page write to your clipboard after you do something, like click. With that click, the page copies a command without showing it to you.",
+        "Then come the instructions. **Windows + R** opens the Run box, **Ctrl + V** pastes the command, and **Enter** runs it. So you won't get suspicious if you do see it, the command often ends with harmless-looking text along the lines of \"I am not a robot – reCAPTCHA Verification ID: XXXX,\" and the rest stays out of view.",
+        "On a Mac, it works the same way with Terminal: in August 2026, Microsoft documented a campaign that faked a macOS download page and asked people to paste a command into Terminal to install a data-stealing program."
+      ]
+    },
+    {
+      "titulo": "Why your antivirus doesn't always stop it",
+      "parrafos": [
+        "As far as Windows is concerned, you launched that command yourself, as your own user, using the system's own tools like [[powershell|PowerShell]] or `mshta`. There's no suspicious downloaded file for you to see or for your browser to scan first: the command fetches the malicious program on its own.",
+        "Microsoft Defender and SmartScreen do block many of these pages, and the programs they download once they're known. But attackers change domains and disguise their commands every day, so **the defense that never fails is not pasting**."
+      ]
+    },
+    {
+      "titulo": "What they take, and why two-step verification isn't enough",
+      "parrafos": [
+        "The usual goal is an [[infostealer|infostealer]] such as Lumma. According to Microsoft, it pulls saved passwords, autofill data, and [[cookie|session cookies]] out of the browser, and hunts for crypto wallets.",
+        "Session cookies are the key: they're what keeps your email from asking for your password every time. With them, an attacker can get into accounts that are **already signed in** without going through two-step verification. That's why, if you ran the command, changing your password isn't enough: you also have to **sign out of every session**."
+      ]
+    }
+  ],
+  "ataque": [
+    {"titulo": "The bait", "texto": "The attacker compromises a busy website, buys an ad, or sends an email with a link. Sometimes the trap is shown only to visitors that look like real Windows or Mac users, so automated scanners don't catch it."},
+    {"titulo": "The checkbox", "texto": "A verification box that imitates Cloudflare or Google appears. When you check it, the page quietly copies a command to your clipboard."},
+    {"titulo": "The instructions", "texto": "It asks you to press Windows + R, Ctrl + V, and Enter (or open Terminal on a Mac and paste). It presents this as one more verification step."},
+    {"titulo": "The download", "texto": "The command uses PowerShell or another built-in tool to download and run the malicious program from the attacker's server, with your user permissions."},
+    {"titulo": "The theft", "texto": "Within seconds it sends off your saved passwords, session cookies, and wallets. With those, the attacker gets into your accounts, sells the access, or installs more programs, such as remote control tools."}
+  ],
+  "atacante": {
+    "puede": [
+      "Copy a command to your clipboard when you click on their page.",
+      "Get the passwords saved in your browser and your signed-in sessions if you run the command.",
+      "Get into accounts that are already signed in without going through two-step verification, using the stolen cookies.",
+      "Install other programs, such as remote control tools, with your user permissions."
+    ],
+    "no_puede": [
+      "Run anything on its own: the website only copies text. You have to paste it and press Enter.",
+      "Harm you if you close the tab without pasting, even if you already checked the box.",
+      "Take over your phone this way: the trick depends on a computer's Run box or Terminal.",
+      "Fool you if you know the rule: no legitimate verification needs you to run anything."
+    ]
+  },
+  "medidas": [
+    {
+      "titulo": "The rule: never paste what a website asks you to",
+      "impacto": "alto", "esfuerzo": "bajo", "tiempo": "habit", "para": "todos",
+      "texto": "It's the only measure that always works, against every variant. Share it with everyone who uses your computer.",
+      "pasos": {
+        "Windows": ["If a website asks you to press **Windows + R** or **Windows + X**, or to open **PowerShell** or **Terminal**, close the tab.", "If you already opened the Run box, close it with **Esc** without pasting anything."],
+        "Mac": ["If a website asks you to open **Terminal** and paste something, close the tab.", "If macOS shows a warning when you paste into Terminal, cancel."]
+      }
+    },
+    {
+      "titulo": "If you already pasted it and pressed Enter",
+      "impacto": "alto", "esfuerzo": "medio", "tiempo": "30 min", "para": "todos",
+      "texto": "Act right away and in this order: the goal is to make whatever was stolen useless as fast as possible.",
+      "pasos": {
+        "On the affected computer": ["Disconnect it from the internet (cable or Wi-Fi).", "Don't sign in to anything from it until it's clean."],
+        "From another device (your phone)": ["Change your **email** password first, then your banking, social media, and shopping passwords.", "In each account, use the option to **sign out of all devices**.", "If you kept crypto in a browser wallet, move it to a new wallet."],
+        "Afterward": ["Run a **Microsoft Defender Antivirus (offline scan)** from Windows Security > Virus & threat protection > Scan options.", "Report it to the FTC at **ReportFraud.ftc.gov**."]
+      }
+    },
+    {
+      "titulo": "Keep reputation-based protection turned on",
+      "impacto": "medio", "esfuerzo": "bajo", "tiempo": "2 min", "para": "todos",
+      "texto": "Microsoft Defender SmartScreen warns about many known ClickFix pages and blocks downloaded programs with a bad reputation. It's on by default: check that nobody has turned it off.",
+      "pasos": {
+        "Windows 11": ["Open **Windows Security** > **App & browser control**.", "Under **Reputation-based protection**, check that **Check apps and files** and **SmartScreen for Microsoft Edge** are on."]
+      }
+    },
+    {
+      "titulo": "Keep your Mac on macOS 26.4 or later",
+      "impacto": "medio", "esfuerzo": "bajo", "tiempo": "15 min", "para": "todos",
+      "texto": "Starting with macOS 26.4, Apple shows a warning and asks you to confirm when you paste into Terminal from a browser, Messages, Mail, or Preview, if you haven't used Terminal in over 30 days and have no developer tools installed.",
+      "pasos": {
+        "Mac": ["Apple menu > **System Settings** > General > **Software Update**."]
+      }
+    },
+    {
+      "titulo": "Don't keep what you'd hate to lose most in your browser",
+      "impacto": "medio", "esfuerzo": "medio", "tiempo": "20 min", "para": "avanzado",
+      "texto": "Infostealers go straight for browser data. A crypto wallet in a browser extension is their favorite prize. Keep it separately (for example, in a hardware wallet) and use a password manager with its own master password.",
+      "pasos": {
+        "Always": ["Review the wallet extensions in your browser and keep only what you really need.", "Turn on passkeys for your email and bank when they offer them."]
+      }
+    },
+    {
+      "titulo": "Remove the Run box on the family computer",
+      "impacto": "medio", "esfuerzo": "medio", "tiempo": "5 min", "para": "paranoico",
+      "texto": "Microsoft suggests this for organizations. At home it only makes sense on a Windows Pro PC used by people who never need Run. It doesn't close the door completely: Terminal and PowerShell are still available.",
+      "pasos": {
+        "Windows Pro": ["Click Start, type `gpedit.msc`, and open it.", "User Configuration > Administrative Templates > Start Menu and Taskbar.", "Enable **Remove Run menu from Start Menu** (it also disables Windows + R)."]
+      }
+    }
+  ],
+  "comprobar": [
+    {"titulo": "What's been typed into Run", "texto": "Press Windows + R and open the box's drop-down list: it shows what was recently launched from there. If you see a long command with `powershell`, `mshta`, `curl`, or a web address you don't recognize, treat it as if you ran it and follow the steps in \"If you already pasted it.\""},
+    {"titulo": "Protection history", "texto": "In Windows Security > **Protection history**, you'll see whether Defender recently blocked or removed anything."},
+    {"titulo": "Your email account's active sessions", "texto": "Google, Apple, and Microsoft show active devices and sessions in your account's security settings. If you see one you don't recognize, sign it out and change your password."}
+  ],
+  "innecesario": [
+    {"titulo": "Distrusting every CAPTCHA", "texto": "Real verifications exist and are harmless: checking a box, picking pictures, or waiting a few seconds. There's only one red flag: being asked to paste something into a window on your computer."},
+    {"titulo": "Buying another antivirus", "texto": "Microsoft Defender already includes the protection that stops many of these pages. No antivirus protects you if you run the attacker's command by hand."},
+    {"titulo": "Reinstalling Windows because you saw the page", "texto": "If you closed the tab without pasting and pressing Enter, nothing ran. The text on your clipboard gets overwritten as soon as you copy something else."},
+    {"titulo": "Blocking PowerShell on your own computer", "texto": "It breaks legitimate tools and updates, and you don't need it if you follow the rule. Save it for setups managed by a professional."}
+  ],
+  "mito": {
+    "mito": "\"The page had the padlock and the Cloudflare logo, so it was safe.\"",
+    "realidad": "The padlock only means the connection is encrypted, and a logo takes a minute to copy. Many of these traps sit on **hacked legitimate websites**. What gives the attack away isn't how the page looks but what it asks for: as the FTC puts it, **real CAPTCHAs won't ask you to run commands on your device**.",
+    "fuente": {"titulo": "FTC: How to spot a CAPTCHA scam", "url": "https://www.consumer.ftc.gov/consumer-alerts/2026/06/how-spot-captcha-scam"}
+  },
+  "tecnico": [
+    {
+      "titulo": "The clipboard as an attack vector",
+      "parrafos": [
+        "The page calls the Clipboard API (`navigator.clipboard.writeText`) inside the checkbox click handler, which provides the user gesture the browser requires. The copied text doesn't have to match anything shown on screen.",
+        "The commands are usually obfuscated (encoding, split strings, escape characters) and combine PowerShell with `iwr`/`irm` and `iex`, or system binaries like `mshta`, `rundll32`, or `curl` ([[lolbin|LOLBins]]). The trailing comment visible in the Run box is pure decoration."
+      ]
+    },
+    {
+      "titulo": "A trail to investigate: RunMRU",
+      "parrafos": [
+        "The registry key `HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\RunMRU` stores the Run box history. Microsoft points to it as a useful source for spotting ClickFix, with one caveat: if execution fails, no entry is created.",
+        "Back it up with PowerShell script block logging (event 4104) and process telemetry showing `explorer.exe` spawning `powershell.exe` or `mshta.exe`."
+      ]
+    },
+    {
+      "titulo": "Mitigations on managed devices",
+      "parrafos": [
+        "Microsoft recommends disabling Run by policy where it isn't used, App Control policies that stop native binaries from launching via Run, PowerShell execution policies (*AllSigned* or *RemoteSigned*), script block logging, network and web protection in Defender for Endpoint, attack surface reduction rules, and configuring Windows Terminal to warn when pasted text contains multiple lines.",
+        "On macOS 26.4 and later, Terminal paste protection doesn't depend on the content: it triggers based on where the text came from, recent Terminal use, and whether developer tools are present. So on developer machines, it won't appear."
+      ]
+    },
+    {
+      "titulo": "Variants you'll see",
+      "parrafos": [
+        "Campaigns keep evolving: fake Windows Update screens, fake document or video call errors, Mac software download pages, and filters that show the trap only to real browsers. The constant is always the same: **convince the person to run the code themselves**, so there's no file to scan."
+      ]
+    }
+  ],
+  "glosario": {
+    "portapapeles": ["Clipboard", "Temporary memory that holds what you copy (Ctrl + C) until you paste it (Ctrl + V)."],
+    "clickfix": ["ClickFix", "A social engineering technique that gets people to copy, paste, and run a malicious command themselves, often disguised as a verification or a fix."],
+    "powershell": ["PowerShell", "A Windows tool for running commands and scripts. It's legitimate, but it can download and launch programs with a single line."],
+    "infostealer": ["Infostealer", "Malware that steals passwords, cookies, autofill data, and wallets stored on a computer."],
+    "cookie": ["Session cookie", "Data your browser keeps so you stay signed in to a website. Whoever has it can use your session without the password."],
+    "lolbin": ["LOLBin", "A legitimate operating system program that attackers abuse to download or run code without bringing their own tools."],
+    "kev": ["KEV", "The Known Exploited Vulnerabilities catalog maintained by CISA, the U.S. cybersecurity agency. If a flaw is listed there, it's being attacked in the real world."]
+  },
+  "fuentes": [
+    {"titulo": "FTC: How to spot a CAPTCHA scam", "url": "https://www.consumer.ftc.gov/consumer-alerts/2026/06/how-spot-captcha-scam"},
+    {"titulo": "Microsoft: Think before you Click(Fix): Analyzing the ClickFix social engineering technique", "url": "https://www.microsoft.com/en-us/security/blog/2025/08/21/think-before-you-clickfix-analyzing-the-clickfix-social-engineering-technique/"},
+    {"titulo": "Microsoft: How a macOS ClickFix campaign learned to hide", "url": "https://www.microsoft.com/en-us/security/blog/2026/08/05/macos-clickfix-campaign-learned-hide/"},
+    {"titulo": "Microsoft: Lumma Stealer delivery techniques and capabilities", "url": "https://microsoft.com/en-us/security/blog/2025/05/21/lumma-stealer-breaking-down-the-delivery-techniques-and-capabilities-of-a-prolific-infostealer"},
+    {"titulo": "Microsoft: Virus and threat protection in the Windows Security app", "url": "https://support.microsoft.com/help/17466"},
+    {"titulo": "Microsoft: App & browser control in the Windows Security app", "url": "https://support.microsoft.com/en-US/Windows/Security/Windows-Security/app-browser-control-in-the-windows-security-app"},
+    {"titulo": "Apple: Terminal and script protections in macOS", "url": "https://support.apple.com/guide/security/sece3b202c4b/web"}
+  ]
+}

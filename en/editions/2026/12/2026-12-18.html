@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-fZdrHzD+3EXvMvYRCy3F7Uswl8Pn/SJBLml3OJDHNQM='; script-src 'sha256-oxRmiRzC5fbd4cIYwolb1oCJ0HBxeyts7gXYEEf06dw='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="No &quot;I&#x27;m not a robot&quot; check ever asks you to open a window on your computer and paste text. How this trick works, why your antivirus doesn&#x27;t always stop it, and what to do if you already pasted it.">
+<title>If a website asks you to press Windows + R and paste something to &quot;verify you&#x27;re human,&quot; close it · ZeroTrace</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%279%27 width=%2714%27 height=%2732%27 rx=%277%27 fill=%27%231a2233%27/%3E%3Ccircle cx=%2716%27 cy=%277%27 r=%274%27 fill=%27%23e0402f%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%274%27 fill=%27%23f0a817%27/%3E%3Ccircle cx=%2716%27 cy=%2725%27 r=%274%27 fill=%27%232fbf78%27/%3E%3C/svg%3E">
+<link rel="alternate" hreflang="es" href="../../../../es/ediciones/2026/12/2026-12-18.html">
+<link rel="alternate" type="application/rss+xml" title="ZeroTrace" href="../../../feed.xml">
+<style>
+:root{--paper:#f2f4f7;--surface:#fff;--sunken:#e8ecf2;--ink:#1a2233;--muted:#5a6578;--line:#d9dee6;
+--accent:#2445c8;--accent-soft:#e3e8fb;--rojo:#c33b2e;--rojo-soft:#fae6e3;--amarillo:#a86d00;--amarillo-soft:#fbefd6;
+--verde:#23855a;--verde-soft:#ddf1e6;--lamp-off:#2b3446;--housing:#1a2233;
+--serif:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;
+--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+--mono:ui-monospace,"SF Mono","Cascadia Mono",Consolas,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0f1626;--surface:#172036;--sunken:#1d2740;
+--ink:#e7ebf3;--muted:#9aa6bc;--line:#2a3552;--accent:#93a8ff;--accent-soft:#1f2b52;--rojo:#ff8577;--rojo-soft:#3b1c22;
+--amarillo:#f2be4e;--amarillo-soft:#3a2d14;--verde:#5fd39a;--verde-soft:#123327;--lamp-off:#243049;--housing:#0a0f1b;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0f1626;--surface:#172036;--sunken:#1d2740;--ink:#e7ebf3;--muted:#9aa6bc;--line:#2a3552;
+--accent:#93a8ff;--accent-soft:#1f2b52;--rojo:#ff8577;--rojo-soft:#3b1c22;--amarillo:#f2be4e;--amarillo-soft:#3a2d14;
+--verde:#5fd39a;--verde-soft:#123327;--lamp-off:#243049;--housing:#0a0f1b;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans)}
+a{color:var(--accent);text-underline-offset:3px}
+code{font:.86em var(--mono);background:var(--sunken);padding:.12em .38em;border-radius:4px;white-space:nowrap}
+strong{font-weight:650}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.measure{max-width:44rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* barra superior */
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 90%,transparent);
+backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:10px;min-height:56px;flex-wrap:wrap;padding-block:6px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.03em;font-size:1.08rem;color:var(--ink);text-decoration:none;margin-right:auto}
+.brand i{display:inline-grid;grid-auto-flow:row;gap:2px;padding:3px;border-radius:5px;background:var(--housing)}
+.brand i b{width:5px;height:5px;border-radius:50%;background:var(--lamp-off)}
+.brand i b.on{background:var(--amarillo)}
+.nav{display:flex;gap:14px;font-size:.88rem;margin-right:6px}
+.nav a{color:var(--muted);text-decoration:none}.nav a:hover,.nav a[aria-current]{color:var(--ink)}
+.controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--surface)}
+.seg button{border:0;background:none;color:var(--muted);font:600 .8rem var(--sans);padding:5px 10px;border-radius:6px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 .8rem var(--sans);
+padding:6px 10px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+
+/* cabecera de la edición */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center;padding:48px 0 28px}
+.hero .date{color:var(--muted);font-size:.92rem;margin:0}
+.hero h1{font-size:clamp(2rem,5.2vw,3.3rem);line-height:1.05;letter-spacing:-.035em;font-weight:800;margin:12px 0 14px;text-wrap:balance}
+.hero .sub{font:1.2rem/1.5 var(--serif);color:var(--muted);margin:0 0 18px;max-width:38rem;text-wrap:pretty}
+.facts{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-size:.88rem;margin:0;padding:0;list-style:none}
+.facts li{display:flex;gap:6px;align-items:center}
+
+/* el semáforo: la pieza característica */
+.light{display:flex;flex-direction:column;align-items:center;gap:12px}
+.housing{background:var(--housing);border-radius:28px;padding:14px;display:grid;gap:12px;
+box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 18px 40px -18px rgba(10,20,40,.55)}
+.lamp{width:46px;height:46px;border-radius:50%;background:var(--lamp-off)}
+.lamp.on.rojo{background:radial-gradient(circle at 35% 35%,#ffb3a8,#e0402f 60%,#a5281c);box-shadow:0 0 22px 4px rgba(224,64,47,.55)}
+.lamp.on.amarillo{background:radial-gradient(circle at 35% 35%,#ffe7a6,#f0a817 60%,#b97800);box-shadow:0 0 22px 4px rgba(240,168,23,.5)}
+.lamp.on.verde{background:radial-gradient(circle at 35% 35%,#b7f5d2,#2fbf78 60%,#1a8150);box-shadow:0 0 22px 4px rgba(47,191,120,.45)}
+.light .label{font-weight:700;font-size:.95rem;text-align:center}
+
+/* secciones */
+main section{padding:30px 0;border-top:1px solid var(--line)}
+main section:first-of-type{border-top:0}
+h2{font-size:1.4rem;letter-spacing:-.02em;line-height:1.2;margin:0 0 6px;font-weight:750}
+.lede{color:var(--muted);margin:0 0 18px;max-width:44rem}
+h3{font-size:1.08rem;letter-spacing:-.01em;margin:24px 0 6px;font-weight:700}
+.prose p{font:1.075rem/1.72 var(--serif);margin:0 0 14px;max-width:44rem;text-wrap:pretty}
+.deep-tag{display:inline-block;font:600 .72rem var(--sans);color:var(--accent);background:var(--accent-soft);
+border-radius:4px;padding:2px 7px;margin-left:8px;vertical-align:3px}
+[data-level="basic"] .deep{display:none!important}
+
+/* alertas */
+.alertas{display:grid;gap:12px}
+.alerta{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:6px 12px 12px 6px;padding:16px 20px}
+.alerta.rojo{border-left-color:var(--rojo)}.alerta.amarillo{border-left-color:var(--amarillo)}.alerta.verde{border-left-color:var(--verde)}
+.alerta header{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;margin-bottom:8px}
+.alerta h3{margin:0;font-size:1.05rem}
+.pill{font:700 .72rem var(--sans);padding:2px 8px;border-radius:99px}
+.pill.rojo{background:var(--rojo-soft);color:var(--rojo)}.pill.amarillo{background:var(--amarillo-soft);color:var(--amarillo)}
+.pill.verde{background:var(--verde-soft);color:var(--verde)}
+.alerta dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0;font-size:.95rem}
+.alerta dt{color:var(--muted)}.alerta dd{margin:0}
+.cves{display:flex;flex-wrap:wrap;gap:4px}
+.src{font-size:.84rem;color:var(--muted);margin:10px 0 0}
+.src a{color:var(--muted)}
+.calma{background:var(--verde-soft);border-radius:12px;padding:18px 20px}
+.calma p{margin:4px 0}
+.nota{font-size:.85rem;color:var(--muted);margin:14px 0 0}
+
+/* en pocas palabras */
+.resumen{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:start}
+.esencial{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.esencial h3{margin:0 0 10px}
+.esencial ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.esencial li{padding-left:28px;position:relative;font-weight:600;line-height:1.45}
+.esencial li::before{content:"";position:absolute;left:0;top:.2em;width:16px;height:16px;border-radius:50%;
+background:var(--verde-soft);box-shadow:inset 0 0 0 5px var(--verde)}
+.riesgo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:22px}
+.medidor{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.medidor .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:700}
+.barras{display:grid;grid-template-columns:repeat(3,22px);gap:3px}
+.barras i{height:8px;border-radius:2px;background:var(--sunken)}
+.barras.bajo i:nth-child(-n+1),.barras.medio i:nth-child(-n+2),.barras.alto i{background:var(--ink)}
+.medidor p{margin:0;font-size:.93rem;color:var(--muted)}
+
+/* ataque paso a paso (es una secuencia real) */
+.pasos-ataque{list-style:none;margin:0;padding:0;counter-reset:p;max-width:44rem}
+.pasos-ataque li{counter-increment:p;position:relative;padding:0 0 20px 52px}
+.pasos-ataque li::before{content:counter(p);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;
+display:grid;place-items:center;font-weight:800;background:var(--surface);border:2px solid var(--rojo);color:var(--rojo)}
+.pasos-ataque li:not(:last-child)::after{content:"";position:absolute;left:15px;top:34px;bottom:2px;width:2px;background:var(--line)}
+.pasos-ataque strong{display:block;margin-bottom:2px}
+.pasos-ataque p{margin:0;font:1rem/1.65 var(--serif)}
+
+.puede{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.puede > div{border-radius:12px;padding:16px 20px}
+.puede .si{background:var(--rojo-soft)}.puede .no{background:var(--verde-soft)}
+.puede h3{margin:0 0 8px}
+.puede ul{margin:0;padding-left:18px;display:grid;gap:6px}
+
+/* medidas */
+.medidas{display:grid;gap:14px}
+.medida{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.medida h3{margin:0 0 6px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:0;list-style:none}
+.badges li{font-size:.78rem;border-radius:4px;padding:2px 8px;background:var(--sunken);color:var(--muted)}
+.badges li.alto{background:var(--accent-soft);color:var(--accent);font-weight:650}
+.medida > p{margin:0 0 12px;max-width:44rem}
+.plataformas{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.plataforma{background:var(--sunken);border-radius:8px;padding:10px 14px}
+.plataforma h4{margin:0 0 4px;font-size:.84rem;color:var(--muted)}
+.plataforma ol{margin:0;padding-left:20px;font-size:.94rem;display:grid;gap:3px}
+
+.filas{display:grid;gap:0;max-width:52rem}
+.fila{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--line)}
+.fila:last-child{border-bottom:0}
+.fila h3{margin:0;font-size:1rem}.fila p{margin:0}
+
+.mito{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.mito > div{border-radius:12px;padding:16px 20px;background:var(--surface);border:1px solid var(--line)}
+.mito h3{margin:0 0 6px;font-size:.9rem;color:var(--muted);font-weight:600}
+.mito .creencia p{font:italic 1.15rem/1.5 var(--serif);margin:0}
+.mito .hecho{border-color:var(--verde)}
+
+.tecnico{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-top:6px}
+.tecnico h3:first-child{margin-top:0}
+
+/* glosario */
+.term{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:help;border-bottom:1.5px dotted var(--accent);line-height:inherit}
+[popover].gl-pop{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;
+padding:16px 18px;max-width:min(360px,calc(100vw - 32px));box-shadow:0 18px 50px rgba(0,0,0,.3);font-size:.96rem;line-height:1.5}
+[popover].gl-pop::backdrop{background:rgba(10,15,27,.2)}
+.gl-pop strong{display:block;margin-bottom:4px}
+dl.glos{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:10px 18px;margin:0;max-width:52rem}
+dl.glos dt{font-weight:700}dl.glos dd{margin:0;color:var(--muted)}
+.fuentes{padding-left:20px;font-size:.93rem;display:grid;gap:4px}
+
+footer{border-top:1px solid var(--line);margin-top:24px;padding:24px 0 44px;font-size:.84rem;color:var(--muted)}
+footer p{margin:4px 0}
+
+/* archivo y registro */
+.page-head{padding:44px 0 18px}
+.page-head h1{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.035em;line-height:1.05;margin:0 0 10px;font-weight:800}
+.page-head p{color:var(--muted);margin:0;max-width:40rem;font:1.1rem/1.5 var(--serif)}
+.contadores{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.contadores li{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:5px 12px 5px 6px;font-size:.88rem}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.dot.rojo{background:var(--rojo)}.dot.amarillo{background:var(--amarillo)}.dot.verde{background:var(--verde)}
+.filters{display:grid;gap:10px;margin:18px 0 8px;grid-template-columns:minmax(0,1fr) auto}
+.filters input,.filters select{width:100%;font:inherit;font-size:.95rem;padding:10px 14px;border-radius:10px;
+border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;grid-column:1/-1}
+.chips button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:99px;
+padding:5px 12px;font:600 .82rem var(--sans);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.lista{display:grid;gap:12px;padding:0;margin:14px 0;list-style:none}
+.lista a.entrada{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;text-decoration:none;color:var(--ink);
+background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.lista a.entrada:hover{border-color:var(--accent)}
+.mini{background:var(--housing);border-radius:10px;padding:5px;display:grid;gap:4px}
+.mini b{width:12px;height:12px;border-radius:50%;background:var(--lamp-off)}
+.mini b.on.rojo{background:#e0402f}.mini b.on.amarillo{background:#f0a817}.mini b.on.verde{background:#2fbf78}
+.lista h2{font-size:1.15rem;margin:2px 0 4px}
+.lista p{margin:0;color:var(--muted);font-size:.94rem}
+.lista .meta{font-size:.84rem;color:var(--muted);display:flex;gap:6px 14px;flex-wrap:wrap}
+.grupo{margin:22px 0 0}
+.grupo > h2{font-size:1rem;color:var(--muted);font-weight:650;margin:0 0 10px}
+.vacio{color:var(--muted);padding:30px 0}
+.langs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:24px 0 40px}
+.langs a{display:block;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.langs a:hover{border-color:var(--accent)}
+.langs strong{font-size:1.5rem;display:block}.langs span{color:var(--muted)}
+
+@media (max-width:760px){.hero{grid-template-columns:1fr;gap:22px;padding-top:28px}
+.light{flex-direction:row;justify-content:flex-start}.housing{grid-auto-flow:column;border-radius:22px;padding:10px}
+.lamp{width:30px;height:30px}.resumen{grid-template-columns:1fr}.fila{grid-template-columns:1fr;gap:4px}
+dl.glos{grid-template-columns:1fr;gap:2px}dl.glos dd{margin-bottom:10px}.filters{grid-template-columns:1fr}
+.nav{order:3;width:100%}.controls{flex-wrap:nowrap;gap:4px;width:100%}.seg button{padding:5px 8px}.btn{padding:6px 8px}.alerta dl{grid-template-columns:1fr}.alerta dd{margin-bottom:6px}}
+@media print{.topbar,.controls,.no-print,[popover],.filters{display:none!important}
+:root{--paper:#fff;--surface:#fff;--sunken:#f1f1f1}body{font-size:10.5pt;color:#000}
+[data-level="basic"] .deep{display:block!important}
+.medida,.alerta,.esencial,.medidor,.puede > div,.mito > div,.tecnico{break-inside:avoid;box-shadow:none}
+.lamp.on{box-shadow:none}a{color:#000}.fuentes a::after,.src a::after{content:" (" attr(href) ")";font-size:8.5pt;word-break:break-all}
+.term{border:0}main section{padding:14px 0}}
+</style>
+</head>
+<body data-level="basic">
+<div class="topbar"><div class="wrap">
+<a class="brand" href="../../../index.html"><i aria-hidden="true"><b></b><b class="on"></b><b></b></i>ZeroTrace</a>
+<nav class="nav" aria-label="ZeroTrace"><a href="../../../index.html">Editions</a>
+<a href="../../../alerts.html">Alert log</a></nav>
+<div class="controls"><div class="seg" role="group" aria-label="Reading level"><button type="button" data-level-btn="basic" aria-pressed="true">Basic</button><button type="button" data-level-btn="deep" aria-pressed="false">Deep dive</button></div>
+<div class="seg" role="group" aria-label="Theme">
+<button type="button" data-theme-btn="auto" aria-pressed="true" title="Automatic">A<span class="sr"> Automatic</span></button>
+<button type="button" data-theme-btn="light" aria-pressed="false" title="Light">☀︎<span class="sr"> Light</span></button>
+<button type="button" data-theme-btn="dark" aria-pressed="false" title="Dark">☾<span class="sr"> Dark</span></button></div>
+<button type="button" class="btn" data-print title="Print">⎙<span class="sr"> Print</span></button>
+<a class="btn" href="../../../../es/ediciones/2026/12/2026-12-18.html" hreflang="es">Español</a>
+</div></div></div>
+<main class="wrap">
+<header class="hero">
+<div><p class="date">Friday, December 18, 2026 · 🖥️ Desktop computers</p>
+<h1>If a website asks you to press Windows + R and paste something to "verify you're human," close it</h1><p class="sub">No "I'm not a robot" check ever asks you to open a window on your computer and paste text. How this trick works, why your antivirus doesn't always stop it, and what to do if you already pasted it.</p>
+<ul class="facts"><li>Reading time: 3 min · Deep dive: 8 min</li><li>🖥️ Desktop</li><li>💻 Laptop</li></ul></div>
+<div class="light" role="img" aria-label="Today's status: Heads-up day"><div class="housing"><div class="lamp rojo"></div><div class="lamp amarillo on"></div><div class="lamp verde"></div></div>
+<div class="label">Heads-up day</div></div>
+</header>
+
+<section aria-labelledby="s-sem"><h2 id="s-sem">Today's status</h2><div class="alertas"><article class="alerta rojo" id="2026-12-18-barracuda-esg">
+<header><span class="pill rojo">Critical</span><h3>Barracuda Email Security Gateway: critical flaw gives root without a password, already exploited</h3></header>
+<dl><dt>Who it affects</dt><dd>Organizations using the <strong>Barracuda Email Security Gateway (ESG)</strong> appliance, especially if its web interface is reachable from untrusted networks.</dd>
+<dt>What to do</dt><dd>Confirm that patch <strong>BNSF-40690</strong> is applied (versions 9.2 through 9.4), or upgrade to <strong>9.4.0.033</strong> if you're on 9.1 or earlier. Restrict web interface access to trusted networks and look for unexpected files, unexpected scheduled tasks, or gaps in logs: the patch doesn't undo anything an attacker already did.</dd>
+<dt class="deep">Details</dt><dd class="deep">Barracuda disclosed on December 16 that a command injection flaw lets an attacker with access to the web interface, and no credentials, gain root, leave persistent files, and remove log entries (CVE-2026-151754, CVSS 9.2). It has seen exploitation against a limited number of appliances. The patch was installed automatically only on appliances with automatic patching turned on. CISA added it to its Known Exploited Vulnerabilities catalog on December 17.<div class="cves"><code>CVE-2026-151754</code></div></dd></dl>
+<p class="src"><a href="https://trust.barracuda.com/security/cve-2026-151754" rel="noopener noreferrer">Barracuda: CVE-2026-151754 advisory</a> · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA: Known Exploited Vulnerabilities Catalog (Dec 17)</a></p></article><article class="alerta amarillo" id="2026-12-18-drupal-jsonapi">
+<header><span class="pill amarillo">Heads-up</span><h3>Drupal: critical JSON:API flaw lets attackers read restricted data without signing in, already exploited</h3></header>
+<dl><dt>Who it affects</dt><dd>Anyone running a Drupal site with the <strong>JSON:API</strong> module installed and a version older than 10.6.24, 11.4.15, 11.5.1, or 12.0.1.</dd>
+<dt>What to do</dt><dd>Update core to <strong>10.6.24</strong>, <strong>11.4.15</strong>, <strong>11.5.1</strong>, or <strong>12.0.1</strong>, depending on your branch. If you can't update right away, Drupal says you can uninstall the JSON:API module (check first that nothing depends on it). Drupal 11.3 and earlier are no longer supported.</dd>
+<dt class="deep">Details</dt><dd class="deep">Drupal published advisory SA-CORE-2026-020 on December 16: due to an insufficient access check, some data that shouldn't be public can be read without authentication (CVE-2026-154269), rated critical (17/25). Drupal confirms it's being exploited, and CISA added it to its catalog on December 17. It's a different flaw from November's installer advisory. Drupal Steward blocks only some attack paths.<div class="cves"><code>CVE-2026-154269</code></div></dd></dl>
+<p class="src"><a href="https://www.drupal.org/sa-core-2026-020" rel="noopener noreferrer">Drupal: SA-CORE-2026-020</a> · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA: Known Exploited Vulnerabilities Catalog (Dec 17)</a></p></article><article class="alerta amarillo" id="2026-12-18-nodejs-26-json-parse">
+<header><span class="pill amarillo">Heads-up</span><h3>Node.js 26: critical JSON.parse() flaw can crash the server or run code</h3></header>
+<dl><dt>Who it affects</dt><dd>Anyone running apps on <strong>Node.js 26</strong> before <strong>26.15.1</strong> (and the Node.js 27 alpha). Node.js 22 and 24 aren't affected.</dd>
+<dt>What to do</dt><dd>Check your version with <code>node --version</code>, upgrade to <strong>26.15.1</strong>, and <strong>restart every Node.js process</strong>, including containers built from older images. There's no workaround: wrapping <code>JSON.parse()</code> in <code>try</code>/<code>catch</code> doesn't protect you.</dd>
+<dt class="deep">Details</dt><dd class="deep">Node.js shipped an emergency release on December 17: V8's JSON parser leaves memory corrupted when it rejects certain deeply nested, malformed documents (CVE-2026-143945, critical). Any app that processes third-party JSON can be crashed, and the Node.js team reproduced code execution under specific conditions. There's no report of active exploitation.<div class="cves"><code>CVE-2026-143945</code></div></dd></dl>
+<p class="src"><a href="https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability" rel="noopener noreferrer">Node.js: 26.15.1 fixes a critical vulnerability in JSON.parse</a></p></article><article class="alerta verde" id="2026-12-18-php-diciembre">
+<header><span class="pill verde">For your information</span><h3>PHP: security releases fix five critical flaws that require uncommon setups</h3></header>
+<dl><dt>Who it affects</dt><dd>Anyone running servers or hosting with PHP 8.2 through 8.6.</dd>
+<dt>What to do</dt><dd>Upgrade to <strong>8.6.1</strong>, <strong>8.5.14</strong>, <strong>8.4.29</strong>, <strong>8.3.38</strong>, or <strong>8.2.37</strong>. Keep in mind that PHP 8.2 reaches end of life on December 31.</dd>
+<dt class="deep">Details</dt><dd class="deep">PHP released versions on December 17 that fix 16 flaws. The critical ones affect only non-default or uncommon configurations: escaping with legacy character sets such as gb18030 or GBK (CVE-2026-151070, CVE-2026-128988), the Apache module <code>mod_php</code> (CVE-2026-150630, CVE-2026-151113), and the OPcache JIT, which is off by default (CVE-2026-150691). There's no report of active exploitation.<div class="cves"><code>CVE-2026-151070</code><code>CVE-2026-128988</code><code>CVE-2026-150630</code><code>CVE-2026-151113</code><code>CVE-2026-150691</code></div></dd></dl>
+<p class="src"><a href="https://www.php.net/archive/2026.php" rel="noopener noreferrer">PHP: Security release announcements</a> · <a href="https://www.php.net/ChangeLog-8.php" rel="noopener noreferrer">PHP: PHP 8 ChangeLog</a></p></article></div><p class="nota">The day's color reflects the impact on the general public. Each alert has its own color for the people it affects. <a href="../../../alerts.html">See every alert we've issued</a>.</p></section>
+
+<section aria-labelledby="s-b"><h2 id="s-b">In a nutshell</h2>
+<div class="resumen"><div class="prose"><p>You land on a website (sometimes a normal site someone has hacked, sometimes an ad or a link in an email) and a <strong>"Verify you are human"</strong> box appears. When you check it, instead of pictures of traffic lights you get instructions: <strong>press Windows + R, then Ctrl + V, then Enter</strong>.</p><p>It looks like a formality, but it's an attack. When you checked the box, the site copied a command to your <button type="button" class="term" popovertarget="g-portapapeles">clipboard</button>. What it's asking is for you to paste it into the Windows <strong>Run</strong> box (or the Mac Terminal) and launch it yourself. That command downloads a program that steals the passwords saved in your browser, your signed-in sessions, and your crypto wallets.</p><p>The rule is simple and has no exceptions: <strong>no CAPTCHA, no download, and no "fix" from a legitimate website will ever ask you to paste anything into Run, PowerShell, or Terminal</strong>. If one does, close the tab.</p></div>
+<aside class="esencial"><h3>The essentials</h3><ul><li>If a website asks you to press Windows + R or Windows + X, or to open Terminal or PowerShell, close it without pasting anything.</li><li>Copying to the clipboard is harmless: the danger starts when you paste and press Enter.</li><li>If you already pasted it: disconnect the computer from the internet and, from another device, change your passwords and sign out of all sessions.</li><li>Keep Windows Security's reputation-based protection turned on: it blocks many of these pages.</li></ul></aside></div>
+<h3>Real-world risk</h3><div class="riesgo"><div class="medidor"><div class="top"><span>Likelihood: medium</span>
+<span class="barras medio" aria-hidden="true"><i></i><i></i><i></i></span></div><p>Microsoft first spotted it in 2024 and describes campaigns targeting thousands of devices around the world every day. The FTC issued a specific consumer alert in June 2026. It spreads through hacked legitimate websites, malicious ads, and email. But it only works if you paste and run the command.</p></div><div class="medidor"><div class="top"><span>Impact: high</span>
+<span class="barras alto" aria-hidden="true"><i></i><i></i><i></i></span></div><p>If you run it, the program grabs your browser's saved passwords and signed-in sessions within seconds, which can let someone into your email, bank, or social media even if you use two-step verification.</p></div></div></section>
+
+<section class="deep" aria-labelledby="s-c"><h2 id="s-c">How it works</h2><div class="prose"><h3>Why it's called ClickFix and where it comes from</h3><p>Researchers call it <button type="button" class="term" popovertarget="g-clickfix">ClickFix</button> because the first versions pretended there was an error ("this document isn't displaying correctly, click here to fix it"). Today the most common version imitates a Cloudflare, Google reCAPTCHA, or Discord check, because we're all used to clicking through those boxes without thinking.</p><p>According to Microsoft, it arrives three ways: <strong>phishing emails</strong>, <strong>malicious ads</strong> in search engines and on websites, and <strong>compromised legitimate websites</strong> where the attacker has slipped in a piece of code. That's why you might see it on a restaurant's or a sports club's site, not just on sketchy ones.</p><h3>What happens when you check the box</h3><p>The click on the box serves a very specific purpose: browsers only let a page write to your clipboard after you do something, like click. With that click, the page copies a command without showing it to you.</p><p>Then come the instructions. <strong>Windows + R</strong> opens the Run box, <strong>Ctrl + V</strong> pastes the command, and <strong>Enter</strong> runs it. So you won't get suspicious if you do see it, the command often ends with harmless-looking text along the lines of "I am not a robot – reCAPTCHA Verification ID: XXXX," and the rest stays out of view.</p><p>On a Mac, it works the same way with Terminal: in August 2026, Microsoft documented a campaign that faked a macOS download page and asked people to paste a command into Terminal to install a data-stealing program.</p><h3>Why your antivirus doesn't always stop it</h3><p>As far as Windows is concerned, you launched that command yourself, as your own user, using the system's own tools like <button type="button" class="term" popovertarget="g-powershell">PowerShell</button> or <code>mshta</code>. There's no suspicious downloaded file for you to see or for your browser to scan first: the command fetches the malicious program on its own.</p><p>Microsoft Defender and SmartScreen do block many of these pages, and the programs they download once they're known. But attackers change domains and disguise their commands every day, so <strong>the defense that never fails is not pasting</strong>.</p><h3>What they take, and why two-step verification isn't enough</h3><p>The usual goal is an <button type="button" class="term" popovertarget="g-infostealer">infostealer</button> such as Lumma. According to Microsoft, it pulls saved passwords, autofill data, and <button type="button" class="term" popovertarget="g-cookie">session cookies</button> out of the browser, and hunts for crypto wallets.</p><p>Session cookies are the key: they're what keeps your email from asking for your password every time. With them, an attacker can get into accounts that are <strong>already signed in</strong> without going through two-step verification. That's why, if you ran the command, changing your password isn't enough: you also have to <strong>sign out of every session</strong>.</p></div></section>
+
+<section class="deep" aria-labelledby="s-a"><h2 id="s-a">What an attack looks like</h2><ol class="pasos-ataque"><li><strong>The bait</strong><p>The attacker compromises a busy website, buys an ad, or sends an email with a link. Sometimes the trap is shown only to visitors that look like real Windows or Mac users, so automated scanners don't catch it.</p></li><li><strong>The checkbox</strong><p>A verification box that imitates Cloudflare or Google appears. When you check it, the page quietly copies a command to your clipboard.</p></li><li><strong>The instructions</strong><p>It asks you to press Windows + R, Ctrl + V, and Enter (or open Terminal on a Mac and paste). It presents this as one more verification step.</p></li><li><strong>The download</strong><p>The command uses PowerShell or another built-in tool to download and run the malicious program from the attacker's server, with your user permissions.</p></li><li><strong>The theft</strong><p>Within seconds it sends off your saved passwords, session cookies, and wallets. With those, the attacker gets into your accounts, sells the access, or installs more programs, such as remote control tools.</p></li></ol></section>
+
+<section class="deep" aria-labelledby="s-p"><h2 id="s-p">What an attacker can and can't do</h2>
+<div class="puede"><div class="si"><h3>Can</h3><ul><li>Copy a command to your clipboard when you click on their page.</li><li>Get the passwords saved in your browser and your signed-in sessions if you run the command.</li><li>Get into accounts that are already signed in without going through two-step verification, using the stolen cookies.</li><li>Install other programs, such as remote control tools, with your user permissions.</li></ul></div><div class="no"><h3>Can't</h3><ul><li>Run anything on its own: the website only copies text. You have to paste it and press Enter.</li><li>Harm you if you close the tab without pasting, even if you already checked the box.</li><li>Take over your phone this way: the trick depends on a computer's Run box or Terminal.</li><li>Fool you if you know the rule: no legitimate verification needs you to run anything.</li></ul></div></div></section>
+
+<section aria-labelledby="s-m"><h2 id="s-m">What to do</h2><div class="medidas"><article class="medida"><h3>The rule: never paste what a website asks you to</h3>
+<ul class="badges"><li class="alto">Impact: high</li><li>Effort: low</li>
+<li>⏱ habit</li><li>For: everyone</li></ul>
+<p>It's the only measure that always works, against every variant. Share it with everyone who uses your computer.</p><div class="plataformas"><div class="plataforma"><h4>Windows</h4><ol><li>If a website asks you to press <strong>Windows + R</strong> or <strong>Windows + X</strong>, or to open <strong>PowerShell</strong> or <strong>Terminal</strong>, close the tab.</li><li>If you already opened the Run box, close it with <strong>Esc</strong> without pasting anything.</li></ol></div><div class="plataforma"><h4>Mac</h4><ol><li>If a website asks you to open <strong>Terminal</strong> and paste something, close the tab.</li><li>If macOS shows a warning when you paste into Terminal, cancel.</li></ol></div></div></article><article class="medida"><h3>If you already pasted it and pressed Enter</h3>
+<ul class="badges"><li class="alto">Impact: high</li><li>Effort: medium</li>
+<li>⏱ 30 min</li><li>For: everyone</li></ul>
+<p>Act right away and in this order: the goal is to make whatever was stolen useless as fast as possible.</p><div class="plataformas"><div class="plataforma"><h4>On the affected computer</h4><ol><li>Disconnect it from the internet (cable or Wi-Fi).</li><li>Don't sign in to anything from it until it's clean.</li></ol></div><div class="plataforma"><h4>From another device (your phone)</h4><ol><li>Change your <strong>email</strong> password first, then your banking, social media, and shopping passwords.</li><li>In each account, use the option to <strong>sign out of all devices</strong>.</li><li>If you kept crypto in a browser wallet, move it to a new wallet.</li></ol></div><div class="plataforma"><h4>Afterward</h4><ol><li>Run a <strong>Microsoft Defender Antivirus (offline scan)</strong> from Windows Security &gt; Virus &amp; threat protection &gt; Scan options.</li><li>Report it to the FTC at <strong>ReportFraud.ftc.gov</strong>.</li></ol></div></div></article><article class="medida"><h3>Keep reputation-based protection turned on</h3>
+<ul class="badges"><li class="medio">Impact: medium</li><li>Effort: low</li>
+<li>⏱ 2 min</li><li>For: everyone</li></ul>
+<p>Microsoft Defender SmartScreen warns about many known ClickFix pages and blocks downloaded programs with a bad reputation. It's on by default: check that nobody has turned it off.</p><div class="plataformas"><div class="plataforma"><h4>Windows 11</h4><ol><li>Open <strong>Windows Security</strong> &gt; <strong>App &amp; browser control</strong>.</li><li>Under <strong>Reputation-based protection</strong>, check that <strong>Check apps and files</strong> and <strong>SmartScreen for Microsoft Edge</strong> are on.</li></ol></div></div></article><article class="medida"><h3>Keep your Mac on macOS 26.4 or later</h3>
+<ul class="badges"><li class="medio">Impact: medium</li><li>Effort: low</li>
+<li>⏱ 15 min</li><li>For: everyone</li></ul>
+<p>Starting with macOS 26.4, Apple shows a warning and asks you to confirm when you paste into Terminal from a browser, Messages, Mail, or Preview, if you haven't used Terminal in over 30 days and have no developer tools installed.</p><div class="plataformas"><div class="plataforma"><h4>Mac</h4><ol><li>Apple menu &gt; <strong>System Settings</strong> &gt; General &gt; <strong>Software Update</strong>.</li></ol></div></div></article><article class="medida deep"><h3>Don't keep what you'd hate to lose most in your browser<span class="deep-tag">Deep-dive level</span></h3>
+<ul class="badges"><li class="medio">Impact: medium</li><li>Effort: medium</li>
+<li>⏱ 20 min</li><li>For: advanced</li></ul>
+<p>Infostealers go straight for browser data. A crypto wallet in a browser extension is their favorite prize. Keep it separately (for example, in a hardware wallet) and use a password manager with its own master password.</p><div class="plataformas"><div class="plataforma"><h4>Always</h4><ol><li>Review the wallet extensions in your browser and keep only what you really need.</li><li>Turn on passkeys for your email and bank when they offer them.</li></ol></div></div></article><article class="medida deep"><h3>Remove the Run box on the family computer<span class="deep-tag">Deep-dive level</span></h3>
+<ul class="badges"><li class="medio">Impact: medium</li><li>Effort: medium</li>
+<li>⏱ 5 min</li><li>For: paranoid</li></ul>
+<p>Microsoft suggests this for organizations. At home it only makes sense on a Windows Pro PC used by people who never need Run. It doesn't close the door completely: Terminal and PowerShell are still available.</p><div class="plataformas"><div class="plataforma"><h4>Windows Pro</h4><ol><li>Click Start, type <code>gpedit.msc</code>, and open it.</li><li>User Configuration &gt; Administrative Templates &gt; Start Menu and Taskbar.</li><li>Enable <strong>Remove Run menu from Start Menu</strong> (it also disables Windows + R).</li></ol></div></div></article></div></section>
+
+<section aria-labelledby="s-v"><h2 id="s-v">Check it yourself</h2><div class="filas"><div class="fila"><h3>What's been typed into Run</h3><p>Press Windows + R and open the box's drop-down list: it shows what was recently launched from there. If you see a long command with <code>powershell</code>, <code>mshta</code>, <code>curl</code>, or a web address you don't recognize, treat it as if you ran it and follow the steps in "If you already pasted it."</p></div><div class="fila"><h3>Protection history</h3><p>In Windows Security &gt; <strong>Protection history</strong>, you'll see whether Defender recently blocked or removed anything.</p></div><div class="fila"><h3>Your email account's active sessions</h3><p>Google, Apple, and Microsoft show active devices and sessions in your account's security settings. If you see one you don't recognize, sign it out and change your password.</p></div></div></section>
+
+<section class="innecesario" aria-labelledby="s-n"><h2 id="s-n">What you don't need to do</h2><div class="filas"><div class="fila"><h3>Distrusting every CAPTCHA</h3><p>Real verifications exist and are harmless: checking a box, picking pictures, or waiting a few seconds. There's only one red flag: being asked to paste something into a window on your computer.</p></div><div class="fila"><h3>Buying another antivirus</h3><p>Microsoft Defender already includes the protection that stops many of these pages. No antivirus protects you if you run the attacker's command by hand.</p></div><div class="fila"><h3>Reinstalling Windows because you saw the page</h3><p>If you closed the tab without pasting and pressing Enter, nothing ran. The text on your clipboard gets overwritten as soon as you copy something else.</p></div><div class="fila"><h3>Blocking PowerShell on your own computer</h3><p>It breaks legitimate tools and updates, and you don't need it if you follow the rule. Save it for setups managed by a professional.</p></div></div></section>
+
+<section aria-labelledby="s-mi"><h2 id="s-mi">Myth and reality</h2>
+<div class="mito"><div class="creencia"><h3>What people think</h3><p>"The page had the padlock and the Cloudflare logo, so it was safe."</p></div>
+<div class="hecho"><h3>What actually happens</h3><p>The padlock only means the connection is encrypted, and a logo takes a minute to copy. Many of these traps sit on <strong>hacked legitimate websites</strong>. What gives the attack away isn't how the page looks but what it asks for: as the FTC puts it, <strong>real CAPTCHAs won't ask you to run commands on your device</strong>.</p><p class="src"><a href="https://www.consumer.ftc.gov/consumer-alerts/2026/06/how-spot-captcha-scam" rel="noopener noreferrer">FTC: How to spot a CAPTCHA scam</a></p></div></div></section>
+
+<section class="deep" aria-labelledby="s-t"><h2 id="s-t">For technical readers</h2><div class="tecnico prose"><h3>The clipboard as an attack vector</h3><p>The page calls the Clipboard API (<code>navigator.clipboard.writeText</code>) inside the checkbox click handler, which provides the user gesture the browser requires. The copied text doesn't have to match anything shown on screen.</p><p>The commands are usually obfuscated (encoding, split strings, escape characters) and combine PowerShell with <code>iwr</code>/<code>irm</code> and <code>iex</code>, or system binaries like <code>mshta</code>, <code>rundll32</code>, or <code>curl</code> (<button type="button" class="term" popovertarget="g-lolbin">LOLBins</button>). The trailing comment visible in the Run box is pure decoration.</p><h3>A trail to investigate: RunMRU</h3><p>The registry key <code>HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\RunMRU</code> stores the Run box history. Microsoft points to it as a useful source for spotting ClickFix, with one caveat: if execution fails, no entry is created.</p><p>Back it up with PowerShell script block logging (event 4104) and process telemetry showing <code>explorer.exe</code> spawning <code>powershell.exe</code> or <code>mshta.exe</code>.</p><h3>Mitigations on managed devices</h3><p>Microsoft recommends disabling Run by policy where it isn't used, App Control policies that stop native binaries from launching via Run, PowerShell execution policies (<em>AllSigned</em> or <em>RemoteSigned</em>), script block logging, network and web protection in Defender for Endpoint, attack surface reduction rules, and configuring Windows Terminal to warn when pasted text contains multiple lines.</p><p>On macOS 26.4 and later, Terminal paste protection doesn't depend on the content: it triggers based on where the text came from, recent Terminal use, and whether developer tools are present. So on developer machines, it won't appear.</p><h3>Variants you'll see</h3><p>Campaigns keep evolving: fake Windows Update screens, fake document or video call errors, Mac software download pages, and filters that show the trap only to real browsers. The constant is always the same: <strong>convince the person to run the code themselves</strong>, so there's no file to scan.</p></div></section>
+
+<section class="deep" id="glosario" aria-labelledby="s-g"><h2 id="s-g">Glossary</h2><dl class="glos"><dt>Clipboard</dt><dd>Temporary memory that holds what you copy (Ctrl + C) until you paste it (Ctrl + V).</dd><dt>ClickFix</dt><dd>A social engineering technique that gets people to copy, paste, and run a malicious command themselves, often disguised as a verification or a fix.</dd><dt>PowerShell</dt><dd>A Windows tool for running commands and scripts. It&#x27;s legitimate, but it can download and launch programs with a single line.</dd><dt>Infostealer</dt><dd>Malware that steals passwords, cookies, autofill data, and wallets stored on a computer.</dd><dt>Session cookie</dt><dd>Data your browser keeps so you stay signed in to a website. Whoever has it can use your session without the password.</dd><dt>LOLBin</dt><dd>A legitimate operating system program that attackers abuse to download or run code without bringing their own tools.</dd><dt>KEV</dt><dd>The Known Exploited Vulnerabilities catalog maintained by CISA, the U.S. cybersecurity agency. If a flaw is listed there, it&#x27;s being attacked in the real world.</dd></dl></section>
+
+<section aria-labelledby="s-s"><h2 id="s-s">Sources</h2><ol class="fuentes"><li><a href="https://www.consumer.ftc.gov/consumer-alerts/2026/06/how-spot-captcha-scam" rel="noopener noreferrer">FTC: How to spot a CAPTCHA scam</a></li><li><a href="https://www.microsoft.com/en-us/security/blog/2025/08/21/think-before-you-clickfix-analyzing-the-clickfix-social-engineering-technique/" rel="noopener noreferrer">Microsoft: Think before you Click(Fix): Analyzing the ClickFix social engineering technique</a></li><li><a href="https://www.microsoft.com/en-us/security/blog/2026/08/05/macos-clickfix-campaign-learned-hide/" rel="noopener noreferrer">Microsoft: How a macOS ClickFix campaign learned to hide</a></li><li><a href="https://microsoft.com/en-us/security/blog/2025/05/21/lumma-stealer-breaking-down-the-delivery-techniques-and-capabilities-of-a-prolific-infostealer" rel="noopener noreferrer">Microsoft: Lumma Stealer delivery techniques and capabilities</a></li><li><a href="https://support.microsoft.com/help/17466" rel="noopener noreferrer">Microsoft: Virus and threat protection in the Windows Security app</a></li><li><a href="https://support.microsoft.com/en-US/Windows/Security/Windows-Security/app-browser-control-in-the-windows-security-app" rel="noopener noreferrer">Microsoft: App &amp; browser control in the Windows Security app</a></li><li><a href="https://support.apple.com/guide/security/sece3b202c4b/web" rel="noopener noreferrer">Apple: Terminal and script protections in macOS</a></li></ol></section>
+</main>
+<footer><div class="wrap"><p>ZeroTrace · <a href="../../../index.html">Editions</a> · <a href="../../../alerts.html">Alert log</a> · <a href="../../../feed.xml">RSS</a></p><p>Content under CC BY 4.0. Code under MIT. No cookies, no trackers, and no third-party resources.</p></div></footer>
+<div popover id="g-portapapeles" class="gl-pop"><strong>Clipboard</strong>Temporary memory that holds what you copy (Ctrl + C) until you paste it (Ctrl + V).</div><div popover id="g-clickfix" class="gl-pop"><strong>ClickFix</strong>A social engineering technique that gets people to copy, paste, and run a malicious command themselves, often disguised as a verification or a fix.</div><div popover id="g-powershell" class="gl-pop"><strong>PowerShell</strong>A Windows tool for running commands and scripts. It&#x27;s legitimate, but it can download and launch programs with a single line.</div><div popover id="g-infostealer" class="gl-pop"><strong>Infostealer</strong>Malware that steals passwords, cookies, autofill data, and wallets stored on a computer.</div><div popover id="g-cookie" class="gl-pop"><strong>Session cookie</strong>Data your browser keeps so you stay signed in to a website. Whoever has it can use your session without the password.</div><div popover id="g-lolbin" class="gl-pop"><strong>LOLBin</strong>A legitimate operating system program that attackers abuse to download or run code without bringing their own tools.</div><div popover id="g-kev" class="gl-pop"><strong>KEV</strong>The Known Exploited Vulnerabilities catalog maintained by CISA, the U.S. cybersecurity agency. If a flaw is listed there, it&#x27;s being attacked in the real world.</div>
+<script>
+(function(){
+  var d=document.documentElement;
+  function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function tema(t){if(t==="light"||t==="dark"){d.setAttribute("data-theme",t)}else{d.removeAttribute("data-theme")}
+    document.querySelectorAll("[data-theme-btn]").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-theme-btn")===(t||"auto")))})}
+  tema(get("zt-theme")||"auto");
+  document.querySelectorAll("[data-theme-btn]").forEach(function(b){b.addEventListener("click",function(){
+    var t=b.getAttribute("data-theme-btn");set("zt-theme",t);tema(t)})});
+  document.querySelectorAll("[data-print]").forEach(function(b){b.addEventListener("click",function(){window.print()})});
+  window.ZT={get:get,set:set};
+})();
+
+(function(){
+  var b=document.body;
+  function nivel(n){b.setAttribute("data-level",n);
+    document.querySelectorAll("[data-level-btn]").forEach(function(x){x.setAttribute("aria-pressed",String(x.getAttribute("data-level-btn")===n))})}
+  nivel(window.ZT.get("zt-level")==="deep"?"deep":"basic");
+  document.querySelectorAll("[data-level-btn]").forEach(function(x){x.addEventListener("click",function(){
+    var n=x.getAttribute("data-level-btn");window.ZT.set("zt-level",n);nivel(n)})});
+  if(!HTMLElement.prototype.hasOwnProperty("popover")){document.querySelectorAll(".term").forEach(function(t){
+    t.addEventListener("click",function(){nivel("deep");var g=document.getElementById("glosario");if(g)g.scrollIntoView()})})}
+})();
+</script>
+</body>
+</html>

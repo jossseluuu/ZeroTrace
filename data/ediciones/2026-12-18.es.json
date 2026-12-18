@@ -1,0 +1,200 @@
+{
+  "fecha": "2026-12-18",
+  "idioma": "es",
+  "foco": "sobremesa",
+  "concepto": "verificacion-falsa-que-pide-pegar-un-comando",
+  "titulo": "Si una web te pide pulsar Windows + R y pegar algo para «verificar que eres humano», ciérrala",
+  "subtitulo": "Ninguna comprobación de «no soy un robot» te pide abrir una ventana de tu ordenador y pegar texto. Cómo funciona este truco, por qué no lo para el antivirus y qué hacer si ya lo has pegado.",
+  "dispositivos": ["sobremesa", "portatil"],
+  "lectura": {"basico": 3, "fondo": 8},
+  "semaforo": {
+    "nivel": "amarillo",
+    "alertas": ["2026-12-18-barracuda-esg", "2026-12-18-drupal-jsonapi", "2026-12-18-nodejs-26-json-parse", "2026-12-18-php-diciembre"]
+  },
+  "basico": {
+    "parrafos": [
+      "Entras en una web (a veces una web normal que alguien ha hackeado, a veces un anuncio o un enlace de un correo) y aparece una casilla de **«Verifica que eres humano»**. Al marcarla, en lugar de las fotos de semáforos, te salen unas instrucciones: **pulsa Windows + R, luego Ctrl + V y después Intro**.",
+      "Parece un trámite, pero es un ataque. Al marcar la casilla, la web ha copiado en tu [[portapapeles|portapapeles]] un comando. Lo que te pide es que lo pegues en la ventana **Ejecutar** de Windows (o en el Terminal del Mac) y lo lances tú mismo. Ese comando descarga un programa que roba las contraseñas guardadas en el navegador, las sesiones abiertas y las carteras de criptomonedas.",
+      "La regla es sencilla y no tiene excepciones: **ningún CAPTCHA, ninguna descarga y ninguna «corrección de errores» de una web legítima te pide pegar nada en Ejecutar, PowerShell o el Terminal**. Si te lo piden, cierra la pestaña."
+    ],
+    "esencial": [
+      "Si una web te pide pulsar Windows + R, Windows + X o abrir el Terminal o PowerShell, ciérrala sin pegar nada.",
+      "Copiar al portapapeles no hace daño: el peligro empieza cuando pegas y pulsas Intro.",
+      "Si ya lo pegaste: desconecta el ordenador de internet y, desde otro dispositivo, cambia las contraseñas y cierra las sesiones abiertas.",
+      "Deja activada la protección basada en reputación de Seguridad de Windows: bloquea muchas de estas páginas."
+    ]
+  },
+  "riesgo": {
+    "probabilidad": {"nivel": "medio", "texto": "Microsoft la detectó por primera vez en 2024 y habla de campañas que apuntan a miles de equipos cada día en todo el mundo. La FTC de EE. UU. publicó un aviso específico en junio de 2026. Llega por webs legítimas hackeadas, anuncios maliciosos y correos. Pero solo funciona si tú pegas y ejecutas el comando."},
+    "impacto": {"nivel": "alto", "texto": "Si lo ejecutas, el programa se lleva en segundos las contraseñas guardadas en el navegador y las sesiones abiertas, con las que pueden entrar en tu correo, tu banco o tus redes aunque tengas la verificación en dos pasos."}
+  },
+  "fondo": [
+    {
+      "titulo": "Por qué se llama ClickFix y de dónde viene",
+      "parrafos": [
+        "Los investigadores lo llaman [[clickfix|ClickFix]] porque las primeras versiones fingían un error («el documento no se ve bien, pulsa aquí para arreglarlo»). Hoy la variante más extendida imita una verificación de Cloudflare, de Google reCAPTCHA o de Discord, porque todos estamos acostumbrados a pasar esas casillas sin pensar.",
+        "Según Microsoft, llega por tres caminos: **correos de phishing**, **anuncios maliciosos** en buscadores y webs, y **webs legítimas comprometidas**, a las que el atacante ha añadido un trozo de código. Por eso puede aparecerte en la web de un restaurante o de un club deportivo, no solo en sitios raros."
+      ]
+    },
+    {
+      "titulo": "Lo que pasa cuando marcas la casilla",
+      "parrafos": [
+        "El clic en la casilla le sirve a la web para algo muy concreto: los navegadores solo dejan que una página escriba en tu portapapeles después de una acción tuya, como un clic. Con ese clic, la página copia un comando sin enseñártelo.",
+        "Después te da las instrucciones. **Windows + R** abre la ventana Ejecutar, **Ctrl + V** pega el comando y **Intro** lo lanza. Para que no te asustes si llegas a verlo, el comando suele terminar con un texto inocente, del estilo «No soy un robot: ID de verificación de reCAPTCHA XXXX», y el resto queda fuera de la vista.",
+        "En Mac la mecánica es la misma con el Terminal: Microsoft documentó en agosto de 2026 una campaña que fingía una página de descarga para macOS y pedía pegar un comando en el Terminal para instalar un ladrón de datos."
+      ]
+    },
+    {
+      "titulo": "Por qué el antivirus no siempre lo frena",
+      "parrafos": [
+        "Para Windows, ese comando lo has lanzado tú, con tu usuario, usando herramientas del propio sistema como [[powershell|PowerShell]] o `mshta`. No hay un archivo sospechoso descargado que puedas ver ni que el navegador pueda analizar antes: el comando va a buscar el programa malicioso por su cuenta.",
+        "Microsoft Defender y SmartScreen sí bloquean muchas de estas páginas y de los programas que descargan cuando ya son conocidos. Pero los atacantes cambian de dominio y ofuscan los comandos a diario, así que **la defensa que no falla es no pegar**."
+      ]
+    },
+    {
+      "titulo": "Qué se llevan y por qué la verificación en dos pasos no basta",
+      "parrafos": [
+        "El objetivo habitual es un [[infostealer|ladrón de información]], como Lumma. Según Microsoft, extrae del navegador las contraseñas guardadas, los datos de autocompletar y las [[cookie|cookies de sesión]], y busca carteras de criptomonedas.",
+        "Las cookies de sesión son la clave: son lo que hace que tu correo no te pida la contraseña cada vez. Con ellas, el atacante puede entrar en cuentas **ya iniciadas** sin pasar por la verificación en dos pasos. Por eso, si lo ejecutaste, no basta con cambiar la contraseña: hay que **cerrar todas las sesiones abiertas**."
+      ]
+    }
+  ],
+  "ataque": [
+    {"titulo": "El cebo", "texto": "El atacante compromete una web con muchas visitas, compra un anuncio o envía un correo con un enlace. A veces enseña la trampa solo a quien parece un usuario real de Windows o de Mac, para que los analizadores automáticos no la detecten."},
+    {"titulo": "La casilla", "texto": "Aparece una verificación que imita a Cloudflare o a Google. Al marcarla, la página copia en silencio un comando en tu portapapeles."},
+    {"titulo": "Las instrucciones", "texto": "Te pide pulsar Windows + R, Ctrl + V e Intro (o abrir el Terminal en Mac y pegar). Lo presenta como un paso más de la verificación."},
+    {"titulo": "La descarga", "texto": "El comando usa PowerShell u otra herramienta del sistema para descargar y ejecutar el programa malicioso desde un servidor del atacante, con tus permisos de usuario."},
+    {"titulo": "El robo", "texto": "En segundos envía tus contraseñas guardadas, cookies de sesión y carteras. Con eso el atacante entra en tus cuentas, vende el acceso o instala más programas, como herramientas de control remoto."}
+  ],
+  "atacante": {
+    "puede": [
+      "Copiar un comando en tu portapapeles cuando haces clic en su página.",
+      "Hacerse con las contraseñas guardadas en el navegador y las sesiones abiertas si ejecutas el comando.",
+      "Entrar en cuentas ya iniciadas sin pasar por la verificación en dos pasos, usando las cookies robadas.",
+      "Instalar otros programas, como herramientas de control remoto, con tus permisos de usuario."
+    ],
+    "no_puede": [
+      "Ejecutar nada por sí sola: la web solo copia texto. Hace falta que tú lo pegues y pulses Intro.",
+      "Hacerte daño si cierras la pestaña sin pegar, aunque ya hayas marcado la casilla.",
+      "Tomar tu móvil por este camino: el truco depende de la ventana Ejecutar o del Terminal de un ordenador.",
+      "Engañarte si ya conoces la regla: ninguna verificación legítima necesita que ejecutes nada."
+    ]
+  },
+  "medidas": [
+    {
+      "titulo": "La regla: nunca pegues lo que te pide una web",
+      "impacto": "alto", "esfuerzo": "bajo", "tiempo": "hábito", "para": "todos",
+      "texto": "Es la única medida que funciona siempre, contra cualquier variante. Compártela con quien use tu ordenador.",
+      "pasos": {
+        "Windows": ["Si una web te pide pulsar **Windows + R**, **Windows + X** o abrir **PowerShell** o **Terminal**, cierra la pestaña.", "Si ya abriste la ventana Ejecutar, ciérrala con **Esc** sin pegar nada."],
+        "Mac": ["Si una web te pide abrir **Terminal** y pegar algo, cierra la pestaña.", "Si macOS te muestra un aviso al pegar en el Terminal, cancela."]
+      }
+    },
+    {
+      "titulo": "Si ya lo pegaste y pulsaste Intro",
+      "impacto": "alto", "esfuerzo": "medio", "tiempo": "30 min", "para": "todos",
+      "texto": "Actúa enseguida y en este orden: el objetivo es que lo robado deje de servir cuanto antes.",
+      "pasos": {
+        "En el ordenador afectado": ["Desconéctalo de internet (cable o wifi).", "No inicies sesión en nada desde él hasta que esté limpio."],
+        "Desde otro dispositivo (el móvil)": ["Cambia primero la contraseña del **correo** y después las de banca, redes y tiendas.", "En cada cuenta, usa la opción de **cerrar sesión en todos los dispositivos**.", "Si tenías criptomonedas en el navegador, pásalas a una cartera nueva."],
+        "Después": ["Haz un **examen sin conexión de Microsoft Defender** desde Seguridad de Windows > Protección antivirus y contra amenazas > Opciones de examen.", "Si tienes dudas, llama gratis al **017**, la línea de ayuda en ciberseguridad de INCIBE."]
+      }
+    },
+    {
+      "titulo": "Deja activada la protección basada en reputación",
+      "impacto": "medio", "esfuerzo": "bajo", "tiempo": "2 min", "para": "todos",
+      "texto": "Microsoft Defender SmartScreen avisa de muchas páginas ClickFix conocidas y bloquea programas descargados de mala reputación. Viene activada de serie: comprueba que nadie la ha desactivado.",
+      "pasos": {
+        "Windows 11": ["Abre **Seguridad de Windows** > **Control de aplicaciones y navegador**.", "En **Protección basada en reputación**, comprueba que están activadas **Comprobar aplicaciones y archivos** y **SmartScreen para Microsoft Edge**."]
+      }
+    },
+    {
+      "titulo": "Mantén el Mac actualizado a macOS 26.4 o posterior",
+      "impacto": "medio", "esfuerzo": "bajo", "tiempo": "15 min", "para": "todos",
+      "texto": "Desde macOS 26.4, Apple muestra un aviso y pide confirmación al pegar en el Terminal desde el navegador, Mensajes, Mail o Vista Previa si hace más de 30 días que no lo usas y no tienes herramientas de programación.",
+      "pasos": {
+        "Mac": ["Menú Apple > **Ajustes del Sistema** > General > **Actualización de software**."]
+      }
+    },
+    {
+      "titulo": "No guardes en el navegador lo que más te dolería perder",
+      "impacto": "medio", "esfuerzo": "medio", "tiempo": "20 min", "para": "avanzado",
+      "texto": "Los ladrones de información van directos a los datos del navegador. Una cartera de criptomonedas en una extensión es su premio favorito. Guárdala aparte (por ejemplo, en una cartera física) y usa un gestor de contraseñas con su propia contraseña maestra.",
+      "pasos": {
+        "Siempre": ["Revisa las extensiones de cartera de tu navegador y deja solo lo imprescindible.", "Activa llaves de acceso (passkeys) en tu correo y tu banco cuando te lo ofrezcan."]
+      }
+    },
+    {
+      "titulo": "Quita la ventana Ejecutar en el ordenador de la familia",
+      "impacto": "medio", "esfuerzo": "medio", "tiempo": "5 min", "para": "paranoico",
+      "texto": "Microsoft lo propone para empresas. En casa solo tiene sentido en un PC con Windows Pro que usan personas que nunca necesitan Ejecutar. No cierra la puerta del todo: el Terminal y PowerShell siguen disponibles.",
+      "pasos": {
+        "Windows Pro": ["Pulsa Inicio, escribe `gpedit.msc` y ábrelo.", "Configuración de usuario > Plantillas administrativas > Menú Inicio y barra de tareas.", "Habilita **Quitar el menú Ejecutar del menú Inicio** (también desactiva Windows + R)."]
+      }
+    }
+  ],
+  "comprobar": [
+    {"titulo": "Lo que has escrito en Ejecutar", "texto": "Pulsa Windows + R y abre el desplegable de la ventana: muestra lo último que se ha lanzado desde ahí. Si ves un comando largo con `powershell`, `mshta`, `curl` o una dirección web que no reconoces, trátalo como si lo hubieras ejecutado y sigue los pasos de «Si ya lo pegaste»."},
+    {"titulo": "El historial de protección", "texto": "En Seguridad de Windows > **Historial de protección** verás si Defender ha bloqueado o eliminado algo recientemente."},
+    {"titulo": "Las sesiones abiertas de tu correo", "texto": "Google, Apple y Microsoft muestran en la configuración de seguridad de la cuenta los dispositivos y sesiones activos. Si aparece alguno que no reconoces, ciérralo y cambia la contraseña."}
+  ],
+  "innecesario": [
+    {"titulo": "Desconfiar de todos los CAPTCHA", "texto": "Las verificaciones reales existen y son inofensivas: marcar una casilla, elegir fotos o esperar unos segundos. La señal de alarma es una sola: que te pidan pegar algo en una ventana de tu ordenador."},
+    {"titulo": "Comprar otro antivirus", "texto": "Microsoft Defender ya incluye la protección que frena muchas de estas páginas. Ningún antivirus te protege si ejecutas a mano el comando del atacante."},
+    {"titulo": "Reinstalar Windows por haber visto la página", "texto": "Si cerraste la pestaña sin pegar y pulsar Intro, no se ha ejecutado nada. El texto en el portapapeles se sobrescribe en cuanto copies otra cosa."},
+    {"titulo": "Bloquear PowerShell en tu propio ordenador", "texto": "Rompe herramientas y actualizaciones legítimas, y no hace falta si sigues la regla. Resérvalo para entornos gestionados por un profesional."}
+  ],
+  "mito": {
+    "mito": "«La página tenía el candado y el logo de Cloudflare, así que era segura.»",
+    "realidad": "El candado solo indica que la conexión va cifrada, y el logo se copia en un minuto. Muchas de estas trampas están en **webs legítimas hackeadas**. Lo que delata el ataque no es el aspecto de la página, sino lo que te pide: **un CAPTCHA real nunca te pide ejecutar comandos en tu equipo**, como recuerda la FTC.",
+    "fuente": {"titulo": "Microsoft: análisis de la técnica ClickFix (en inglés)", "url": "https://www.microsoft.com/en-us/security/blog/2025/08/21/think-before-you-clickfix-analyzing-the-clickfix-social-engineering-technique/"}
+  },
+  "tecnico": [
+    {
+      "titulo": "El portapapeles como vector",
+      "parrafos": [
+        "La página usa la API del portapapeles (`navigator.clipboard.writeText`) dentro del manejador del clic en la casilla, que es el gesto de usuario que exige el navegador. El texto copiado no tiene por qué coincidir con lo que se muestra en pantalla.",
+        "Los comandos suelen ir ofuscados (codificación, cadenas partidas, caracteres de escape) y combinan PowerShell con `iwr`/`irm` e `iex`, o binarios del sistema como `mshta`, `rundll32` o `curl` ([[lolbin|LOLBins]]). El comentario final que se ve en la caja de Ejecutar es puro decorado."
+      ]
+    },
+    {
+      "titulo": "Rastro para investigar: RunMRU",
+      "parrafos": [
+        "La clave del registro `HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\RunMRU` guarda el historial de la ventana Ejecutar. Microsoft la señala como fuente útil para detectar ClickFix, con una salvedad: si la ejecución falla, no se crea la entrada.",
+        "Completa con el registro de bloques de script de PowerShell (evento 4104) y la telemetría de procesos hijos de `explorer.exe` que lanzan `powershell.exe` o `mshta.exe`."
+      ]
+    },
+    {
+      "titulo": "Mitigaciones en equipos gestionados",
+      "parrafos": [
+        "Microsoft recomienda: deshabilitar Ejecutar por directiva donde no se use, políticas de control de aplicaciones que impidan lanzar binarios nativos desde Ejecutar, directivas de ejecución de PowerShell (*AllSigned* o *RemoteSigned*), registro de bloques de script, protección de red y web en Defender for Endpoint, reglas de reducción de la superficie de ataque y que Windows Terminal avise al pegar texto con varias líneas.",
+        "En macOS 26.4 y posteriores, la protección de pegado del Terminal no depende del contenido: salta según el origen del texto, el uso reciente del Terminal y la presencia de herramientas de desarrollo. En equipos de desarrolladores, por tanto, no aparecerá."
+      ]
+    },
+    {
+      "titulo": "Variantes que verás",
+      "parrafos": [
+        "Las campañas evolucionan: falsas pantallas de actualización de Windows, falsos errores de documentos o de videollamadas, páginas de descarga de programas para Mac y filtros que solo muestran la trampa a navegadores reales. La constante es siempre la misma: **convencer a la persona de que ejecute ella el código**, para que no haya un archivo que analizar."
+      ]
+    }
+  ],
+  "glosario": {
+    "portapapeles": ["Portapapeles", "Memoria temporal donde se guarda lo que copias (Ctrl + C) hasta que lo pegas (Ctrl + V)."],
+    "clickfix": ["ClickFix", "Técnica de engaño que convence a la persona de copiar, pegar y ejecutar ella misma un comando malicioso, a menudo disfrazado de verificación o de arreglo."],
+    "powershell": ["PowerShell", "Herramienta de Windows para ejecutar órdenes y scripts. Es legítima, pero puede descargar y lanzar programas con una sola línea."],
+    "infostealer": ["Ladrón de información (infostealer)", "Programa malicioso que roba contraseñas, cookies, datos de autocompletar y carteras guardadas en el ordenador."],
+    "cookie": ["Cookie de sesión", "Dato que guarda el navegador para que sigas conectado a una web. Quien la tenga puede usar tu sesión sin la contraseña."],
+    "lolbin": ["LOLBin", "Programa legítimo del sistema operativo que los atacantes aprovechan para descargar o ejecutar código sin traer herramientas propias."],
+    "kev": ["KEV", "Catálogo de vulnerabilidades explotadas conocidas que mantiene CISA, la agencia de ciberseguridad de EE. UU. Si un fallo está ahí, hay ataques reales."]
+  },
+  "fuentes": [
+    {"titulo": "INCIBE: Tu Ayuda en Ciberseguridad, línea 017", "url": "https://www.incibe.es/ciudadania/atencion-telefonica"},
+    {"titulo": "Microsoft: análisis de la técnica ClickFix (en inglés)", "url": "https://www.microsoft.com/en-us/security/blog/2025/08/21/think-before-you-clickfix-analyzing-the-clickfix-social-engineering-technique/"},
+    {"titulo": "Microsoft: campaña ClickFix para macOS (en inglés)", "url": "https://www.microsoft.com/en-us/security/blog/2026/08/05/macos-clickfix-campaign-learned-hide/"},
+    {"titulo": "Microsoft: qué roba Lumma Stealer y cómo llega (en inglés)", "url": "https://microsoft.com/en-us/security/blog/2025/05/21/lumma-stealer-breaking-down-the-delivery-techniques-and-capabilities-of-a-prolific-infostealer"},
+    {"titulo": "Microsoft: protección antivirus y contra amenazas en Seguridad de Windows", "url": "https://support.microsoft.com/es-ES/Windows/Security/Threat-Malware-Protection/virus-and-threat-protection-in-the-windows-security-app"},
+    {"titulo": "Microsoft: control de aplicaciones y navegador en Seguridad de Windows", "url": "https://support.microsoft.com/es-ES/Windows/Security/Windows-Security/app-browser-control-in-the-windows-security-app"},
+    {"titulo": "Apple: protecciones del Terminal y de scripts en macOS", "url": "https://support.apple.com/es-es/guide/security/sece3b202c4b/web"},
+    {"titulo": "FTC: cómo detectar la estafa del CAPTCHA falso (en inglés)", "url": "https://www.consumer.ftc.gov/consumer-alerts/2026/06/how-spot-captcha-scam"}
+  ]
+}

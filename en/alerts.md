@@ -4,6 +4,10 @@ Every alert published in the daily status, by date. Each vulnerability appears o
 
 | Date | Level | Alert | CVE |
 |---|---|---|---|
+| [12/18/2026](editions/2026/12/2026-12-18.md) | Critical | Barracuda Email Security Gateway: critical flaw gives root without a password, already exploited | CVE-2026-151754 |
+| [12/18/2026](editions/2026/12/2026-12-18.md) | Heads-up | Drupal: critical JSON:API flaw lets attackers read restricted data without signing in, already exploited | CVE-2026-154269 |
+| [12/18/2026](editions/2026/12/2026-12-18.md) | Heads-up | Node.js 26: critical JSON.parse() flaw can crash the server or run code | CVE-2026-143945 |
+| [12/18/2026](editions/2026/12/2026-12-18.md) | For your information | PHP: security releases fix five critical flaws that require uncommon setups | CVE-2026-151070, CVE-2026-128988, CVE-2026-150630, CVE-2026-151113, CVE-2026-150691 |
 | [12/17/2026](editions/2026/12/2026-12-17.md) | Critical | Cisco ASA and FTD firewalls: maximum-severity VPN flaw, already exploited and with no workaround | CVE-2026-131524 |
 | [12/17/2026](editions/2026/12/2026-12-17.md) | Critical | IIS2Bleed: the HTTP.sys flaw in Windows servers running IIS is now seeing attack attempts | CVE-2026-145705 |
 | [12/17/2026](editions/2026/12/2026-12-17.md) | Heads-up | Chrome 159.0.8154.107 fixes 236 flaws, 22 of them critical | CVE-2026-153134, CVE-2026-153268, CVE-2026-153270, CVE-2026-153124, CVE-2026-153260, CVE-2026-153226 |

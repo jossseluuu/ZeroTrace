@@ -6,7 +6,15 @@
   <atom:link href="https://jossseluuu.github.io/ZeroTrace/en/feed.xml" rel="self" type="application/rss+xml"/>
   <description>A daily cybersecurity newsletter: one concrete concept a day, for beginners and for those who want to go deeper.</description>
   <language>en-US</language>
-  <lastBuildDate>Thu, 17 Dec 2026 08:59:55 +0100</lastBuildDate>
+  <lastBuildDate>Fri, 18 Dec 2026 10:01:40 +0100</lastBuildDate>
+  <item>
+    <title>If a website asks you to press Windows + R and paste something to &quot;verify you&#x27;re human,&quot; close it</title>
+    <link>https://jossseluuu.github.io/ZeroTrace/en/editions/2026/12/2026-12-18.html</link>
+    <guid isPermaLink="true">https://jossseluuu.github.io/ZeroTrace/en/editions/2026/12/2026-12-18.html</guid>
+    <pubDate>Fri, 18 Dec 2026 07:40:00 +0100</pubDate>
+    <category>Desktop computers</category>
+    <description>No &quot;I&#x27;m not a robot&quot; check ever asks you to open a window on your computer and paste text. How this trick works, why your antivirus doesn&#x27;t always stop it, and what to do if you already pasted it. — Critical: Barracuda Email Security Gateway: critical flaw gives root without a password, already exploited | Heads-up: Drupal: critical JSON:API flaw lets attackers read restricted data without signing in, already exploited | Heads-up: Node.js 26: critical JSON.parse() flaw can crash the server or run code | For your information: PHP: security releases fix five critical flaws that require uncommon setups</description>
+  </item>
   <item>
     <title>If your phone asks &quot;Trying to sign in?&quot; and it isn&#x27;t you, tap No and change your password</title>
     <link>https://jossseluuu.github.io/ZeroTrace/en/editions/2026/12/2026-12-17.html</link>
@@ -238,14 +246,6 @@
     <pubDate>Thu, 19 Nov 2026 07:40:00 +0100</pubDate>
     <category>Smartwatches and wearables</category>
     <description>What someone can see and do with your watch in hand, why Wrist Detection is the key piece, and the three settings that are enough. — Heads-up: Synology NAS: a 2024 flaw that hands over the device, now exploited</description>
-  </item>
-  <item>
-    <title>That third-party script on your website is your code, too</title>
-    <link>https://jossseluuu.github.io/ZeroTrace/en/editions/2026/11/2026-11-18.html</link>
-    <guid isPermaLink="true">https://jossseluuu.github.io/ZeroTrace/en/editions/2026/11/2026-11-18.html</guid>
-    <pubDate>Wed, 18 Nov 2026 07:40:00 +0100</pubDate>
-    <category>Secure coding</category>
-    <description>Analytics, A/B testing, chat widgets, ad pixels: every line you paste into your site runs with the same permissions as your own code. What happens when that vendor gets hit, and what&#x27;s enough to keep it from taking you down with it. — Heads-up: Optimizely: websites of 178 organizations served code that stole cards and attacked out-of-date iPhones | Heads-up: Chrome 158 fixes 204 flaws, six of them critical</description>
   </item>
 </channel>
 </rss>

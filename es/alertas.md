@@ -4,6 +4,10 @@ Todas las alertas publicadas en el semáforo, por fecha. Cada vulnerabilidad apa
 
 | Fecha | Nivel | Alerta | CVE |
 |---|---|---|---|
+| [18/12/2026](ediciones/2026/12/2026-12-18.md) | Crítico | Barracuda Email Security Gateway: fallo crítico que da control como root sin contraseña, ya explotado | CVE-2026-151754 |
+| [18/12/2026](ediciones/2026/12/2026-12-18.md) | Atención | Drupal: fallo crítico en JSON:API que deja leer datos restringidos sin iniciar sesión, ya explotado | CVE-2026-154269 |
+| [18/12/2026](ediciones/2026/12/2026-12-18.md) | Atención | Node.js 26: fallo crítico en JSON.parse() que puede tumbar el servidor o ejecutar código | CVE-2026-143945 |
+| [18/12/2026](ediciones/2026/12/2026-12-18.md) | Informativo | PHP: versiones de seguridad con cinco fallos críticos que requieren configuraciones poco habituales | CVE-2026-151070, CVE-2026-128988, CVE-2026-150630, CVE-2026-151113, CVE-2026-150691 |
 | [17/12/2026](ediciones/2026/12/2026-12-17.md) | Crítico | Cortafuegos Cisco ASA y FTD: fallo de gravedad máxima en la VPN, ya explotado y sin solución alternativa | CVE-2026-131524 |
 | [17/12/2026](ediciones/2026/12/2026-12-17.md) | Crítico | IIS2Bleed: el fallo de HTTP.sys en servidores Windows con IIS ya tiene intentos de ataque | CVE-2026-145705 |
 | [17/12/2026](ediciones/2026/12/2026-12-17.md) | Atención | Chrome 159.0.8154.107 corrige 236 fallos, 22 de ellos críticos | CVE-2026-153134, CVE-2026-153268, CVE-2026-153270, CVE-2026-153124, CVE-2026-153260, CVE-2026-153226 |

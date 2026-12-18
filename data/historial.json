@@ -1,14 +1,14 @@
 {
-  "actualizado": "2026-12-17T08:59:55+01:00",
+  "actualizado": "2026-12-18T10:01:40+01:00",
   "regla": "El foco de cada día se elige al azar entre los que no aparezcan en las 7 ediciones anteriores.",
   "focos_recientes": [
+    "sobremesa",
     "identidad",
     "smart-tv",
     "portatiles",
     "smartphones",
     "wearables",
-    "router",
-    "iot"
+    "router"
   ],
   "conceptos_por_foco": {
     "smart-tv": [
@@ -77,6 +77,10 @@
       {
         "fecha": "2026-12-04",
         "concepto": "programas-que-no-se-actualizan-solos"
+      },
+      {
+        "fecha": "2026-12-18",
+        "concepto": "verificacion-falsa-que-pide-pegar-un-comando"
       }
     ],
     "smartphones": [
@@ -223,6 +227,18 @@
     ]
   },
   "ediciones": [
+    {
+      "fecha": "2026-12-18",
+      "foco": "sobremesa",
+      "concepto": "verificacion-falsa-que-pide-pegar-un-comando",
+      "semaforo": "amarillo",
+      "alertas": [
+        "2026-12-18-barracuda-esg",
+        "2026-12-18-drupal-jsonapi",
+        "2026-12-18-nodejs-26-json-parse",
+        "2026-12-18-php-diciembre"
+      ]
+    },
     {
       "fecha": "2026-12-17",
       "foco": "identidad",

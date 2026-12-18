@@ -6,7 +6,15 @@
   <atom:link href="https://jossseluuu.github.io/ZeroTrace/es/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Newsletter diaria de ciberseguridad: un concepto concreto cada día, para principiantes y para quien quiera profundizar.</description>
   <language>es-ES</language>
-  <lastBuildDate>Thu, 17 Dec 2026 08:59:55 +0100</lastBuildDate>
+  <lastBuildDate>Fri, 18 Dec 2026 10:01:40 +0100</lastBuildDate>
+  <item>
+    <title>Si una web te pide pulsar Windows + R y pegar algo para «verificar que eres humano», ciérrala</title>
+    <link>https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/12/2026-12-18.html</link>
+    <guid isPermaLink="true">https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/12/2026-12-18.html</guid>
+    <pubDate>Fri, 18 Dec 2026 07:40:00 +0100</pubDate>
+    <category>Ordenadores de sobremesa</category>
+    <description>Ninguna comprobación de «no soy un robot» te pide abrir una ventana de tu ordenador y pegar texto. Cómo funciona este truco, por qué no lo para el antivirus y qué hacer si ya lo has pegado. — Crítico: Barracuda Email Security Gateway: fallo crítico que da control como root sin contraseña, ya explotado | Atención: Drupal: fallo crítico en JSON:API que deja leer datos restringidos sin iniciar sesión, ya explotado | Atención: Node.js 26: fallo crítico en JSON.parse() que puede tumbar el servidor o ejecutar código | Informativo: PHP: versiones de seguridad con cinco fallos críticos que requieren configuraciones poco habituales</description>
+  </item>
   <item>
     <title>Si tu móvil te pregunta «¿Estás intentando iniciar sesión?» y no eres tú, pulsa «No» y cambia la contraseña</title>
     <link>https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/12/2026-12-17.html</link>
@@ -238,14 +246,6 @@
     <pubDate>Thu, 19 Nov 2026 07:40:00 +0100</pubDate>
     <category>Relojes y wearables</category>
     <description>Qué puede ver y hacer alguien con tu reloj en la mano, por qué la detección de muñeca es la pieza clave y los tres ajustes que bastan. — Atención: NAS de Synology: un fallo de 2024 que da el control del equipo, ahora explotado</description>
-  </item>
-  <item>
-    <title>El script de otro que cargas en tu web también es código tuyo</title>
-    <link>https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/11/2026-11-18.html</link>
-    <guid isPermaLink="true">https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/11/2026-11-18.html</guid>
-    <pubDate>Wed, 18 Nov 2026 07:40:00 +0100</pubDate>
-    <category>Programación segura</category>
-    <description>Analítica, pruebas A/B, chats, píxeles de publicidad: cada línea que pegas en tu web se ejecuta con los mismos permisos que tu propio código. Qué pasa cuando ese proveedor cae y qué basta con hacer para que no te arrastre. — Atención: Optimizely: webs de 178 organizaciones sirvieron código que robaba tarjetas y atacaba iPhone sin actualizar | Atención: Chrome 158 corrige 204 fallos, seis de ellos críticos</description>
   </item>
 </channel>
 </rss>
