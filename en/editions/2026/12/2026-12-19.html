@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-fZdrHzD+3EXvMvYRCy3F7Uswl8Pn/SJBLml3OJDHNQM='; script-src 'sha256-oxRmiRzC5fbd4cIYwolb1oCJ0HBxeyts7gXYEEf06dw='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="It goes out to thousands of people at once, sometimes from your own address, with a password you really used and a countdown. There is no video. Why they know that password, what to do in ten minutes, and what changes if the blackmail is real.">
+<title>If an email says it recorded you through your webcam and shows your password, don&#x27;t pay: change that password · ZeroTrace</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%279%27 width=%2714%27 height=%2732%27 rx=%277%27 fill=%27%231a2233%27/%3E%3Ccircle cx=%2716%27 cy=%277%27 r=%274%27 fill=%27%23e0402f%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%274%27 fill=%27%23f0a817%27/%3E%3Ccircle cx=%2716%27 cy=%2725%27 r=%274%27 fill=%27%232fbf78%27/%3E%3C/svg%3E">
+<link rel="alternate" hreflang="es" href="../../../../es/ediciones/2026/12/2026-12-19.html">
+<link rel="alternate" type="application/rss+xml" title="ZeroTrace" href="../../../feed.xml">
+<style>
+:root{--paper:#f2f4f7;--surface:#fff;--sunken:#e8ecf2;--ink:#1a2233;--muted:#5a6578;--line:#d9dee6;
+--accent:#2445c8;--accent-soft:#e3e8fb;--rojo:#c33b2e;--rojo-soft:#fae6e3;--amarillo:#a86d00;--amarillo-soft:#fbefd6;
+--verde:#23855a;--verde-soft:#ddf1e6;--lamp-off:#2b3446;--housing:#1a2233;
+--serif:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;
+--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+--mono:ui-monospace,"SF Mono","Cascadia Mono",Consolas,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0f1626;--surface:#172036;--sunken:#1d2740;
+--ink:#e7ebf3;--muted:#9aa6bc;--line:#2a3552;--accent:#93a8ff;--accent-soft:#1f2b52;--rojo:#ff8577;--rojo-soft:#3b1c22;
+--amarillo:#f2be4e;--amarillo-soft:#3a2d14;--verde:#5fd39a;--verde-soft:#123327;--lamp-off:#243049;--housing:#0a0f1b;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0f1626;--surface:#172036;--sunken:#1d2740;--ink:#e7ebf3;--muted:#9aa6bc;--line:#2a3552;
+--accent:#93a8ff;--accent-soft:#1f2b52;--rojo:#ff8577;--rojo-soft:#3b1c22;--amarillo:#f2be4e;--amarillo-soft:#3a2d14;
+--verde:#5fd39a;--verde-soft:#123327;--lamp-off:#243049;--housing:#0a0f1b;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans)}
+a{color:var(--accent);text-underline-offset:3px}
+code{font:.86em var(--mono);background:var(--sunken);padding:.12em .38em;border-radius:4px;white-space:nowrap}
+strong{font-weight:650}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.measure{max-width:44rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* barra superior */
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 90%,transparent);
+backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:10px;min-height:56px;flex-wrap:wrap;padding-block:6px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.03em;font-size:1.08rem;color:var(--ink);text-decoration:none;margin-right:auto}
+.brand i{display:inline-grid;grid-auto-flow:row;gap:2px;padding:3px;border-radius:5px;background:var(--housing)}
+.brand i b{width:5px;height:5px;border-radius:50%;background:var(--lamp-off)}
+.brand i b.on{background:var(--amarillo)}
+.nav{display:flex;gap:14px;font-size:.88rem;margin-right:6px}
+.nav a{color:var(--muted);text-decoration:none}.nav a:hover,.nav a[aria-current]{color:var(--ink)}
+.controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--surface)}
+.seg button{border:0;background:none;color:var(--muted);font:600 .8rem var(--sans);padding:5px 10px;border-radius:6px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 .8rem var(--sans);
+padding:6px 10px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+
+/* cabecera de la edición */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center;padding:48px 0 28px}
+.hero .date{color:var(--muted);font-size:.92rem;margin:0}
+.hero h1{font-size:clamp(2rem,5.2vw,3.3rem);line-height:1.05;letter-spacing:-.035em;font-weight:800;margin:12px 0 14px;text-wrap:balance}
+.hero .sub{font:1.2rem/1.5 var(--serif);color:var(--muted);margin:0 0 18px;max-width:38rem;text-wrap:pretty}
+.facts{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-size:.88rem;margin:0;padding:0;list-style:none}
+.facts li{display:flex;gap:6px;align-items:center}
+
+/* el semáforo: la pieza característica */
+.light{display:flex;flex-direction:column;align-items:center;gap:12px}
+.housing{background:var(--housing);border-radius:28px;padding:14px;display:grid;gap:12px;
+box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 18px 40px -18px rgba(10,20,40,.55)}
+.lamp{width:46px;height:46px;border-radius:50%;background:var(--lamp-off)}
+.lamp.on.rojo{background:radial-gradient(circle at 35% 35%,#ffb3a8,#e0402f 60%,#a5281c);box-shadow:0 0 22px 4px rgba(224,64,47,.55)}
+.lamp.on.amarillo{background:radial-gradient(circle at 35% 35%,#ffe7a6,#f0a817 60%,#b97800);box-shadow:0 0 22px 4px rgba(240,168,23,.5)}
+.lamp.on.verde{background:radial-gradient(circle at 35% 35%,#b7f5d2,#2fbf78 60%,#1a8150);box-shadow:0 0 22px 4px rgba(47,191,120,.45)}
+.light .label{font-weight:700;font-size:.95rem;text-align:center}
+
+/* secciones */
+main section{padding:30px 0;border-top:1px solid var(--line)}
+main section:first-of-type{border-top:0}
+h2{font-size:1.4rem;letter-spacing:-.02em;line-height:1.2;margin:0 0 6px;font-weight:750}
+.lede{color:var(--muted);margin:0 0 18px;max-width:44rem}
+h3{font-size:1.08rem;letter-spacing:-.01em;margin:24px 0 6px;font-weight:700}
+.prose p{font:1.075rem/1.72 var(--serif);margin:0 0 14px;max-width:44rem;text-wrap:pretty}
+.deep-tag{display:inline-block;font:600 .72rem var(--sans);color:var(--accent);background:var(--accent-soft);
+border-radius:4px;padding:2px 7px;margin-left:8px;vertical-align:3px}
+[data-level="basic"] .deep{display:none!important}
+
+/* alertas */
+.alertas{display:grid;gap:12px}
+.alerta{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:6px 12px 12px 6px;padding:16px 20px}
+.alerta.rojo{border-left-color:var(--rojo)}.alerta.amarillo{border-left-color:var(--amarillo)}.alerta.verde{border-left-color:var(--verde)}
+.alerta header{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;margin-bottom:8px}
+.alerta h3{margin:0;font-size:1.05rem}
+.pill{font:700 .72rem var(--sans);padding:2px 8px;border-radius:99px}
+.pill.rojo{background:var(--rojo-soft);color:var(--rojo)}.pill.amarillo{background:var(--amarillo-soft);color:var(--amarillo)}
+.pill.verde{background:var(--verde-soft);color:var(--verde)}
+.alerta dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0;font-size:.95rem}
+.alerta dt{color:var(--muted)}.alerta dd{margin:0}
+.cves{display:flex;flex-wrap:wrap;gap:4px}
+.src{font-size:.84rem;color:var(--muted);margin:10px 0 0}
+.src a{color:var(--muted)}
+.calma{background:var(--verde-soft);border-radius:12px;padding:18px 20px}
+.calma p{margin:4px 0}
+.nota{font-size:.85rem;color:var(--muted);margin:14px 0 0}
+
+/* en pocas palabras */
+.resumen{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:start}
+.esencial{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.esencial h3{margin:0 0 10px}
+.esencial ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.esencial li{padding-left:28px;position:relative;font-weight:600;line-height:1.45}
+.esencial li::before{content:"";position:absolute;left:0;top:.2em;width:16px;height:16px;border-radius:50%;
+background:var(--verde-soft);box-shadow:inset 0 0 0 5px var(--verde)}
+.riesgo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:22px}
+.medidor{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.medidor .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:700}
+.barras{display:grid;grid-template-columns:repeat(3,22px);gap:3px}
+.barras i{height:8px;border-radius:2px;background:var(--sunken)}
+.barras.bajo i:nth-child(-n+1),.barras.medio i:nth-child(-n+2),.barras.alto i{background:var(--ink)}
+.medidor p{margin:0;font-size:.93rem;color:var(--muted)}
+
+/* ataque paso a paso (es una secuencia real) */
+.pasos-ataque{list-style:none;margin:0;padding:0;counter-reset:p;max-width:44rem}
+.pasos-ataque li{counter-increment:p;position:relative;padding:0 0 20px 52px}
+.pasos-ataque li::before{content:counter(p);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;
+display:grid;place-items:center;font-weight:800;background:var(--surface);border:2px solid var(--rojo);color:var(--rojo)}
+.pasos-ataque li:not(:last-child)::after{content:"";position:absolute;left:15px;top:34px;bottom:2px;width:2px;background:var(--line)}
+.pasos-ataque strong{display:block;margin-bottom:2px}
+.pasos-ataque p{margin:0;font:1rem/1.65 var(--serif)}
+
+.puede{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.puede > div{border-radius:12px;padding:16px 20px}
+.puede .si{background:var(--rojo-soft)}.puede .no{background:var(--verde-soft)}
+.puede h3{margin:0 0 8px}
+.puede ul{margin:0;padding-left:18px;display:grid;gap:6px}
+
+/* medidas */
+.medidas{display:grid;gap:14px}
+.medida{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.medida h3{margin:0 0 6px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:0;list-style:none}
+.badges li{font-size:.78rem;border-radius:4px;padding:2px 8px;background:var(--sunken);color:var(--muted)}
+.badges li.alto{background:var(--accent-soft);color:var(--accent);font-weight:650}
+.medida > p{margin:0 0 12px;max-width:44rem}
+.plataformas{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.plataforma{background:var(--sunken);border-radius:8px;padding:10px 14px}
+.plataforma h4{margin:0 0 4px;font-size:.84rem;color:var(--muted)}
+.plataforma ol{margin:0;padding-left:20px;font-size:.94rem;display:grid;gap:3px}
+
+.filas{display:grid;gap:0;max-width:52rem}
+.fila{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--line)}
+.fila:last-child{border-bottom:0}
+.fila h3{margin:0;font-size:1rem}.fila p{margin:0}
+
+.mito{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.mito > div{border-radius:12px;padding:16px 20px;background:var(--surface);border:1px solid var(--line)}
+.mito h3{margin:0 0 6px;font-size:.9rem;color:var(--muted);font-weight:600}
+.mito .creencia p{font:italic 1.15rem/1.5 var(--serif);margin:0}
+.mito .hecho{border-color:var(--verde)}
+
+.tecnico{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-top:6px}
+.tecnico h3:first-child{margin-top:0}
+
+/* glosario */
+.term{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:help;border-bottom:1.5px dotted var(--accent);line-height:inherit}
+[popover].gl-pop{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;
+padding:16px 18px;max-width:min(360px,calc(100vw - 32px));box-shadow:0 18px 50px rgba(0,0,0,.3);font-size:.96rem;line-height:1.5}
+[popover].gl-pop::backdrop{background:rgba(10,15,27,.2)}
+.gl-pop strong{display:block;margin-bottom:4px}
+dl.glos{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:10px 18px;margin:0;max-width:52rem}
+dl.glos dt{font-weight:700}dl.glos dd{margin:0;color:var(--muted)}
+.fuentes{padding-left:20px;font-size:.93rem;display:grid;gap:4px}
+
+footer{border-top:1px solid var(--line);margin-top:24px;padding:24px 0 44px;font-size:.84rem;color:var(--muted)}
+footer p{margin:4px 0}
+
+/* archivo y registro */
+.page-head{padding:44px 0 18px}
+.page-head h1{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.035em;line-height:1.05;margin:0 0 10px;font-weight:800}
+.page-head p{color:var(--muted);margin:0;max-width:40rem;font:1.1rem/1.5 var(--serif)}
+.contadores{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.contadores li{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:5px 12px 5px 6px;font-size:.88rem}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.dot.rojo{background:var(--rojo)}.dot.amarillo{background:var(--amarillo)}.dot.verde{background:var(--verde)}
+.filters{display:grid;gap:10px;margin:18px 0 8px;grid-template-columns:minmax(0,1fr) auto}
+.filters input,.filters select{width:100%;font:inherit;font-size:.95rem;padding:10px 14px;border-radius:10px;
+border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;grid-column:1/-1}
+.chips button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:99px;
+padding:5px 12px;font:600 .82rem var(--sans);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.lista{display:grid;gap:12px;padding:0;margin:14px 0;list-style:none}
+.lista a.entrada{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;text-decoration:none;color:var(--ink);
+background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.lista a.entrada:hover{border-color:var(--accent)}
+.mini{background:var(--housing);border-radius:10px;padding:5px;display:grid;gap:4px}
+.mini b{width:12px;height:12px;border-radius:50%;background:var(--lamp-off)}
+.mini b.on.rojo{background:#e0402f}.mini b.on.amarillo{background:#f0a817}.mini b.on.verde{background:#2fbf78}
+.lista h2{font-size:1.15rem;margin:2px 0 4px}
+.lista p{margin:0;color:var(--muted);font-size:.94rem}
+.lista .meta{font-size:.84rem;color:var(--muted);display:flex;gap:6px 14px;flex-wrap:wrap}
+.grupo{margin:22px 0 0}
+.grupo > h2{font-size:1rem;color:var(--muted);font-weight:650;margin:0 0 10px}
+.vacio{color:var(--muted);padding:30px 0}
+.langs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:24px 0 40px}
+.langs a{display:block;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.langs a:hover{border-color:var(--accent)}
+.langs strong{font-size:1.5rem;display:block}.langs span{color:var(--muted)}
+
+@media (max-width:760px){.hero{grid-template-columns:1fr;gap:22px;padding-top:28px}
+.light{flex-direction:row;justify-content:flex-start}.housing{grid-auto-flow:column;border-radius:22px;padding:10px}
+.lamp{width:30px;height:30px}.resumen{grid-template-columns:1fr}.fila{grid-template-columns:1fr;gap:4px}
+dl.glos{grid-template-columns:1fr;gap:2px}dl.glos dd{margin-bottom:10px}.filters{grid-template-columns:1fr}
+.nav{order:3;width:100%}.controls{flex-wrap:nowrap;gap:4px;width:100%}.seg button{padding:5px 8px}.btn{padding:6px 8px}.alerta dl{grid-template-columns:1fr}.alerta dd{margin-bottom:6px}}
+@media print{.topbar,.controls,.no-print,[popover],.filters{display:none!important}
+:root{--paper:#fff;--surface:#fff;--sunken:#f1f1f1}body{font-size:10.5pt;color:#000}
+[data-level="basic"] .deep{display:block!important}
+.medida,.alerta,.esencial,.medidor,.puede > div,.mito > div,.tecnico{break-inside:avoid;box-shadow:none}
+.lamp.on{box-shadow:none}a{color:#000}.fuentes a::after,.src a::after{content:" (" attr(href) ")";font-size:8.5pt;word-break:break-all}
+.term{border:0}main section{padding:14px 0}}
+</style>
+</head>
+<body data-level="basic">
+<div class="topbar"><div class="wrap">
+<a class="brand" href="../../../index.html"><i aria-hidden="true"><b></b><b class="on"></b><b></b></i>ZeroTrace</a>
+<nav class="nav" aria-label="ZeroTrace"><a href="../../../index.html">Editions</a>
+<a href="../../../alerts.html">Alert log</a></nav>
+<div class="controls"><div class="seg" role="group" aria-label="Reading level"><button type="button" data-level-btn="basic" aria-pressed="true">Basic</button><button type="button" data-level-btn="deep" aria-pressed="false">Deep dive</button></div>
+<div class="seg" role="group" aria-label="Theme">
+<button type="button" data-theme-btn="auto" aria-pressed="true" title="Automatic">A<span class="sr"> Automatic</span></button>
+<button type="button" data-theme-btn="light" aria-pressed="false" title="Light">☀︎<span class="sr"> Light</span></button>
+<button type="button" data-theme-btn="dark" aria-pressed="false" title="Dark">☾<span class="sr"> Dark</span></button></div>
+<button type="button" class="btn" data-print title="Print">⎙<span class="sr"> Print</span></button>
+<a class="btn" href="../../../../es/ediciones/2026/12/2026-12-19.html" hreflang="es">Español</a>
+</div></div></div>
+<main class="wrap">
+<header class="hero">
+<div><p class="date">Saturday, December 19, 2026 · 🛠️ It happened to me</p>
+<h1>If an email says it recorded you through your webcam and shows your password, don't pay: change that password</h1><p class="sub">It goes out to thousands of people at once, sometimes from your own address, with a password you really used and a countdown. There is no video. Why they know that password, what to do in ten minutes, and what changes if the blackmail is real.</p>
+<ul class="facts"><li>Reading time: 3 min · Deep dive: 9 min</li><li>💻 Laptop</li><li>🖥️ Desktop</li><li>📱 Smartphone</li></ul></div>
+<div class="light" role="img" aria-label="Today's status: Quiet day"><div class="housing"><div class="lamp rojo"></div><div class="lamp amarillo"></div><div class="lamp verde on"></div></div>
+<div class="label">Quiet day</div></div>
+</header>
+
+<section aria-labelledby="s-sem"><h2 id="s-sem">Today's status</h2><div class="calma"><p><strong>No new alerts today.</strong></p><p>Nothing published in the last few hours meets our bar: real-world exploitation or broad impact on everyday devices. Earlier alerts are still in the log.</p><p><a href="../../../alerts.html">See every alert we've issued</a></p></div></section>
+
+<section aria-labelledby="s-b"><h2 id="s-b">In a nutshell</h2>
+<div class="resumen"><div class="prose"><p>The email is almost always the same: it says your computer or phone was infected, that you were recorded through the camera watching porn, and that the video will go to your contacts unless you pay a few hundred dollars in Bitcoin within 48 hours. To make you believe it, <strong>it includes a password you have actually used</strong>, or it arrives as if you had sent it to yourself.</p><p>It's mass <button type="button" class="term" popovertarget="g-sextorsion">sextortion</button>, and <strong>there is no video</strong>. The FTC's advice is blunt: "Don't pay anything. Delete the message. It's a scam." The password doesn't come from your camera: it comes from a <button type="button" class="term" popovertarget="g-filtracion">data breach</button> at some site you signed up for years ago, and it ends up on lists anyone can download. And a sender showing your own address is <button type="button" class="term" popovertarget="g-suplantacion">spoofing</button>: nobody got into your email to send it.</p><p>The only real thing in the message is that password. So <strong>the useful move isn't to pay or reply, it's to stop using it</strong>: if it still opens any of your accounts, anyone with that list can get in.</p></div>
+<aside class="esencial"><h3>The essentials</h3><ul><li>Don't pay, don't reply, and don't open attachments or links in the email: there's no video, and replying confirms someone reads that inbox.</li><li>If you still use the password it shows anywhere, change it there today, starting with your email.</li><li>Turn on two-factor authentication for your email so a leaked password isn't enough to get in.</li><li>Report the email at ReportFraud.ftc.gov. If someone really has images of you or you already paid, report it to the FBI at ic3.gov.</li></ul></aside></div>
+<h3>Real-world risk</h3><div class="riesgo"><div class="medidor"><div class="top"><span>Likelihood: high</span>
+<span class="barras alto" aria-hidden="true"><i></i><i></i><i></i></span></div><p>It's sent in waves to addresses taken from breaches. If your email address has ever shown up in a breach, it's very likely you'll get one at some point.</p></div><div class="medidor"><div class="top"><span>Impact: low</span>
+<span class="barras bajo" aria-hidden="true"><i></i><i></i><i></i></span></div><p>The email itself can't do anything to you if you don't pay. The real harm is what it reveals: one of your passwords is out there, and if you still use it, some account is exposed. Plus the scare, which is exactly what the message is designed to cause.</p></div></div></section>
+
+<section class="deep" aria-labelledby="s-c"><h2 id="s-c">How it works</h2><div class="prose"><h3>Why they have your password</h3><p>When a website is breached, its lists of email addresses and passwords end up on forums and in databases that are sold or given away. The blackmailer isn't targeting anyone in particular: they take one of those lists and send the same text to every address, putting in each email the password that goes with that address.</p><p>That's why the password is usually <strong>old</strong>: one from a store, a forum, or a social network you used years ago. The FBI warns that these campaigns change to take advantage of high-profile breaches, and the FTC puts it this way: they "may really know one of your old – or recent – passwords," and include it to prove it. Some versions add your name, phone number, or home address, also pulled from breaches, to scare you more.</p><h3>Why it looks like you sent it to yourself</h3><p>Email lets the sender type anything into the "From" field, like the return address on an envelope. Seeing your own address there <strong>doesn't mean anyone got into your mailbox</strong>: if they had, the message would show up in your <em>Sent</em> folder, and it doesn't.</p><p>Large providers check the sender with <button type="button" class="term" popovertarget="g-dmarc">DMARC</button> and usually send these messages to spam or reject them, but not always: it depends on how the sending domain is set up and on the server receiving it.</p><h3>What the email claims and what it can't do</h3><p>The text talks about a "trojan" installed when you visited a website, total control of your devices, and access to your camera. These are generic lines repeated in every wave, often with contradictions: Malwarebytes analyzed a template this year that says both that the spyware has already been removed and that it will be removed once you pay.</p><p>If someone had really recorded something, you'd expect them to show you a clip. These emails never do, because they don't have one. The pressure comes from the 48-hour deadline and from embarrassment: the business model is getting someone to pay before they stop to think.</p><h3>When the blackmail is real</h3><p>That's a different situation: someone you talked to on social media or a dating app, whom you sent photos to or video-chatted with, and who now threatens you with specific images. Paying doesn't help here either: it guarantees nothing and usually leads to new demands.</p><p>In that case, save the evidence, stop responding, and report it to the FBI at ic3.gov or your local FBI field office. If you're an adult and the images exist, <button type="button" class="term" popovertarget="g-canal">StopNCII.org</button> can help keep them off participating platforms. If the person being targeted is a minor, the National Center for Missing &amp; Exploited Children (CyberTipline.org) can help request removal, and a trusted adult should be told right away: it isn't their fault, and it can be fixed.</p></div></section>
+
+<section class="deep" aria-labelledby="s-a"><h2 id="s-a">What an attack looks like</h2><ol class="pasos-ataque"><li><strong>The list</strong><p>The criminal gets hold of a breached database with millions of email addresses and passwords. They don't need to know anything else about you.</p></li><li><strong>The template</strong><p>They write an alarming text: virus, camera, intimate video, contacts. Each copy gets the password for that address and a Bitcoin wallet.</p></li><li><strong>The blast</strong><p>They send it in bulk, often spoofing the sender so it looks like your own address. Some land in the inbox despite the filters.</p></li><li><strong>The pressure</strong><p>They set a short deadline, usually 48 hours, and claim they'll "know" if you open the email or tell anyone. That's to keep you from asking for advice.</p></li><li><strong>The payout</strong><p>All it takes is a few people out of thousands paying. Whoever pays gets nothing in return and may get new demands.</p></li></ol></section>
+
+<section class="deep" aria-labelledby="s-p"><h2 id="s-p">What an attacker can and can't do</h2>
+<div class="puede"><div class="si"><h3>Can</h3><ul><li>Send you the email again and again with variations, because your address is on their list.</li><li>Sign in to accounts where you still use the password it shows you, if they don't have two-factor authentication.</li><li>Make the message look like it came from your own address.</li><li>Include other details about you that also appear in breaches, such as your name or phone number.</li></ul></div><div class="no"><h3>Can't</h3><ul><li>Show you a video that doesn't exist: knowing a password doesn't mean they got into your camera.</li><li>Know whether you opened the email or told anyone, whatever the text says.</li><li>Read your email just because they sent you a message with your address as the sender.</li><li>Get into an account protected with two-factor authentication or a passkey, even with the password.</li></ul></div></div></section>
+
+<section aria-labelledby="s-m"><h2 id="s-m">What to do</h2><div class="medidas"><article class="medida"><h3>Don't pay or reply</h3>
+<ul class="badges"><li class="alto">Impact: high</li><li>Effort: low</li>
+<li>⏱ 1 min</li><li>For: everyone</li></ul>
+<p>Paying doesn't buy silence: there's nothing to delete, and it tells them the trick works on you. Replying tells them the inbox is alive.</p><div class="plataformas"><div class="plataforma"><h4>In your email</h4><ol><li>Don't open attachments or links in the message.</li><li>Mark it as <strong>spam</strong> or <strong>phishing</strong> so the filter learns, block the sender, and delete it.</li><li>If you want it on record, report it first at <strong>ReportFraud.ftc.gov</strong>.</li></ol></div></div></article><article class="medida"><h3>Retire that password wherever it still works</h3>
+<ul class="badges"><li class="alto">Impact: high</li><li>Effort: medium</li>
+<li>⏱ 15 min</li><li>For: everyone</li></ul>
+<p>That's the one useful thing the email gives you. Think about where you've used it and change it on all of those accounts, starting with email, which is the key to everything else.</p><div class="plataformas"><div class="plataforma"><h4>Always</h4><ol><li>Replace it with a different password for each account. A password manager can create and remember them for you.</li><li>Never reuse it again, not even with a different number at the end.</li></ol></div></div></article><article class="medida"><h3>Find out which other passwords of yours have leaked</h3>
+<ul class="badges"><li class="alto">Impact: high</li><li>Effort: low</li>
+<li>⏱ 5 min</li><li>For: everyone</li></ul>
+<p>If you save your passwords in Apple's or Google's password manager, they'll tell you which ones have shown up in known data leaks.</p><div class="plataformas"><div class="plataforma"><h4>iPhone / iPad / Mac</h4><ol><li>Open the <strong>Passwords</strong> app (iOS 18, iPadOS 18, macOS Sequoia, or later).</li><li>Go to <strong>Security</strong> and change the ones flagged as compromised.</li></ol></div><div class="plataforma"><h4>Chrome or Android</h4><ol><li>In Chrome: <strong>More &gt; Passwords and autofill &gt; Google Password Manager &gt; Checkup</strong>.</li><li>From any browser: passwords.google.com &gt; <strong>Go to Password Checkup</strong> &gt; <strong>Check passwords</strong>.</li></ol></div></div></article><article class="medida"><h3>Two-factor authentication on your email</h3>
+<ul class="badges"><li class="alto">Impact: high</li><li>Effort: low</li>
+<li>⏱ 5 min</li><li>For: everyone</li></ul>
+<p>With it, a leaked password is no longer enough to get in. If your provider offers passkeys, even better: there's no password to leak.</p><div class="plataformas"><div class="plataforma"><h4>Always</h4><ol><li>Turn it on in your email account's security settings, then for your bank and social media.</li><li>If you're not sure whether someone got in, check the devices and active sessions in those same settings.</li></ol></div></div></article><article class="medida"><h3>If the blackmail is real or you already paid</h3>
+<ul class="badges"><li class="alto">Impact: high</li><li>Effort: medium</li>
+<li>⏱ 30 min</li><li>For: everyone</li></ul>
+<p>This isn't the time for embarrassment: it's a crime, and help is available. What helps most is not paying again and keeping everything documented.</p><div class="plataformas"><div class="plataforma"><h4>Right now</h4><ol><li>Save the emails, screenshots, the Bitcoin wallet address, and any proof of payment.</li><li>Stop responding and don't send more money, even if they turn up the pressure.</li></ol></div><div class="plataforma"><h4>Then</h4><ol><li>Report it to the FBI at <strong>ic3.gov</strong>, including the email with its full headers and the Bitcoin address.</li><li>If you're an adult and images exist, use <strong>StopNCII.org</strong>; for minors, <strong>CyberTipline.org</strong>.</li><li>Be wary of companies that contact you offering paid help: the FBI warns about them, and real help is free.</li></ol></div></div></article><article class="medida deep"><h3>Read the headers before you worry<span class="deep-tag">Deep-dive level</span></h3>
+<ul class="badges"><li class="bajo">Impact: low</li><li>Effort: medium</li>
+<li>⏱ 5 min</li><li>For: advanced</li></ul>
+<p>If the message seems to come from your own address, the headers show which server it really came through and whether it passed sender checks.</p><div class="plataformas"><div class="plataforma"><h4>Gmail on a computer</h4><ol><li>Open the email and, next to <em>Reply</em>, click <strong>More &gt; Show original</strong>.</li><li>Look for <code>spf=</code>, <code>dkim=</code>, and <code>dmarc=</code>: if they show <em>fail</em> or <em>none</em>, the sender is forged.</li></ol></div><div class="plataforma"><h4>Your own domain</h4><ol><li>If you use your own domain for email, publish SPF, DKIM, and a DMARC policy of <code>p=quarantine</code> or <code>p=reject</code> so it's harder to spoof.</li></ol></div></div></article></div></section>
+
+<section aria-labelledby="s-v"><h2 id="s-v">Check it yourself</h2><div class="filas"><div class="fila"><h3>Your Sent folder</h3><p>If the email looks like you sent it, check <strong>Sent</strong>. If it isn't there, nobody sent it from your account: the sender is fake.</p></div><div class="fila"><h3>Whether that password is still alive</h3><p>Search your iPhone or Google password manager to see if it's saved for any account. If it is, that's the account to change first.</p></div><div class="fila"><h3>Your email account activity</h3><p>In your email account's security settings, review devices and recent sign-ins. If you see one you don't recognize, sign it out and change the password.</p></div></div></section>
+
+<section class="innecesario" aria-labelledby="s-n"><h2 id="s-n">What you don't need to do</h2><div class="filas"><div class="fila"><h3>Wiping your computer or phone</h3><p>The email doesn't prove any infection. With an up-to-date system and nothing installed at the sender's request, there's no reason to reinstall.</p></div><div class="fila"><h3>Getting a new email address</h3><p>Your address is already on lists and will stay there. It's enough for the spam filter to learn and for the leaked password to stop opening anything.</p></div><div class="fila"><h3>Replying to say you don't believe it</h3><p>It accomplishes nothing and confirms the inbox is active. Silence is the right answer.</p></div><div class="fila"><h3>Paying someone who promises to "remove" the video</h3><p>Be wary of companies or profiles offering, for a fee, to make content disappear or to negotiate with the blackmailer. The FBI and NCMEC help for free.</p></div></div></section>
+
+<section aria-labelledby="s-mi"><h2 id="s-mi">Myth and reality</h2>
+<div class="mito"><div class="creencia"><h3>What people think</h3><p>"If they know my password, my computer must have been hacked."</p></div>
+<div class="hecho"><h3>What actually happens</h3><p>The password almost always comes from <strong>a breach at some website</strong>, not from your device. The FTC says scammers "may really know one of your old – or recent – passwords" and include it to prove their claim, and its advice is not to pay and to update that password. What it does tell you is that the password is public: if you still use it, change it.</p><p class="src"><a href="https://consumer.ftc.gov/consumer-alerts/2020/04/scam-emails-demand-bitcoin-threaten-blackmail" rel="noopener noreferrer">FTC: Scam emails demand Bitcoin, threaten blackmail</a></p></div></div></section>
+
+<section class="deep" aria-labelledby="s-t"><h2 id="s-t">For technical readers</h2><div class="tecnico prose"><h3>Why the "From" line can be forged</h3><p>SMTP doesn't check on its own that the address in the <code>From:</code> field belongs to the sender. The checks were added later: <strong>SPF</strong> says which servers may send for a domain, <strong>DKIM</strong> signs the message, and <strong>DMARC</strong> (RFC 7489) requires at least one of them to match the visible domain and tells the receiver what to do if it fails.</p><p>A message arriving with your address and DMARC at <em>fail</em> is exactly what you'd expect from spoofing. The result appears in the <code>Authentication-Results</code> header your provider adds.</p><h3>The password's real value is elsewhere</h3><p>For the blackmailer, the password is just a prop. For other criminals, the same list feeds credential stuffing: automatically trying each email-and-password pair on hundreds of services. That's why the real risk from this email isn't the video but password reuse, which we covered in depth in the December 6 edition.</p><p>Apple's and Google's password managers compare the passwords you save with them against known breaches and tell you which ones to change. They can't see the ones you never gave them: anything you keep somewhere else, you'll have to check yourself.</p><h3>If you manage email for others</h3><p>These waves generate a lot of panicked questions. It helps to have a ready-made notice for staff or family, and a strict DMARC policy on your own domains, starting with <code>p=none</code> plus reports to see who sends in your name, then moving to <code>quarantine</code> or <code>reject</code>.</p><p>If they reach the inbox from your own domain, make sure your filter actually enforces the published DMARC policy and doesn't make exceptions for unauthenticated "internal" messages.</p></div></section>
+
+<section class="deep" id="glosario" aria-labelledby="s-g"><h2 id="s-g">Glossary</h2><dl class="glos"><dt>Sextortion</dt><dd>Blackmail that threatens to share intimate images, real or invented, unless the victim pays or does what they&#x27;re told.</dd><dt>Data breach</dt><dd>Information leaking out of a company or service, such as lists of email addresses and passwords, and ending up in third parties&#x27; hands.</dd><dt>Sender spoofing</dt><dd>Forging the address shown as an email&#x27;s sender so it looks like it came from someone else, even from you.</dd><dt>DMARC</dt><dd>A standard that lets a domain say how to verify that email sent in its name is legitimate and what to do with messages that aren&#x27;t.</dd><dt>StopNCII.org</dt><dd>A free tool for adults that creates digital fingerprints (hashes) of intimate images on your own device, without uploading them, so participating platforms can detect and remove matching copies.</dd></dl></section>
+
+<section aria-labelledby="s-s"><h2 id="s-s">Sources</h2><ol class="fuentes"><li><a href="https://consumer.ftc.gov/consumer-alerts/2020/04/scam-emails-demand-bitcoin-threaten-blackmail" rel="noopener noreferrer">FTC: Scam emails demand Bitcoin, threaten blackmail</a></li><li><a href="https://www.ic3.gov/PSA/2018/PSA180807" rel="noopener noreferrer">FBI IC3: Extortionists increasingly using recipients&#x27; personal information to intimidate victims</a></li><li><a href="https://www.ic3.gov/PSA/2023/PSA230407" rel="noopener noreferrer">FBI IC3: For-profit companies charging sextortion victims for assistance</a></li><li><a href="https://stopncii.org/" rel="noopener noreferrer">StopNCII.org</a></li><li><a href="https://support.apple.com/en-us/120758" rel="noopener noreferrer">Apple: Use the Passwords app</a></li><li><a href="https://support.google.com/accounts/answer/9457609?hl=en" rel="noopener noreferrer">Google: Change compromised passwords</a></li><li><a href="https://support.google.com/mail/answer/29436?hl=en" rel="noopener noreferrer">Google: Trace an email with its full headers</a></li><li><a href="https://www.malwarebytes.com/blog/news/2026/10/sextortion-i-recorded-you-emails-reuse-passwords-found-in-disposable-inboxes" rel="noopener noreferrer">Malwarebytes: Sextortion emails reuse passwords found in disposable inboxes</a></li><li><a href="https://www.incibe.es/ciudadania/avisos/chantajes-de-sextorsion-traves-de-correos-electronicos" rel="noopener noreferrer">INCIBE: Sextortion blackmail via email (in Spanish)</a></li><li><a href="https://datatracker.ietf.org/doc/html/rfc7489" rel="noopener noreferrer">IETF: RFC 7489, DMARC</a></li></ol></section>
+</main>
+<footer><div class="wrap"><p>ZeroTrace · <a href="../../../index.html">Editions</a> · <a href="../../../alerts.html">Alert log</a> · <a href="../../../feed.xml">RSS</a></p><p>Content under CC BY 4.0. Code under MIT. No cookies, no trackers, and no third-party resources.</p></div></footer>
+<div popover id="g-sextorsion" class="gl-pop"><strong>Sextortion</strong>Blackmail that threatens to share intimate images, real or invented, unless the victim pays or does what they&#x27;re told.</div><div popover id="g-filtracion" class="gl-pop"><strong>Data breach</strong>Information leaking out of a company or service, such as lists of email addresses and passwords, and ending up in third parties&#x27; hands.</div><div popover id="g-suplantacion" class="gl-pop"><strong>Sender spoofing</strong>Forging the address shown as an email&#x27;s sender so it looks like it came from someone else, even from you.</div><div popover id="g-dmarc" class="gl-pop"><strong>DMARC</strong>A standard that lets a domain say how to verify that email sent in its name is legitimate and what to do with messages that aren&#x27;t.</div><div popover id="g-canal" class="gl-pop"><strong>StopNCII.org</strong>A free tool for adults that creates digital fingerprints (hashes) of intimate images on your own device, without uploading them, so participating platforms can detect and remove matching copies.</div>
+<script>
+(function(){
+  var d=document.documentElement;
+  function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function tema(t){if(t==="light"||t==="dark"){d.setAttribute("data-theme",t)}else{d.removeAttribute("data-theme")}
+    document.querySelectorAll("[data-theme-btn]").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-theme-btn")===(t||"auto")))})}
+  tema(get("zt-theme")||"auto");
+  document.querySelectorAll("[data-theme-btn]").forEach(function(b){b.addEventListener("click",function(){
+    var t=b.getAttribute("data-theme-btn");set("zt-theme",t);tema(t)})});
+  document.querySelectorAll("[data-print]").forEach(function(b){b.addEventListener("click",function(){window.print()})});
+  window.ZT={get:get,set:set};
+})();
+
+(function(){
+  var b=document.body;
+  function nivel(n){b.setAttribute("data-level",n);
+    document.querySelectorAll("[data-level-btn]").forEach(function(x){x.setAttribute("aria-pressed",String(x.getAttribute("data-level-btn")===n))})}
+  nivel(window.ZT.get("zt-level")==="deep"?"deep":"basic");
+  document.querySelectorAll("[data-level-btn]").forEach(function(x){x.addEventListener("click",function(){
+    var n=x.getAttribute("data-level-btn");window.ZT.set("zt-level",n);nivel(n)})});
+  if(!HTMLElement.prototype.hasOwnProperty("popover")){document.querySelectorAll(".term").forEach(function(t){
+    t.addEventListener("click",function(){nivel("deep");var g=document.getElementById("glosario");if(g)g.scrollIntoView()})})}
+})();
+</script>
+</body>
+</html>

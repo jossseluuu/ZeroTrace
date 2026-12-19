@@ -1,14 +1,14 @@
 {
-  "actualizado": "2026-12-18T10:01:40+01:00",
+  "actualizado": "2026-12-19T10:09:05+01:00",
   "regla": "El foco de cada día se elige al azar entre los que no aparezcan en las 7 ediciones anteriores.",
   "focos_recientes": [
+    "incidentes",
     "sobremesa",
     "identidad",
     "smart-tv",
     "portatiles",
     "smartphones",
-    "wearables",
-    "router"
+    "wearables"
   ],
   "conceptos_por_foco": {
     "smart-tv": [
@@ -223,10 +223,21 @@
       {
         "fecha": "2026-12-07",
         "concepto": "pantalla-de-falso-virus-con-telefono"
+      },
+      {
+        "fecha": "2026-12-19",
+        "concepto": "correo-de-chantaje-con-tu-contrasena"
       }
     ]
   },
   "ediciones": [
+    {
+      "fecha": "2026-12-19",
+      "foco": "incidentes",
+      "concepto": "correo-de-chantaje-con-tu-contrasena",
+      "semaforo": "verde",
+      "alertas": []
+    },
     {
       "fecha": "2026-12-18",
       "foco": "sobremesa",
