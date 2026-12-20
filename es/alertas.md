@@ -4,6 +4,9 @@ Todas las alertas publicadas en el semáforo, por fecha. Cada vulnerabilidad apa
 
 | Fecha | Nivel | Alerta | CVE |
 |---|---|---|---|
+| [20/12/2026](ediciones/2026/12/2026-12-20.md) | Crítico | Mitel MiCollab y MiVoice Business SVI: ocho fallos ya explotados en la plataforma de comunicaciones | CVE-2026-146868, CVE-2026-146888, CVE-2026-155111, CVE-2026-155112, CVE-2026-146879, CVE-2026-155117, CVE-2026-146857, CVE-2026-146859 |
+| [20/12/2026](ediciones/2026/12/2026-12-20.md) | Crítico | PingAM: fallo crítico en el autorregistro que da privilegios elevados, ya explotado | CVE-2026-133146 |
+| [20/12/2026](ediciones/2026/12/2026-12-20.md) | Atención | Un anuncio de Instagram infecta iPhone con iOS 18.4 a 18.7 sin actualizar, sin que toques nada |  |
 | [18/12/2026](ediciones/2026/12/2026-12-18.md) | Crítico | Barracuda Email Security Gateway: fallo crítico que da control como root sin contraseña, ya explotado | CVE-2026-151754 |
 | [18/12/2026](ediciones/2026/12/2026-12-18.md) | Atención | Drupal: fallo crítico en JSON:API que deja leer datos restringidos sin iniciar sesión, ya explotado | CVE-2026-154269 |
 | [18/12/2026](ediciones/2026/12/2026-12-18.md) | Atención | Node.js 26: fallo crítico en JSON.parse() que puede tumbar el servidor o ejecutar código | CVE-2026-143945 |

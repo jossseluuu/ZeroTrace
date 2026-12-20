@@ -1,14 +1,14 @@
 {
-  "actualizado": "2026-12-19T10:09:05+01:00",
+  "actualizado": "2026-12-20T09:30:46+01:00",
   "regla": "El foco de cada día se elige al azar entre los que no aparezcan en las 7 ediciones anteriores.",
   "focos_recientes": [
+    "tablets",
     "incidentes",
     "sobremesa",
     "identidad",
     "smart-tv",
     "portatiles",
-    "smartphones",
-    "wearables"
+    "smartphones"
   ],
   "conceptos_por_foco": {
     "smart-tv": [
@@ -133,6 +133,10 @@
       {
         "fecha": "2026-12-05",
         "concepto": "tablet-de-segunda-mano-atada-a-otra-cuenta"
+      },
+      {
+        "fecha": "2026-12-20",
+        "concepto": "chat-de-los-juegos-en-la-tablet-del-nino"
       }
     ],
     "copias": [
@@ -231,6 +235,17 @@
     ]
   },
   "ediciones": [
+    {
+      "fecha": "2026-12-20",
+      "foco": "tablets",
+      "concepto": "chat-de-los-juegos-en-la-tablet-del-nino",
+      "semaforo": "amarillo",
+      "alertas": [
+        "2026-12-20-mitel-micollab",
+        "2026-12-20-pingam",
+        "2026-12-20-iphone-anuncio-instagram"
+      ]
+    },
     {
       "fecha": "2026-12-19",
       "foco": "incidentes",

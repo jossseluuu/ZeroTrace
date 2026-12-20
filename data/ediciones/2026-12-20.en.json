@@ -1,0 +1,193 @@
+{
+  "fecha": "2026-12-20",
+  "idioma": "en",
+  "foco": "tablets",
+  "concepto": "in-game-chat-on-your-kids-tablet",
+  "titulo": "Your kid's tablet parental controls don't decide who can message them inside games: you set that in each game",
+  "subtitulo": "If a new tablet shows up this holiday season, the usual move is to turn on Family Sharing or Family Link and call it done. But chat in Roblox, Fortnite, and the like has its own settings. Where they are, what to leave on for each age, and what you don't need to do.",
+  "dispositivos": ["tablet", "smartphone"],
+  "lectura": {"basico": 3, "fondo": 9},
+  "semaforo": {
+    "nivel": "amarillo",
+    "alertas": ["2026-12-20-mitel-micollab", "2026-12-20-pingam", "2026-12-20-iphone-anuncio-instagram"]
+  },
+  "basico": {
+    "parrafos": [
+      "When a kid gets a new tablet, a lot of parents do the right thing: they create a child account, turn on the system's [[control|parental controls]], and require approval for downloads. That lets you decide **which apps get in and how long they're used**. What it doesn't decide is **who can talk to your kid inside each game**.",
+      "Apple explains that its Allowed Contacts settings cover **Messages, FaceTime, and Phone**. Google, for its part, notes that an app's [[interactivas|interactive features]], such as letting users talk to each other, \"are separate from its content rating.\" In other words, a game rated for young kids can have chat open to strangers, and that's set inside the game itself, with its own account.",
+      "The good news: the games kids play most already have reasonable controls, and in many cases **chat is restricted by default** for minors. What's usually missing is linking your parent account and checking two or three options. It takes about ten minutes per game."
+    ],
+    "esencial": [
+      "Before installing a game, check whether players can communicate. On Google Play, it's shown on the app's details page.",
+      "Link your parent account inside the game (Roblox, Epic Games) and set chat to friends only or off, depending on age.",
+      "Keep the system basics on: a child account plus approval for downloads and purchases.",
+      "Talk with your kid: if someone asks for secrecy, photos, or to move to another app, they should tell you. Suspected enticement can be reported to NCMEC's CyberTipline."
+    ]
+  },
+  "riesgo": {
+    "probabilidad": {"nivel": "medio", "texto": "Many of the most popular games with kids include text or voice chat that, unless restricted, reaches other players. A stranger sending a message is common; one with bad intentions is far less common, but it happens."},
+    "impacto": {"nivel": "alto", "texto": "It ranges from insults and in-game currency scams to [[grooming|grooming]], the most serious case: an adult who builds a child's trust in order to manipulate them. That's why it's worth closing the door even if the odds are low."}
+  },
+  "fondo": [
+    {
+      "titulo": "Two layers that can't see each other",
+      "parrafos": [
+        "System parental controls (Screen Time and Family Sharing on iPad, Family Link on Android) work **from outside the apps**: they decide whether an app gets installed, when it can open, and which purchases are approved. Apple adds Allowed Contacts, which limits who can text or call through Messages, FaceTime, and Phone.",
+        "A game's chat, on the other hand, is a service run by the game. Messages travel through its servers, with its own friends system and its own rules. The operating system has no idea whether the sender is a classmate or a stranger, so **it can't filter them**. That's why the big games built their own parental controls, separate from the tablet's."
+      ]
+    },
+    {
+      "titulo": "Age ratings measure content, not people",
+      "parrafos": [
+        "ESRB and other rating systems assess what ships with the game: violence, language, scary content, purchases. What other players say isn't in the download. Google Play spells this out: on each app's page, under **Read more**, it shows whether the app lets users interact or shares location, and notes that those features are separate from the rating.",
+        "So a game rated for everyone can have open chat, and one rated for older players can have it closed. The rating tells you about content. For chat, you have to look at the game itself."
+      ]
+    },
+    {
+      "titulo": "What's already restricted by default",
+      "parrafos": [
+        "On **Roblox**, every user must complete an age check to access chat. Voice chat is off by default for kids under 13, kids 9 to 12 can only chat with [[confianza|Trusted Friends]], and under 13, adding a Trusted Friend requires your approval. Parents can turn chat off entirely.",
+        "On **Fortnite**, the FTC's 2022 settlement required Epic Games to keep voice and text chat off by default for kids and teens unless there's consent. Today, for players under 10 the maximum chat permission is Friends Only, and Cabined Accounts keep voice chat locked until a parent consents.",
+        "Defaults aren't the same as the right settings for your family: they depend on the age entered when the account was created. If your kid entered an older age, they get that age's limits."
+      ]
+    },
+    {
+      "titulo": "Why \"friends only\" works",
+      "parrafos": [
+        "Most unwanted contact starts with a message to someone the sender doesn't know. If only people you've approved can message your kid, that first step goes away. NCMEC's list of red flags includes excessive compliments, someone posing as younger than they are, and offers of gifts or gift cards: all of them need a way to start talking first.",
+        "What no setting fixes is an accepted friend who turns out not to be who they say. That's why the other half of protection is the conversation at home: your kid should know they can tell you about anything weird without losing the tablet."
+      ]
+    }
+  ],
+  "ataque": [
+    {"titulo": "First contact", "texto": "Someone messages a child in a popular game's chat. They usually present as another player their age, with the same interests."},
+    {"titulo": "Building trust", "texto": "They help with levels, give in-game items or currency, and pay a lot of attention. This is the longest phase."},
+    {"titulo": "Switching apps", "texto": "They suggest moving the conversation to another messaging app, outside the game's controls. That move is a warning sign on its own."},
+    {"titulo": "Secrecy", "texto": "They ask the child not to tell anyone. From there, requests for photos, personal details, or money may follow."},
+    {"titulo": "Where it breaks", "texto": "With chat limited to approved friends, the first step never happens. And if it does, a child who knows they can speak up breaks the chain at step three or four."}
+  ],
+  "atacante": {
+    "puede": [
+      "Message your kid if the game's chat is open to any player, even if the tablet has system parental controls on.",
+      "Lie about their age or identity in their game profile.",
+      "Suggest moving to another messaging app that the game's controls don't reach.",
+      "Offer in-game currency or gifts to build trust."
+    ],
+    "no_puede": [
+      "Message your kid if chat is off or limited to friends you've approved.",
+      "Install a new app on the tablet if downloads require your approval.",
+      "Change the chat settings if they're locked behind your parent account or PIN.",
+      "Figure out where your kid lives if the profile doesn't use their real name and doesn't share location."
+    ]
+  },
+  "medidas": [
+    {
+      "titulo": "Check whether a game has chat before installing it",
+      "impacto": "medio", "esfuerzo": "bajo", "tiempo": "1 min", "para": "todos",
+      "texto": "Knowing there's chat tells you whether you have homework afterward. The age rating won't tell you.",
+      "pasos": {
+        "Android tablet": ["On Google Play, open the game's details page and tap **Read more**.", "Look for whether it says users can interact."],
+        "iPad": ["Read the game's App Store description and check its website for text or voice chat.", "If in doubt, try it yourself before handing it over."]
+      }
+    },
+    {
+      "titulo": "Link your parent account in Roblox",
+      "impacto": "alto", "esfuerzo": "medio", "tiempo": "10 min", "para": "todos",
+      "texto": "From your account you control chat, Trusted Friends, and voice chat, and your kid can't change them on their own.",
+      "pasos": {
+        "On your kid's account": ["Go to **Settings > Parental Controls** and choose **Add parent**, then enter your email."],
+        "From your email": ["Open the link, sign in or create your account, and verify your age as Roblox asks.", "Under communication settings, turn chat off or limit it to Trusted Friends. For kids under 13, leave voice chat off."]
+      }
+    },
+    {
+      "titulo": "Set up Epic Games parental controls (Fortnite)",
+      "impacto": "alto", "esfuerzo": "medio", "tiempo": "10 min", "para": "todos",
+      "texto": "Voice and text chat permissions, friend requests, and payments are managed in the Epic account, not on the tablet.",
+      "pasos": {
+        "In the Epic Account Portal": ["Sign in with your kid's account on Epic Games' website and open **Parental Controls**. Create your PIN.", "Set **Epic Voice Chat Permission** and **Epic Text Chat Permission** (friends or nobody), and turn on **Require a PIN to Add Friends** and **Require a PIN for Epic Games Payments**."]
+      }
+    },
+    {
+      "titulo": "Keep the system basics in place",
+      "impacto": "alto", "esfuerzo": "bajo", "tiempo": "10 min", "para": "todos",
+      "texto": "Their own child account, approval for downloads and purchases, and limited contacts in the system apps. That way no new game or messaging app gets in without you knowing.",
+      "pasos": {
+        "iPad": ["On your iPhone or iPad, go to **Settings > Family >** your child's name.", "Under **Allowed Contacts > During Screen Time**, choose **Contacts Only**. Also turn on **Communication Safety**."],
+        "Android tablet": ["In the **Family Link** app, go to **Controls > Google Play** and choose the maximum rating.", "Turn on approval for purchases and downloads."]
+      }
+    },
+    {
+      "titulo": "Agree on what to do if something feels off",
+      "impacto": "alto", "esfuerzo": "bajo", "tiempo": "10 min", "para": "todos",
+      "texto": "No setting replaces your kid telling you what makes them uncomfortable. Make it clear they won't lose the tablet for speaking up.",
+      "pasos": {
+        "Signs worth a talk": ["Someone asks them to keep a secret, send photos, share their address, or move to another app.", "They're offered gifts or in-game currency for no reason."],
+        "If it happens": ["Take screenshots, block, and report the user inside the game.", "Report suspected enticement to NCMEC's CyberTipline at **report.cybertip.org**, and contact local law enforcement if a child is in danger."]
+      }
+    },
+    {
+      "titulo": "Recheck settings on birthdays",
+      "impacto": "medio", "esfuerzo": "bajo", "tiempo": "5 min", "para": "avanzado",
+      "texto": "Several games open up permissions when a child moves into a new age band (for example, 9 or 13 on Roblox). Check what changed and decide whether to keep it.",
+      "pasos": {
+        "Every time": ["Open the game's parental controls after each birthday.", "On Epic, turn on the daily emails about account changes from the portal."]
+      }
+    }
+  ],
+  "comprobar": [
+    {"titulo": "Who can message them", "texto": "Open the game on your kid's account and look at their friends list. If there are names they can't place, go through them together and decide who stays."},
+    {"titulo": "That your account is linked", "texto": "On Roblox, your account should show up as the parent under **Settings > Parental Controls** on your kid's account. On Epic, Parental Controls should ask for your PIN."},
+    {"titulo": "Which messaging apps are installed", "texto": "Look over the tablet's Home Screen. If there's a chat app you don't recognize, ask how it got there and who suggested it."}
+  ],
+  "innecesario": [
+    {"titulo": "Banning all online games", "texto": "With chat limited to friends or turned off, most popular games are reasonable for kids. Banning everything tends to push play into hiding, with no controls at all."},
+    {"titulo": "Installing spyware on the tablet", "texto": "You don't need to read every message. System and in-game controls cover what matters, and secret monitoring erodes the trust you need for your kid to come to you."},
+    {"titulo": "Paying for a parental control app \"just in case\"", "texto": "The free tools from Apple, Google, Roblox, and Epic do what's needed. No outside app reaches a game's chat better than the game's own parental controls."},
+    {"titulo": "Turning chat off for a responsible teen too", "texto": "Past a certain age, chatting with friends is part of the game. Friends only, plus knowing how to block and report, is the proportionate setting."}
+  ],
+  "mito": {
+    "mito": "\"The game is rated E and the tablet has parental controls, so we're covered.\"",
+    "realidad": "Ratings measure the game's content, not what other players type. Google says so directly: \"An app's interactive features are separate from its content rating.\" Chat is set inside each game.",
+    "fuente": {"titulo": "Google Play: Apps & Games content ratings", "url": "https://support.google.com/googleplay/answer/6209544?hl=en"}
+  },
+  "tecnico": [
+    {
+      "titulo": "Where each control lives",
+      "parrafos": [
+        "System controls act on installation, screen time, and purchases, and on the platform's own services (on Apple, Messages, FaceTime, and Phone). A game's chat is the developer's service: identity, friends list, and messages live on its servers. The only way to restrict it is through account policy in that service, which is what Roblox Parental Controls and the Epic Account Portal do.",
+        "So real protection depends on two things: that the **age on the game account** is accurate, because the defaults hang on it, and that the settings are **locked** behind an adult account or a PIN so the child can't open them back up."
+      ]
+    },
+    {
+      "titulo": "Age checks and their limits",
+      "parrafos": [
+        "Roblox requires an [[edad|age check]] to use chat and puts each user into an age band (under 9, 9 to 12, 13 to 15, and so on) with different permissions. For parents, linking requires verifying age with a government ID or credit card. Epic uses Cabined Accounts that keep features like voice chat locked until an adult consents.",
+        "None of these systems is foolproof, and automated chat filtering doesn't stop someone patient and friendly from earning a child's trust. They're layers that reduce exposure, not guarantees."
+      ]
+    },
+    {
+      "titulo": "If you build games or apps with chat",
+      "parrafos": [
+        "The FTC's 2022 case against Epic set a clear expectation in the U.S.: for kids and teens, communication with strangers should be **off by default** and only turned on with consent from parents (or the teen). It's the pattern the big games now follow.",
+        "In practice: chat closed by default on minors' accounts, a friends list with approval, one-tap report and block, and warnings when someone suggests moving to another platform."
+      ]
+    }
+  ],
+  "glosario": {
+    "control": ["Parental controls", "Settings that let an adult limit which apps, content, purchases, and screen time a child has on a device or service."],
+    "interactivas": ["Interactive features", "App capabilities that don't depend on its content, such as letting users communicate with each other or sharing location."],
+    "grooming": ["Grooming", "When an adult builds a child's trust, often by pretending to be their age, with the intent to manipulate or abuse them."],
+    "confianza": ["Trusted Friends", "On Roblox, friends a child can chat with under fewer restrictions. For kids under 13, adding one requires a parent's approval."],
+    "edad": ["Age check", "A process a service uses to estimate or verify a user's age so it can apply the right permissions."]
+  },
+  "fuentes": [
+    {"titulo": "Apple: Manage who your child can communicate with on an iPhone and iPad", "url": "https://support.apple.com/en-us/149088"},
+    {"titulo": "Apple: Use Screen Time to manage your child's iPhone or iPad", "url": "https://support.apple.com/en-us/108806"},
+    {"titulo": "Google Play: Apps & Games content ratings", "url": "https://support.google.com/googleplay/answer/6209544?hl=en"},
+    {"titulo": "Google: Manage your child's Google Play apps", "url": "https://support.google.com/families/answer/7103028"},
+    {"titulo": "Roblox: Parental controls", "url": "https://about.roblox.com/parental-controls"},
+    {"titulo": "Epic Games: Parental controls", "url": "https://safety.epicgames.com/parental-controls"},
+    {"titulo": "FTC: Epic Games settlement over children's privacy in Fortnite (2022)", "url": "https://www.ftc.gov/node/80135"},
+    {"titulo": "NCMEC: Online enticement", "url": "https://www.missingkids.org/theissues/onlineenticement"}
+  ]
+}

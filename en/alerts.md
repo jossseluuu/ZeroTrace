@@ -4,6 +4,9 @@ Every alert published in the daily status, by date. Each vulnerability appears o
 
 | Date | Level | Alert | CVE |
 |---|---|---|---|
+| [12/20/2026](editions/2026/12/2026-12-20.md) | Critical | Mitel MiCollab and MiVoice Business SVI: eight flaws already exploited in the communications platform | CVE-2026-146868, CVE-2026-146888, CVE-2026-155111, CVE-2026-155112, CVE-2026-146879, CVE-2026-155117, CVE-2026-146857, CVE-2026-146859 |
+| [12/20/2026](editions/2026/12/2026-12-20.md) | Critical | PingAM: critical self-service registration flaw grants elevated privileges, already exploited | CVE-2026-133146 |
+| [12/20/2026](editions/2026/12/2026-12-20.md) | Heads-up | An Instagram ad infects iPhones on out-of-date iOS 18.4 through 18.7, with no tap needed |  |
 | [12/18/2026](editions/2026/12/2026-12-18.md) | Critical | Barracuda Email Security Gateway: critical flaw gives root without a password, already exploited | CVE-2026-151754 |
 | [12/18/2026](editions/2026/12/2026-12-18.md) | Heads-up | Drupal: critical JSON:API flaw lets attackers read restricted data without signing in, already exploited | CVE-2026-154269 |
 | [12/18/2026](editions/2026/12/2026-12-18.md) | Heads-up | Node.js 26: critical JSON.parse() flaw can crash the server or run code | CVE-2026-143945 |

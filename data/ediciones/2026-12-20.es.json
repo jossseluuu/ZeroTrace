@@ -1,0 +1,193 @@
+{
+  "fecha": "2026-12-20",
+  "idioma": "es",
+  "foco": "tablets",
+  "concepto": "chat-de-los-juegos-en-la-tablet-del-nino",
+  "titulo": "El control parental de la tablet no decide quién le escribe a tu hijo dentro de los juegos: eso se ajusta en cada juego",
+  "subtitulo": "Si estas fiestas llega una tablet nueva a casa, lo normal es activar En Familia o Family Link y darlo por hecho. Pero el chat de Roblox, Fortnite y compañía tiene sus propios ajustes. Dónde están, qué conviene dejar activado según la edad y qué no hace falta hacer.",
+  "dispositivos": ["tablet", "smartphone"],
+  "lectura": {"basico": 3, "fondo": 9},
+  "semaforo": {
+    "nivel": "amarillo",
+    "alertas": ["2026-12-20-mitel-micollab", "2026-12-20-pingam", "2026-12-20-iphone-anuncio-instagram"]
+  },
+  "basico": {
+    "parrafos": [
+      "Al estrenar una tablet para un niño, mucha gente hace lo correcto: le crea una cuenta infantil, activa el [[control|control parental]] del sistema y pide que las descargas pasen por su aprobación. Con eso decides **qué apps entran y cuánto tiempo se usan**. Lo que no decides con eso es **quién puede hablarle dentro de cada juego**.",
+      "Apple explica que sus «Contactos permitidos» se aplican a **Mensajes, FaceTime y Teléfono**. Google, por su parte, avisa de que las [[interactivas|funciones interactivas]] de una app, como que los usuarios puedan comunicarse, «no están relacionadas con su clasificación del contenido». Es decir: un juego para mayores de 7 años puede tener chat abierto con desconocidos, y eso se configura dentro del propio juego, con su propia cuenta.",
+      "La buena noticia es que los juegos más usados por niños ya traen controles razonables y, en muchos casos, **el chat viene limitado por defecto** a los menores. Lo que falta casi siempre es el paso de vincular tu cuenta de padre o madre y revisar dos o tres opciones. Son diez minutos por juego."
+    ],
+    "esencial": [
+      "Antes de instalar un juego, mira si permite comunicarse con otros jugadores. En Google Play aparece en la ficha de la app.",
+      "Vincula tu cuenta de padre o madre dentro del juego (Roblox, Epic Games) y deja el chat en «solo amigos» o desactivado, según la edad.",
+      "Mantén en el sistema la cuenta infantil y la aprobación de descargas y compras: siguen siendo la base.",
+      "Habla con tu hijo: si alguien le pide secreto, fotos o pasar a otra app, que te lo cuente. Ante cualquier duda, el 017 de INCIBE ayuda gratis."
+    ]
+  },
+  "riesgo": {
+    "probabilidad": {"nivel": "medio", "texto": "Muchos de los juegos más populares entre niños incluyen chat de texto o de voz. INCIBE recuerda que «la mayoría de los chats y mensajería interna están pensados para la comunicación con cualquier jugador». Que un desconocido escriba es frecuente; que lo haga con malas intenciones es mucho menos habitual, pero ocurre."},
+    "impacto": {"nivel": "alto", "texto": "Va desde insultos y estafas con monedas del juego hasta el [[grooming|grooming]], el caso más grave: un adulto que se gana la confianza de un menor para manipularlo. Por eso merece la pena cerrar la puerta, aunque la probabilidad sea baja."}
+  },
+  "fondo": [
+    {
+      "titulo": "Dos capas que no se ven entre sí",
+      "parrafos": [
+        "El control parental del sistema (Tiempo de uso y En Familia en el iPad, Family Link en Android) funciona **desde fuera de las apps**: decide si una app se instala, a qué hora se abre y qué compras se aprueban. Apple añade los «Contactos permitidos», que limitan quién puede escribir o llamar por Mensajes, FaceTime y Teléfono.",
+        "El chat de un juego, en cambio, es un servicio del propio juego. Los mensajes viajan por sus servidores, con su sistema de amigos y sus propias normas. El sistema operativo no sabe si el que escribe es un compañero de clase o un desconocido, así que **no puede filtrarlo**. Por eso los grandes juegos han creado su propio control parental, separado del de la tablet."
+      ]
+    },
+    {
+      "titulo": "La clasificación por edad mide el contenido, no las personas",
+      "parrafos": [
+        "PEGI y el resto de sistemas de clasificación valoran lo que trae el juego: violencia, lenguaje, miedo, compras. Lo que digan otros jugadores no está en el disco ni en la descarga. Google Play lo separa expresamente: en la ficha de cada app, en **Más información**, muestra si la app permite que los usuarios interactúen o comparte su ubicación, y avisa de que esas funciones no forman parte de la clasificación.",
+        "Así que un juego para todos los públicos puede tener chat abierto, y uno para mayores puede tenerlo cerrado. La etiqueta de edad sirve para el contenido. Para el chat, hay que mirar el propio juego."
+      ]
+    },
+    {
+      "titulo": "Lo que ya viene limitado por defecto",
+      "parrafos": [
+        "En **Roblox**, todos los usuarios deben pasar una comprobación de edad para acceder al chat. El chat de voz está desactivado por defecto para menores de 13 años, los de 9 a 12 solo pueden chatear con «amigos de confianza» y, por debajo de 13, añadir uno de esos [[confianza|amigos de confianza]] requiere tu aprobación. Los padres pueden desactivar el chat por completo.",
+        "En **Fortnite**, la FTC obligó en 2022 a Epic Games a dejar el chat de voz y de texto desactivado por defecto para niños y adolescentes salvo consentimiento. Hoy, para menores de 10 años el máximo permitido es chatear con amigos, y las cuentas restringidas mantienen el chat de voz bloqueado hasta que un padre o madre lo autoriza.",
+        "Que haya límites por defecto no significa que estén bien ajustados para tu caso: dependen de la edad declarada al crear la cuenta. Si tu hijo puso una edad mayor, los límites son los de esa edad."
+      ]
+    },
+    {
+      "titulo": "Por qué «solo amigos» funciona",
+      "parrafos": [
+        "La mayoría de contactos no deseados empiezan con un mensaje a alguien que no conocen. Si solo pueden escribirle personas que tú has aprobado, ese primer paso desaparece. INCIBE lo resume en su recomendación: «Chat de juego sólo con amistades», y desactivar el chat de voz si es posible.",
+        "Lo que no resuelve ningún ajuste es que un amigo aceptado resulte no ser quien dice. Por eso la otra mitad de la protección es la conversación en casa: que tu hijo sepa que puede contarte cualquier cosa rara sin miedo a quedarse sin tablet."
+      ]
+    }
+  ],
+  "ataque": [
+    {"titulo": "El contacto", "texto": "Alguien escribe al niño en el chat de un juego popular. Suele presentarse como otro jugador de su edad, con los mismos intereses."},
+    {"titulo": "La confianza", "texto": "Le ayuda a pasar niveles, le regala objetos o monedas del juego y le dedica mucha atención. Es la fase más larga."},
+    {"titulo": "El cambio de app", "texto": "Le propone seguir hablando en otra aplicación de mensajería, fuera de los controles del juego. INCIBE señala este paso como una señal de alarma."},
+    {"titulo": "El secreto", "texto": "Le pide que no se lo cuente a nadie. A partir de ahí pueden llegar peticiones de fotos, datos personales o dinero."},
+    {"titulo": "Dónde se corta", "texto": "Con el chat limitado a amigos aprobados, el primer paso no llega a producirse. Y si llega, un niño que sabe que puede contarlo corta la cadena en el tercero o el cuarto."}
+  ],
+  "atacante": {
+    "puede": [
+      "Escribir a tu hijo si el chat del juego está abierto a cualquier jugador, aunque la tablet tenga el control parental del sistema activado.",
+      "Mentir sobre su edad o su identidad en su perfil del juego.",
+      "Proponer pasar a otra app de mensajería donde no llegan los controles del juego.",
+      "Ofrecer monedas o regalos del juego para ganarse su confianza."
+    ],
+    "no_puede": [
+      "Escribirle si el chat está desactivado o limitado a amigos que tú has aprobado.",
+      "Instalar una app nueva en la tablet si las descargas requieren tu aprobación.",
+      "Cambiar los ajustes de chat si están protegidos por tu cuenta de padre o madre o por tu PIN.",
+      "Saber dónde vive tu hijo si el perfil no usa su nombre real y no comparte ubicación."
+    ]
+  },
+  "medidas": [
+    {
+      "titulo": "Mira si el juego tiene chat antes de instalarlo",
+      "impacto": "medio", "esfuerzo": "bajo", "tiempo": "1 min", "para": "todos",
+      "texto": "Saber si hay chat te dice si tienes trabajo pendiente después. La clasificación por edad no lo indica.",
+      "pasos": {
+        "Tablet Android": ["En Google Play, abre la ficha del juego y toca **Más información**.", "Busca si indica que los usuarios pueden interactuar."],
+        "iPad": ["Lee la descripción del juego en el App Store y busca en su web si hay chat de texto o de voz.", "Si dudas, pruébalo tú antes de dárselo."]
+      }
+    },
+    {
+      "titulo": "Vincula tu cuenta de padre o madre en Roblox",
+      "impacto": "alto", "esfuerzo": "medio", "tiempo": "10 min", "para": "todos",
+      "texto": "Desde tu cuenta controlas el chat, los amigos de confianza y el chat de voz, y tu hijo no puede cambiarlo por su cuenta.",
+      "pasos": {
+        "En la cuenta del niño": ["Entra en **Ajustes > Control parental** y elige añadir a un padre o madre con tu correo."],
+        "Desde tu correo": ["Abre el enlace, inicia sesión o crea tu cuenta y verifica tu edad como pide Roblox.", "En los ajustes de comunicación, desactiva el chat o déjalo solo con amigos de confianza. Para menores de 13, deja el chat de voz apagado."]
+      }
+    },
+    {
+      "titulo": "Configura el control parental de Epic Games (Fortnite)",
+      "impacto": "alto", "esfuerzo": "medio", "tiempo": "10 min", "para": "todos",
+      "texto": "Los permisos de chat de voz y de texto, las solicitudes de amistad y los pagos se gestionan en la cuenta de Epic, no en la tablet.",
+      "pasos": {
+        "En el portal de cuentas de Epic": ["Inicia sesión con la cuenta de tu hijo en la web de Epic Games y abre el **control parental**. Crea tu PIN.", "Ajusta los permisos de chat de voz y de texto (amigos o nadie), y activa el PIN para añadir amigos y para pagar."]
+      }
+    },
+    {
+      "titulo": "Mantén la base del sistema",
+      "impacto": "alto", "esfuerzo": "bajo", "tiempo": "10 min", "para": "todos",
+      "texto": "Cuenta infantil propia, aprobación de descargas y compras, y contactos limitados en las apps del sistema. Así ningún juego ni app de mensajería nueva entra sin que lo sepas.",
+      "pasos": {
+        "iPad": ["En tu iPhone o iPad, ve a **Ajustes > Familia >** nombre del menor.", "En **Contactos Permitidos > Durante el Tiempo de Uso**, elige **Solo Contactos**. Activa también **Seguridad en las Comunicaciones**."],
+        "Tablet Android": ["En la app **Family Link**, entra en **Controles > Google Play** y elige la clasificación máxima.", "Activa la aprobación de compras y descargas."]
+      }
+    },
+    {
+      "titulo": "Acordad qué hacer si pasa algo raro",
+      "impacto": "alto", "esfuerzo": "bajo", "tiempo": "10 min", "para": "todos",
+      "texto": "Ningún ajuste sustituye a que tu hijo te cuente lo que le incomoda. Dile claramente que no se va a quedar sin tablet por hacerlo.",
+      "pasos": {
+        "Señales para hablar": ["Alguien le pide que guarde un secreto, fotos, su dirección o pasar a otra app.", "Le ofrecen regalos o monedas del juego sin motivo."],
+        "Si ocurre": ["Haz capturas, bloquea y denuncia al usuario desde el propio juego.", "Llama al **017** de INCIBE para orientarte y, si hay delito, denuncia ante la Policía Nacional o la Guardia Civil."]
+      }
+    },
+    {
+      "titulo": "Revisa los ajustes cuando cumpla años",
+      "impacto": "medio", "esfuerzo": "bajo", "tiempo": "5 min", "para": "avanzado",
+      "texto": "Varios juegos amplían los permisos al cambiar de franja de edad (por ejemplo, a los 9 o a los 13 en Roblox). Revisa qué se ha abierto y decide tú si lo mantienes.",
+      "pasos": {
+        "Siempre": ["Entra en el control parental del juego tras cada cumpleaños.", "En Epic, activa los correos diarios con los cambios de la cuenta desde su portal."]
+      }
+    }
+  ],
+  "comprobar": [
+    {"titulo": "Quién puede escribirle", "texto": "Entra en el juego con la cuenta de tu hijo y mira su lista de amigos. Si hay nombres que no sabe de qué conoce, revisad juntos si deben seguir ahí."},
+    {"titulo": "Que tu cuenta está vinculada", "texto": "En Roblox, en **Ajustes > Control parental** de la cuenta del niño debe aparecer tu cuenta como padre o madre. En Epic, que el control parental pide tu PIN."},
+    {"titulo": "Qué apps de mensajería hay instaladas", "texto": "Revisa la pantalla de inicio de la tablet. Si hay una app de chat que no conoces, pregunta cómo llegó y quién la sugirió."}
+  ],
+  "innecesario": [
+    {"titulo": "Prohibir todos los juegos online", "texto": "Con el chat limitado a amigos o apagado, la mayoría de juegos populares son razonables para niños. Prohibirlo todo suele llevar a jugar a escondidas, sin ningún control."},
+    {"titulo": "Instalar una app espía en la tablet", "texto": "No necesitas leer cada mensaje. Los controles del sistema y de cada juego cubren lo importante, y vigilar en secreto rompe la confianza que necesitas para que te cuente las cosas."},
+    {"titulo": "Comprar una app de control parental de pago «por si acaso»", "texto": "Las herramientas gratuitas de Apple, Google, Roblox y Epic hacen lo necesario. Ninguna app externa llega mejor al chat de un juego que su propio control parental."},
+    {"titulo": "Desactivar el chat también a un adolescente responsable", "texto": "A partir de cierta edad, chatear con amigos forma parte del juego. Lo proporcionado es «solo amigos» y que sepa bloquear y denunciar."}
+  ],
+  "mito": {
+    "mito": "«Si el juego es para mayores de 7 años y la tablet tiene control parental, ya está todo controlado.»",
+    "realidad": "La clasificación mide el contenido del juego, no lo que escriben otros jugadores. Google lo dice expresamente: las funciones interactivas de una app «no están relacionadas con su clasificación del contenido». El chat se configura dentro de cada juego.",
+    "fuente": {"titulo": "Google Play: clasificación del contenido de aplicaciones y juegos", "url": "https://support.google.com/googleplay/answer/6209544?hl=es"}
+  },
+  "tecnico": [
+    {
+      "titulo": "Dónde vive cada control",
+      "parrafos": [
+        "Los controles del sistema actúan sobre la instalación, el tiempo de uso y las compras, y sobre los servicios del propio fabricante (en Apple, Mensajes, FaceTime y Teléfono). El chat de un juego es un servicio de su desarrollador: identidad, lista de amigos y mensajes viven en sus servidores. La única forma de restringirlo es con la política de la cuenta en ese servicio, que es lo que hacen el control parental de Roblox y el portal de cuentas de Epic.",
+        "Por eso la protección real depende de dos cosas: que la **edad declarada** en la cuenta del juego sea la verdadera, porque de ella cuelgan los valores por defecto, y que los ajustes estén **protegidos** por la cuenta de un adulto o por un PIN, para que el menor no pueda abrirlos."
+      ]
+    },
+    {
+      "titulo": "Verificación de edad y su límite",
+      "parrafos": [
+        "Roblox exige una [[edad|comprobación de edad]] para usar el chat y asigna al usuario una franja (menos de 9, de 9 a 12, de 13 a 15…) con permisos distintos. Para los padres, la vinculación pide verificar la edad con un documento o una tarjeta. Epic, por su parte, usa cuentas restringidas que mantienen bloqueadas funciones como el chat de voz hasta que un adulto da su consentimiento.",
+        "Ninguno de estos sistemas es infalible, y el filtrado automático del chat no evita que alguien amable y paciente se gane la confianza de un niño. Son capas que reducen la exposición, no garantías."
+      ]
+    },
+    {
+      "titulo": "Si desarrollas juegos o apps con chat",
+      "parrafos": [
+        "El caso de la FTC contra Epic en 2022 dejó un criterio claro en EE. UU.: para menores, la comunicación con desconocidos debe venir **desactivada por defecto** y activarse solo con consentimiento de los padres (o del propio adolescente). Es el patrón que ya siguen los grandes juegos.",
+        "En la práctica: chat cerrado por defecto para cuentas de menores, lista de amigos con aprobación, denuncia y bloqueo a un toque y avisos cuando alguien propone salir a otra plataforma."
+      ]
+    }
+  ],
+  "glosario": {
+    "control": ["Control parental", "Conjunto de ajustes que permiten a un adulto limitar qué apps, contenidos, compras y tiempo de uso tiene un menor en un dispositivo o servicio."],
+    "interactivas": ["Funciones interactivas", "Capacidades de una app que no dependen de su contenido, como dejar que los usuarios se comuniquen entre sí o compartir la ubicación."],
+    "grooming": ["Grooming", "Conducta de un adulto que se gana la confianza de un menor, a menudo fingiendo ser de su edad, con intención de manipularlo o abusar de él."],
+    "confianza": ["Amigos de confianza", "En Roblox, amigos con los que el menor puede chatear con menos restricciones. Para menores de 13 años, añadirlos requiere la aprobación de un padre o madre."],
+    "edad": ["Comprobación de edad", "Proceso con el que un servicio estima o verifica la edad de un usuario para aplicarle unos permisos u otros."]
+  },
+  "fuentes": [
+    {"titulo": "Apple: gestionar con quién se comunica tu hijo en el iPhone y el iPad", "url": "https://support.apple.com/es-es/149088"},
+    {"titulo": "Apple: usar Tiempo de uso para gestionar el iPhone o iPad de tu hijo (en inglés)", "url": "https://support.apple.com/en-us/108806"},
+    {"titulo": "Google Play: clasificación del contenido de aplicaciones y juegos", "url": "https://support.google.com/googleplay/answer/6209544?hl=es"},
+    {"titulo": "Google: gestionar las aplicaciones de Google Play de tu hijo", "url": "https://support.google.com/families/answer/7103028?hl=es"},
+    {"titulo": "Roblox: controles parentales", "url": "https://about.roblox.com/es/parental-controls"},
+    {"titulo": "Epic Games: controles parentales (en inglés)", "url": "https://safety.epicgames.com/parental-controls"},
+    {"titulo": "INCIBE: ¿Deberían preocuparles a las familias los videojuegos online?", "url": "https://www.incibe.es/menores/blog/deberian-preocuparles-las-familias-los-videojuegos-online"},
+    {"titulo": "FTC: acuerdo con Epic Games por la privacidad de los menores en Fortnite (en inglés)", "url": "https://www.ftc.gov/node/80135"}
+  ]
+}
