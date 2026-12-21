@@ -4,6 +4,7 @@ Every alert published in the daily status, by date. Each vulnerability appears o
 
 | Date | Level | Alert | CVE |
 |---|---|---|---|
+| [12/21/2026](editions/2026/12/2026-12-21.md) | Critical | ServiceNow AI Platform: critical flaw lets attackers run code without logging in, already exploited | CVE-2026-138442 |
 | [12/20/2026](editions/2026/12/2026-12-20.md) | Critical | Mitel MiCollab and MiVoice Business SVI: eight flaws already exploited in the communications platform | CVE-2026-146868, CVE-2026-146888, CVE-2026-155111, CVE-2026-155112, CVE-2026-146879, CVE-2026-155117, CVE-2026-146857, CVE-2026-146859 |
 | [12/20/2026](editions/2026/12/2026-12-20.md) | Critical | PingAM: critical self-service registration flaw grants elevated privileges, already exploited | CVE-2026-133146 |
 | [12/20/2026](editions/2026/12/2026-12-20.md) | Heads-up | An Instagram ad infects iPhones on out-of-date iOS 18.4 through 18.7, with no tap needed |  |

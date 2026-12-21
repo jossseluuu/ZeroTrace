@@ -1,0 +1,191 @@
+{
+  "fecha": "2026-12-21",
+  "idioma": "es",
+  "foco": "ingenieria",
+  "concepto": "llamada-del-banco-con-numero-falsificado",
+  "titulo": "Si «tu banco» te llama por un cargo raro, cuelga y llama tú: el número de la pantalla se puede falsificar",
+  "subtitulo": "Que en el móvil aparezca el número de tu banco, o incluso su nombre, no demuestra que sea tu banco. Cómo funciona la suplantación del número, qué te van a pedir, qué basta con hacer y qué no hace falta.",
+  "dispositivos": ["smartphone"],
+  "lectura": {"basico": 3, "fondo": 9},
+  "semaforo": {
+    "nivel": "amarillo",
+    "alertas": ["2026-12-21-servicenow-ai-platform"]
+  },
+  "basico": {
+    "parrafos": [
+      "Suena el móvil y en la pantalla aparece el número de tu banco, o directamente su nombre porque lo tienes guardado. Una persona muy amable te dice que han detectado un cargo sospechoso y que hay que actuar ya. **Ese número puede ser falso**: se llama [[spoofing|suplantación del número]] y consiste en manipular el identificador de llamadas para que la llamada parezca venir de una empresa de confianza.",
+      "INCIBE lo resume así: los estafadores te meten prisa y luego te piden **los códigos que te llegan por SMS o a la app del banco**, tus claves de banca online, que **transfieras el dinero a una «cuenta nueva»** o que instales una app. Con un solo código pueden autorizar una operación en tu nombre, como una transferencia.",
+      "La defensa es sencilla y funciona siempre, aunque la llamada sea perfecta: **cuelga y llama tú** al número que figura en tu tarjeta, en la app o en la web oficial del banco. Si era de verdad, allí te lo confirmarán. Si no, te habrás ahorrado el susto."
+    ],
+    "esencial": [
+      "El número o el nombre que ves en la pantalla no prueba quién llama: se puede falsificar.",
+      "Tu banco nunca te pedirá por teléfono contraseñas, el PIN ni los códigos que te llegan por SMS.",
+      "Nadie legítimo te pedirá mover tu dinero a otra cuenta «para protegerlo».",
+      "Ante la duda, cuelga y llama tú al número de tu tarjeta o de la app. Si ya diste datos, llama al banco de inmediato y, si necesitas ayuda, al 017."
+    ]
+  },
+  "riesgo": {
+    "probabilidad": {"nivel": "medio", "texto": "Son llamadas masivas que se repiten por oleadas y que INCIBE lleva años documentando. No requieren nada especial de tu parte: basta con tener cuenta en un banco conocido y un número de móvil, que muchas veces ya circula en filtraciones."},
+    "impacto": {"nivel": "alto", "texto": "Si das un código o haces tú la transferencia, el dinero puede salir de tu cuenta en minutos. Y cuando eres tú quien autoriza la operación, recuperarlo puede ser mucho más difícil que en un cargo que no reconoces."}
+  },
+  "fondo": [
+    {
+      "titulo": "Cómo se falsifica un número",
+      "parrafos": [
+        "El número que ves al recibir una llamada es un dato que viaja con ella, el [[cli|identificador de llamada (CLI)]], y en muchas rutas lo fija quien origina la llamada. Con centralitas por internet ([[voip|VoIP]]) o servicios en línea, el estafador puede escribir ahí el número que quiera. INCIBE describe el proceso en cuatro fases: identificar a la víctima con datos filtrados o de redes sociales, manipular el identificador, aplicar la ingeniería social y obtener el beneficio.",
+        "Tu móvil no puede comprobar si ese número es auténtico. Si coincide con un contacto de tu agenda, **mostrará el nombre del contacto**, y eso hace que la llamada falsa parezca todavía más creíble."
+      ]
+    },
+    {
+      "titulo": "Qué ha cambiado en España y qué no",
+      "parrafos": [
+        "La **Orden TDF/149/2025**, de 12 de febrero de 2025, obliga a los operadores a bloquear las llamadas recibidas desde el extranjero que muestran un número español (salvo si se trata de un móvil en itinerancia) y las que llegan con el identificador vacío o con numeración que no ha sido asignada a nadie. Desde el 15/09/2026 son efectivas además las obligaciones del Registro de Alias, que regula el nombre que aparece como remitente en los SMS.",
+        "Estas medidas reducen el fraude, pero **no convierten el identificador en una prueba**: por eso INCIBE sigue recomendando no fiarse del número que aparece en pantalla, colgar y llamar a la empresa por su teléfono oficial."
+      ]
+    },
+    {
+      "titulo": "Por qué te piden el código y no la tarjeta",
+      "parrafos": [
+        "Muchos estafadores ya tienen parte de tus datos y lo que les falta es tu autorización. Los [[otp|códigos de un solo uso]] que te envía el banco sirven para confirmar una operación concreta: un pago, una transferencia, dar de alta un dispositivo o sacar dinero en un cajero. Si se lo lees en voz alta, **estás firmando tú esa operación**.",
+        "Por la misma razón te piden que hagas tú la transferencia a una «cuenta nueva»: así la operación sale de tu móvil, con tus claves, y para el banco parece una orden legítima."
+      ]
+    },
+    {
+      "titulo": "Por qué «llamar tú» funciona",
+      "parrafos": [
+        "Falsificar el número sirve para **recibir** la confianza en una llamada que llega, pero no permite secuestrar la llamada que tú haces al número oficial: esa la enruta tu operador hasta el banco real. Por eso la regla no depende de detectar si la llamada es falsa: aunque sea auténtica, colgar y llamar tú no tiene ningún coste."
+      ]
+    }
+  ],
+  "ataque": [
+    {"titulo": "Preparación", "texto": "El estafador consigue tu número y, a veces, tu nombre y tu banco, a partir de filtraciones o de redes sociales. Configura su sistema de llamadas para que muestre el número de atención al cliente de ese banco."},
+    {"titulo": "La llamada", "texto": "Te llama alguien que suena profesional, se presenta como del departamento de seguridad y te habla de un cargo sospechoso, un acceso desde otro país o un bloqueo inminente de la cuenta. La prisa es parte del guion."},
+    {"titulo": "La petición", "texto": "Te pide que le leas el código que te acaba de llegar «para anular el cargo», que confirmes tus claves, que traspases el saldo a una «cuenta nueva» mientras se resuelve o que instales una app para «ayudarte»."},
+    {"titulo": "La operación", "texto": "Con el código autoriza una transferencia, un Bizum o el alta de su propio dispositivo en tu banca. Si eres tú quien transfiere, el dinero va directamente a una cuenta que él controla."},
+    {"titulo": "Lo que intenta después", "texto": "Mantenerte al teléfono para que no compruebes nada, pedirte más códigos para «terminar el proceso» o que cuelgues sin llamar al banco para que no puedas frenar la operación a tiempo."}
+  ],
+  "atacante": {
+    "puede": [
+      "Mostrar en tu pantalla el número de tu banco, y por tanto su nombre si lo tienes guardado en la agenda.",
+      "Conocer de antemano tu nombre, tu banco o los últimos dígitos de tu tarjeta si han aparecido en alguna filtración, y usarlos para parecer creíble.",
+      "Provocar el envío de un código real del banco a tu móvil al iniciar una operación con tus datos.",
+      "Insistir, cambiar de tono y llamar varias veces, incluso desde números distintos."
+    ],
+    "no_puede": [
+      "Completar la operación si no le das el código ni haces tú la transferencia.",
+      "Interceptar la llamada que tú haces al número oficial que aparece en tu tarjeta o en la app.",
+      "Entrar en tu banca solo porque hayas descolgado o hayas hablado con él.",
+      "Obligarte a decidir en ese momento: colgar siempre es una opción."
+    ]
+  },
+  "medidas": [
+    {
+      "titulo": "Cuelga y llama tú",
+      "impacto": "alto", "esfuerzo": "bajo", "tiempo": "2 min", "para": "todos",
+      "texto": "Es la medida que neutraliza la suplantación del número, porque no depende de adivinar si la llamada es falsa. Si era de verdad, el banco tendrá el caso registrado.",
+      "pasos": {
+        "Siempre": ["Di que llamarás tú y **cuelga**, aunque insistan.", "Busca el teléfono en el reverso de tu tarjeta, en la app o en la web oficial del banco. **Nunca uses el número que te den en la llamada.**", "Llama y cuenta lo que ha pasado."]
+      }
+    },
+    {
+      "titulo": "Aprende las tres cosas que tu banco nunca te pedirá por teléfono",
+      "impacto": "alto", "esfuerzo": "bajo", "tiempo": "1 min", "para": "todos",
+      "texto": "Si en una llamada aparece cualquiera de ellas, ya no hay nada que averiguar: es una estafa.",
+      "pasos": {
+        "Siempre": ["Tus **contraseñas, el PIN o los códigos** que te llegan por SMS o a la app.", "Que **muevas tu dinero** a otra cuenta para protegerlo.", "Que **instales una app** o le des acceso a tu móvil."]
+      }
+    },
+    {
+      "titulo": "Lee el SMS del código entero antes de usarlo",
+      "impacto": "medio", "esfuerzo": "bajo", "tiempo": "hábito", "para": "todos",
+      "texto": "Si el mensaje indica qué operación autoriza el código y dice «transferencia», «Bizum» o «alta de dispositivo» y no lo has pedido tú, alguien está intentando usar tu cuenta.",
+      "pasos": {
+        "Siempre": ["No compartas el código con nadie, aunque diga ser del banco.", "Si te llega un código que no has pedido, no lo uses y avisa al banco por su teléfono oficial."]
+      }
+    },
+    {
+      "titulo": "Si ya diste un código o transferiste dinero",
+      "impacto": "alto", "esfuerzo": "medio", "tiempo": "15 min", "para": "todos",
+      "texto": "Cada minuto cuenta. El banco puede intentar bloquear la operación y tus accesos.",
+      "pasos": {
+        "Ya": ["Llama a tu banco por el teléfono oficial y pide **bloquear la tarjeta, la banca online y las operaciones** en curso.", "Cambia tus claves de banca desde un dispositivo de confianza.", "Guarda capturas, la hora y el número que te llamó, y **denuncia** ante la Policía Nacional o la Guardia Civil.", "Si necesitas orientación, llama al **017** de INCIBE (gratuito) o escribe por WhatsApp al 900 116 117."]
+      }
+    },
+    {
+      "titulo": "Reduce las llamadas sospechosas que te llegan",
+      "impacto": "medio", "esfuerzo": "bajo", "tiempo": "5 min", "para": "avanzado",
+      "texto": "INCIBE recomienda usar los filtros antifraude de tu operador o las funciones de bloqueo de llamadas. No detectan todas las falsas, pero quitan ruido.",
+      "pasos": {
+        "Opciones": ["Activa en tu móvil el filtrado de llamadas de spam o de números desconocidos que ofrezca tu sistema.", "Consulta en la app o la web de tu operador si ofrece un servicio de bloqueo de llamadas fraudulentas.", "Bloquea el número de la llamada falsa después de colgar."]
+      }
+    },
+    {
+      "titulo": "Ponle límites a tu banca",
+      "impacto": "medio", "esfuerzo": "medio", "tiempo": "10 min", "para": "avanzado",
+      "texto": "Si tu banco lo permite, unos límites diarios ajustados a tu uso real reducen lo que se puede perder en una sola llamada.",
+      "pasos": {
+        "En la app de tu banco": ["Busca en los ajustes de seguridad o de tarjetas los **límites de transferencias, Bizum y cajero**.", "Activa los avisos de cada operación para enterarte al momento."]
+      }
+    }
+  ],
+  "comprobar": [
+    {"titulo": "Tus últimos movimientos", "texto": "Después de una llamada sospechosa, abre la app del banco y revisa si hay transferencias, Bizum, pagos o un dispositivo nuevo dado de alta que no reconozcas."},
+    {"titulo": "Los avisos de tu banco", "texto": "Comprueba en la app que tienes activadas las notificaciones de operaciones: te avisarán aunque el estafador consiga hacer algo."},
+    {"titulo": "El número que te llamó", "texto": "INCIBE sugiere buscarlo en internet, porque puede estar ya identificado como fraudulento. Que no aparezca no significa que sea legítimo."}
+  ],
+  "innecesario": [
+    {"titulo": "Dejar de coger el teléfono", "texto": "No hace falta ignorar todas las llamadas. Basta con no dar códigos ni mover dinero en una llamada que no has hecho tú."},
+    {"titulo": "Cambiar de banco o de número", "texto": "La suplantación afecta a clientes de cualquier entidad y el estafador no necesita nada especial de tu línea. Cambiar no te protege más que colgar y llamar."},
+    {"titulo": "Discutir o intentar desenmascarar al estafador", "texto": "No ganas nada y te expones a dar algún dato sin querer. Cuelga y llama tú."},
+    {"titulo": "Contratar apps de pago para detectar estafas", "texto": "Los filtros del móvil y del operador ayudan, pero ninguna app sustituye a la regla de colgar y llamar al número oficial."}
+  ],
+  "mito": {
+    "mito": "«Me salía el nombre de mi banco en la pantalla, así que era mi banco.»",
+    "realidad": "El nombre aparece porque el número coincide con uno que tienes guardado, y ese número **se puede falsificar**. INCIBE recomienda no fiarse del identificador de llamadas, colgar y llamar a la empresa por su número oficial.",
+    "fuente": {"titulo": "INCIBE: spoofing telefónico, cuando la llamada parece legítima", "url": "https://www.incibe.es/ciudadania/blog/spoofing-telefonico-cuando-la-llamada-parece-legitima"}
+  },
+  "tecnico": [
+    {
+      "titulo": "El identificador viaja como un dato más",
+      "parrafos": [
+        "En la telefonía por IP, el número llamante viaja en la señalización SIP (por ejemplo, en las cabeceras `From` o `P-Asserted-Identity`) y lo genera el sistema que origina la llamada. Si un proveedor no valida qué números puede usar su cliente, ese campo admite cualquier valor, y los operadores que reciben la llamada lo muestran tal cual."
+      ]
+    },
+    {
+      "titulo": "STIR/SHAKEN: firmar el número",
+      "parrafos": [
+        "El estándar que se usa en EE. UU. firma el número de origen con un token [[passport|PASSporT]]. La RFC 8588 define tres niveles de atestación: **A** (el operador puede responder plenamente de la identidad del llamante), **B** (originó la llamada pero no puede responder del número) y **C** (la recibió de una pasarela que no admite el sistema).",
+        "Incluye además un identificador opaco de origen (`origid`) para rastrear a posteriori dónde empezó una llamada fraudulenta. Una atestación alta no garantiza que el llamante sea honesto: solo que el operador sabe que ese cliente puede usar ese número."
+      ]
+    },
+    {
+      "titulo": "El enfoque español: bloquear lo que no cuadra",
+      "parrafos": [
+        "En lugar de firmar cada llamada, la Orden TDF/149/2025 obliga a bloquear patrones imposibles: llamadas de voz y SMS que llegan del extranjero con numeración española (salvo itinerancia), identificador vacío o numeración no asignada por la CNMC. Además prohíbe usar números móviles para atención al cliente o llamadas comerciales no solicitadas.",
+        "Estas reglas no cubren por sí solas el fraude que se origina dentro de las redes nacionales con números que parecen válidos. Por eso la verificación por un canal independiente, iniciado por el usuario, sigue siendo la defensa de fondo."
+      ]
+    },
+    {
+      "titulo": "Si diseñas procesos de atención al cliente",
+      "parrafos": [
+        "Evita que tus propios agentes pidan por teléfono códigos de un solo uso o claves: si tus clientes se acostumbran a darlos, el estafador solo tiene que imitar ese guion. Haz que los SMS de confirmación digan la operación y el importe, e incluyan que nadie de la entidad pedirá ese código."
+      ]
+    }
+  ],
+  "glosario": {
+    "spoofing": ["Suplantación del número (spoofing telefónico)", "Técnica que manipula el identificador de llamadas para que una llamada parezca venir de un número de confianza."],
+    "vishing": ["Vishing", "Fraude por llamada telefónica en el que el estafador se hace pasar por una empresa o un organismo para obtener datos o dinero."],
+    "cli": ["CLI", "Identificador de la línea llamante: el número que se muestra al recibir una llamada. Lo envía la red de origen y no siempre se verifica."],
+    "voip": ["VoIP", "Telefonía por internet. Permite hacer llamadas desde programas o centralitas en la nube, sin una línea física."],
+    "otp": ["Código de un solo uso (OTP)", "Código temporal que el banco te envía por SMS o a su app para confirmar una operación concreta."],
+    "passport": ["PASSporT", "Token firmado que acompaña a una llamada en STIR/SHAKEN para acreditar qué operador avala el número de origen."]
+  },
+  "fuentes": [
+    {"titulo": "INCIBE: spoofing telefónico, cuando la llamada parece legítima", "url": "https://www.incibe.es/ciudadania/blog/spoofing-telefonico-cuando-la-llamada-parece-legitima"},
+    {"titulo": "INCIBE: el agente bancario que te ayuda a robar tu dinero por teléfono (13/12/2023)", "url": "https://www.incibe.es/ciudadania/blog/el-agente-bancario-que-te-ayuda-robar-tu-dinero-por-telefono"},
+    {"titulo": "INCIBE: intento de fraude a través de llamadas telefónicas (vishing)", "url": "https://www.incibe.es/ciudadania/avisos/intento-de-fraude-traves-de-llamadas-telefonicas-vishing"},
+    {"titulo": "Ministerio para la Transformación Digital: medidas contra la suplantación de identidad en llamadas y mensajes", "url": "https://digital.gob.es/telecomunicaciones-infraestructuras-digitales/servicios/numeracion/Medidas-suplatantacion-identidad-tlf-sms"},
+    {"titulo": "BOE: Orden TDF/149/2025, medidas contra el fraude en llamadas y SMS (PDF)", "url": "https://www.boe.es/boe/dias/2025/02/15/pdfs/BOE-A-2025-2870.pdf"},
+    {"titulo": "IETF: RFC 8588, extensión SHAKEN de PASSporT (en inglés)", "url": "https://www.rfc-editor.org/rfc/rfc8588"}
+  ]
+}

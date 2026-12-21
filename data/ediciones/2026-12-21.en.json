@@ -1,0 +1,191 @@
+{
+  "fecha": "2026-12-21",
+  "idioma": "en",
+  "foco": "ingenieria",
+  "concepto": "bank-call-with-spoofed-caller-id",
+  "titulo": "If “your bank” calls about a strange charge, hang up and call back yourself: the number on your screen can be faked",
+  "subtitulo": "Seeing your bank's number on your phone, or even its name, doesn't prove it's your bank. How caller ID spoofing works, what they'll ask for, what's enough to do, and what you don't need to bother with.",
+  "dispositivos": ["smartphone"],
+  "lectura": {"basico": 3, "fondo": 9},
+  "semaforo": {
+    "nivel": "amarillo",
+    "alertas": ["2026-12-21-servicenow-ai-platform"]
+  },
+  "basico": {
+    "parrafos": [
+      "Your phone rings and the screen shows your bank's number, or just its name because you saved it as a contact. A very polite person says they've spotted a suspicious charge and you need to act now. **That number can be fake.** It's called [[spoofing|caller ID spoofing]]: the FCC describes it as a caller “deliberately falsif[ying] the information transmitted to your caller ID display” to hide who they are.",
+      "The FTC is blunt about what comes next: anyone who says there's fraud on your account and asks you to **share a verification code** or **move your money to “protect it”** is a scammer. With a single code, they can approve a transaction in your name, such as a transfer.",
+      "The defense is simple and works every time, even when the call is flawless: **hang up and call back yourself** using the number on your card, your statement, or the bank's official app or website. If the call was real, they'll confirm it. If not, you've dodged it."
+    ],
+    "esencial": [
+      "The number or name on your screen doesn't prove who's calling: it can be spoofed.",
+      "Your bank will never ask you by phone for passwords, your PIN, or the codes it texts you.",
+      "No legitimate caller will tell you to move your money to another account to protect it.",
+      "When in doubt, hang up and call the number on your card or statement. If you already shared something, call your bank right away and report it at ReportFraud.ftc.gov."
+    ]
+  },
+  "riesgo": {
+    "probabilidad": {"nivel": "medio", "texto": "These are mass calls that come in waves, and the FTC and FCC have warned about them for years. You don't have to do anything to be targeted: an account at a well-known bank and a phone number, which often already circulates in data breaches, are enough."},
+    "impacto": {"nivel": "alto", "texto": "If you share a code or make the transfer yourself, the money can leave your account within minutes. The FTC warns that if you're scammed into moving money out of your account, “you won't be protected” the way you would be for a charge you didn't authorize."}
+  },
+  "fondo": [
+    {
+      "titulo": "How a number gets faked",
+      "parrafos": [
+        "The number you see when a call comes in is a piece of data that travels with it, the [[cli|caller ID]], and on many routes it's set by whoever places the call. With internet calling ([[voip|VoIP]]) systems or online services, a scammer can put whatever number they like there. The FCC notes scammers often impersonate “a company or government agency you may trust.”",
+        "Your phone has no way to check whether that number is real. If it matches a saved contact, **it will show the contact's name**, which makes the fake call look even more convincing."
+      ]
+    },
+    {
+      "titulo": "What the rules change, and what they don't",
+      "parrafos": [
+        "Under the **Truth in Caller ID Act**, FCC rules prohibit transmitting misleading caller ID information “with the intent to defraud, cause harm or wrongly obtain anything of value,” with penalties of up to $10,000 per violation. The FCC also requires phone companies to adopt caller ID authentication to fight spoofing.",
+        "Those measures cut down on fraud, but they **don't turn caller ID into proof**. That's why both the FCC and the FTC still tell you to hang up and call the company using the number on your statement or its official website."
+      ]
+    },
+    {
+      "titulo": "Why they want the code, not your card",
+      "parrafos": [
+        "Many scammers already have some of your details. What they're missing is your approval. The [[otp|one-time codes]] your bank sends confirm a specific action: a payment, a transfer, adding a new device, or a cash withdrawal. If you read one out loud, **you're the one signing off on that action**.",
+        "For the same reason, they may ask you to make the transfer yourself to a “new” or “safe” account. That way the transaction comes from your phone, with your credentials, and to the bank it looks like a legitimate order."
+      ]
+    },
+    {
+      "titulo": "Why calling back works",
+      "parrafos": [
+        "Spoofing lets a scammer borrow trust on a call that **comes in**, but it doesn't let them hijack the call you place to the official number: your carrier routes that one to the real bank. So the rule doesn't depend on spotting a fake. Even if the call is genuine, hanging up and calling back costs you nothing."
+      ]
+    }
+  ],
+  "ataque": [
+    {"titulo": "Setup", "texto": "The scammer gets your number and sometimes your name and bank from data breaches or social media, then configures their calling system to display that bank's customer service number."},
+    {"titulo": "The call", "texto": "Someone professional-sounding introduces themselves as the fraud department and mentions a suspicious charge, a login from another country, or an account about to be frozen. The urgency is part of the script."},
+    {"titulo": "The ask", "texto": "They ask you to read back the code you just received “to cancel the charge,” confirm your login details, move your balance to a “safe account” while it's sorted out, or install an app so they can “help you.”"},
+    {"titulo": "The transaction", "texto": "With the code, they approve a transfer, a payment, or the enrollment of their own device on your online banking. If you make the transfer, the money goes straight to an account they control."},
+    {"titulo": "What comes next", "texto": "Keeping you on the line so you don't check anything, asking for more codes to “finish the process,” or getting you to hang up without calling your bank so you can't stop the transaction in time."}
+  ],
+  "atacante": {
+    "puede": [
+      "Display your bank's number on your screen, and therefore its name if you have it saved as a contact.",
+      "Know your name, your bank, or the last digits of your card in advance if they showed up in a breach, and use them to sound credible.",
+      "Trigger a real code from your bank to your phone by starting a transaction with your details.",
+      "Push, switch tone, and call several times, even from different numbers."
+    ],
+    "no_puede": [
+      "Complete the transaction if you don't share the code or make the transfer yourself.",
+      "Intercept the call you place to the official number on your card or in the app.",
+      "Get into your online banking just because you picked up or talked to them.",
+      "Force you to decide right then: hanging up is always an option."
+    ]
+  },
+  "medidas": [
+    {
+      "titulo": "Hang up and call back yourself",
+      "impacto": "alto", "esfuerzo": "bajo", "tiempo": "2 min", "para": "todos",
+      "texto": "This is the step that defeats spoofing, because it doesn't rely on figuring out whether the call is fake. If it was real, your bank will have it on file.",
+      "pasos": {
+        "Always": ["Say you'll call back and **hang up**, even if they push.", "Find the number on the back of your card, on your statement, or in the bank's official app or website. **Never use a number the caller gives you.**", "Call and explain what happened."]
+      }
+    },
+    {
+      "titulo": "Learn the three things your bank will never ask for by phone",
+      "impacto": "alto", "esfuerzo": "bajo", "tiempo": "1 min", "para": "todos",
+      "texto": "If any of these comes up on a call, there's nothing left to figure out: it's a scam.",
+      "pasos": {
+        "Always": ["Your **passwords, PIN, or the codes** sent to you by text or in the app.", "For you to **move your money** to another account to protect it.", "For you to **install an app** or give them access to your phone."]
+      }
+    },
+    {
+      "titulo": "Read the whole code text before using it",
+      "impacto": "medio", "esfuerzo": "bajo", "tiempo": "habit", "para": "todos",
+      "texto": "If the message says what the code authorizes and it mentions a transfer, a payment, or adding a device you didn't request, someone is trying to use your account.",
+      "pasos": {
+        "Always": ["Don't share the code with anyone, even if they say they're from your bank.", "If you get a code you didn't ask for, don't use it, and alert your bank through its official number."]
+      }
+    },
+    {
+      "titulo": "If you already shared a code or sent money",
+      "impacto": "alto", "esfuerzo": "medio", "tiempo": "15 min", "para": "todos",
+      "texto": "Every minute counts. Your bank may be able to stop the transaction and lock down your access.",
+      "pasos": {
+        "Now": ["Call your bank at its official number and ask them to **freeze your card, online banking, and any pending transactions**.", "Change your banking passwords from a trusted device.", "Save screenshots, the time, and the number that called you.", "Report it to the FTC at **ReportFraud.ftc.gov**."]
+      }
+    },
+    {
+      "titulo": "Cut down on suspicious calls",
+      "impacto": "medio", "esfuerzo": "bajo", "tiempo": "5 min", "para": "avanzado",
+      "texto": "The FCC recommends using your phone company's call-blocking tools. They won't catch every fake call, but they cut the noise.",
+      "pasos": {
+        "Options": ["Turn on the spam or unknown-caller filtering your phone offers.", "Check your carrier's app or website for a scam call-blocking service.", "Block the number after you hang up on a fake call."]
+      }
+    },
+    {
+      "titulo": "Put limits on your banking",
+      "impacto": "medio", "esfuerzo": "medio", "tiempo": "10 min", "para": "avanzado",
+      "texto": "If your bank offers it, daily limits that match how you actually use your account reduce what can be lost on a single call.",
+      "pasos": {
+        "In your bank's app": ["Look in the security or card settings for **transfer, payment app, and ATM limits**.", "Turn on alerts for every transaction so you know right away."]
+      }
+    }
+  ],
+  "comprobar": [
+    {"titulo": "Your recent activity", "texto": "After a suspicious call, open your bank's app and look for transfers, payments, or a new device added that you don't recognize."},
+    {"titulo": "Your bank alerts", "texto": "Check in the app that transaction notifications are on: they'll tip you off even if the scammer manages to do something."},
+    {"titulo": "The number that called", "texto": "Searching it online can show whether others have reported it as a scam. If nothing comes up, that doesn't mean it's legitimate."}
+  ],
+  "innecesario": [
+    {"titulo": "Never answering the phone", "texto": "You don't need to ignore every call. It's enough to never share codes or move money on a call you didn't place."},
+    {"titulo": "Switching banks or phone numbers", "texto": "Spoofing targets customers of every bank, and the scammer doesn't need anything special about your line. Switching doesn't protect you more than hanging up and calling back."},
+    {"titulo": "Arguing with or trying to expose the scammer", "texto": "You gain nothing and risk letting a detail slip. Hang up and call back."},
+    {"titulo": "Paying for scam-detection apps", "texto": "Phone and carrier filters help, but no app replaces the rule of hanging up and calling the official number."}
+  ],
+  "mito": {
+    "mito": "“My bank's name showed up on the screen, so it was my bank.”",
+    "realidad": "The name shows up because the number matches one you saved, and that number **can be spoofed**. The FCC's advice: if a caller claims to be from a company, hang up and call the number on your account statement or the company's official website.",
+    "fuente": {"titulo": "FCC: Caller ID Spoofing", "url": "https://www.fcc.gov/spoofing"}
+  },
+  "tecnico": [
+    {
+      "titulo": "Caller ID travels as just another field",
+      "parrafos": [
+        "In IP telephony, the calling number rides in SIP signaling (for example, in the `From` or `P-Asserted-Identity` headers), and the system that originates the call fills it in. If a provider doesn't validate which numbers its customer may use, that field accepts any value, and downstream carriers display it as is."
+      ]
+    },
+    {
+      "titulo": "STIR/SHAKEN: signing the number",
+      "parrafos": [
+        "The U.S. caller ID authentication framework signs the originating number with a [[passport|PASSporT]] token. RFC 8588 defines three attestation levels: **A** (the provider can fully attest to the calling identity), **B** (it originated the call but can't fully attest to the number), and **C** (it received the call from a gateway that doesn't support the system).",
+        "It also carries an opaque origination identifier (`origid`) to trace after the fact where a fraudulent call started. High attestation doesn't mean the caller is honest, only that the carrier knows that customer may use that number."
+      ]
+    },
+    {
+      "titulo": "Signing calls vs. blocking what doesn't add up",
+      "parrafos": [
+        "Other countries take a different route. Spain, for instance, requires carriers to block impossible patterns, such as calls and texts arriving from abroad with a Spanish number (outside of roaming), blank caller ID, or unassigned numbers.",
+        "Neither approach on its own stops fraud that starts on domestic networks with numbers that look valid. That's why verifying through an independent channel the user initiates remains the backstop."
+      ]
+    },
+    {
+      "titulo": "If you design customer service processes",
+      "parrafos": [
+        "Don't have your own agents ask for one-time codes or passwords over the phone: if customers get used to giving them, a scammer only has to copy that script. Make confirmation texts state the action and the amount, and say that no one from your company will ever ask for that code."
+      ]
+    }
+  ],
+  "glosario": {
+    "spoofing": ["Caller ID spoofing", "Faking the caller ID so a call appears to come from a trusted number."],
+    "vishing": ["Vishing", "Phone fraud in which the scammer poses as a company or agency to get data or money."],
+    "cli": ["Caller ID (CLI)", "The calling line identification: the number shown when you get a call. The originating network sends it, and it isn't always verified."],
+    "voip": ["VoIP", "Internet calling. It lets people place calls from software or cloud phone systems, with no physical line."],
+    "otp": ["One-time code (OTP)", "A temporary code your bank sends by text or in its app to confirm one specific action."],
+    "passport": ["PASSporT", "A signed token that travels with a call under STIR/SHAKEN to show which carrier vouches for the originating number."]
+  },
+  "fuentes": [
+    {"titulo": "FCC: Caller ID Spoofing", "url": "https://www.fcc.gov/spoofing"},
+    {"titulo": "FTC: Got a call about fraud activity on your bank account? It could be a scammer", "url": "https://consumer.ftc.gov/consumer-alerts/2024/06/got-call-about-fraud-activity-your-bank-account-it-could-be-scammer"},
+    {"titulo": "FTC: Imposter scams", "url": "https://consumer.ftc.gov/features/feature-0037-imposter-scams"},
+    {"titulo": "FTC: ReportFraud.ftc.gov", "url": "https://reportfraud.ftc.gov/"},
+    {"titulo": "IETF: RFC 8588, PASSporT extension for SHAKEN", "url": "https://www.rfc-editor.org/rfc/rfc8588"},
+    {"titulo": "INCIBE: Phone spoofing, when the call looks legitimate (in Spanish)", "url": "https://www.incibe.es/ciudadania/blog/spoofing-telefonico-cuando-la-llamada-parece-legitima"}
+  ]
+}

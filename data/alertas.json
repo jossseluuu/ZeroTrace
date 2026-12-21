@@ -3075,5 +3075,45 @@
         "url": "https://support.apple.com/en-us/100100"
       }
     ]
+  },
+  {
+    "id": "2026-12-21-servicenow-ai-platform",
+    "fecha": "2026-12-21",
+    "nivel": "rojo",
+    "cves": [
+      "CVE-2026-138442"
+    ],
+    "dispositivos": [
+      "servidor",
+      "empresa"
+    ],
+    "es": {
+      "titulo": "ServiceNow AI Platform: fallo crítico que permite ejecutar código sin iniciar sesión, ya explotado",
+      "afecta": "Organizaciones que usan **ServiceNow AI Platform**. Las instancias alojadas por ServiceNow ya están actualizadas; tienen que actuar los clientes con **instalación propia** y los socios que gestionan instancias.",
+      "accion": "Si administras una instancia autoalojada o de socio, aplica ya el parche indicado en el aviso **KB3241765** para tu familia (Zurich, Australia o Brasil) y revisa la actividad reciente de la instancia en busca de scripts o accesos anómalos.",
+      "detalle": "ServiceNow publicó el 17/12 el aviso de **CVE-2026-138442** (CVSS 9.3), un escape del entorno aislado de scripts que permite a un usuario sin autenticar saltarse sus restricciones y ejecutar código arbitrario. La empresa detectó una explotación limitada antes de la corrección y avisó directamente a los clientes afectados; no ha detallado desde cuándo ni con qué resultado. Las mismas versiones corrigen CVE-2026-133518 (control de acceso) y CVE-2026-129922 (XSS)."
+    },
+    "en": {
+      "titulo": "ServiceNow AI Platform: critical flaw lets attackers run code without logging in, already exploited",
+      "afecta": "Organizations using **ServiceNow AI Platform**. Instances hosted by ServiceNow have already been updated; **self-hosted** customers and partners managing instances need to act.",
+      "accion": "If you run a self-hosted or partner instance, apply the patch listed in advisory **KB3241765** for your release family (Zurich, Australia, or Brazil) now, and review recent instance activity for unusual scripts or access.",
+      "detalle": "On December 17, ServiceNow published its advisory for **CVE-2026-138442** (CVSS 9.3), a script sandbox escape that lets an unauthenticated user bypass its restrictions and run arbitrary code. The company detected limited exploitation before the fix and notified affected customers directly; it hasn't said when attacks began or whether they succeeded. The same releases fix CVE-2026-133518 (access control) and CVE-2026-129922 (XSS)."
+    },
+    "fuentes": [
+      {
+        "titulo": {
+          "es": "ServiceNow: aviso de seguridad KB3241765 (en inglés, requiere cuenta)",
+          "en": "ServiceNow: Security advisory KB3241765 (login required)"
+        },
+        "url": "https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=KB3241765"
+      },
+      {
+        "titulo": {
+          "es": "The Hacker News: fallo crítico en ServiceNow AI Platform explotado (en inglés)",
+          "en": "The Hacker News: Critical ServiceNow AI Platform flaw exploited"
+        },
+        "url": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html"
+      }
+    ]
   }
 ]

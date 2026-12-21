@@ -6,7 +6,15 @@
   <atom:link href="https://jossseluuu.github.io/ZeroTrace/en/feed.xml" rel="self" type="application/rss+xml"/>
   <description>A daily cybersecurity newsletter: one concrete concept a day, for beginners and for those who want to go deeper.</description>
   <language>en-US</language>
-  <lastBuildDate>Sun, 20 Dec 2026 09:30:46 +0100</lastBuildDate>
+  <lastBuildDate>Mon, 21 Dec 2026 07:57:38 +0100</lastBuildDate>
+  <item>
+    <title>If “your bank” calls about a strange charge, hang up and call back yourself: the number on your screen can be faked</title>
+    <link>https://jossseluuu.github.io/ZeroTrace/en/editions/2026/12/2026-12-21.html</link>
+    <guid isPermaLink="true">https://jossseluuu.github.io/ZeroTrace/en/editions/2026/12/2026-12-21.html</guid>
+    <pubDate>Mon, 21 Dec 2026 07:40:00 +0100</pubDate>
+    <category>Social engineering</category>
+    <description>Seeing your bank&#x27;s number on your phone, or even its name, doesn&#x27;t prove it&#x27;s your bank. How caller ID spoofing works, what they&#x27;ll ask for, what&#x27;s enough to do, and what you don&#x27;t need to bother with. — Critical: ServiceNow AI Platform: critical flaw lets attackers run code without logging in, already exploited</description>
+  </item>
   <item>
     <title>Your kid&#x27;s tablet parental controls don&#x27;t decide who can message them inside games: you set that in each game</title>
     <link>https://jossseluuu.github.io/ZeroTrace/en/editions/2026/12/2026-12-20.html</link>
@@ -238,14 +246,6 @@
     <pubDate>Sun, 22 Nov 2026 07:40:00 +0100</pubDate>
     <category>Router and home network</category>
     <description>What &quot;remote management&quot; is, why attackers hunt for routers with that door open, how to check in five minutes that yours is closed, and why you don&#x27;t need to touch anything else your internet provider manages. — Heads-up: WhatsApp fixes three flaws; one that exposed your IP address may have been used with spam messages | Heads-up: GnuPG: serious flaw in GPGME, the library behind Gpg4win and many encryption tools</description>
-  </item>
-  <item>
-    <title>Before you sell your smart speaker or robot vacuum, remove it from your account</title>
-    <link>https://jossseluuu.github.io/ZeroTrace/en/editions/2026/11/2026-11-21.html</link>
-    <guid isPermaLink="true">https://jossseluuu.github.io/ZeroTrace/en/editions/2026/11/2026-11-21.html</guid>
-    <pubDate>Sat, 21 Nov 2026 07:40:00 +0100</pubDate>
-    <category>Smart home (IoT)</category>
-    <description>Why the reset button isn&#x27;t enough, what stays on the device and in the cloud (your Wi-Fi password, a map of your home, your history), and the two steps that wipe it clean in ten minutes, including when you&#x27;re the one buying it used. — Critical: Apache Roller: critical flaw lets attackers take over the server without a password, already exploited | Critical: Cisco Expressway: hard-coded credentials give full control of clustered devices, already exploited | Heads-up: SAP NetWeaver Enterprise Portal: a flaw patched in November 2025, now under attack | Heads-up: PyPI: two fake versions of Microsoft&#x27;s agent-framework stole developer credentials</description>
   </item>
 </channel>
 </rss>

@@ -1,14 +1,14 @@
 {
-  "actualizado": "2026-12-20T09:30:46+01:00",
+  "actualizado": "2026-12-21T07:57:38+01:00",
   "regla": "El foco de cada día se elige al azar entre los que no aparezcan en las 7 ediciones anteriores.",
   "focos_recientes": [
+    "ingenieria",
     "tablets",
     "incidentes",
     "sobremesa",
     "identidad",
     "smart-tv",
-    "portatiles",
-    "smartphones"
+    "portatiles"
   ],
   "conceptos_por_foco": {
     "smart-tv": [
@@ -119,6 +119,10 @@
       {
         "fecha": "2026-11-27",
         "concepto": "sms-de-paquete-retenido"
+      },
+      {
+        "fecha": "2026-12-21",
+        "concepto": "llamada-del-banco-con-numero-falsificado"
       }
     ],
     "tablets": [
@@ -235,6 +239,15 @@
     ]
   },
   "ediciones": [
+    {
+      "fecha": "2026-12-21",
+      "foco": "ingenieria",
+      "concepto": "llamada-del-banco-con-numero-falsificado",
+      "semaforo": "amarillo",
+      "alertas": [
+        "2026-12-21-servicenow-ai-platform"
+      ]
+    },
     {
       "fecha": "2026-12-20",
       "foco": "tablets",
