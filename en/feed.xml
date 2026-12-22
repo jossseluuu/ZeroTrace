@@ -6,7 +6,15 @@
   <atom:link href="https://jossseluuu.github.io/ZeroTrace/en/feed.xml" rel="self" type="application/rss+xml"/>
   <description>A daily cybersecurity newsletter: one concrete concept a day, for beginners and for those who want to go deeper.</description>
   <language>en-US</language>
-  <lastBuildDate>Mon, 21 Dec 2026 07:57:38 +0100</lastBuildDate>
+  <lastBuildDate>Tue, 22 Dec 2026 08:59:44 +0100</lastBuildDate>
+  <item>
+    <title>Don&#x27;t post a photo of your boarding pass: its barcode unlocks your booking</title>
+    <link>https://jossseluuu.github.io/ZeroTrace/en/editions/2026/12/2026-12-22.html</link>
+    <guid isPermaLink="true">https://jossseluuu.github.io/ZeroTrace/en/editions/2026/12/2026-12-22.html</guid>
+    <pubDate>Tue, 22 Dec 2026 07:40:00 +0100</pubDate>
+    <category>Habits and privacy</category>
+    <description>The barcode or QR code on your pass holds your name and your confirmation code, which is all it takes to get into your reservation or to pose as your airline. What someone can do with that photo, what they can&#x27;t, and the little you need to change. — Critical: iPhone and iPad: iOS 27.3.1 fixes a flaw already exploited in targeted attacks</description>
+  </item>
   <item>
     <title>If “your bank” calls about a strange charge, hang up and call back yourself: the number on your screen can be faked</title>
     <link>https://jossseluuu.github.io/ZeroTrace/en/editions/2026/12/2026-12-21.html</link>
@@ -238,14 +246,6 @@
     <pubDate>Mon, 23 Nov 2026 07:40:00 +0100</pubDate>
     <category>Laptops</category>
     <description>A sticker over the camera feels reassuring, but permissions are what actually decide who can see and hear you. How to review them in five minutes, and what to do if you get the &quot;I recorded you&quot; email.</description>
-  </item>
-  <item>
-    <title>Your router&#x27;s admin page shouldn&#x27;t be reachable from the internet</title>
-    <link>https://jossseluuu.github.io/ZeroTrace/en/editions/2026/11/2026-11-22.html</link>
-    <guid isPermaLink="true">https://jossseluuu.github.io/ZeroTrace/en/editions/2026/11/2026-11-22.html</guid>
-    <pubDate>Sun, 22 Nov 2026 07:40:00 +0100</pubDate>
-    <category>Router and home network</category>
-    <description>What &quot;remote management&quot; is, why attackers hunt for routers with that door open, how to check in five minutes that yours is closed, and why you don&#x27;t need to touch anything else your internet provider manages. — Heads-up: WhatsApp fixes three flaws; one that exposed your IP address may have been used with spam messages | Heads-up: GnuPG: serious flaw in GPGME, the library behind Gpg4win and many encryption tools</description>
   </item>
 </channel>
 </rss>

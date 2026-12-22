@@ -3115,5 +3115,47 @@
         "url": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html"
       }
     ]
+  },
+  {
+    "id": "2026-12-22-ios-27-3-1",
+    "fecha": "2026-12-22",
+    "nivel": "rojo",
+    "cves": [
+      "CVE-2026-145459",
+      "CVE-2026-114015",
+      "CVE-2026-145443"
+    ],
+    "dispositivos": [
+      "smartphone",
+      "tablet"
+    ],
+    "es": {
+      "titulo": "iPhone y iPad: iOS 27.3.1 corrige un fallo ya explotado en ataques dirigidos",
+      "afecta": "iPhone 11 y posteriores y los iPad compatibles con **iPadOS 27** que no tengan instalado **iOS / iPadOS 27.3.1**.",
+      "accion": "Ve a **Ajustes > General > Actualización de software** e instala iOS 27.3.1 (o iPadOS 27.3.1). En modelos que se quedan en versiones anteriores, instala la última que te ofrezca: iOS 18.7.13, iPadOS 26.7.5 o iPadOS 17.7.12. Deja activadas las actualizaciones automáticas.",
+      "detalle": "Apple publicó el 21/12 iOS 27.3.1. Corrige un fallo en el componente de copias de seguridad (MobileBackup) que permitía ejecutar código al procesar una base de datos SQLite manipulada; Apple sabe de un informe de que **pudo explotarse en un ataque muy sofisticado contra personas concretas** en versiones anteriores a iOS 27.3. Es un ataque dirigido, no masivo, pero el fallo está en todos los iPhone compatibles. La actualización corrige además un fallo de validación de certificados que podía permitir interceptar tráfico desde la misma red y otro de WebKit que dejaba a una web averiguar tu IP con Retransmisión privada activada. Ese mismo día salieron actualizaciones para macOS, watchOS, tvOS, visionOS, Safari y HomePod con la corrección de certificados, sin fallos explotados."
+    },
+    "en": {
+      "titulo": "iPhone and iPad: iOS 27.3.1 fixes a flaw already exploited in targeted attacks",
+      "afecta": "iPhone 11 and later, and iPads that support **iPadOS 27**, that don't have **iOS / iPadOS 27.3.1** installed.",
+      "accion": "Go to **Settings > General > Software Update** and install iOS 27.3.1 (or iPadOS 27.3.1). On models that stay on older versions, install the latest one offered: iOS 18.7.13, iPadOS 26.7.5, or iPadOS 17.7.12. Keep automatic updates turned on.",
+      "detalle": "Apple released iOS 27.3.1 on December 21. It fixes a flaw in the backup component (MobileBackup) that allowed code execution when processing a maliciously crafted SQLite database; Apple says it's aware of a report that it **may have been exploited in an extremely sophisticated attack against specific targeted individuals** on versions before iOS 27.3. It's a targeted attack, not a mass one, but the flaw is present on every supported iPhone. The update also fixes a certificate validation flaw that could let someone on the same network intercept traffic, and a WebKit flaw that let a website learn your IP address with Private Relay turned on. The same day, Apple shipped updates for macOS, watchOS, tvOS, visionOS, Safari, and HomePod with the certificate fix, none of them exploited."
+    },
+    "fuentes": [
+      {
+        "titulo": {
+          "es": "Apple: contenido de seguridad de iOS 27.3.1 y iPadOS 27.3.1 (21/12)",
+          "en": "Apple: About the security content of iOS 27.3.1 and iPadOS 27.3.1 (Dec 21)"
+        },
+        "url": "https://support.apple.com/es-es/150281"
+      },
+      {
+        "titulo": {
+          "es": "Apple: actualizaciones de seguridad de Apple",
+          "en": "Apple: Apple security releases"
+        },
+        "url": "https://support.apple.com/en-us/100100"
+      }
+    ]
   }
 ]

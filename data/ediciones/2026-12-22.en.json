@@ -1,0 +1,201 @@
+{
+  "fecha": "2026-12-22",
+  "idioma": "en",
+  "foco": "habitos",
+  "concepto": "boarding-pass-photo",
+  "titulo": "Don't post a photo of your boarding pass: its barcode unlocks your booking",
+  "subtitulo": "The barcode or QR code on your pass holds your name and your confirmation code, which is all it takes to get into your reservation or to pose as your airline. What someone can do with that photo, what they can't, and the little you need to change.",
+  "dispositivos": ["smartphone"],
+  "lectura": {"basico": 3, "fondo": 9},
+  "semaforo": {
+    "nivel": "rojo",
+    "alertas": ["2026-12-22-ios-27-3-1"]
+  },
+  "basico": {
+    "parrafos": [
+      "It's a holiday classic: boarding pass in hand, plane in the background, “Vacation mode: on!” Even if your thumb covers your name, **the barcode or QR code is still visible, and it contains your name, your [[localizador|confirmation code]], and your flight details** in plain, unencrypted text. Any free code-scanning app can pull them out in a second.",
+      "The catch is that many airlines need nothing more than that code and your last name to open “Manage trip.” From there, depending on the airline and fare, someone can **change your seat, change your trip, or cancel it**. Spain's data protection agency, the AEPD, puts it simply: don't post the codes on your tickets or boarding passes, because they contain personal and trip data.",
+      "There's a second, more common risk: armed with your real flight details, a scammer can message you posing as the airline (“Your flight has changed, confirm here”) and sound very convincing. The FTC has warned about exactly this. And the photo also tells everyone your home is empty. **The fix is simple: share the trip, not the code.**"
+    ],
+    "esencial": [
+      "Don't post your boarding pass or ticket with its code showing, even with your name covered.",
+      "If you already posted it, delete it and check your reservation in the airline's official app or website.",
+      "Send your pass only to the people traveling with you, not to big group chats.",
+      "Tear paper passes through the barcode before tossing them."
+    ]
+  },
+  "riesgo": {
+    "probabilidad": {"nivel": "medio", "texto": "Someone has to see a photo you posted publicly, but these photos are everywhere and easy to find through travel hashtags. The FTC has warned that scammers search social media for travelers and then ask them for their booking numbers."},
+    "impacto": {"nivel": "medio", "texto": "At worst, your seat gets changed or your flight canceled, or you fall for a scam that uses your real trip details. It doesn't expose your credit card, but it does expose your itinerary and your reservation."}
+  },
+  "fondo": [
+    {
+      "titulo": "What's inside your pass's barcode",
+      "parrafos": [
+        "Boarding passes follow an International Air Transport Association (IATA) standard called [[bcbp|BCBP]]. Printed passes usually use [[pdf417|PDF417]], the long stacked barcode, while mobile passes use Aztec, Data Matrix, or QR codes.",
+        "IATA's own guide shows an example as a line of text like `M1LEOPOLD/EMR EZQ7O92 GVALHRBA 00723319C002F00009100`: the passenger's name, the booking's confirmation code, the origin and destination airports, the airline and flight number, the flight date, the cabin, the seat, and the check-in sequence number. **It isn't encrypted**: anyone with a clear enough image of the code can read it.",
+        "That's why covering the printed name does little if the code is still visible. All it takes is for the code to be sharp in the photo."
+      ]
+    },
+    {
+      "titulo": "Why the confirmation code works like a password",
+      "parrafos": [
+        "The confirmation code, also called a record locator or PNR, is your booking's short code, usually six characters. Many airlines use it, along with your last name, to let you manage a trip without an account. American Airlines, for example, lets you find a trip with the confirmation code and last name, and from there change seats, change the trip, or cancel it.",
+        "It's convenient, but it's weak protection: your last name isn't a secret, and the code is printed on your pass, in your confirmation email, and inside the barcode. **Anyone with the photo has both pieces.**"
+      ]
+    },
+    {
+      "titulo": "The likeliest risk: a very believable message",
+      "parrafos": [
+        "Changing a stranger's booking leaves a trail and tips off the victim. It pays more to use the details to trick you: a message or call from “customer service” that knows your name, flight, and date is far more convincing than a generic text.",
+        "The FTC describes exactly this: scammers search social media for frustrated travelers, contact them from fake airline accounts, and ask for booking numbers, phone numbers, or bank details, or send them to spoofed websites. CISA's travel advice also urges keeping vacation plans to yourself and limiting what you post."
+      ]
+    },
+    {
+      "titulo": "A mobile pass doesn't change anything",
+      "parrafos": [
+        "A pass in your phone's wallet or the airline app carries the same kind of code as a paper one. It's no more and no less secure: the risk shows up when you **take a screenshot and share it**, say in a group text or an Instagram story."
+      ]
+    }
+  ],
+  "ataque": [
+    {"titulo": "Finding the photo", "texto": "Someone sees your story or post with your boarding pass, or finds it by browsing travel and airport hashtags on public profiles."},
+    {"titulo": "Reading the code", "texto": "With an ordinary code-scanning app, they get your full name, confirmation code, flight, and date, even if you covered the printed name in the photo."},
+    {"titulo": "Opening the booking", "texto": "On the airline's website, they enter your last name and confirmation code. They see your itinerary and, depending on the airline and fare, can change your seat or your trip, or cancel it."},
+    {"titulo": "Or posing as the airline", "texto": "They contact you on social media, by text, or by email, citing your real flight: a supposed schedule change, a bag problem, or a refund. The goal is to get you to pay something or enter your bank details on a fake site."},
+    {"titulo": "And knowing where you aren't", "texto": "The date and destination reveal how long you'll be away, useful to anyone hoping to take advantage of your absence."}
+  ],
+  "atacante": {
+    "puede": [
+      "Learn your full name, flight, date, destination, and seat.",
+      "Get into the booking at airlines that ask only for a last name and confirmation code, and change or cancel whatever the fare allows.",
+      "Craft very believable fake messages or calls using your real trip details.",
+      "Figure out when your home will be empty."
+    ],
+    "no_puede": [
+      "Charge your credit card: the boarding pass barcode carries no payment data.",
+      "Get into your airline or frequent flyer account if it has its own, different password.",
+      "See or change other bookings of yours that aren't on that pass.",
+      "Simply fly as you: TSA requires adults 18 and older to show valid ID at the checkpoint."
+    ]
+  },
+  "medidas": [
+    {
+      "titulo": "Share the trip, not the code",
+      "impacto": "alto", "esfuerzo": "bajo", "tiempo": "habit", "para": "todos",
+      "texto": "This one removes the problem at the root. A shot of the window or your destination says the same thing and doesn't unlock your booking.",
+      "pasos": {
+        "Always": [
+          "Don't post your boarding pass, train ticket, or confirmation email with its barcode or confirmation code showing.",
+          "If you want the pass in the shot, **crop out the whole code** before posting. Cropping beats blurring or pixelating, which sometimes leave the code readable.",
+          "Check the background too: a phone screen showing your pass, or your luggage tag."
+        ]
+      }
+    },
+    {
+      "titulo": "If you already posted it, delete it and check your booking",
+      "impacto": "alto", "esfuerzo": "bajo", "tiempo": "5 min", "para": "todos",
+      "texto": "If the flight hasn't left yet, it's worth making sure nobody has touched anything.",
+      "pasos": {
+        "Now": [
+          "Delete the post or story, including from your story highlights if you saved it there.",
+          "Open the booking in the airline's **official app or website** and check the seat, dates, and contact details.",
+          "If anything looks off, call the airline at the number on its official website, never one sent to you in a message."
+        ]
+      }
+    },
+    {
+      "titulo": "Be wary of the “airline” that reaches out",
+      "impacto": "alto", "esfuerzo": "bajo", "tiempo": "habit", "para": "todos",
+      "texto": "A message that knows your flight doesn't prove it came from your airline: the details may have come from a photo.",
+      "pasos": {
+        "Always": [
+          "If someone contacts you about a change, refund, or bag, **don't use the link or phone number in the message**: open the airline's app or website yourself, as the FTC advises.",
+          "Never give your credit card details to an “airline” on social media."
+        ]
+      }
+    },
+    {
+      "titulo": "Send your pass only to the people traveling with you",
+      "impacto": "medio", "esfuerzo": "bajo", "tiempo": "habit", "para": "todos",
+      "texto": "Sending your pass to your travel companion is fine. In a big family or friends group chat, anyone could forward or post it without thinking.",
+      "pasos": {
+        "Always": [
+          "To let people know when you land, send the flight number and time, not the pass."
+        ]
+      }
+    },
+    {
+      "titulo": "Tear up paper passes before tossing them",
+      "impacto": "medio", "esfuerzo": "bajo", "tiempo": "habit", "para": "todos",
+      "texto": "A pass left in the seat pocket or an airport trash can holds the same data as the photo. While the booking still has flights ahead, especially the return, it's still useful to someone else.",
+      "pasos": {
+        "After the flight": [
+          "Keep it, or tear it **through the barcode and the confirmation code**. No shredder needed."
+        ]
+      }
+    },
+    {
+      "titulo": "Post the trip when you're back",
+      "impacto": "medio", "esfuerzo": "bajo", "tiempo": "habit", "para": "avanzado",
+      "texto": "If your profile is public, holding photos until you're home avoids announcing in real time that your house is empty, in line with CISA's advice to keep vacation plans private.",
+      "pasos": {
+        "Options": [
+          "Post photos when you get back, or share them in the meantime with a close friends list only.",
+          "Make sure your posts aren't sharing your live location."
+        ]
+      }
+    }
+  ],
+  "comprobar": [
+    {"titulo": "Scan your own code", "texto": "Open a code-scanning app that supports PDF417 or Aztec and point it at one of your passes. You'll see your name and confirmation code in plain text. It's the best way to understand what the photo gives away."},
+    {"titulo": "Review your posted photos", "texto": "Look through your profile and story highlights for photos of boarding passes or tickets. Those for trips with flights still ahead are the first to take down."},
+    {"titulo": "See what your airline asks for", "texto": "On your airline's website, go to “Manage trip” or “My trips.” If it only asks for your last name and confirmation code, anyone with your pass can also get into your booking."}
+  ],
+  "innecesario": [
+    {"titulo": "Giving up on posting your trips", "texto": "The risk is the code and the confirmation number, not the photo of your destination. Share whatever you like without them."},
+    {"titulo": "Hiding your pass at the airport like a PIN", "texto": "Someone glimpsing it in line for a second can't read the code. The problem is a sharp image left online."},
+    {"titulo": "Distrusting mobile passes", "texto": "A pass in your wallet app or the airline's app is no riskier than paper. Just avoid sharing screenshots."},
+    {"titulo": "Worrying about passes from trips years ago", "texto": "A booking you've already flown has little left to tamper with. If you still have an old one posted, take it down when you get a chance, no rush."}
+  ],
+  "mito": {
+    "mito": "“I covered my name and flight number, so the photo doesn't show anything.”",
+    "realidad": "Under IATA's BCBP standard, the barcode or QR code on your pass **contains your name, confirmation code, and flight details** in unencrypted text. If the code is visible, it can be read. Crop it out completely.",
+    "fuente": {"titulo": "IATA: Bar Coded Boarding Pass (BCBP) Implementation Guide (PDF)", "url": "https://Www.Iata.org/contentassets/1dccc9ed041b4f3bbdcf8ee8682e75c4/2021_03_02-bcbp-implementation-guide-version-7-.pdf"}
+  },
+  "tecnico": [
+    {
+      "titulo": "Inside the BCBP format",
+      "parrafos": [
+        "BCBP is IATA's standard for bar-coded boarding passes; the full definition of each field is in IATA Resolution 792. The data is a text string of fixed-length fields: the format code (`M` plus the number of legs), the name as `LASTNAME/FIRSTNAME`, the electronic ticket indicator, the confirmation code, origin and destination airport codes, the airline, the flight, the date in Julian format (day of the year), the cabin, the seat, and the check-in sequence number.",
+        "There are also conditional fields and one reserved for each airline's own use, which can hold, for example, your frequent flyer tier. Each airline decides what goes there, so a given pass may reveal a bit more than the minimum."
+      ]
+    },
+    {
+      "titulo": "The signature doesn't hide anything",
+      "parrafos": [
+        "The standard includes an optional security field that lets a third party verify the barcode data wasn't tampered with. It helps catch forged passes, but **it doesn't encrypt anything**: the data stays readable to anyone."
+      ]
+    },
+    {
+      "titulo": "Confirmation code plus last name as authentication",
+      "parrafos": [
+        "From a security standpoint, “confirmation code + last name” is a single weak secret: a few characters printed on paper, in emails, and in barcodes, and shared with travel agents, companions, and hotels. It works like an access link, not a password.",
+        "That's why it makes sense to better protect your airline **account**, which usually holds all your bookings, contact details, and miles: use a unique password and, if the airline offers it, two-step verification."
+      ]
+    }
+  ],
+  "glosario": {
+    "localizador": ["Confirmation code (PNR)", "A short code, usually six characters, that identifies your booking with the airline. Also called a record locator or booking reference."],
+    "bcbp": ["BCBP", "Bar Coded Boarding Pass: the IATA standard that defines what data a boarding pass barcode holds and how it's encoded."],
+    "pdf417": ["PDF417", "A long, stacked barcode format used on printed boarding passes."]
+  },
+  "fuentes": [
+    {"titulo": "FTC: Scammers impersonate airline customer service representatives", "url": "https://consumer.ftc.gov/consumer-alerts/2024/07/scammers-impersonate-airline-customer-service-representatives"},
+    {"titulo": "CISA: Cybersecurity While Traveling tip sheet (PDF)", "url": "https://www.us-cert.gov/sites/default/files/publications/Cybersecurity%2520Awareness%2520Month%25202021%2520-%2520Travel%2520Tip%2520Sheet.pdf"},
+    {"titulo": "TSA: Acceptable identification at the checkpoint", "url": "https://www.tsa.gov/traveler-information/acceptable-ids"},
+    {"titulo": "IATA: BCBP Implementation Guide, version 7 (PDF)", "url": "https://Www.Iata.org/contentassets/1dccc9ed041b4f3bbdcf8ee8682e75c4/2021_03_02-bcbp-implementation-guide-version-7-.pdf"},
+    {"titulo": "American Airlines: Reservations and tickets FAQs", "url": "https://www.aa.com/i18n/customer-service/faqs/reservations-tickets-faqs.html"},
+    {"titulo": "AEPD: Social media on vacation, how to share safely (March 28, 2023, in Spanish)", "url": "https://www.aepd.es/prensa-y-comunicacion/blog/redes-sociales-en-vacaciones-asi-debes-actuar-para-compartir-de-forma"}
+  ]
+}

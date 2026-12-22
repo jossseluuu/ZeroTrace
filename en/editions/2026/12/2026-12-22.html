@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-fZdrHzD+3EXvMvYRCy3F7Uswl8Pn/SJBLml3OJDHNQM='; script-src 'sha256-oxRmiRzC5fbd4cIYwolb1oCJ0HBxeyts7gXYEEf06dw='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="The barcode or QR code on your pass holds your name and your confirmation code, which is all it takes to get into your reservation or to pose as your airline. What someone can do with that photo, what they can&#x27;t, and the little you need to change.">
+<title>Don&#x27;t post a photo of your boarding pass: its barcode unlocks your booking · ZeroTrace</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%279%27 width=%2714%27 height=%2732%27 rx=%277%27 fill=%27%231a2233%27/%3E%3Ccircle cx=%2716%27 cy=%277%27 r=%274%27 fill=%27%23e0402f%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%274%27 fill=%27%23f0a817%27/%3E%3Ccircle cx=%2716%27 cy=%2725%27 r=%274%27 fill=%27%232fbf78%27/%3E%3C/svg%3E">
+<link rel="alternate" hreflang="es" href="../../../../es/ediciones/2026/12/2026-12-22.html">
+<link rel="alternate" type="application/rss+xml" title="ZeroTrace" href="../../../feed.xml">
+<style>
+:root{--paper:#f2f4f7;--surface:#fff;--sunken:#e8ecf2;--ink:#1a2233;--muted:#5a6578;--line:#d9dee6;
+--accent:#2445c8;--accent-soft:#e3e8fb;--rojo:#c33b2e;--rojo-soft:#fae6e3;--amarillo:#a86d00;--amarillo-soft:#fbefd6;
+--verde:#23855a;--verde-soft:#ddf1e6;--lamp-off:#2b3446;--housing:#1a2233;
+--serif:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;
+--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+--mono:ui-monospace,"SF Mono","Cascadia Mono",Consolas,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0f1626;--surface:#172036;--sunken:#1d2740;
+--ink:#e7ebf3;--muted:#9aa6bc;--line:#2a3552;--accent:#93a8ff;--accent-soft:#1f2b52;--rojo:#ff8577;--rojo-soft:#3b1c22;
+--amarillo:#f2be4e;--amarillo-soft:#3a2d14;--verde:#5fd39a;--verde-soft:#123327;--lamp-off:#243049;--housing:#0a0f1b;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0f1626;--surface:#172036;--sunken:#1d2740;--ink:#e7ebf3;--muted:#9aa6bc;--line:#2a3552;
+--accent:#93a8ff;--accent-soft:#1f2b52;--rojo:#ff8577;--rojo-soft:#3b1c22;--amarillo:#f2be4e;--amarillo-soft:#3a2d14;
+--verde:#5fd39a;--verde-soft:#123327;--lamp-off:#243049;--housing:#0a0f1b;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans)}
+a{color:var(--accent);text-underline-offset:3px}
+code{font:.86em var(--mono);background:var(--sunken);padding:.12em .38em;border-radius:4px;white-space:nowrap}
+strong{font-weight:650}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.measure{max-width:44rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* barra superior */
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 90%,transparent);
+backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:10px;min-height:56px;flex-wrap:wrap;padding-block:6px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.03em;font-size:1.08rem;color:var(--ink);text-decoration:none;margin-right:auto}
+.brand i{display:inline-grid;grid-auto-flow:row;gap:2px;padding:3px;border-radius:5px;background:var(--housing)}
+.brand i b{width:5px;height:5px;border-radius:50%;background:var(--lamp-off)}
+.brand i b.on{background:var(--amarillo)}
+.nav{display:flex;gap:14px;font-size:.88rem;margin-right:6px}
+.nav a{color:var(--muted);text-decoration:none}.nav a:hover,.nav a[aria-current]{color:var(--ink)}
+.controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--surface)}
+.seg button{border:0;background:none;color:var(--muted);font:600 .8rem var(--sans);padding:5px 10px;border-radius:6px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 .8rem var(--sans);
+padding:6px 10px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+
+/* cabecera de la edición */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center;padding:48px 0 28px}
+.hero .date{color:var(--muted);font-size:.92rem;margin:0}
+.hero h1{font-size:clamp(2rem,5.2vw,3.3rem);line-height:1.05;letter-spacing:-.035em;font-weight:800;margin:12px 0 14px;text-wrap:balance}
+.hero .sub{font:1.2rem/1.5 var(--serif);color:var(--muted);margin:0 0 18px;max-width:38rem;text-wrap:pretty}
+.facts{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-size:.88rem;margin:0;padding:0;list-style:none}
+.facts li{display:flex;gap:6px;align-items:center}
+
+/* el semáforo: la pieza característica */
+.light{display:flex;flex-direction:column;align-items:center;gap:12px}
+.housing{background:var(--housing);border-radius:28px;padding:14px;display:grid;gap:12px;
+box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 18px 40px -18px rgba(10,20,40,.55)}
+.lamp{width:46px;height:46px;border-radius:50%;background:var(--lamp-off)}
+.lamp.on.rojo{background:radial-gradient(circle at 35% 35%,#ffb3a8,#e0402f 60%,#a5281c);box-shadow:0 0 22px 4px rgba(224,64,47,.55)}
+.lamp.on.amarillo{background:radial-gradient(circle at 35% 35%,#ffe7a6,#f0a817 60%,#b97800);box-shadow:0 0 22px 4px rgba(240,168,23,.5)}
+.lamp.on.verde{background:radial-gradient(circle at 35% 35%,#b7f5d2,#2fbf78 60%,#1a8150);box-shadow:0 0 22px 4px rgba(47,191,120,.45)}
+.light .label{font-weight:700;font-size:.95rem;text-align:center}
+
+/* secciones */
+main section{padding:30px 0;border-top:1px solid var(--line)}
+main section:first-of-type{border-top:0}
+h2{font-size:1.4rem;letter-spacing:-.02em;line-height:1.2;margin:0 0 6px;font-weight:750}
+.lede{color:var(--muted);margin:0 0 18px;max-width:44rem}
+h3{font-size:1.08rem;letter-spacing:-.01em;margin:24px 0 6px;font-weight:700}
+.prose p{font:1.075rem/1.72 var(--serif);margin:0 0 14px;max-width:44rem;text-wrap:pretty}
+.deep-tag{display:inline-block;font:600 .72rem var(--sans);color:var(--accent);background:var(--accent-soft);
+border-radius:4px;padding:2px 7px;margin-left:8px;vertical-align:3px}
+[data-level="basic"] .deep{display:none!important}
+
+/* alertas */
+.alertas{display:grid;gap:12px}
+.alerta{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:6px 12px 12px 6px;padding:16px 20px}
+.alerta.rojo{border-left-color:var(--rojo)}.alerta.amarillo{border-left-color:var(--amarillo)}.alerta.verde{border-left-color:var(--verde)}
+.alerta header{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;margin-bottom:8px}
+.alerta h3{margin:0;font-size:1.05rem}
+.pill{font:700 .72rem var(--sans);padding:2px 8px;border-radius:99px}
+.pill.rojo{background:var(--rojo-soft);color:var(--rojo)}.pill.amarillo{background:var(--amarillo-soft);color:var(--amarillo)}
+.pill.verde{background:var(--verde-soft);color:var(--verde)}
+.alerta dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0;font-size:.95rem}
+.alerta dt{color:var(--muted)}.alerta dd{margin:0}
+.cves{display:flex;flex-wrap:wrap;gap:4px}
+.src{font-size:.84rem;color:var(--muted);margin:10px 0 0}
+.src a{color:var(--muted)}
+.calma{background:var(--verde-soft);border-radius:12px;padding:18px 20px}
+.calma p{margin:4px 0}
+.nota{font-size:.85rem;color:var(--muted);margin:14px 0 0}
+
+/* en pocas palabras */
+.resumen{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:start}
+.esencial{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.esencial h3{margin:0 0 10px}
+.esencial ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.esencial li{padding-left:28px;position:relative;font-weight:600;line-height:1.45}
+.esencial li::before{content:"";position:absolute;left:0;top:.2em;width:16px;height:16px;border-radius:50%;
+background:var(--verde-soft);box-shadow:inset 0 0 0 5px var(--verde)}
+.riesgo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:22px}
+.medidor{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.medidor .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:700}
+.barras{display:grid;grid-template-columns:repeat(3,22px);gap:3px}
+.barras i{height:8px;border-radius:2px;background:var(--sunken)}
+.barras.bajo i:nth-child(-n+1),.barras.medio i:nth-child(-n+2),.barras.alto i{background:var(--ink)}
+.medidor p{margin:0;font-size:.93rem;color:var(--muted)}
+
+/* ataque paso a paso (es una secuencia real) */
+.pasos-ataque{list-style:none;margin:0;padding:0;counter-reset:p;max-width:44rem}
+.pasos-ataque li{counter-increment:p;position:relative;padding:0 0 20px 52px}
+.pasos-ataque li::before{content:counter(p);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;
+display:grid;place-items:center;font-weight:800;background:var(--surface);border:2px solid var(--rojo);color:var(--rojo)}
+.pasos-ataque li:not(:last-child)::after{content:"";position:absolute;left:15px;top:34px;bottom:2px;width:2px;background:var(--line)}
+.pasos-ataque strong{display:block;margin-bottom:2px}
+.pasos-ataque p{margin:0;font:1rem/1.65 var(--serif)}
+
+.puede{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.puede > div{border-radius:12px;padding:16px 20px}
+.puede .si{background:var(--rojo-soft)}.puede .no{background:var(--verde-soft)}
+.puede h3{margin:0 0 8px}
+.puede ul{margin:0;padding-left:18px;display:grid;gap:6px}
+
+/* medidas */
+.medidas{display:grid;gap:14px}
+.medida{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.medida h3{margin:0 0 6px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:0;list-style:none}
+.badges li{font-size:.78rem;border-radius:4px;padding:2px 8px;background:var(--sunken);color:var(--muted)}
+.badges li.alto{background:var(--accent-soft);color:var(--accent);font-weight:650}
+.medida > p{margin:0 0 12px;max-width:44rem}
+.plataformas{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.plataforma{background:var(--sunken);border-radius:8px;padding:10px 14px}
+.plataforma h4{margin:0 0 4px;font-size:.84rem;color:var(--muted)}
+.plataforma ol{margin:0;padding-left:20px;font-size:.94rem;display:grid;gap:3px}
+
+.filas{display:grid;gap:0;max-width:52rem}
+.fila{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--line)}
+.fila:last-child{border-bottom:0}
+.fila h3{margin:0;font-size:1rem}.fila p{margin:0}
+
+.mito{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.mito > div{border-radius:12px;padding:16px 20px;background:var(--surface);border:1px solid var(--line)}
+.mito h3{margin:0 0 6px;font-size:.9rem;color:var(--muted);font-weight:600}
+.mito .creencia p{font:italic 1.15rem/1.5 var(--serif);margin:0}
+.mito .hecho{border-color:var(--verde)}
+
+.tecnico{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-top:6px}
+.tecnico h3:first-child{margin-top:0}
+
+/* glosario */
+.term{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:help;border-bottom:1.5px dotted var(--accent);line-height:inherit}
+[popover].gl-pop{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;
+padding:16px 18px;max-width:min(360px,calc(100vw - 32px));box-shadow:0 18px 50px rgba(0,0,0,.3);font-size:.96rem;line-height:1.5}
+[popover].gl-pop::backdrop{background:rgba(10,15,27,.2)}
+.gl-pop strong{display:block;margin-bottom:4px}
+dl.glos{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:10px 18px;margin:0;max-width:52rem}
+dl.glos dt{font-weight:700}dl.glos dd{margin:0;color:var(--muted)}
+.fuentes{padding-left:20px;font-size:.93rem;display:grid;gap:4px}
+
+footer{border-top:1px solid var(--line);margin-top:24px;padding:24px 0 44px;font-size:.84rem;color:var(--muted)}
+footer p{margin:4px 0}
+
+/* archivo y registro */
+.page-head{padding:44px 0 18px}
+.page-head h1{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.035em;line-height:1.05;margin:0 0 10px;font-weight:800}
+.page-head p{color:var(--muted);margin:0;max-width:40rem;font:1.1rem/1.5 var(--serif)}
+.contadores{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.contadores li{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:5px 12px 5px 6px;font-size:.88rem}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.dot.rojo{background:var(--rojo)}.dot.amarillo{background:var(--amarillo)}.dot.verde{background:var(--verde)}
+.filters{display:grid;gap:10px;margin:18px 0 8px;grid-template-columns:minmax(0,1fr) auto}
+.filters input,.filters select{width:100%;font:inherit;font-size:.95rem;padding:10px 14px;border-radius:10px;
+border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;grid-column:1/-1}
+.chips button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:99px;
+padding:5px 12px;font:600 .82rem var(--sans);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.lista{display:grid;gap:12px;padding:0;margin:14px 0;list-style:none}
+.lista a.entrada{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;text-decoration:none;color:var(--ink);
+background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.lista a.entrada:hover{border-color:var(--accent)}
+.mini{background:var(--housing);border-radius:10px;padding:5px;display:grid;gap:4px}
+.mini b{width:12px;height:12px;border-radius:50%;background:var(--lamp-off)}
+.mini b.on.rojo{background:#e0402f}.mini b.on.amarillo{background:#f0a817}.mini b.on.verde{background:#2fbf78}
+.lista h2{font-size:1.15rem;margin:2px 0 4px}
+.lista p{margin:0;color:var(--muted);font-size:.94rem}
+.lista .meta{font-size:.84rem;color:var(--muted);display:flex;gap:6px 14px;flex-wrap:wrap}
+.grupo{margin:22px 0 0}
+.grupo > h2{font-size:1rem;color:var(--muted);font-weight:650;margin:0 0 10px}
+.vacio{color:var(--muted);padding:30px 0}
+.langs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:24px 0 40px}
+.langs a{display:block;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.langs a:hover{border-color:var(--accent)}
+.langs strong{font-size:1.5rem;display:block}.langs span{color:var(--muted)}
+
+@media (max-width:760px){.hero{grid-template-columns:1fr;gap:22px;padding-top:28px}
+.light{flex-direction:row;justify-content:flex-start}.housing{grid-auto-flow:column;border-radius:22px;padding:10px}
+.lamp{width:30px;height:30px}.resumen{grid-template-columns:1fr}.fila{grid-template-columns:1fr;gap:4px}
+dl.glos{grid-template-columns:1fr;gap:2px}dl.glos dd{margin-bottom:10px}.filters{grid-template-columns:1fr}
+.nav{order:3;width:100%}.controls{flex-wrap:nowrap;gap:4px;width:100%}.seg button{padding:5px 8px}.btn{padding:6px 8px}.alerta dl{grid-template-columns:1fr}.alerta dd{margin-bottom:6px}}
+@media print{.topbar,.controls,.no-print,[popover],.filters{display:none!important}
+:root{--paper:#fff;--surface:#fff;--sunken:#f1f1f1}body{font-size:10.5pt;color:#000}
+[data-level="basic"] .deep{display:block!important}
+.medida,.alerta,.esencial,.medidor,.puede > div,.mito > div,.tecnico{break-inside:avoid;box-shadow:none}
+.lamp.on{box-shadow:none}a{color:#000}.fuentes a::after,.src a::after{content:" (" attr(href) ")";font-size:8.5pt;word-break:break-all}
+.term{border:0}main section{padding:14px 0}}
+</style>
+</head>
+<body data-level="basic">
+<div class="topbar"><div class="wrap">
+<a class="brand" href="../../../index.html"><i aria-hidden="true"><b></b><b class="on"></b><b></b></i>ZeroTrace</a>
+<nav class="nav" aria-label="ZeroTrace"><a href="../../../index.html">Editions</a>
+<a href="../../../alerts.html">Alert log</a></nav>
+<div class="controls"><div class="seg" role="group" aria-label="Reading level"><button type="button" data-level-btn="basic" aria-pressed="true">Basic</button><button type="button" data-level-btn="deep" aria-pressed="false">Deep dive</button></div>
+<div class="seg" role="group" aria-label="Theme">
+<button type="button" data-theme-btn="auto" aria-pressed="true" title="Automatic">A<span class="sr"> Automatic</span></button>
+<button type="button" data-theme-btn="light" aria-pressed="false" title="Light">☀︎<span class="sr"> Light</span></button>
+<button type="button" data-theme-btn="dark" aria-pressed="false" title="Dark">☾<span class="sr"> Dark</span></button></div>
+<button type="button" class="btn" data-print title="Print">⎙<span class="sr"> Print</span></button>
+<a class="btn" href="../../../../es/ediciones/2026/12/2026-12-22.html" hreflang="es">Español</a>
+</div></div></div>
+<main class="wrap">
+<header class="hero">
+<div><p class="date">Tuesday, December 22, 2026 · 🧠 Habits and privacy</p>
+<h1>Don't post a photo of your boarding pass: its barcode unlocks your booking</h1><p class="sub">The barcode or QR code on your pass holds your name and your confirmation code, which is all it takes to get into your reservation or to pose as your airline. What someone can do with that photo, what they can't, and the little you need to change.</p>
+<ul class="facts"><li>Reading time: 3 min · Deep dive: 9 min</li><li>📱 Smartphone</li></ul></div>
+<div class="light" role="img" aria-label="Today's status: Critical day"><div class="housing"><div class="lamp rojo on"></div><div class="lamp amarillo"></div><div class="lamp verde"></div></div>
+<div class="label">Critical day</div></div>
+</header>
+
+<section aria-labelledby="s-sem"><h2 id="s-sem">Today's status</h2><div class="alertas"><article class="alerta rojo" id="2026-12-22-ios-27-3-1">
+<header><span class="pill rojo">Critical</span><h3>iPhone and iPad: iOS 27.3.1 fixes a flaw already exploited in targeted attacks</h3></header>
+<dl><dt>Who it affects</dt><dd>iPhone 11 and later, and iPads that support <strong>iPadOS 27</strong>, that don't have <strong>iOS / iPadOS 27.3.1</strong> installed.</dd>
+<dt>What to do</dt><dd>Go to <strong>Settings &gt; General &gt; Software Update</strong> and install iOS 27.3.1 (or iPadOS 27.3.1). On models that stay on older versions, install the latest one offered: iOS 18.7.13, iPadOS 26.7.5, or iPadOS 17.7.12. Keep automatic updates turned on.</dd>
+<dt class="deep">Details</dt><dd class="deep">Apple released iOS 27.3.1 on December 21. It fixes a flaw in the backup component (MobileBackup) that allowed code execution when processing a maliciously crafted SQLite database; Apple says it's aware of a report that it <strong>may have been exploited in an extremely sophisticated attack against specific targeted individuals</strong> on versions before iOS 27.3. It's a targeted attack, not a mass one, but the flaw is present on every supported iPhone. The update also fixes a certificate validation flaw that could let someone on the same network intercept traffic, and a WebKit flaw that let a website learn your IP address with Private Relay turned on. The same day, Apple shipped updates for macOS, watchOS, tvOS, visionOS, Safari, and HomePod with the certificate fix, none of them exploited.<div class="cves"><code>CVE-2026-145459</code><code>CVE-2026-114015</code><code>CVE-2026-145443</code></div></dd></dl>
+<p class="src"><a href="https://support.apple.com/es-es/150281" rel="noopener noreferrer">Apple: About the security content of iOS 27.3.1 and iPadOS 27.3.1 (Dec 21)</a> · <a href="https://support.apple.com/en-us/100100" rel="noopener noreferrer">Apple: Apple security releases</a></p></article></div><p class="nota">The day's color reflects the impact on the general public. Each alert has its own color for the people it affects. <a href="../../../alerts.html">See every alert we've issued</a>.</p></section>
+
+<section aria-labelledby="s-b"><h2 id="s-b">In a nutshell</h2>
+<div class="resumen"><div class="prose"><p>It's a holiday classic: boarding pass in hand, plane in the background, “Vacation mode: on!” Even if your thumb covers your name, <strong>the barcode or QR code is still visible, and it contains your name, your <button type="button" class="term" popovertarget="g-localizador">confirmation code</button>, and your flight details</strong> in plain, unencrypted text. Any free code-scanning app can pull them out in a second.</p><p>The catch is that many airlines need nothing more than that code and your last name to open “Manage trip.” From there, depending on the airline and fare, someone can <strong>change your seat, change your trip, or cancel it</strong>. Spain's data protection agency, the AEPD, puts it simply: don't post the codes on your tickets or boarding passes, because they contain personal and trip data.</p><p>There's a second, more common risk: armed with your real flight details, a scammer can message you posing as the airline (“Your flight has changed, confirm here”) and sound very convincing. The FTC has warned about exactly this. And the photo also tells everyone your home is empty. <strong>The fix is simple: share the trip, not the code.</strong></p></div>
+<aside class="esencial"><h3>The essentials</h3><ul><li>Don't post your boarding pass or ticket with its code showing, even with your name covered.</li><li>If you already posted it, delete it and check your reservation in the airline's official app or website.</li><li>Send your pass only to the people traveling with you, not to big group chats.</li><li>Tear paper passes through the barcode before tossing them.</li></ul></aside></div>
+<h3>Real-world risk</h3><div class="riesgo"><div class="medidor"><div class="top"><span>Likelihood: medium</span>
+<span class="barras medio" aria-hidden="true"><i></i><i></i><i></i></span></div><p>Someone has to see a photo you posted publicly, but these photos are everywhere and easy to find through travel hashtags. The FTC has warned that scammers search social media for travelers and then ask them for their booking numbers.</p></div><div class="medidor"><div class="top"><span>Impact: medium</span>
+<span class="barras medio" aria-hidden="true"><i></i><i></i><i></i></span></div><p>At worst, your seat gets changed or your flight canceled, or you fall for a scam that uses your real trip details. It doesn't expose your credit card, but it does expose your itinerary and your reservation.</p></div></div></section>
+
+<section class="deep" aria-labelledby="s-c"><h2 id="s-c">How it works</h2><div class="prose"><h3>What's inside your pass's barcode</h3><p>Boarding passes follow an International Air Transport Association (IATA) standard called <button type="button" class="term" popovertarget="g-bcbp">BCBP</button>. Printed passes usually use <button type="button" class="term" popovertarget="g-pdf417">PDF417</button>, the long stacked barcode, while mobile passes use Aztec, Data Matrix, or QR codes.</p><p>IATA's own guide shows an example as a line of text like <code>M1LEOPOLD/EMR EZQ7O92 GVALHRBA 00723319C002F00009100</code>: the passenger's name, the booking's confirmation code, the origin and destination airports, the airline and flight number, the flight date, the cabin, the seat, and the check-in sequence number. <strong>It isn't encrypted</strong>: anyone with a clear enough image of the code can read it.</p><p>That's why covering the printed name does little if the code is still visible. All it takes is for the code to be sharp in the photo.</p><h3>Why the confirmation code works like a password</h3><p>The confirmation code, also called a record locator or PNR, is your booking's short code, usually six characters. Many airlines use it, along with your last name, to let you manage a trip without an account. American Airlines, for example, lets you find a trip with the confirmation code and last name, and from there change seats, change the trip, or cancel it.</p><p>It's convenient, but it's weak protection: your last name isn't a secret, and the code is printed on your pass, in your confirmation email, and inside the barcode. <strong>Anyone with the photo has both pieces.</strong></p><h3>The likeliest risk: a very believable message</h3><p>Changing a stranger's booking leaves a trail and tips off the victim. It pays more to use the details to trick you: a message or call from “customer service” that knows your name, flight, and date is far more convincing than a generic text.</p><p>The FTC describes exactly this: scammers search social media for frustrated travelers, contact them from fake airline accounts, and ask for booking numbers, phone numbers, or bank details, or send them to spoofed websites. CISA's travel advice also urges keeping vacation plans to yourself and limiting what you post.</p><h3>A mobile pass doesn't change anything</h3><p>A pass in your phone's wallet or the airline app carries the same kind of code as a paper one. It's no more and no less secure: the risk shows up when you <strong>take a screenshot and share it</strong>, say in a group text or an Instagram story.</p></div></section>
+
+<section class="deep" aria-labelledby="s-a"><h2 id="s-a">What an attack looks like</h2><ol class="pasos-ataque"><li><strong>Finding the photo</strong><p>Someone sees your story or post with your boarding pass, or finds it by browsing travel and airport hashtags on public profiles.</p></li><li><strong>Reading the code</strong><p>With an ordinary code-scanning app, they get your full name, confirmation code, flight, and date, even if you covered the printed name in the photo.</p></li><li><strong>Opening the booking</strong><p>On the airline's website, they enter your last name and confirmation code. They see your itinerary and, depending on the airline and fare, can change your seat or your trip, or cancel it.</p></li><li><strong>Or posing as the airline</strong><p>They contact you on social media, by text, or by email, citing your real flight: a supposed schedule change, a bag problem, or a refund. The goal is to get you to pay something or enter your bank details on a fake site.</p></li><li><strong>And knowing where you aren't</strong><p>The date and destination reveal how long you'll be away, useful to anyone hoping to take advantage of your absence.</p></li></ol></section>
+
+<section class="deep" aria-labelledby="s-p"><h2 id="s-p">What an attacker can and can't do</h2>
+<div class="puede"><div class="si"><h3>Can</h3><ul><li>Learn your full name, flight, date, destination, and seat.</li><li>Get into the booking at airlines that ask only for a last name and confirmation code, and change or cancel whatever the fare allows.</li><li>Craft very believable fake messages or calls using your real trip details.</li><li>Figure out when your home will be empty.</li></ul></div><div class="no"><h3>Can't</h3><ul><li>Charge your credit card: the boarding pass barcode carries no payment data.</li><li>Get into your airline or frequent flyer account if it has its own, different password.</li><li>See or change other bookings of yours that aren't on that pass.</li><li>Simply fly as you: TSA requires adults 18 and older to show valid ID at the checkpoint.</li></ul></div></div></section>
+
+<section aria-labelledby="s-m"><h2 id="s-m">What to do</h2><div class="medidas"><article class="medida"><h3>Share the trip, not the code</h3>
+<ul class="badges"><li class="alto">Impact: high</li><li>Effort: low</li>
+<li>⏱ habit</li><li>For: everyone</li></ul>
+<p>This one removes the problem at the root. A shot of the window or your destination says the same thing and doesn't unlock your booking.</p><div class="plataformas"><div class="plataforma"><h4>Always</h4><ol><li>Don't post your boarding pass, train ticket, or confirmation email with its barcode or confirmation code showing.</li><li>If you want the pass in the shot, <strong>crop out the whole code</strong> before posting. Cropping beats blurring or pixelating, which sometimes leave the code readable.</li><li>Check the background too: a phone screen showing your pass, or your luggage tag.</li></ol></div></div></article><article class="medida"><h3>If you already posted it, delete it and check your booking</h3>
+<ul class="badges"><li class="alto">Impact: high</li><li>Effort: low</li>
+<li>⏱ 5 min</li><li>For: everyone</li></ul>
+<p>If the flight hasn't left yet, it's worth making sure nobody has touched anything.</p><div class="plataformas"><div class="plataforma"><h4>Now</h4><ol><li>Delete the post or story, including from your story highlights if you saved it there.</li><li>Open the booking in the airline's <strong>official app or website</strong> and check the seat, dates, and contact details.</li><li>If anything looks off, call the airline at the number on its official website, never one sent to you in a message.</li></ol></div></div></article><article class="medida"><h3>Be wary of the “airline” that reaches out</h3>
+<ul class="badges"><li class="alto">Impact: high</li><li>Effort: low</li>
+<li>⏱ habit</li><li>For: everyone</li></ul>
+<p>A message that knows your flight doesn't prove it came from your airline: the details may have come from a photo.</p><div class="plataformas"><div class="plataforma"><h4>Always</h4><ol><li>If someone contacts you about a change, refund, or bag, <strong>don't use the link or phone number in the message</strong>: open the airline's app or website yourself, as the FTC advises.</li><li>Never give your credit card details to an “airline” on social media.</li></ol></div></div></article><article class="medida"><h3>Send your pass only to the people traveling with you</h3>
+<ul class="badges"><li class="medio">Impact: medium</li><li>Effort: low</li>
+<li>⏱ habit</li><li>For: everyone</li></ul>
+<p>Sending your pass to your travel companion is fine. In a big family or friends group chat, anyone could forward or post it without thinking.</p><div class="plataformas"><div class="plataforma"><h4>Always</h4><ol><li>To let people know when you land, send the flight number and time, not the pass.</li></ol></div></div></article><article class="medida"><h3>Tear up paper passes before tossing them</h3>
+<ul class="badges"><li class="medio">Impact: medium</li><li>Effort: low</li>
+<li>⏱ habit</li><li>For: everyone</li></ul>
+<p>A pass left in the seat pocket or an airport trash can holds the same data as the photo. While the booking still has flights ahead, especially the return, it's still useful to someone else.</p><div class="plataformas"><div class="plataforma"><h4>After the flight</h4><ol><li>Keep it, or tear it <strong>through the barcode and the confirmation code</strong>. No shredder needed.</li></ol></div></div></article><article class="medida deep"><h3>Post the trip when you're back<span class="deep-tag">Deep-dive level</span></h3>
+<ul class="badges"><li class="medio">Impact: medium</li><li>Effort: low</li>
+<li>⏱ habit</li><li>For: advanced</li></ul>
+<p>If your profile is public, holding photos until you're home avoids announcing in real time that your house is empty, in line with CISA's advice to keep vacation plans private.</p><div class="plataformas"><div class="plataforma"><h4>Options</h4><ol><li>Post photos when you get back, or share them in the meantime with a close friends list only.</li><li>Make sure your posts aren't sharing your live location.</li></ol></div></div></article></div></section>
+
+<section aria-labelledby="s-v"><h2 id="s-v">Check it yourself</h2><div class="filas"><div class="fila"><h3>Scan your own code</h3><p>Open a code-scanning app that supports PDF417 or Aztec and point it at one of your passes. You'll see your name and confirmation code in plain text. It's the best way to understand what the photo gives away.</p></div><div class="fila"><h3>Review your posted photos</h3><p>Look through your profile and story highlights for photos of boarding passes or tickets. Those for trips with flights still ahead are the first to take down.</p></div><div class="fila"><h3>See what your airline asks for</h3><p>On your airline's website, go to “Manage trip” or “My trips.” If it only asks for your last name and confirmation code, anyone with your pass can also get into your booking.</p></div></div></section>
+
+<section class="innecesario" aria-labelledby="s-n"><h2 id="s-n">What you don't need to do</h2><div class="filas"><div class="fila"><h3>Giving up on posting your trips</h3><p>The risk is the code and the confirmation number, not the photo of your destination. Share whatever you like without them.</p></div><div class="fila"><h3>Hiding your pass at the airport like a PIN</h3><p>Someone glimpsing it in line for a second can't read the code. The problem is a sharp image left online.</p></div><div class="fila"><h3>Distrusting mobile passes</h3><p>A pass in your wallet app or the airline's app is no riskier than paper. Just avoid sharing screenshots.</p></div><div class="fila"><h3>Worrying about passes from trips years ago</h3><p>A booking you've already flown has little left to tamper with. If you still have an old one posted, take it down when you get a chance, no rush.</p></div></div></section>
+
+<section aria-labelledby="s-mi"><h2 id="s-mi">Myth and reality</h2>
+<div class="mito"><div class="creencia"><h3>What people think</h3><p>“I covered my name and flight number, so the photo doesn't show anything.”</p></div>
+<div class="hecho"><h3>What actually happens</h3><p>Under IATA's BCBP standard, the barcode or QR code on your pass <strong>contains your name, confirmation code, and flight details</strong> in unencrypted text. If the code is visible, it can be read. Crop it out completely.</p><p class="src"><a href="https://Www.Iata.org/contentassets/1dccc9ed041b4f3bbdcf8ee8682e75c4/2021_03_02-bcbp-implementation-guide-version-7-.pdf" rel="noopener noreferrer">IATA: Bar Coded Boarding Pass (BCBP) Implementation Guide (PDF)</a></p></div></div></section>
+
+<section class="deep" aria-labelledby="s-t"><h2 id="s-t">For technical readers</h2><div class="tecnico prose"><h3>Inside the BCBP format</h3><p>BCBP is IATA's standard for bar-coded boarding passes; the full definition of each field is in IATA Resolution 792. The data is a text string of fixed-length fields: the format code (<code>M</code> plus the number of legs), the name as <code>LASTNAME/FIRSTNAME</code>, the electronic ticket indicator, the confirmation code, origin and destination airport codes, the airline, the flight, the date in Julian format (day of the year), the cabin, the seat, and the check-in sequence number.</p><p>There are also conditional fields and one reserved for each airline's own use, which can hold, for example, your frequent flyer tier. Each airline decides what goes there, so a given pass may reveal a bit more than the minimum.</p><h3>The signature doesn't hide anything</h3><p>The standard includes an optional security field that lets a third party verify the barcode data wasn't tampered with. It helps catch forged passes, but <strong>it doesn't encrypt anything</strong>: the data stays readable to anyone.</p><h3>Confirmation code plus last name as authentication</h3><p>From a security standpoint, “confirmation code + last name” is a single weak secret: a few characters printed on paper, in emails, and in barcodes, and shared with travel agents, companions, and hotels. It works like an access link, not a password.</p><p>That's why it makes sense to better protect your airline <strong>account</strong>, which usually holds all your bookings, contact details, and miles: use a unique password and, if the airline offers it, two-step verification.</p></div></section>
+
+<section class="deep" id="glosario" aria-labelledby="s-g"><h2 id="s-g">Glossary</h2><dl class="glos"><dt>Confirmation code (PNR)</dt><dd>A short code, usually six characters, that identifies your booking with the airline. Also called a record locator or booking reference.</dd><dt>BCBP</dt><dd>Bar Coded Boarding Pass: the IATA standard that defines what data a boarding pass barcode holds and how it&#x27;s encoded.</dd><dt>PDF417</dt><dd>A long, stacked barcode format used on printed boarding passes.</dd></dl></section>
+
+<section aria-labelledby="s-s"><h2 id="s-s">Sources</h2><ol class="fuentes"><li><a href="https://consumer.ftc.gov/consumer-alerts/2024/07/scammers-impersonate-airline-customer-service-representatives" rel="noopener noreferrer">FTC: Scammers impersonate airline customer service representatives</a></li><li><a href="https://www.us-cert.gov/sites/default/files/publications/Cybersecurity%2520Awareness%2520Month%25202021%2520-%2520Travel%2520Tip%2520Sheet.pdf" rel="noopener noreferrer">CISA: Cybersecurity While Traveling tip sheet (PDF)</a></li><li><a href="https://www.tsa.gov/traveler-information/acceptable-ids" rel="noopener noreferrer">TSA: Acceptable identification at the checkpoint</a></li><li><a href="https://Www.Iata.org/contentassets/1dccc9ed041b4f3bbdcf8ee8682e75c4/2021_03_02-bcbp-implementation-guide-version-7-.pdf" rel="noopener noreferrer">IATA: BCBP Implementation Guide, version 7 (PDF)</a></li><li><a href="https://www.aa.com/i18n/customer-service/faqs/reservations-tickets-faqs.html" rel="noopener noreferrer">American Airlines: Reservations and tickets FAQs</a></li><li><a href="https://www.aepd.es/prensa-y-comunicacion/blog/redes-sociales-en-vacaciones-asi-debes-actuar-para-compartir-de-forma" rel="noopener noreferrer">AEPD: Social media on vacation, how to share safely (March 28, 2023, in Spanish)</a></li></ol></section>
+</main>
+<footer><div class="wrap"><p>ZeroTrace · <a href="../../../index.html">Editions</a> · <a href="../../../alerts.html">Alert log</a> · <a href="../../../feed.xml">RSS</a></p><p>Content under CC BY 4.0. Code under MIT. No cookies, no trackers, and no third-party resources.</p></div></footer>
+<div popover id="g-localizador" class="gl-pop"><strong>Confirmation code (PNR)</strong>A short code, usually six characters, that identifies your booking with the airline. Also called a record locator or booking reference.</div><div popover id="g-bcbp" class="gl-pop"><strong>BCBP</strong>Bar Coded Boarding Pass: the IATA standard that defines what data a boarding pass barcode holds and how it&#x27;s encoded.</div><div popover id="g-pdf417" class="gl-pop"><strong>PDF417</strong>A long, stacked barcode format used on printed boarding passes.</div>
+<script>
+(function(){
+  var d=document.documentElement;
+  function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function tema(t){if(t==="light"||t==="dark"){d.setAttribute("data-theme",t)}else{d.removeAttribute("data-theme")}
+    document.querySelectorAll("[data-theme-btn]").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-theme-btn")===(t||"auto")))})}
+  tema(get("zt-theme")||"auto");
+  document.querySelectorAll("[data-theme-btn]").forEach(function(b){b.addEventListener("click",function(){
+    var t=b.getAttribute("data-theme-btn");set("zt-theme",t);tema(t)})});
+  document.querySelectorAll("[data-print]").forEach(function(b){b.addEventListener("click",function(){window.print()})});
+  window.ZT={get:get,set:set};
+})();
+
+(function(){
+  var b=document.body;
+  function nivel(n){b.setAttribute("data-level",n);
+    document.querySelectorAll("[data-level-btn]").forEach(function(x){x.setAttribute("aria-pressed",String(x.getAttribute("data-level-btn")===n))})}
+  nivel(window.ZT.get("zt-level")==="deep"?"deep":"basic");
+  document.querySelectorAll("[data-level-btn]").forEach(function(x){x.addEventListener("click",function(){
+    var n=x.getAttribute("data-level-btn");window.ZT.set("zt-level",n);nivel(n)})});
+  if(!HTMLElement.prototype.hasOwnProperty("popover")){document.querySelectorAll(".term").forEach(function(t){
+    t.addEventListener("click",function(){nivel("deep");var g=document.getElementById("glosario");if(g)g.scrollIntoView()})})}
+})();
+</script>
+</body>
+</html>

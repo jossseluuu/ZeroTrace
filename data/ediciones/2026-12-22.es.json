@@ -1,0 +1,201 @@
+{
+  "fecha": "2026-12-22",
+  "idioma": "es",
+  "foco": "habitos",
+  "concepto": "foto-de-la-tarjeta-de-embarque",
+  "titulo": "No subas la foto de tu tarjeta de embarque: su código abre tu reserva",
+  "subtitulo": "El código de barras o QR de la tarjeta lleva tu nombre y tu localizador, y con eso basta para entrar en tu reserva o para hacerse pasar por tu aerolínea. Qué se puede hacer con esa foto, qué no, y lo poco que hace falta cambiar.",
+  "dispositivos": ["smartphone"],
+  "lectura": {"basico": 3, "fondo": 9},
+  "semaforo": {
+    "nivel": "rojo",
+    "alertas": ["2026-12-22-ios-27-3-1"]
+  },
+  "basico": {
+    "parrafos": [
+      "Es una foto clásica de estas fechas: la tarjeta de embarque en la mano, el avión al fondo y «¡Por fin vacaciones!». Aunque tapes el nombre con el dedo, **el código de barras o el QR sigue a la vista, y lleva dentro tu nombre, tu [[localizador|localizador]] y los datos del vuelo**, en texto sin cifrar. Cualquier app gratuita para leer códigos los saca en un segundo.",
+      "El problema es que en muchas aerolíneas el localizador y tu apellido son todo lo que se pide para entrar en «Gestionar reserva». Desde ahí, según la compañía y la tarifa, se puede **cambiar el asiento, modificar el viaje o cancelarlo**. La Agencia Española de Protección de Datos lo resume así: no publiques códigos de billetes ni tarjetas de embarque, porque contienen datos personales y del viaje.",
+      "Hay un segundo riesgo, más habitual: con tus datos reales de vuelo, un estafador puede escribirte haciéndose pasar por la aerolínea («tu vuelo ha cambiado, confirma aquí») y resultar muy creíble. Y la foto también cuenta a todo el mundo que tu casa está vacía. **La solución es sencilla: comparte el viaje, no el código.**"
+    ],
+    "esencial": [
+      "No publiques la tarjeta de embarque ni el billete con su código, ni siquiera tapando el nombre.",
+      "Si ya la publicaste, bórrala y revisa tu reserva en la web o la app oficial de la aerolínea.",
+      "Envía la tarjeta solo a quien viaja contigo, no a grupos grandes.",
+      "Rompe por el código las tarjetas en papel antes de tirarlas."
+    ]
+  },
+  "riesgo": {
+    "probabilidad": {"nivel": "medio", "texto": "Hace falta que publiques la foto en abierto y que alguien se fije en ella, pero estas fotos son muy comunes y fáciles de encontrar buscando por etiquetas de viaje. La Comisión Federal de Comercio de EE. UU. ha avisado de estafadores que rastrean las redes en busca de viajeros para pedirles el número de reserva."},
+    "impacto": {"nivel": "medio", "texto": "En el peor caso te cambian el asiento o te cancelan el vuelo, o caes en una estafa que usa tus datos reales del viaje. No da acceso a tu tarjeta bancaria, pero sí a tu itinerario y a la reserva."}
+  },
+  "fondo": [
+    {
+      "titulo": "Qué lleva el código de tu tarjeta",
+      "parrafos": [
+        "Las tarjetas de embarque siguen un estándar de la Asociación Internacional de Transporte Aéreo (IATA) llamado [[bcbp|BCBP]]. En papel suele imprimirse como [[pdf417|PDF417]], el código alargado de barras apiladas, y en el móvil como Aztec, Datamatrix o QR.",
+        "El ejemplo de la propia guía de IATA es una línea de texto como `M1LEOPOLD/EMR EZQ7O92 GVALHRBA 00723319C002F00009100`: el nombre del pasajero, el localizador de la reserva, los aeropuertos de origen y destino, la aerolínea y el número de vuelo, el día del vuelo, la clase, el asiento y el número de facturación. **No va cifrado**: lo puede leer cualquiera que tenga una imagen del código lo bastante nítida.",
+        "Por eso tapar el nombre impreso sirve de poco si el código sigue a la vista. Basta con que el código salga nítido en la foto."
+      ]
+    },
+    {
+      "titulo": "Por qué el localizador funciona como una contraseña",
+      "parrafos": [
+        "El localizador es el código corto de tu reserva, normalmente de seis caracteres. Muchas aerolíneas lo usan, junto con el apellido, para que gestiones el viaje sin cuenta. American Airlines, por ejemplo, permite buscar un viaje con el código de confirmación y el apellido, y desde ahí cambiar asientos, cambiar el viaje o cancelarlo.",
+        "Es cómodo, pero es una protección débil: el apellido no es secreto y el localizador está impreso en el billete, en el correo de confirmación y dentro del código de barras. **Quien tenga la foto tiene las dos piezas.**"
+      ]
+    },
+    {
+      "titulo": "El riesgo más probable: un mensaje muy creíble",
+      "parrafos": [
+        "Cambiar la reserva de un desconocido deja rastro y avisa a la víctima. Es más rentable usar los datos para engañar: un mensaje o una llamada de «atención al cliente» que conoce tu nombre, tu vuelo y tu fecha resulta mucho más convincente que un SMS genérico.",
+        "La FTC describe justamente esto: estafadores que buscan en redes a viajeros con problemas, les escriben desde cuentas falsas de la aerolínea y les piden el número de reserva, el teléfono o los datos bancarios, o les mandan a webs falsas. INCIBE recuerda que compartir fotos del viaje también revela cuánto tiempo vas a estar fuera de casa y da pistas a quien prepara un engaño."
+      ]
+    },
+    {
+      "titulo": "Qué no cambia con la tarjeta en el móvil",
+      "parrafos": [
+        "La tarjeta en el Wallet o en la app de la aerolínea lleva el mismo tipo de código que la de papel. No es más ni menos segura: el riesgo aparece cuando haces una **captura y la compartes**, por ejemplo en un grupo de WhatsApp o en una historia de Instagram."
+      ]
+    }
+  ],
+  "ataque": [
+    {"titulo": "Encuentra la foto", "texto": "Alguien ve tu historia o tu publicación con la tarjeta de embarque, o la encuentra buscando etiquetas de viaje y aeropuertos en perfiles públicos."},
+    {"titulo": "Lee el código", "texto": "Con una app corriente de lectura de códigos obtiene tu nombre completo, el localizador, el vuelo y la fecha, aunque en la foto hayas tapado el nombre impreso."},
+    {"titulo": "Entra en la reserva", "texto": "En la web de la aerolínea introduce tu apellido y el localizador. Ve tu itinerario y, según la compañía y la tarifa, puede cambiar el asiento o el viaje, o cancelarlo."},
+    {"titulo": "O se hace pasar por la aerolínea", "texto": "Te escribe por redes, SMS o correo citando tu vuelo real: un supuesto cambio de horario, un problema con la maleta o un reembolso. El objetivo es que pagues algo o entregues tus datos bancarios en una web falsa."},
+    {"titulo": "Y además sabe dónde no estás", "texto": "La fecha y el destino dicen cuánto tiempo vas a estar fuera, un dato útil para cualquiera que quiera aprovechar tu ausencia."}
+  ],
+  "atacante": {
+    "puede": [
+      "Saber tu nombre completo, tu vuelo, la fecha, el destino y el asiento.",
+      "Entrar en la reserva en las aerolíneas que solo piden apellido y localizador, y cambiar o cancelar lo que la tarifa permita.",
+      "Preparar mensajes o llamadas falsas muy creíbles con tus datos reales de viaje.",
+      "Deducir cuándo tu casa estará vacía."
+    ],
+    "no_puede": [
+      "Sacar dinero de tu tarjeta bancaria: el código de embarque no lleva datos de pago.",
+      "Entrar en tu cuenta de la aerolínea o del programa de puntos si tiene una contraseña propia distinta.",
+      "Ver o tocar otras reservas tuyas que no aparezcan en esa tarjeta.",
+      "Pasar los controles en tu lugar sin más: el aeropuerto y la aerolínea pueden pedirte tu documento de identidad."
+    ]
+  },
+  "medidas": [
+    {
+      "titulo": "Comparte el viaje, no el código",
+      "impacto": "alto", "esfuerzo": "bajo", "tiempo": "hábito", "para": "todos",
+      "texto": "Es la medida que elimina el problema de raíz. La foto de la ventanilla o del destino cuenta lo mismo y no abre tu reserva.",
+      "pasos": {
+        "Siempre": [
+          "No publiques la tarjeta de embarque, el billete del tren o el correo de confirmación con su código o el localizador a la vista.",
+          "Si quieres que salga la tarjeta, **recorta el código entero** antes de subir la foto. Mejor recortar que difuminar o pixelar, que a veces deja el código legible.",
+          "Revisa también el fondo de la foto: la pantalla del móvil con la tarjeta abierta o la etiqueta de la maleta."
+        ]
+      }
+    },
+    {
+      "titulo": "Si ya la publicaste, bórrala y revisa la reserva",
+      "impacto": "alto", "esfuerzo": "bajo", "tiempo": "5 min", "para": "todos",
+      "texto": "Si el vuelo aún no ha salido, conviene comprobar que nadie ha tocado nada.",
+      "pasos": {
+        "Ya": [
+          "Borra la publicación o la historia, y también de las historias destacadas si la guardaste ahí.",
+          "Entra en la reserva desde la **app o la web oficial** de la aerolínea y comprueba el asiento, las fechas y los datos de contacto.",
+          "Si ves algo raro, llama a la aerolínea por el teléfono de su web oficial, nunca por uno que te llegue en un mensaje."
+        ]
+      }
+    },
+    {
+      "titulo": "Desconfía de la «aerolínea» que te escribe",
+      "impacto": "alto", "esfuerzo": "bajo", "tiempo": "hábito", "para": "todos",
+      "texto": "Que un mensaje conozca tu vuelo no prueba que venga de tu compañía: los datos pueden salir de una foto.",
+      "pasos": {
+        "Siempre": [
+          "Si te escriben por un cambio, un reembolso o una maleta, **no uses el enlace ni el teléfono del mensaje**: abre tú la app o la web de la aerolínea.",
+          "Ninguna aerolínea te pedirá por redes sociales los datos de tu tarjeta bancaria."
+        ]
+      }
+    },
+    {
+      "titulo": "Envía la tarjeta solo a quien viaja contigo",
+      "impacto": "medio", "esfuerzo": "bajo", "tiempo": "hábito", "para": "todos",
+      "texto": "Mandar la tarjeta a tu acompañante está bien. En un grupo grande de familia o de amigos, cualquiera puede reenviarla o subirla sin darse cuenta.",
+      "pasos": {
+        "Siempre": [
+          "Si quieres avisar de a qué hora llegas, manda el número de vuelo y la hora, no la tarjeta."
+        ]
+      }
+    },
+    {
+      "titulo": "Rompe la tarjeta en papel antes de tirarla",
+      "impacto": "medio", "esfuerzo": "bajo", "tiempo": "hábito", "para": "todos",
+      "texto": "Una tarjeta olvidada en el bolsillo del asiento o en la papelera del aeropuerto contiene lo mismo que la foto. Mientras haya vuelos pendientes en esa reserva, sobre todo la vuelta, sigue siendo útil para otro.",
+      "pasos": {
+        "Al terminar el vuelo": [
+          "Guárdala o rómpela **por el código y por el localizador**. No hace falta una trituradora."
+        ]
+      }
+    },
+    {
+      "titulo": "Publica el viaje a la vuelta",
+      "impacto": "medio", "esfuerzo": "bajo", "tiempo": "hábito", "para": "avanzado",
+      "texto": "Si tu perfil es público, retrasar las fotos hasta volver evita anunciar en directo que tu casa está vacía, como recomiendan la AEPD e INCIBE.",
+      "pasos": {
+        "Opciones": [
+          "Sube las fotos al volver, o compártelas mientras tanto solo con una lista de amigos cercanos.",
+          "Revisa que tus publicaciones no lleven la ubicación en tiempo real."
+        ]
+      }
+    }
+  ],
+  "comprobar": [
+    {"titulo": "Lee tu propio código", "texto": "Abre una app de lectura de códigos que admita PDF417 o Aztec y apunta a una tarjeta tuya. Verás tu nombre y tu localizador en texto. Es la mejor forma de entender qué enseña la foto."},
+    {"titulo": "Repasa tus fotos publicadas", "texto": "Busca en tu perfil y en tus historias destacadas fotos de tarjetas de embarque o de billetes. Las de viajes con vuelos aún por hacer son las primeras que debes quitar."},
+    {"titulo": "Mira qué pide tu aerolínea", "texto": "En la web de tu compañía, entra en «Gestionar reserva» o «Mis viajes». Si solo te pide el apellido y el localizador, cualquiera que tenga tu tarjeta tiene también acceso a tu reserva."}
+  ],
+  "innecesario": [
+    {"titulo": "Dejar de publicar tus viajes", "texto": "El riesgo está en el código y el localizador, no en la foto del destino. Comparte lo que quieras sin esos datos."},
+    {"titulo": "Esconder la tarjeta en el aeropuerto como si fuera un PIN", "texto": "Que alguien la vea un segundo en la cola no le permite leer el código. El problema es la imagen nítida que queda publicada."},
+    {"titulo": "Desconfiar de la tarjeta en el móvil", "texto": "La del Wallet o la app de la aerolínea no es más peligrosa que la de papel. Solo evita compartir capturas."},
+    {"titulo": "Preocuparte por tarjetas de viajes de hace años", "texto": "Una reserva ya volada tiene poco que tocar. Si te queda alguna foto antigua publicada, quítala cuando puedas, sin urgencia."}
+  ],
+  "mito": {
+    "mito": "«He tapado mi nombre y el número de vuelo, así que en la foto no se ve nada.»",
+    "realidad": "El código de barras o QR de la tarjeta **lleva escritos dentro el nombre, el localizador y los datos del vuelo**, en texto sin cifrar, según el estándar BCBP de IATA. Si el código se ve, se puede leer. Hay que recortarlo entero.",
+    "fuente": {"titulo": "IATA: guía de implementación de la tarjeta de embarque con código de barras, BCBP (PDF, en inglés)", "url": "https://Www.Iata.org/contentassets/1dccc9ed041b4f3bbdcf8ee8682e75c4/2021_03_02-bcbp-implementation-guide-version-7-.pdf"}
+  },
+  "tecnico": [
+    {
+      "titulo": "El formato BCBP por dentro",
+      "parrafos": [
+        "BCBP es la norma de IATA para la tarjeta de embarque con código de barras; la definición completa de cada campo está en su Resolución 792. Los datos van en una cadena de texto de campos de longitud fija: el indicador de formato (`M` y el número de tramos), el nombre en formato `APELLIDO/NOMBRE`, el indicador de billete electrónico, el localizador, los códigos de aeropuerto de origen y destino, la aerolínea, el vuelo, la fecha en formato juliano (día del año), la clase, el asiento y el número de facturación.",
+        "Hay además campos condicionales y uno de uso libre para cada aerolínea, que puede incluir, por ejemplo, el nivel del programa de fidelización. Cada compañía decide qué mete ahí, así que una tarjeta concreta puede revelar algo más que el mínimo."
+      ]
+    },
+    {
+      "titulo": "La firma no lo oculta",
+      "parrafos": [
+        "El estándar prevé un campo de seguridad opcional que permite a un tercero comprobar que los datos del código no se han manipulado. Sirve para detectar tarjetas falsificadas, pero **no cifra nada**: los datos siguen siendo legibles para cualquiera."
+      ]
+    },
+    {
+      "titulo": "Autenticación por localizador y apellido",
+      "parrafos": [
+        "Desde el punto de vista de la seguridad, «localizador + apellido» es un único secreto débil: unos pocos caracteres que viajan impresos en papel, en correos y en códigos de barras, y que se comparten con agencias, acompañantes y hoteles. Funciona como un enlace de acceso, no como una contraseña.",
+        "Por eso tiene sentido proteger mejor la **cuenta** de la aerolínea, donde suelen estar todas tus reservas, tus datos de contacto y tus puntos: una contraseña única y, si la compañía lo ofrece, la verificación en dos pasos."
+      ]
+    }
+  ],
+  "glosario": {
+    "localizador": ["Localizador (PNR)", "Código corto, normalmente de seis caracteres, que identifica tu reserva en la aerolínea. También se llama código de reserva o de confirmación."],
+    "bcbp": ["BCBP", "Bar Coded Boarding Pass: el estándar de IATA que define qué datos lleva el código de una tarjeta de embarque y cómo se codifican."],
+    "pdf417": ["PDF417", "Tipo de código de barras apilado, alargado, que se usa en las tarjetas de embarque impresas."]
+  },
+  "fuentes": [
+    {"titulo": "AEPD: redes sociales en vacaciones, así debes actuar para compartir de forma segura (28/03/2023)", "url": "https://www.aepd.es/prensa-y-comunicacion/blog/redes-sociales-en-vacaciones-asi-debes-actuar-para-compartir-de-forma"},
+    {"titulo": "AEPD: infografía de privacidad para el verano (PDF)", "url": "https://www.aepd.es/documento/infografia-verano-aepd-1.pdf"},
+    {"titulo": "INCIBE: consejos para unas vacaciones ciberseguras", "url": "https://www.incibe.es/ciudadania/blog/consejos-para-unas-vacaciones-ciberseguras"},
+    {"titulo": "IATA: guía de implementación BCBP, versión 7 (PDF, en inglés)", "url": "https://Www.Iata.org/contentassets/1dccc9ed041b4f3bbdcf8ee8682e75c4/2021_03_02-bcbp-implementation-guide-version-7-.pdf"},
+    {"titulo": "American Airlines: preguntas frecuentes sobre reservas y billetes (en inglés)", "url": "https://www.aa.com/i18n/customer-service/faqs/reservations-tickets-faqs.html"},
+    {"titulo": "FTC: estafadores que se hacen pasar por atención al cliente de aerolíneas (en inglés)", "url": "https://consumer.ftc.gov/consumer-alerts/2024/07/scammers-impersonate-airline-customer-service-representatives"}
+  ]
+}
