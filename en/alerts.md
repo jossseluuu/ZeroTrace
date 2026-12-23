@@ -4,6 +4,7 @@ Every alert published in the daily status, by date. Each vulnerability appears o
 
 | Date | Level | Alert | CVE |
 |---|---|---|---|
+| [12/23/2026](editions/2026/12/2026-12-23.md) | Critical | Trellix HX: critical flaws in endpoint security appliances, one already exploited | CVE-2026-13403, CVE-2026-107105, CVE-2026-107101 |
 | [12/22/2026](editions/2026/12/2026-12-22.md) | Critical | iPhone and iPad: iOS 27.3.1 fixes a flaw already exploited in targeted attacks | CVE-2026-145459, CVE-2026-114015, CVE-2026-145443 |
 | [12/21/2026](editions/2026/12/2026-12-21.md) | Critical | ServiceNow AI Platform: critical flaw lets attackers run code without logging in, already exploited | CVE-2026-138442 |
 | [12/20/2026](editions/2026/12/2026-12-20.md) | Critical | Mitel MiCollab and MiVoice Business SVI: eight flaws already exploited in the communications platform | CVE-2026-146868, CVE-2026-146888, CVE-2026-155111, CVE-2026-155112, CVE-2026-146879, CVE-2026-155117, CVE-2026-146857, CVE-2026-146859 |

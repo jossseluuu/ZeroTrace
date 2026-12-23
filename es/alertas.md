@@ -4,6 +4,7 @@ Todas las alertas publicadas en el semáforo, por fecha. Cada vulnerabilidad apa
 
 | Fecha | Nivel | Alerta | CVE |
 |---|---|---|---|
+| [23/12/2026](ediciones/2026/12/2026-12-23.md) | Crítico | Trellix HX: fallos críticos en los equipos de protección de puestos, con uno ya explotado | CVE-2026-13403, CVE-2026-107105, CVE-2026-107101 |
 | [22/12/2026](ediciones/2026/12/2026-12-22.md) | Crítico | iPhone y iPad: iOS 27.3.1 corrige un fallo ya explotado en ataques dirigidos | CVE-2026-145459, CVE-2026-114015, CVE-2026-145443 |
 | [21/12/2026](ediciones/2026/12/2026-12-21.md) | Crítico | ServiceNow AI Platform: fallo crítico que permite ejecutar código sin iniciar sesión, ya explotado | CVE-2026-138442 |
 | [20/12/2026](ediciones/2026/12/2026-12-20.md) | Crítico | Mitel MiCollab y MiVoice Business SVI: ocho fallos ya explotados en la plataforma de comunicaciones | CVE-2026-146868, CVE-2026-146888, CVE-2026-155111, CVE-2026-155112, CVE-2026-146879, CVE-2026-155117, CVE-2026-146857, CVE-2026-146859 |

@@ -3157,5 +3157,46 @@
         "url": "https://support.apple.com/en-us/100100"
       }
     ]
+  },
+  {
+    "id": "2026-12-23-trellix-hx",
+    "fecha": "2026-12-23",
+    "nivel": "rojo",
+    "cves": [
+      "CVE-2026-13403",
+      "CVE-2026-107105",
+      "CVE-2026-107101"
+    ],
+    "dispositivos": [
+      "empresa"
+    ],
+    "es": {
+      "titulo": "Trellix HX: fallos críticos en los equipos de protección de puestos, con uno ya explotado",
+      "afecta": "Empresas que usan los equipos **Trellix HX** (antes FireEye HX): HX Primary anteriores a 10.0.5 y a 5.3.3, y HX-DMZ anteriores a 10.0.5, sobre todo si el controlador es accesible desde internet.",
+      "accion": "Comprueba que tienes el contenido de seguridad **999.108** (999.208 con Managed Defense) o posterior; las HX Primary 5.3.0 a 5.3.2 necesitan **999.109** (999.209) y las HX-DMZ, **999.110** (999.210). Trellix pide desconectar las HX-DMZ y aplicarles el *hotfix* 1 de inmediato, pedirle los indicadores de compromiso para buscar una intrusión previa y no exponer el controlador directamente a internet.",
+      "detalle": "Trellix confirmó el 05/12 que un fallo de día cero permitía a un atacante sin credenciales tomar el control de un equipo HX expuesto a internet, tras avisos de un pequeño número de clientes. El 14/12 asignó tres CVE: CVE-2026-13403, CVE-2026-107105 y CVE-2026-107101. Las correcciones se han distribuido entre el 07/12 y el 16/12, en parte de forma automática a los equipos conectados. El Centro Canadiense de Ciberseguridad emitió un aviso el 22/12. Si se encuentran indicios de intrusión, Trellix indica rotar las claves PKI y volver a desplegar los agentes."
+    },
+    "en": {
+      "titulo": "Trellix HX: critical flaws in endpoint security appliances, one already exploited",
+      "afecta": "Organizations running **Trellix HX** appliances (formerly FireEye HX): HX Primary before 10.0.5 and before 5.3.3, and HX-DMZ before 10.0.5, especially if the controller is reachable from the internet.",
+      "accion": "Confirm you have security content **999.108** (999.208 for Managed Defense) or later; HX Primary 5.3.0 through 5.3.2 needs **999.109** (999.209), and HX-DMZ needs **999.110** (999.210). Trellix says to disconnect HX-DMZ appliances and apply Hotfix 1 immediately, request its indicators of compromise to hunt for prior intrusion, and avoid exposing the controller directly to the internet.",
+      "detalle": "On December 5, Trellix confirmed that a zero-day let an unauthenticated attacker take control of an internet-facing HX appliance, after reports from a small number of customers. On December 14, it assigned three CVEs: CVE-2026-13403, CVE-2026-107105, and CVE-2026-107101. Fixes shipped between December 7 and December 16, partly as automatic updates to online appliances. The Canadian Centre for Cyber Security issued an advisory on December 22. If you find signs of intrusion, Trellix says to rotate PKI keys and redeploy agents."
+    },
+    "fuentes": [
+      {
+        "titulo": {
+          "es": "Trellix: actualización de seguridad para los equipos HX (en inglés)",
+          "en": "Trellix: Security update for Trellix HX appliances"
+        },
+        "url": "https://www.trellix.com/trust/security-update-for-trellix-hx-appliances/"
+      },
+      {
+        "titulo": {
+          "es": "Centro Canadiense de Ciberseguridad: aviso de seguridad de Trellix AV26-1293 (en inglés)",
+          "en": "Canadian Centre for Cyber Security: Trellix security advisory AV26-1293"
+        },
+        "url": "https://cyber.gc.ca/en/alerts-advisories/trellix-security-advisory-av26-1293"
+      }
+    ]
   }
 ]

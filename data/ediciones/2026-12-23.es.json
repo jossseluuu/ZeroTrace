@@ -1,0 +1,341 @@
+{
+  "fecha": "2026-12-23",
+  "idioma": "es",
+  "foco": "transito",
+  "concepto": "puerto-usb-publico-para-cargar",
+  "titulo": "En el aeropuerto, carga el móvil con tu cargador en un enchufe: el USB público también lleva datos",
+  "subtitulo": "Un puerto USB no da solo corriente: por el mismo cable pueden pasar datos. Qué puede hacer de verdad un cargador manipulado, por qué el riesgo es bajo pero no nulo, y el gesto sencillo que lo elimina estas fiestas.",
+  "dispositivos": [
+    "smartphone",
+    "tablet"
+  ],
+  "lectura": {
+    "basico": 3,
+    "fondo": 9
+  },
+  "semaforo": {
+    "nivel": "amarillo",
+    "alertas": [
+      "2026-12-23-trellix-hx"
+    ]
+  },
+  "basico": {
+    "parrafos": [
+      "Estación, aeropuerto, tren o la sala de espera del hospital: el móvil al 5 % y un puerto USB libre en la pared. Lo que no se ve es que **el conector USB tiene contactos para la corriente y también para los datos**. Si alguien manipula ese puerto, en lugar de un simple cargador puede haber un pequeño ordenador intentando hablar con tu móvil. A esto se le llama [[juice-jacking|juice jacking]].",
+      "Los móviles actuales se defienden: al conectarlos a algo que quiere datos, **piden permiso** («¿Confiar en este ordenador?» en el iPhone, o el modo de uso del USB en Android) y, si no lo das, solo cargan. Pero en 2025 unos investigadores demostraron que un cargador preparado puede **hacerse pasar por un teclado y aceptar ese aviso por ti**. Llamaron al ataque [[choicejacking|ChoiceJacking]] y funcionó en móviles de los ocho fabricantes que probaron, aunque ellos ya lo han reconocido y están corrigiéndolo.",
+      "No hay que asustarse: el ataque exige que alguien manipule un puerto concreto y que tú lo uses. Pero la solución cuesta casi nada. **Tu propio cargador enchufado a la toma de corriente no transmite datos**, y una batería externa tampoco. INCIBE lo recomienda así para los viajes."
+    ],
+    "esencial": [
+      "Carga con tu cargador en un enchufe o con una batería externa, no en el puerto USB de la pared.",
+      "No uses cables que encuentres, que te presten desconocidos o que estén ya colgando del cargador.",
+      "Si al enchufar el móvil aparece un aviso para «confiar» o para transferir archivos, recházalo.",
+      "Mantén el móvil actualizado y bloqueado mientras carga."
+    ]
+  },
+  "riesgo": {
+    "probabilidad": {
+      "nivel": "bajo",
+      "texto": "Hace falta que alguien manipule un puerto o un cable concreto y que justo tú lo uses. Los ataques conocidos con nombre propio, como ChoiceJacking, son demostraciones de investigadores. Aun así, los organismos de ciberseguridad recomiendan evitar los puertos USB públicos porque el riesgo es fácil de eliminar."
+    },
+    "impacto": {
+      "nivel": "medio",
+      "texto": "Si el ataque sale bien, puede copiar fotos, documentos y datos de apps del móvil. En los ensayos de los investigadores, en dos fabricantes funcionó incluso con el móvil bloqueado. No da el control total del teléfono ni acceso a tus cuentas por sí solo."
+    }
+  },
+  "fondo": [
+    {
+      "titulo": "Qué viaja por un cable USB",
+      "parrafos": [
+        "Un conector USB tiene contactos para la alimentación y otros para los datos. Cuando conectas el móvil a un cargador de pared normal, solo se usan los de alimentación. Cuando lo conectas a un ordenador, los dos extremos negocian y el ordenador puede pedir acceso a fotos y archivos.",
+        "Un puerto público puede parecer un cargador y ser, por dentro, un pequeño ordenador. Para el móvil no hay diferencia física entre «enchufado al aeropuerto» y «enchufado a un portátil»: lo que decide si hay datos es **el permiso que tú das** en la pantalla."
+      ]
+    },
+    {
+      "titulo": "Las defensas que ya tiene tu móvil",
+      "parrafos": [
+        "En el iPhone y el iPad, la primera vez que conectas el dispositivo a un ordenador aparece el aviso **«¿Confiar en este ordenador?»**. Según Apple, un ordenador de confianza puede sincronizar y acceder a tus fotos, vídeos y contactos; si eliges **No confiar en el dispositivo**, bloqueas ese acceso. Además, con **Accesorios con cable** en su valor predeterminado, si no desbloqueas el iPhone no se comunica con el accesorio, aunque sigue cargando con un adaptador de corriente.",
+        "En Android, al conectar el cable aparece una notificación de USB donde eliges para qué se usa: solo cargar o transferir archivos, entre otras opciones. Samsung indica que, desde One UI 8.0, la opción por defecto es **solo cargar**. Para transferir archivos hay que desbloquear el móvil."
+      ]
+    },
+    {
+      "titulo": "ChoiceJacking: cuando el cargador pulsa «Confiar» por ti",
+      "parrafos": [
+        "En el congreso USENIX Security de 2025, investigadores presentaron ChoiceJacking: un cargador malicioso que **simula ser un dispositivo de entrada**, como un teclado, para aceptar él mismo el aviso de conexión de datos. Según su resumen, funcionó en todos los dispositivos probados de ocho fabricantes, entre ellos los seis con más cuota de mercado, y permitió acceder a fotos, documentos y datos de apps.",
+        "Google, Samsung, Xiaomi y Apple reconocieron el problema y están incorporando mitigaciones. Apple, por ejemplo, corrigió en iPadOS 18.4 un fallo (CVE-2025-24193) por el que un atacante con conexión USB-C a un iPad desbloqueado podía acceder a las fotos. **Por eso actualizar el móvil también cuenta aquí.**"
+      ]
+    },
+    {
+      "titulo": "Por qué el enchufe es seguro y el USB no tanto",
+      "parrafos": [
+        "La toma de corriente de la pared solo da electricidad. Tu cargador convierte esa corriente para el móvil y no tiene dónde guardar ni de dónde sacar datos. Por eso **tu cargador en un enchufe** o una **batería externa** eliminan el problema de raíz, sin aplicaciones ni ajustes.",
+        "Un cable que no es tuyo es otra historia: no sabes qué lleva dentro. INCIBE recomienda no usar cables públicos, prestados o desconocidos."
+      ]
+    }
+  ],
+  "ataque": [
+    {
+      "titulo": "Preparación",
+      "texto": "El atacante sustituye o manipula un puerto USB de una zona de carga, o deja un cable «olvidado» conectado. Por fuera parece un cargador cualquiera; por dentro hay un pequeño ordenador."
+    },
+    {
+      "titulo": "Conectas el móvil",
+      "texto": "Con poca batería, enchufas el móvil. Empieza a cargar con normalidad, así que no sospechas nada."
+    },
+    {
+      "titulo": "Pide acceso a los datos",
+      "texto": "El aparato se presenta como un ordenador y el móvil muestra el aviso para confiar o para transferir archivos. Si lo aceptas sin leer, le das acceso."
+    },
+    {
+      "titulo": "O acepta el aviso por ti",
+      "texto": "En la variante ChoiceJacking, el cargador también se hace pasar por un teclado y envía las pulsaciones necesarias para aceptar ese aviso. En móviles desbloqueados los investigadores lo hicieron en momentos en que el usuario no miraba la pantalla."
+    },
+    {
+      "titulo": "Copia lo que puede",
+      "texto": "Con el acceso concedido, copia fotos, documentos u otros archivos mientras el móvil carga. Cuando lo desconectas, ya tiene la copia."
+    }
+  ],
+  "atacante": {
+    "puede": [
+      "Copiar fotos, vídeos, documentos y, en algunos casos, datos de apps si consigue el permiso de datos.",
+      "Mostrarte avisos de conexión que, si aceptas, le dan acceso.",
+      "En dos de los fabricantes que probaron los investigadores, extraer archivos incluso con el móvil bloqueado."
+    ],
+    "no_puede": [
+      "Hacer nada a través de tu propio cargador enchufado a la pared ni de tu batería externa: no transmiten datos.",
+      "Sacarte las contraseñas de tus cuentas ni entrar en tu banco solo por haber cargado el móvil.",
+      "Abrir conexiones de datos nuevas con un iPhone que lleva más de una hora bloqueado: Apple las bloquea hasta que lo desbloqueas.",
+      "Seguir accediendo al móvil una vez lo desconectas del puerto."
+    ]
+  },
+  "medidas": [
+    {
+      "titulo": "Tu cargador, en un enchufe",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "hábito",
+      "para": "todos",
+      "texto": "Es la medida que elimina el problema: la toma de corriente no transmite datos. Llevar el cargador en la mochila es todo lo que hace falta.",
+      "pasos": {
+        "Antes de salir": [
+          "Mete en el equipaje **tu cargador completo** (el adaptador de enchufe y tu cable), no solo el cable.",
+          "En el aeropuerto o la estación, busca una **toma de corriente** normal en lugar del puerto USB de la pared."
+        ]
+      }
+    },
+    {
+      "titulo": "Lleva una batería externa cargada",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "hábito",
+      "para": "todos",
+      "texto": "Una batería externa propia te libra de buscar enchufes y de cualquier puerto ajeno.",
+      "pasos": {
+        "Siempre": [
+          "Cárgala en casa antes del viaje y conéctale el móvil con **tu propio cable**.",
+          "Comprueba las normas de tu aerolínea sobre baterías en cabina antes de volar."
+        ]
+      }
+    },
+    {
+      "titulo": "Rechaza cualquier aviso al enchufar",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "hábito",
+      "para": "todos",
+      "texto": "Un cargador no necesita tus archivos. Si al conectar aparece una petición de acceso, algo no cuadra.",
+      "pasos": {
+        "iPhone / iPad": [
+          "Si ves «¿Confiar en este ordenador?» en un cargador público, toca **No confiar en el dispositivo** y desconéctalo."
+        ],
+        "Android": [
+          "Si aparece la notificación de USB, deja seleccionada la opción de **solo cargar**. No elijas transferir archivos.",
+          "Si el móvil cambia solo a transferencia de archivos, desconéctalo."
+        ]
+      }
+    },
+    {
+      "titulo": "Solo cables tuyos",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "hábito",
+      "para": "todos",
+      "texto": "Un cable desconocido puede llevar electrónica dentro. INCIBE aconseja no usar cables públicos, prestados o desconocidos.",
+      "pasos": {
+        "Siempre": [
+          "No uses el cable que cuelga del puesto de carga ni uno que te encuentres.",
+          "Si un amigo te deja uno, mejor el adaptador de enchufe con el cable puesto."
+        ]
+      }
+    },
+    {
+      "titulo": "Actualizado y bloqueado mientras carga",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "2 min",
+      "para": "todos",
+      "texto": "Los fabricantes están corrigiendo ChoiceJacking en sus actualizaciones, y un móvil bloqueado pone las cosas más difíciles.",
+      "pasos": {
+        "Antes del viaje": [
+          "Instala las actualizaciones pendientes del sistema."
+        ],
+        "Si no te queda otra que usar un USB público": [
+          "Deja el móvil **bloqueado** y a la vista, cárgalo solo lo necesario y no lo uses mientras está conectado."
+        ]
+      }
+    },
+    {
+      "titulo": "En el iPhone con USB-C, que pregunte por los accesorios nuevos",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "1 min",
+      "para": "avanzado",
+      "texto": "Con esta opción, cualquier aparato con cable nuevo necesita tu aprobación explícita la primera vez, aunque el iPhone esté desbloqueado. Cargar en un adaptador de corriente sigue funcionando igual.",
+      "pasos": {
+        "iPhone / iPad con USB-C": [
+          "Abre **Ajustes > Privacidad y seguridad** y, en la sección Seguridad, toca **Accesorios con cable**.",
+          "Elige **Preguntar con nuevos accesorios** (o **Preguntar siempre** si quieres aprobar cada conexión)."
+        ]
+      }
+    },
+    {
+      "titulo": "Revisa a qué ordenadores diste confianza",
+      "impacto": "bajo",
+      "esfuerzo": "bajo",
+      "tiempo": "3 min",
+      "para": "avanzado",
+      "texto": "Si alguna vez aceptaste el aviso en un sitio que no era tu ordenador, puedes borrar todas las confianzas de golpe. Ten en cuenta que esta opción restablece también los permisos de localización y privacidad de las apps.",
+      "pasos": {
+        "iPhone / iPad": [
+          "**Ajustes > General > Transferir o restablecer el dispositivo > Restablecer > Restablecer localización y privacidad**."
+        ],
+        "Android": [
+          "Comprueba que la **Depuración USB** está desactivada en las opciones para desarrolladores, si alguna vez las activaste."
+        ]
+      }
+    },
+    {
+      "titulo": "Un bloqueador de datos USB",
+      "impacto": "bajo",
+      "esfuerzo": "medio",
+      "tiempo": "5 min",
+      "para": "paranoico",
+      "texto": "Un [[bloqueador|bloqueador de datos]] es un pequeño adaptador que deja pasar la corriente y corta los contactos de datos. INCIBE lo menciona como opción, pero si ya llevas tu cargador y una batería no te hace falta.",
+      "pasos": {
+        "Si lo usas": [
+          "Cómpralo en una tienda de confianza y ponlo **entre el puerto público y tu propio cable**."
+        ]
+      }
+    }
+  ],
+  "comprobar": [
+    {
+      "titulo": "Mira qué hace tu móvil al conectarlo a un ordenador",
+      "texto": "Enchufa el móvil a tu propio portátil. Verás el aviso de confianza en el iPhone o la notificación de USB en Android. Ese es exactamente el aviso que nunca debes aceptar en un cargador público."
+    },
+    {
+      "titulo": "Revisa los accesorios con cable del iPhone",
+      "texto": "En **Ajustes > Privacidad y seguridad**, sección Seguridad, toca **Accesorios con cable** y verás qué valor tienes. En los iPhone con Lightning solo aparecen dos opciones; en los de USB-C, cuatro."
+    },
+    {
+      "titulo": "Comprueba la mochila",
+      "texto": "Antes de salir de viaje, revisa que llevas el adaptador de enchufe, tu cable y, si puedes, una batería externa cargada."
+    }
+  ],
+  "innecesario": [
+    {
+      "titulo": "Dejar de cargar en el aeropuerto",
+      "texto": "Con tu cargador en un enchufe o con tu batería no hay riesgo de datos. Carga tranquilo."
+    },
+    {
+      "titulo": "Restablecer el móvil por haberlo cargado una vez en un USB público",
+      "texto": "Si no aceptaste ningún aviso y el móvil está actualizado, no hace falta. Como mucho, revisa los ordenadores de confianza."
+    },
+    {
+      "titulo": "Tirar los cables USB o comprar cables especiales de «solo carga»",
+      "texto": "Tus cables son seguros con tu cargador. El problema son los puertos y cables ajenos."
+    },
+    {
+      "titulo": "Sufrir por el USB del asiento del avión",
+      "texto": "Es un puerto público más y aplica el mismo criterio: si lo usas, móvil bloqueado y rechaza cualquier aviso. No es motivo para pasar el vuelo sin batería."
+    }
+  ],
+  "mito": {
+    "mito": "«Si el móvil solo se está cargando, por el cable no pasa nada más.»",
+    "realidad": "Un cable USB lleva **datos además de corriente**. Por eso el iPhone pregunta si confías en el ordenador y Android te deja elegir el modo USB: un ordenador de confianza puede acceder a tus fotos, vídeos y contactos. Si aparece ese aviso al enchufar a un cargador, recházalo.",
+    "fuente": {
+      "titulo": "Apple: acerca del mensaje de aviso «Confiar en este ordenador»",
+      "url": "https://support.apple.com/es-es/109054"
+    }
+  },
+  "tecnico": [
+    {
+      "titulo": "Roles USB: quién manda en el cable",
+      "parrafos": [
+        "En una conexión USB uno de los extremos actúa como anfitrión (*host*) y el otro como dispositivo. Un ordenador es anfitrión; el móvil, cuando lo enchufas a él, suele ser el dispositivo y expone protocolos como MTP o PTP para fotos y archivos. Con USB-C, además, los roles de alimentación y de datos se negocian por separado, así que un aparato puede darte corriente y, a la vez, intentar actuar como anfitrión de datos.",
+        "El modelo de defensa del sistema operativo es que **ningún anfitrión accede a datos sin consentimiento del usuario en pantalla**: el emparejamiento de confianza en iOS y el modo USB en Android."
+      ]
+    },
+    {
+      "titulo": "Por qué ChoiceJacking rompe ese modelo",
+      "parrafos": [
+        "El consentimiento asume que quien pulsa el botón es una persona. ChoiceJacking lo ataca haciendo que el cargador actúe también como **dispositivo de entrada** (teclado o similar, por ejemplo mediante la clase HID de USB o Bluetooth) para inyectar la respuesta al aviso. Los autores describen un principio independiente de la plataforma y tres técnicas concretas para Android e iOS.",
+        "En móviles desbloqueados usaron un canal lateral en la línea de alimentación para detectar momentos en que el usuario no notaría los cambios en la pantalla. Las mitigaciones pasan por exigir autenticación real (código, Face ID o huella) para conceder datos, en lugar de un simple toque."
+      ]
+    },
+    {
+      "titulo": "El modo restringido USB de Apple",
+      "parrafos": [
+        "Según la guía de seguridad de plataformas de Apple, las conexiones de datos por USB, Lightning o Thunderbolt exigen Face ID, Touch ID o el código si no ha habido una conexión reciente: pasada una hora desde que el dispositivo se bloqueó o desde que terminó la conexión de un accesorio, las nuevas conexiones de datos se bloquean hasta desbloquearlo. Apple cita expresamente los «cargadores maliciosos» como amenaza que este diseño limita.",
+        "En iPhone y iPad con USB-C, el ajuste **Accesorios con cable** permite endurecerlo con «Preguntar siempre» o «Preguntar con nuevos accesorios»."
+      ]
+    }
+  ],
+  "glosario": {
+    "juice-jacking": [
+      "Juice jacking",
+      "Ataque en el que un puerto o cable de carga manipulado intenta acceder a los datos del dispositivo o instalarle algo mientras carga."
+    ],
+    "choicejacking": [
+      "ChoiceJacking",
+      "Variante presentada en 2025 en la que el cargador malicioso se hace pasar también por un dispositivo de entrada para aceptar él mismo el aviso de conexión de datos."
+    ],
+    "bloqueador": [
+      "Bloqueador de datos USB",
+      "Adaptador que se coloca entre el puerto y el cable y solo deja pasar la corriente, sin los contactos de datos."
+    ]
+  },
+  "fuentes": [
+    {
+      "titulo": "INCIBE: ataque de juice jacking en periodo vacacional (09/07/2025)",
+      "url": "https://www.incibe.es/ciudadania/blog/ataque-de-juice-jacking-en-periodo-vacacional"
+    },
+    {
+      "titulo": "INCIBE: peligros de cargar tu móvil en el aeropuerto (07/12/2022)",
+      "url": "https://www.incibe.es/ciudadania/blog/peligros-de-cargar-tu-movil-en-el-aeropuerto"
+    },
+    {
+      "titulo": "USENIX Security 2025: ChoiceJacking, comprometer dispositivos móviles mediante cargadores maliciosos (en inglés)",
+      "url": "https://www.usenix.org/conference/usenixsecurity25/presentation/draschbacher"
+    },
+    {
+      "titulo": "Apple: acerca del mensaje de aviso «Confiar en este ordenador»",
+      "url": "https://support.apple.com/es-es/109054"
+    },
+    {
+      "titulo": "Apple: permitir que los accesorios USB y de otro tipo se conecten al iPhone o iPad",
+      "url": "https://support.apple.com/es-es/111806"
+    },
+    {
+      "titulo": "Apple: activar conexiones de datos de forma segura, guía de seguridad de plataformas (en inglés)",
+      "url": "https://support.apple.com/guide/security/sec5044aad1b/web"
+    },
+    {
+      "titulo": "Apple: contenido de seguridad de iOS 18.4 y iPadOS 18.4 (en inglés)",
+      "url": "https://support.apple.com/en-us/122371"
+    },
+    {
+      "titulo": "Samsung: cambiar el modo de conexión USB en tu Galaxy (en inglés)",
+      "url": "https://www.samsung.com/us/support/answer/ANS10013049/"
+    }
+  ]
+}

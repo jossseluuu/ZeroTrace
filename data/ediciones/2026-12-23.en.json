@@ -1,0 +1,341 @@
+{
+  "fecha": "2026-12-23",
+  "idioma": "en",
+  "foco": "transito",
+  "concepto": "public-usb-charging-port",
+  "titulo": "At the airport, charge your phone with your own adapter in a wall outlet: public USB ports carry data too",
+  "subtitulo": "A USB port doesn't just deliver power: data can travel over the same cable. What a tampered charger can really do, why the risk is low but not zero, and the simple habit that eliminates it this holiday season.",
+  "dispositivos": [
+    "smartphone",
+    "tablet"
+  ],
+  "lectura": {
+    "basico": 3,
+    "fondo": 9
+  },
+  "semaforo": {
+    "nivel": "amarillo",
+    "alertas": [
+      "2026-12-23-trellix-hx"
+    ]
+  },
+  "basico": {
+    "parrafos": [
+      "Train station, airport, bus terminal, or a hospital waiting room: your phone is at 5% and there's a free USB port in the wall. What you can't see is that **a USB connector has pins for power and also for data**. If someone tampers with that port, instead of a plain charger there may be a small computer trying to talk to your phone. This is called [[juice-jacking|juice jacking]].",
+      "Modern phones push back: when you connect them to something that wants data, they **ask for permission** (\"Trust This Computer?\" on iPhone, or the USB mode choice on Android), and if you don't grant it, they only charge. But in 2025, researchers showed that a rigged charger can **pretend to be a keyboard and accept that prompt for you**. They called the attack [[choicejacking|ChoiceJacking]], and it worked on phones from all eight manufacturers they tested, though those companies have acknowledged it and are rolling out fixes.",
+      "There's no need to panic: the attack requires someone to tamper with a specific port and for you to use it. But the fix costs almost nothing. **Your own charger plugged into a wall outlet doesn't transmit data**, and neither does a portable battery. The NSA's mobile guidance says to avoid public USB charging stations and to charge with your own trusted cords and accessories."
+    ],
+    "esencial": [
+      "Charge with your own adapter in a wall outlet or with a portable battery, not from the USB port in the wall.",
+      "Don't use cables you find, cables strangers lend you, or ones already hanging from the charging kiosk.",
+      "If a prompt to \"trust\" or to transfer files appears when you plug in, decline it.",
+      "Keep your phone updated and locked while it charges."
+    ]
+  },
+  "riesgo": {
+    "probabilidad": {
+      "nivel": "bajo",
+      "texto": "Someone has to tamper with a specific port or cable, and you have to be the one who uses it. The well-known named attacks, such as ChoiceJacking, are researcher demonstrations. Even so, security agencies recommend avoiding public USB ports because the risk is so easy to remove."
+    },
+    "impacto": {
+      "nivel": "medio",
+      "texto": "If the attack works, it can copy photos, documents, and app data from your phone. In the researchers' tests, it worked even on locked phones from two manufacturers. On its own, it doesn't give full control of the phone or access to your accounts."
+    }
+  },
+  "fondo": [
+    {
+      "titulo": "What travels over a USB cable",
+      "parrafos": [
+        "A USB connector has pins for power and others for data. When you plug your phone into a regular wall charger, only the power pins are used. When you plug it into a computer, the two ends negotiate, and the computer can ask for access to photos and files.",
+        "A public port can look like a charger and be a small computer inside. To your phone, there's no physical difference between \"plugged into the airport\" and \"plugged into a laptop\": what decides whether data flows is **the permission you grant** on the screen."
+      ]
+    },
+    {
+      "titulo": "The defenses your phone already has",
+      "parrafos": [
+        "On iPhone and iPad, the first time you connect the device to a computer, you see the **\"Trust This Computer?\"** prompt. According to Apple, a trusted computer can sync with your device and access your photos, videos, and contacts; if you choose **Don't Trust**, you block that access. And with **Wired Accessories** at its default setting, if you don't unlock your iPhone it won't communicate with the accessory, though it still charges from a USB power adapter.",
+        "On Android, plugging in a cable brings up a USB notification where you choose what it's used for: charging only or file transfer, among other options. Samsung says that starting with One UI 8.0, the default is **Charging phone only**. To transfer files, you have to unlock the phone."
+      ]
+    },
+    {
+      "titulo": "ChoiceJacking: when the charger taps \"Trust\" for you",
+      "parrafos": [
+        "At USENIX Security 2025, researchers presented ChoiceJacking: a malicious charger that **pretends to be an input device**, like a keyboard, to accept the data-connection prompt itself. According to their abstract, it worked on every tested device from eight vendors, including the top six by market share, and gave access to photos, documents, and app data.",
+        "Google, Samsung, Xiaomi, and Apple acknowledged the attacks and are adding mitigations. Apple, for example, fixed a flaw in iPadOS 18.4 (CVE-2025-24193) that let an attacker with a USB-C connection to an unlocked iPad access photos. **That's one more reason updates matter here.**"
+      ]
+    },
+    {
+      "titulo": "Why the outlet is safe and the USB port less so",
+      "parrafos": [
+        "A wall outlet only supplies electricity. Your adapter converts it for your phone and has nowhere to store or pull data from. That's why **your own charger in an outlet** or a **portable battery** removes the problem at the root, with no apps or settings.",
+        "A cable that isn't yours is a different story: you don't know what's inside it. The NSA recommends charging only with original cords or accessories from a trusted manufacturer."
+      ]
+    }
+  ],
+  "ataque": [
+    {
+      "titulo": "Setup",
+      "texto": "The attacker replaces or tampers with a USB port at a charging area, or leaves a \"forgotten\" cable plugged in. From the outside it looks like any charger; inside, there's a small computer."
+    },
+    {
+      "titulo": "You plug in your phone",
+      "texto": "Your battery is low, so you plug in. The phone starts charging normally, so nothing seems off."
+    },
+    {
+      "titulo": "It asks for data access",
+      "texto": "The device presents itself as a computer, and your phone shows the prompt to trust it or to transfer files. If you accept without reading, you grant access."
+    },
+    {
+      "titulo": "Or it accepts the prompt for you",
+      "texto": "In the ChoiceJacking variant, the charger also poses as a keyboard and sends the input needed to accept that prompt. On unlocked phones, the researchers did this at moments when the user wasn't looking at the screen."
+    },
+    {
+      "titulo": "It copies what it can",
+      "texto": "Once access is granted, it copies photos, documents, or other files while the phone charges. By the time you unplug, it already has the copy."
+    }
+  ],
+  "atacante": {
+    "puede": [
+      "Copy photos, videos, documents, and in some cases app data if it gets data permission.",
+      "Show you connection prompts that grant access if you accept them.",
+      "On phones from two of the manufacturers the researchers tested, pull files even while the phone was locked."
+    ],
+    "no_puede": [
+      "Do anything through your own charger plugged into the wall or your own portable battery: they don't transmit data.",
+      "Get your account passwords or into your bank just because you charged your phone.",
+      "Open new data connections with an iPhone that has been locked for more than an hour: Apple blocks them until you unlock it.",
+      "Keep accessing your phone once you unplug it from the port."
+    ]
+  },
+  "medidas": [
+    {
+      "titulo": "Your adapter, in a wall outlet",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "habit",
+      "para": "todos",
+      "texto": "This is the step that removes the problem: a wall outlet doesn't carry data. Keeping your charger in your bag is all it takes.",
+      "pasos": {
+        "Before you leave": [
+          "Pack **your full charger** (the wall adapter and your cable), not just the cable.",
+          "At the airport or station, look for a regular **power outlet** instead of the USB port in the wall."
+        ]
+      }
+    },
+    {
+      "titulo": "Carry a charged portable battery",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "habit",
+      "para": "todos",
+      "texto": "Your own power bank saves you from hunting for outlets and from anyone else's port.",
+      "pasos": {
+        "Always": [
+          "Charge it at home before the trip and connect your phone with **your own cable**.",
+          "Check your airline's rules on batteries in the cabin before you fly."
+        ]
+      }
+    },
+    {
+      "titulo": "Decline any prompt when you plug in",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "habit",
+      "para": "todos",
+      "texto": "A charger doesn't need your files. If an access request appears when you connect, something's wrong.",
+      "pasos": {
+        "iPhone / iPad": [
+          "If you see \"Trust This Computer?\" at a public charger, tap **Don't Trust** and unplug."
+        ],
+        "Android": [
+          "If the USB notification appears, leave the **charging only** option selected. Don't choose file transfer.",
+          "If the phone switches to file transfer on its own, unplug it."
+        ]
+      }
+    },
+    {
+      "titulo": "Only your own cables",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "habit",
+      "para": "todos",
+      "texto": "An unknown cable can have electronics inside. Stick to original cords or accessories from a trusted manufacturer.",
+      "pasos": {
+        "Always": [
+          "Don't use the cable hanging from the charging kiosk or one you find lying around.",
+          "If a friend lends you one, their wall adapter with the cable attached is the better option."
+        ]
+      }
+    },
+    {
+      "titulo": "Updated and locked while charging",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "2 min",
+      "para": "todos",
+      "texto": "Manufacturers are fixing ChoiceJacking in their updates, and a locked phone makes things harder.",
+      "pasos": {
+        "Before the trip": [
+          "Install any pending system updates."
+        ],
+        "If a public USB port is your only option": [
+          "Keep the phone **locked** and in sight, charge only as long as you need, and don't use it while it's connected."
+        ]
+      }
+    },
+    {
+      "titulo": "On a USB-C iPhone, require approval for new accessories",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "1 min",
+      "para": "avanzado",
+      "texto": "With this option, any new wired device needs your explicit approval the first time, even if the iPhone is unlocked. Charging from a power adapter works the same as always.",
+      "pasos": {
+        "iPhone / iPad with USB-C": [
+          "Open **Settings > Privacy & Security** and, under Security, tap **Wired Accessories**.",
+          "Choose **Ask for New Accessories** (or **Always Ask** if you want to approve every connection)."
+        ]
+      }
+    },
+    {
+      "titulo": "Review which computers you've trusted",
+      "impacto": "bajo",
+      "esfuerzo": "bajo",
+      "tiempo": "3 min",
+      "para": "avanzado",
+      "texto": "If you ever accepted the prompt somewhere that wasn't your computer, you can clear every trust at once. Keep in mind this also resets apps' location and privacy permissions.",
+      "pasos": {
+        "iPhone / iPad": [
+          "**Settings > General > Transfer or Reset iPhone > Reset > Reset Location & Privacy**."
+        ],
+        "Android": [
+          "Make sure **USB debugging** is off in Developer options, if you ever turned them on."
+        ]
+      }
+    },
+    {
+      "titulo": "A USB data blocker",
+      "impacto": "bajo",
+      "esfuerzo": "medio",
+      "tiempo": "5 min",
+      "para": "paranoico",
+      "texto": "A [[bloqueador|data blocker]] is a small adapter that passes power through and cuts the data pins. It's an option, but if you already carry your charger and a battery, you don't need it.",
+      "pasos": {
+        "If you use one": [
+          "Buy it from a reputable store and place it **between the public port and your own cable**."
+        ]
+      }
+    }
+  ],
+  "comprobar": [
+    {
+      "titulo": "See what your phone does when you connect it to a computer",
+      "texto": "Plug your phone into your own laptop. You'll see the trust prompt on iPhone or the USB notification on Android. That's exactly the prompt you should never accept at a public charger."
+    },
+    {
+      "titulo": "Check your iPhone's wired accessories setting",
+      "texto": "In **Settings > Privacy & Security**, under Security, tap **Wired Accessories** to see your current setting. Lightning iPhones show only two options; USB-C models show four."
+    },
+    {
+      "titulo": "Check your bag",
+      "texto": "Before your trip, make sure you're carrying the wall adapter, your cable, and, if possible, a charged portable battery."
+    }
+  ],
+  "innecesario": [
+    {
+      "titulo": "Avoiding charging at the airport altogether",
+      "texto": "With your own adapter in an outlet or your own battery, there's no data risk. Charge away."
+    },
+    {
+      "titulo": "Resetting your phone because you charged it once from a public USB port",
+      "texto": "If you didn't accept any prompt and your phone is up to date, there's no need. At most, review your trusted computers."
+    },
+    {
+      "titulo": "Throwing out your USB cables or buying special \"charge-only\" cables",
+      "texto": "Your cables are safe with your own charger. The problem is other people's ports and cables."
+    },
+    {
+      "titulo": "Stressing over the USB port in your airplane seat",
+      "texto": "It's one more public port, and the same rule applies: if you use it, keep the phone locked and decline any prompt. It's no reason to spend the flight with a dead battery."
+    }
+  ],
+  "mito": {
+    "mito": "\"If my phone is only charging, nothing else goes through the cable.\"",
+    "realidad": "A USB cable carries **data as well as power**. That's why your iPhone asks whether you trust the computer and Android lets you pick a USB mode: a trusted computer can access your photos, videos, and contacts. If that prompt appears when you plug into a charger, decline it.",
+    "fuente": {
+      "titulo": "Apple: About the \"Trust This Computer\" alert",
+      "url": "https://support.apple.com/109054"
+    }
+  },
+  "tecnico": [
+    {
+      "titulo": "USB roles: who's in charge of the cable",
+      "parrafos": [
+        "In a USB connection, one end acts as the host and the other as the device. A computer is a host; your phone, when plugged into it, usually acts as the device and exposes protocols like MTP or PTP for photos and files. With USB-C, power and data roles are also negotiated separately, so a gadget can supply power while trying to act as a data host.",
+        "The operating system's defense model is that **no host gets data without the user's on-screen consent**: trusted pairing on iOS and the USB mode on Android."
+      ]
+    },
+    {
+      "titulo": "Why ChoiceJacking breaks that model",
+      "parrafos": [
+        "Consent assumes a person is tapping the button. ChoiceJacking attacks that by having the charger also act as an **input device** (a keyboard or similar, for example through the USB or Bluetooth HID class) to inject the answer to the prompt. The authors describe a platform-agnostic principle and three concrete techniques for Android and iOS.",
+        "On unlocked phones, they used a side channel on the power line to spot moments when the user wouldn't notice the screen changes. Mitigations involve requiring real authentication (passcode, Face ID, or fingerprint) to grant data access, instead of a simple tap."
+      ]
+    },
+    {
+      "titulo": "Apple's USB restricted mode",
+      "parrafos": [
+        "According to Apple's Platform Security Guide, data connections over USB, Lightning, or Thunderbolt require Face ID, Touch ID, or a passcode when there hasn't been a recent connection: once more than an hour has passed since the device locked or an accessory disconnected, new data connections are blocked until it's unlocked. Apple specifically names \"malicious chargers\" as a threat this design limits.",
+        "On USB-C iPhones and iPads, the **Wired Accessories** setting lets you tighten this with \"Always Ask\" or \"Ask for New Accessories.\""
+      ]
+    }
+  ],
+  "glosario": {
+    "juice-jacking": [
+      "Juice jacking",
+      "An attack in which a tampered charging port or cable tries to access a device's data or install something on it while it charges."
+    ],
+    "choicejacking": [
+      "ChoiceJacking",
+      "A variant presented in 2025 in which the malicious charger also poses as an input device to accept the data-connection prompt itself."
+    ],
+    "bloqueador": [
+      "USB data blocker",
+      "An adapter that sits between the port and the cable and passes only power, without the data pins."
+    ]
+  },
+  "fuentes": [
+    {
+      "titulo": "NSA: Mobile Device Best Practices (PDF)",
+      "url": "https://media.defense.gov/2021/Sep/16/2002855921/-1/-1/0/MOBILE_DEVICE_BEST_PRACTICES_FINAL_V3%20-%20COPY.PDF"
+    },
+    {
+      "titulo": "USENIX Security 2025: ChoiceJacking: Compromising Mobile Devices through Malicious Chargers like a Decade ago",
+      "url": "https://www.usenix.org/conference/usenixsecurity25/presentation/draschbacher"
+    },
+    {
+      "titulo": "Apple: About the \"Trust This Computer\" alert",
+      "url": "https://support.apple.com/109054"
+    },
+    {
+      "titulo": "Apple: Allow USB and other accessories to connect to your iPhone or iPad",
+      "url": "https://support.apple.com/111806"
+    },
+    {
+      "titulo": "Apple Platform Security: Activating data connections securely",
+      "url": "https://support.apple.com/guide/security/sec5044aad1b/web"
+    },
+    {
+      "titulo": "Apple: About the security content of iOS 18.4 and iPadOS 18.4",
+      "url": "https://support.apple.com/en-us/122371"
+    },
+    {
+      "titulo": "Samsung: Change the USB connection mode on your Galaxy phone or tablet",
+      "url": "https://www.samsung.com/us/support/answer/ANS10013049/"
+    },
+    {
+      "titulo": "INCIBE: Juice jacking attacks during the holidays (July 9, 2025, in Spanish)",
+      "url": "https://www.incibe.es/ciudadania/blog/ataque-de-juice-jacking-en-periodo-vacacional"
+    }
+  ]
+}

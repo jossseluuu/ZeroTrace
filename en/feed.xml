@@ -6,7 +6,15 @@
   <atom:link href="https://jossseluuu.github.io/ZeroTrace/en/feed.xml" rel="self" type="application/rss+xml"/>
   <description>A daily cybersecurity newsletter: one concrete concept a day, for beginners and for those who want to go deeper.</description>
   <language>en-US</language>
-  <lastBuildDate>Tue, 22 Dec 2026 08:59:44 +0100</lastBuildDate>
+  <lastBuildDate>Wed, 23 Dec 2026 11:02:16 +0100</lastBuildDate>
+  <item>
+    <title>At the airport, charge your phone with your own adapter in a wall outlet: public USB ports carry data too</title>
+    <link>https://jossseluuu.github.io/ZeroTrace/en/editions/2026/12/2026-12-23.html</link>
+    <guid isPermaLink="true">https://jossseluuu.github.io/ZeroTrace/en/editions/2026/12/2026-12-23.html</guid>
+    <pubDate>Wed, 23 Dec 2026 07:40:00 +0100</pubDate>
+    <category>Data in transit</category>
+    <description>A USB port doesn&#x27;t just deliver power: data can travel over the same cable. What a tampered charger can really do, why the risk is low but not zero, and the simple habit that eliminates it this holiday season. — Critical: Trellix HX: critical flaws in endpoint security appliances, one already exploited</description>
+  </item>
   <item>
     <title>Don&#x27;t post a photo of your boarding pass: its barcode unlocks your booking</title>
     <link>https://jossseluuu.github.io/ZeroTrace/en/editions/2026/12/2026-12-22.html</link>
@@ -238,14 +246,6 @@
     <pubDate>Tue, 24 Nov 2026 07:40:00 +0100</pubDate>
     <category>Habits and privacy</category>
     <description>Android and iPhone give each phone an advertising identifier that apps share. Deleting or denying it takes two minutes and cuts a big chunk of cross-app tracking, without breaking anything. — Heads-up: Chrome 158 gets an update that fixes a critical flaw</description>
-  </item>
-  <item>
-    <title>Who can turn on your laptop&#x27;s camera and microphone</title>
-    <link>https://jossseluuu.github.io/ZeroTrace/en/editions/2026/11/2026-11-23.html</link>
-    <guid isPermaLink="true">https://jossseluuu.github.io/ZeroTrace/en/editions/2026/11/2026-11-23.html</guid>
-    <pubDate>Mon, 23 Nov 2026 07:40:00 +0100</pubDate>
-    <category>Laptops</category>
-    <description>A sticker over the camera feels reassuring, but permissions are what actually decide who can see and hear you. How to review them in five minutes, and what to do if you get the &quot;I recorded you&quot; email.</description>
   </item>
 </channel>
 </rss>
