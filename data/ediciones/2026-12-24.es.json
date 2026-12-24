@@ -1,0 +1,369 @@
+{
+  "fecha": "2026-12-24",
+  "idioma": "es",
+  "foco": "smartphones",
+  "concepto": "wifis-abiertas-guardadas-que-se-conectan-solas",
+  "titulo": "La wifi abierta del hotel o del aeropuerto que usaste estas fiestas se vuelve a conectar sola: olvídala al volver",
+  "subtitulo": "Tu móvil recuerda las redes a las que te conectas y se une a ellas en cuanto ve el mismo nombre. En una red abierta, ese nombre lo puede copiar cualquiera. Qué puede pasar de verdad, por qué no hay que tenerle miedo a toda wifi pública y la limpieza de dos minutos que lo resuelve.",
+  "dispositivos": [
+    "smartphone",
+    "tablet",
+    "portatil"
+  ],
+  "lectura": {
+    "basico": 3,
+    "fondo": 9
+  },
+  "semaforo": {
+    "nivel": "amarillo",
+    "alertas": [
+      "2026-12-24-keycloak-broker",
+      "2026-12-24-lastpass-phishing",
+      "2026-12-24-forgejo-pull-request-target"
+    ]
+  },
+  "basico": {
+    "parrafos": [
+      "Cada vez que te conectas a una wifi, el móvil la **guarda** para no volver a preguntarte. Es muy cómodo en casa, pero también guarda la wifi gratis del aeropuerto, la del hotel o la de la cafetería. Y para reconocerlas solo se fija en una cosa: **el nombre de la red**.",
+      "El problema está en las [[red-abierta|redes abiertas]], las que no tienen contraseña. Cualquiera puede crear con un móvil o un aparato barato una red que se llame exactamente igual que la del hotel. Es lo que se llama un [[gemelo-malvado|gemelo malvado]] o «red trampa». Si tu móvil la tiene guardada y la conexión automática está activada, **se conectará solo**, sin preguntarte, y todo lo que envíes pasará por el aparato de esa persona. INCIBE lo explica así: el atacante copia las características de la red original, incluido el nombre.",
+      "No hay que tenerle miedo a toda wifi pública: hoy casi todas las webs y apps cifran lo que envían, y la FTC estadounidense considera que conectarse a una wifi pública suele ser seguro. Pero lo cifrado no lo cubre todo, y una red falsa puede enseñarte una página que imita a la de acceso del hotel y pedirte tu correo y tu contraseña. Por eso, cuando vuelvas del viaje, **olvida las wifis abiertas que usaste**: son dos minutos."
+    ],
+    "esencial": [
+      "Al volver de viaje, borra («olvida») las wifis abiertas que ya no vas a usar.",
+      "Si vas a volver a ese sitio, en el iPhone basta con quitarle la conexión automática.",
+      "Si una wifi gratuita te pide la contraseña de tu correo o de tus redes sociales para «darte acceso», no la escribas.",
+      "Para la banca o compras en un sitio público, usa los datos móviles."
+    ]
+  },
+  "riesgo": {
+    "probabilidad": {
+      "nivel": "bajo",
+      "texto": "Hace falta que alguien monte una red con el mismo nombre justo donde tú estás y que tu móvil la tenga guardada. Es fácil de hacer, pero no es un ataque masivo: ocurre en sitios concretos con mucha gente de paso, como aeropuertos, estaciones y hoteles."
+    },
+    "impacto": {
+      "nivel": "medio",
+      "texto": "Si te conectas, el atacante puede ver a qué sitios te conectas, mostrarte páginas falsas de acceso y leer lo que alguna app envíe sin cifrar. No puede leer lo que va cifrado con HTTPS, que es la mayoría del tráfico, salvo que aceptes un aviso de certificado o le escribas tú los datos."
+    }
+  },
+  "fondo": [
+    {
+      "titulo": "Cómo decide el móvil a qué wifi conectarse",
+      "parrafos": [
+        "El móvil guarda un perfil por cada red: el nombre (el [[ssid|SSID]]), el tipo de seguridad y, si la tiene, la contraseña. Cuando el wifi está encendido, busca a su alrededor y, si ve una red con el nombre y la seguridad de un perfil guardado, se une sola. Google lo resume así para Android: con el wifi activado, el dispositivo se conecta automáticamente a las redes guardadas que tiene cerca.",
+        "Apple publica sus criterios: entre las redes conocidas prefiere las que más usas, las privadas antes que las públicas y las más seguras (WPA Enterprise, WPA Personal, WEP y, en último lugar, las abiertas). Y añade una regla útil: **el iPhone no se une solo a una red abierta a la que no te hayas conectado a mano en las últimas dos semanas**. Por eso el riesgo se concentra justo en las redes que usaste en el último viaje."
+      ]
+    },
+    {
+      "titulo": "Por qué una red abierta es tan fácil de imitar",
+      "parrafos": [
+        "En una red con contraseña (WPA2 o WPA3), el móvil y el router demuestran que los dos conocen la clave antes de hablar. Quien no la sabe no puede hacerse pasar por esa red. En una red abierta no hay nada que demostrar: **el nombre es solo una etiqueta** y cualquiera puede emitirla.",
+        "La NSA lo describe en su guía para usar dispositivos en lugares públicos: un atacante puede montar un punto de acceso falso, un gemelo malvado, que imite la wifi pública que la gente espera encontrar, y así acceder a todo lo que se envía por esa red. Entre sus recomendaciones están desactivar la conexión automática, «olvidar» la red al terminar de usarla y borrar las que ya no usas."
+      ]
+    },
+    {
+      "titulo": "Qué protege el cifrado y qué no",
+      "parrafos": [
+        "La mayor parte de lo que hace el móvil va cifrado con HTTPS o protocolos parecidos: aunque pase por el aparato del atacante, él solo ve datos ilegibles. Por eso la FTC dice que, gracias al cifrado, conectarse a una wifi pública suele ser seguro.",
+        "Lo que queda al descubierto es menos, pero existe: **a qué sitios te conectas** (si tu móvil no usa DNS cifrado), lo que alguna app antigua envíe sin cifrar y, sobre todo, **lo que tú escribas** en una página que el atacante controle. La trampa más habitual es un falso [[portal-cautivo|portal de acceso]] que imita al del hotel y pide «iniciar sesión con tu correo» o con una red social."
+      ]
+    },
+    {
+      "titulo": "Lo que ya hace tu móvil por ti",
+      "parrafos": [
+        "Los móviles actuales usan una [[mac-aleatoria|dirección wifi privada]] distinta para cada red, en lugar de la dirección fija del aparato. Apple explica que una dirección fija permite seguir la actividad y la ubicación del dispositivo a lo largo del tiempo; desde iOS 18, en las redes sin seguridad o con seguridad débil la dirección privada **rota cada dos semanas** por defecto. Android la usa por defecto desde Android 10.",
+        "Eso dificulta que te rastreen de una red a otra, pero no evita la conexión automática a un gemelo malvado. Para eso, lo que funciona es no guardar redes abiertas que no necesitas."
+      ]
+    }
+  ],
+  "ataque": [
+    {
+      "titulo": "Elige el sitio",
+      "texto": "El atacante se coloca en un aeropuerto, una estación o el vestíbulo de un hotel, donde mucha gente ya tiene guardada la wifi gratuita del lugar."
+    },
+    {
+      "titulo": "Copia el nombre",
+      "texto": "Crea una red abierta con el mismo nombre que la oficial. No necesita ninguna contraseña porque la original tampoco la tiene."
+    },
+    {
+      "titulo": "Tu móvil se une solo",
+      "texto": "Tu teléfono, con la pantalla apagada en el bolsillo, ve un nombre que conoce y se conecta sin preguntarte. Desde ese momento, tu tráfico pasa por el aparato del atacante."
+    },
+    {
+      "titulo": "Te enseña una página de acceso",
+      "texto": "Cuando abres el navegador, aparece una página que imita a la del hotel o el aeropuerto y te pide «iniciar sesión» con tu correo, una red social o una tarjeta para seguir navegando."
+    },
+    {
+      "titulo": "Se queda con lo que escribes",
+      "texto": "Si escribes tus datos, los tiene. Si no, solo puede ver a qué sitios te conectas y lo poco que viaje sin cifrar."
+    }
+  ],
+  "atacante": {
+    "puede": [
+      "Hacer que tu móvil se conecte a su red si la tienes guardada con conexión automática.",
+      "Ver a qué sitios y servicios te conectas si tu móvil no usa DNS cifrado.",
+      "Mostrarte páginas falsas de acceso a la wifi para pedirte contraseñas o datos de pago.",
+      "Leer o modificar lo que alguna app envíe sin cifrar."
+    ],
+    "no_puede": [
+      "Leer lo que envías por HTTPS (la banca, el correo o la mayoría de apps) sin que el navegador te avise de un certificado inválido.",
+      "Hacerse pasar por la wifi de tu casa ni por otra red con contraseña si no sabe esa contraseña.",
+      "Saber tus contraseñas si tú no las escribes en su página.",
+      "Seguir conectado a tu móvil una vez te alejas de su red."
+    ]
+  },
+  "medidas": [
+    {
+      "titulo": "Al volver del viaje, olvida las wifis abiertas",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "3 min",
+      "para": "todos",
+      "texto": "Es la medida que elimina el problema: si el móvil no recuerda la red, no se une solo a su imitación. Las de casa, el trabajo o la familia, déjalas.",
+      "pasos": {
+        "iPhone / iPad": [
+          "Abre **Ajustes > Wi-Fi** y toca **Editar** en la esquina para ver las redes conocidas.",
+          "Toca el botón **Más información** junto a la red y luego **Omitir esta red**; confirma con **Omitir**.",
+          "Si usas el llavero de iCloud, se borra también de tus otros dispositivos Apple."
+        ],
+        "Android": [
+          "Abre **Ajustes > Redes e Internet > Internet**.",
+          "Mantén pulsada la red guardada y toca **Olvidar**."
+        ],
+        "Samsung Galaxy": [
+          "Abre **Ajustes > Conexiones > Wi-Fi**, mantén pulsada la red y toca **Olvidar**."
+        ],
+        "Mac": [
+          "**Ajustes del Sistema > Wi-Fi**, desplázate abajo y haz clic en **Avanzado**.",
+          "Junto a la red, haz clic en **Más opciones > Eliminar de la lista** y confirma con **Omitir**."
+        ]
+      }
+    },
+    {
+      "titulo": "Si vas a volver, quítale solo la conexión automática",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "1 min",
+      "para": "todos",
+      "texto": "Para la wifi del gimnasio o de la biblioteca a la que vas a menudo: el iPhone conserva la red, pero solo se conecta cuando tú la eliges.",
+      "pasos": {
+        "iPhone / iPad": [
+          "**Ajustes > Wi-Fi > Editar**, toca **Más información** junto a la red y desactiva **Conexión automática**."
+        ],
+        "Mac": [
+          "**Ajustes del Sistema > Wi-Fi > Avanzado**, **Más opciones** junto a la red y desactiva **Conexión automática**."
+        ]
+      }
+    },
+    {
+      "titulo": "Ninguna wifi gratuita necesita la contraseña de tu correo",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "hábito",
+      "para": "todos",
+      "texto": "Es lo que de verdad aprovecha una red falsa. Un hotel puede pedirte el número de habitación o un código impreso; no tu contraseña de Google, Apple o Instagram.",
+      "pasos": {
+        "Siempre": [
+          "Si la página de acceso pide iniciar sesión con tu correo o una red social, ciérrala.",
+          "Si aparece un aviso de certificado o de conexión no segura, no lo aceptes."
+        ]
+      }
+    },
+    {
+      "titulo": "Para lo importante, datos móviles",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "hábito",
+      "para": "todos",
+      "texto": "Con las tarifas actuales, mirar el banco o pagar con los datos del móvil suele costar poco y te ahorra dudas. INCIBE recomienda no hacer operaciones bancarias en redes públicas, y la NSA prefiere una zona wifi propia del móvil a una wifi pública.",
+      "pasos": {
+        "En un sitio público": [
+          "Desactiva el wifi un momento para la operación y vuelve a activarlo después.",
+          "Si tienes que conectar el portátil, comparte la conexión del móvil en lugar de usar la wifi del lugar."
+        ]
+      }
+    },
+    {
+      "titulo": "Deja activada la dirección wifi privada",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "1 min",
+      "para": "avanzado",
+      "texto": "Viene activada por defecto. Solo hace falta comprobar que no la desactivaste para alguna red y que en las abiertas usa la rotatoria.",
+      "pasos": {
+        "iPhone / iPad (iOS 18 o posterior)": [
+          "**Ajustes > Wi-Fi**, toca **Más información** junto a la red (o **Editar** si no estás conectado) y entra en **Dirección wifi privada**.",
+          "Elige **Rotatoria** en redes abiertas; **Fija** está bien para las de casa y el trabajo."
+        ],
+        "Android": [
+          "En los detalles de la red, la opción de privacidad debe usar la dirección MAC aleatoria, no la del dispositivo."
+        ]
+      }
+    },
+    {
+      "titulo": "No ocultes el nombre de la wifi de casa",
+      "impacto": "bajo",
+      "esfuerzo": "bajo",
+      "tiempo": "5 min",
+      "para": "avanzado",
+      "texto": "Parece más seguro y es lo contrario: según Apple, ocultar el nombre no impide detectar la red ni la protege, y puede exponer información que sirva para identificarte. Lo que protege tu wifi es WPA3 o WPA2 con una buena contraseña.",
+      "pasos": {
+        "En el router": [
+          "En el panel del router, desactiva la opción de **red oculta** y elige **WPA3 Personal** o **WPA2/WPA3** como seguridad."
+        ]
+      }
+    },
+    {
+      "titulo": "Apaga el wifi cuando no lo uses",
+      "impacto": "bajo",
+      "esfuerzo": "medio",
+      "tiempo": "hábito",
+      "para": "paranoico",
+      "texto": "La NSA lo recomienda como mínimo para sus perfiles, junto con apagar Bluetooth y NFC. Para la mayoría, con haber limpiado las redes abiertas guardadas es suficiente.",
+      "pasos": {
+        "Fuera de casa": [
+          "Apágalo desde **Ajustes > Wi-Fi**. En el iPhone, el botón del centro de control solo te desconecta de la red y pausa la conexión automática hasta que se cumple una condición, como reiniciar o que lleguen las 5 de la mañana.",
+          "En Android, desactiva también la opción que enciende el wifi automáticamente cerca de redes guardadas, en las preferencias de red."
+        ]
+      }
+    }
+  ],
+  "comprobar": [
+    {
+      "titulo": "Cuenta tus redes abiertas guardadas",
+      "texto": "En el iPhone, **Ajustes > Wi-Fi > Editar** muestra todas las redes conocidas: busca las de sitios de paso, como hoteles, aeropuertos, trenes o cafeterías. En Android, en **Ajustes > Redes e Internet > Internet**, las redes cercanas que ya tienes aparecen marcadas como guardadas."
+    },
+    {
+      "titulo": "Mira a qué estás conectado antes de abrir el navegador",
+      "texto": "En un sitio público, comprueba el nombre exacto de la red que te indica el establecimiento. Si ves dos redes con el mismo nombre o una con un nombre casi igual, pregunta antes de conectarte."
+    },
+    {
+      "titulo": "Revisa el portátil",
+      "texto": "Los portátiles también guardan redes. En el Mac, **Ajustes del Sistema > Wi-Fi > Avanzado** te enseña la lista completa."
+    }
+  ],
+  "innecesario": [
+    {
+      "titulo": "Dejar de usar la wifi del hotel",
+      "texto": "Con HTTPS, que es lo normal hoy, navegar en una wifi pública suele ser seguro. Úsala con cabeza y bórrala al irte."
+    },
+    {
+      "titulo": "Borrar la wifi de casa o la de tu familia",
+      "texto": "Tienen contraseña: nadie puede imitarlas sin saberla. Que se conecten solas es justo lo que quieres."
+    },
+    {
+      "titulo": "Instalar una app para «detectar» redes falsas",
+      "texto": "No hace falta. Olvidar las redes abiertas y no escribir contraseñas en páginas de acceso a wifi resuelve lo importante."
+    },
+    {
+      "titulo": "Restablecer los ajustes de red del móvil",
+      "texto": "Borra todas las redes guardadas, también las buenas, y otros ajustes de conexión. Basta con quitar las abiertas una a una."
+    }
+  ],
+  "mito": {
+    "mito": "«Si la wifi se llama igual que la del hotel, es la del hotel.»",
+    "realidad": "El nombre de una red es solo una etiqueta que cualquiera puede copiar. En una «red trampa», el atacante crea una wifi con las mismas características que la original, incluido el nombre, y si tu dispositivo se conecta puede monitorizar tu actividad.",
+    "fuente": {
+      "titulo": "INCIBE: conexión gratis a la vista, ¿conecto mi móvil?",
+      "url": "https://www.incibe.es/ciudadania/blog/conexion-gratis-la-vista-conecto-mi-movil"
+    }
+  },
+  "tecnico": [
+    {
+      "titulo": "Por qué una red abierta no se puede autenticar",
+      "parrafos": [
+        "En WPA2-Personal y WPA3-Personal, cliente y punto de acceso se autentican mutuamente con la clave compartida (el *4-way handshake* en WPA2, SAE en WPA3). Un punto de acceso que no conoce la clave no completa el intercambio, así que no puede suplantar la red. En una red abierta no hay clave: el cliente identifica la red solo por el SSID y el tipo de seguridad, que se copian sin esfuerzo.",
+        "Ojo con las redes con contraseña **compartida públicamente**, como la impresa en la tarjeta de la habitación: cualquiera que la conozca puede montar un gemelo que el móvil aceptará. La autenticación del punto de acceso solo existe de verdad en WPA-Enterprise con validación del certificado del servidor."
+      ]
+    },
+    {
+      "titulo": "OWE y Wi-Fi Enhanced Open",
+      "parrafos": [
+        "Las redes abiertas modernas pueden usar OWE (*Opportunistic Wireless Encryption*, RFC 8110, comercializado como Wi-Fi Enhanced Open), que cifra el tráfico de cada cliente aunque no haya contraseña. Evita que alguien que solo escucha lea el tráfico, pero el propio RFC lo deja claro: es cifrado oportunista **sin autenticación**, así que un gemelo malvado puede ofrecer también OWE. Además, estas redes se siguen mostrando sin candado.",
+        "Por eso la defensa sigue estando en el cliente: no guardar redes abiertas con conexión automática y confiar en el cifrado de extremo a extremo (TLS) de las apps y webs."
+      ]
+    },
+    {
+      "titulo": "Búsquedas, redes ocultas y direcciones MAC",
+      "parrafos": [
+        "Para encontrar redes, el móvil escucha los anuncios de los puntos de acceso y envía solicitudes de sondeo. Si una red guardada es **oculta**, el dispositivo tiene que preguntar por ella por su nombre, lo que revela ese SSID a quien escuche; de ahí el aviso de Apple sobre las redes ocultas.",
+        "Android usa por defecto desde Android 10 una MAC aleatoria persistente por perfil de red, y desde Android 12 una no persistente, que se renueva en cada conexión bajo ciertas condiciones, para algunas redes abiertas. iOS 18 añade el modo Rotatoria, que cambia la dirección cada dos semanas y es el predeterminado en redes sin seguridad o con seguridad débil."
+      ]
+    }
+  ],
+  "glosario": {
+    "red-abierta": [
+      "Red abierta",
+      "Wifi que no pide contraseña para conectarse. El dispositivo la reconoce solo por su nombre."
+    ],
+    "gemelo-malvado": [
+      "Gemelo malvado",
+      "Punto de acceso falso que imita el nombre de una wifi legítima para que los dispositivos se conecten a él (en inglés, *evil twin*)."
+    ],
+    "ssid": [
+      "SSID",
+      "Nombre de una red wifi, el que ves en la lista de redes disponibles."
+    ],
+    "portal-cautivo": [
+      "Portal cautivo",
+      "Página que aparece al conectarte a algunas wifis públicas para aceptar condiciones o identificarte antes de navegar."
+    ],
+    "mac-aleatoria": [
+      "Dirección wifi privada",
+      "Dirección de red (MAC) que el móvil inventa para cada red en lugar de usar la fija del aparato, para que sea más difícil seguirlo de una red a otra."
+    ]
+  },
+  "fuentes": [
+    {
+      "titulo": "INCIBE: conexión gratis a la vista, ¿conecto mi móvil? (02/05/2019)",
+      "url": "https://www.incibe.es/ciudadania/blog/conexion-gratis-la-vista-conecto-mi-movil"
+    },
+    {
+      "titulo": "INCIBE: cómo saber con qué red estás conectado a internet y sus riesgos (01/09/2021)",
+      "url": "https://www.incibe.es/ciudadania/blog/como-saber-con-que-red-estas-conectado-internet-y-sus-riesgos"
+    },
+    {
+      "titulo": "Apple: olvidar una red wifi o impedir que el dispositivo se conecte automáticamente",
+      "url": "https://support.apple.com/es-es/102480"
+    },
+    {
+      "titulo": "Apple: cómo se decide en iOS, iPadOS y macOS a qué red inalámbrica unirse automáticamente",
+      "url": "https://support.apple.com/es-es/102169"
+    },
+    {
+      "titulo": "Apple: usar direcciones wifi privadas en dispositivos Apple",
+      "url": "https://support.apple.com/es-es/102509"
+    },
+    {
+      "titulo": "Apple: ajustes recomendados para routers y puntos de acceso wifi (en inglés)",
+      "url": "https://support.apple.com/102766"
+    },
+    {
+      "titulo": "Apple: usar Bluetooth y wifi en el centro de control (en inglés)",
+      "url": "https://support.apple.com/102412"
+    },
+    {
+      "titulo": "Google: conectarse a redes wifi en un dispositivo Android",
+      "url": "https://support.google.com/android/answer/9075847?hl=es"
+    },
+    {
+      "titulo": "Samsung: cómo olvidar una red wifi en un Galaxy",
+      "url": "https://www.samsung.com/co/support/mobile-devices/how-to-forget-a-wi-fi-network-on-your-galaxy-j4-core"
+    },
+    {
+      "titulo": "Android Open Source Project: comportamiento de la aleatorización de la dirección MAC (en inglés)",
+      "url": "https://source.android.com/docs/core/connect/wifi-mac-randomization-behavior"
+    },
+    {
+      "titulo": "NSA: proteger los dispositivos inalámbricos en lugares públicos (en inglés)",
+      "url": "https://www.nsa.gov/Press-Room/News-Highlights/Article/Article/2711968/nsa-issues-guidance-on-securing-wireless-devices-in-public-settings"
+    },
+    {
+      "titulo": "FTC: ¿son seguras las redes wifi públicas? (en inglés)",
+      "url": "https://consumer.ftc.gov/articles/are-public-wi-fi-networks-safe-what-you-need-know"
+    },
+    {
+      "titulo": "IETF RFC 8110: Opportunistic Wireless Encryption (en inglés)",
+      "url": "https://www.rfc-editor.org/rfc/rfc8110.html"
+    }
+  ]
+}

@@ -1,14 +1,14 @@
 {
-  "actualizado": "2026-12-23T11:02:16+01:00",
+  "actualizado": "2026-12-24T09:39:36+01:00",
   "regla": "El foco de cada día se elige al azar entre los que no aparezcan en las 7 ediciones anteriores.",
   "focos_recientes": [
+    "smartphones",
     "transito",
     "habitos",
     "ingenieria",
     "tablets",
     "incidentes",
-    "sobremesa",
-    "identidad"
+    "sobremesa"
   ],
   "conceptos_por_foco": {
     "smart-tv": [
@@ -95,6 +95,10 @@
       {
         "fecha": "2026-12-14",
         "concepto": "permiso-de-accesibilidad-en-android"
+      },
+      {
+        "fecha": "2026-12-24",
+        "concepto": "wifis-abiertas-guardadas-que-se-conectan-solas"
       }
     ],
     "habitos": [
@@ -247,6 +251,17 @@
     ]
   },
   "ediciones": [
+    {
+      "fecha": "2026-12-24",
+      "foco": "smartphones",
+      "concepto": "wifis-abiertas-guardadas-que-se-conectan-solas",
+      "semaforo": "amarillo",
+      "alertas": [
+        "2026-12-24-keycloak-broker",
+        "2026-12-24-lastpass-phishing",
+        "2026-12-24-forgejo-pull-request-target"
+      ]
+    },
     {
       "fecha": "2026-12-23",
       "foco": "transito",

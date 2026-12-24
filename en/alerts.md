@@ -4,6 +4,9 @@ Every alert published in the daily status, by date. Each vulnerability appears o
 
 | Date | Level | Alert | CVE |
 |---|---|---|---|
+| [12/24/2026](editions/2026/12/2026-12-24.md) | Heads-up | Keycloak: critical flaw lets an external account log in as an administrator; possible attacks under investigation | CVE-2026-127227 |
+| [12/24/2026](editions/2026/12/2026-12-24.md) | Heads-up | LastPass: fake emails about your authenticator or emergency access try to steal your master password and code |  |
+| [12/24/2026](editions/2026/12/2026-12-24.md) | Heads-up | Forgejo: critical flaw exposes repository secrets through Forgejo Actions, already exploited | CVE-2026-159194 |
 | [12/23/2026](editions/2026/12/2026-12-23.md) | Critical | Trellix HX: critical flaws in endpoint security appliances, one already exploited | CVE-2026-13403, CVE-2026-107105, CVE-2026-107101 |
 | [12/22/2026](editions/2026/12/2026-12-22.md) | Critical | iPhone and iPad: iOS 27.3.1 fixes a flaw already exploited in targeted attacks | CVE-2026-145459, CVE-2026-114015, CVE-2026-145443 |
 | [12/21/2026](editions/2026/12/2026-12-21.md) | Critical | ServiceNow AI Platform: critical flaw lets attackers run code without logging in, already exploited | CVE-2026-138442 |

@@ -1,0 +1,361 @@
+{
+  "fecha": "2026-12-24",
+  "idioma": "en",
+  "foco": "smartphones",
+  "concepto": "saved-open-wi-fi-auto-join",
+  "titulo": "The open hotel or airport Wi-Fi you used this holiday will reconnect on its own: forget it when you get home",
+  "subtitulo": "Your phone remembers the networks you join and reconnects as soon as it sees the same name. On an open network, anyone can copy that name. What can really happen, why you don't need to fear every public Wi-Fi, and the two-minute cleanup that fixes it.",
+  "dispositivos": [
+    "smartphone",
+    "tablet",
+    "portatil"
+  ],
+  "lectura": {
+    "basico": 3,
+    "fondo": 9
+  },
+  "semaforo": {
+    "nivel": "amarillo",
+    "alertas": [
+      "2026-12-24-keycloak-broker",
+      "2026-12-24-lastpass-phishing",
+      "2026-12-24-forgejo-pull-request-target"
+    ]
+  },
+  "basico": {
+    "parrafos": [
+      "Every time you join a Wi-Fi network, your phone **saves** it so it won't have to ask again. That's handy at home, but it also saves the free airport Wi-Fi, the hotel network, and the coffee shop. And to recognize them, it looks at just one thing: **the network name**.",
+      "The problem is [[red-abierta|open networks]], the ones with no password. Anyone with a phone or a cheap gadget can create a network with exactly the same name as the hotel's. That's called an [[gemelo-malvado|evil twin]]. If your phone has that name saved and auto-join is on, **it will connect by itself**, without asking, and everything you send will pass through that person's device. The NSA describes it this way: a fake access point that mimics the public Wi-Fi people expect to find.",
+      "You don't need to fear every public Wi-Fi: almost every website and app encrypts its traffic today, and the FTC says that connecting through public Wi-Fi is usually safe. But encryption doesn't cover everything, and a fake network can show you a page that looks like the hotel's sign-in page and ask for your email and password. So when you get back from your trip, **forget the open networks you used**. It takes two minutes."
+    ],
+    "esencial": [
+      "When you get home from a trip, delete (\"forget\") the open Wi-Fi networks you won't use again.",
+      "If you'll go back to that place, on an iPhone you can just turn off Auto-Join.",
+      "If free Wi-Fi asks for your email or social media password to \"give you access,\" don't type it.",
+      "For banking or shopping in a public place, use cellular data."
+    ]
+  },
+  "riesgo": {
+    "probabilidad": {
+      "nivel": "bajo",
+      "texto": "Someone has to set up a network with the same name right where you are, and your phone has to have it saved. It's easy to do, but it isn't a mass attack: it happens in specific places with lots of people passing through, like airports, train stations, and hotels."
+    },
+    "impacto": {
+      "nivel": "medio",
+      "texto": "If you connect, the attacker can see which sites you connect to, show you fake sign-in pages, and read whatever an app sends unencrypted. They can't read HTTPS-encrypted traffic, which is most of it, unless you accept a certificate warning or type your details in yourself."
+    }
+  },
+  "fondo": [
+    {
+      "titulo": "How your phone decides which Wi-Fi to join",
+      "parrafos": [
+        "Your phone keeps a profile for each network: the name (the [[ssid|SSID]]), the security type and, if it has one, the password. When Wi-Fi is on, it scans its surroundings and, if it sees a network whose name and security match a saved profile, it joins on its own. Google puts it this way for Android: when Wi-Fi is on, your device automatically connects to nearby saved networks.",
+        "Apple publishes its criteria: among known networks it prefers the ones you use most, private networks over public ones, and the most secure ones (WPA Enterprise, WPA Personal, WEP, and open networks last). It adds a useful rule: **an iPhone won't auto-join an open network that you haven't joined manually in the past two weeks**. That's why the risk is concentrated in the networks you used on your latest trip."
+      ]
+    },
+    {
+      "titulo": "Why an open network is so easy to imitate",
+      "parrafos": [
+        "On a password-protected network (WPA2 or WPA3), your phone and the router prove to each other that they both know the key before they talk. Someone who doesn't know it can't impersonate that network. On an open network there's nothing to prove: **the name is just a label**, and anyone can broadcast it.",
+        "The NSA describes this in its guidance on using devices in public settings: an attacker can set up a fake access point, an evil twin, that mimics the expected public Wi-Fi, and gain access to all data sent over that network. Its recommendations include disabling Wi-Fi auto-connect, \"forgetting\" the access point when you're done with it, and deleting unused Wi-Fi networks."
+      ]
+    },
+    {
+      "titulo": "What encryption protects and what it doesn't",
+      "parrafos": [
+        "Most of what your phone does is encrypted with HTTPS or similar protocols: even if it passes through the attacker's device, they only see unreadable data. That's why the FTC says that, thanks to widespread encryption, connecting through public Wi-Fi is usually safe.",
+        "What's left exposed is smaller, but real: **which sites you connect to** (if your phone doesn't use encrypted DNS), whatever an older app sends unencrypted and, above all, **whatever you type** into a page the attacker controls. The most common trap is a fake [[portal-cautivo|captive portal]] that looks like the hotel's and asks you to \"sign in with your email\" or a social media account."
+      ]
+    },
+    {
+      "titulo": "What your phone already does for you",
+      "parrafos": [
+        "Today's phones use a different [[mac-aleatoria|private Wi-Fi address]] for each network instead of the device's fixed hardware address. Apple explains that a fixed address allows a kind of tracking of the device's activity and location over time; since iOS 18, on networks with weak or no security, the private address **rotates every two weeks** by default. Android has used randomized addresses by default since Android 10.",
+        "That makes it harder to track you from one network to the next, but it doesn't stop your phone from auto-joining an evil twin. For that, what works is not keeping open networks you don't need."
+      ]
+    }
+  ],
+  "ataque": [
+    {
+      "titulo": "Picks the spot",
+      "texto": "The attacker sets up in an airport, a train station, or a hotel lobby, where lots of people already have the venue's free Wi-Fi saved."
+    },
+    {
+      "titulo": "Copies the name",
+      "texto": "They create an open network with the same name as the official one. No password is needed because the real one doesn't have one either."
+    },
+    {
+      "titulo": "Your phone joins by itself",
+      "texto": "Your phone, screen off in your pocket, sees a name it knows and connects without asking. From then on, your traffic flows through the attacker's device."
+    },
+    {
+      "titulo": "Shows you a sign-in page",
+      "texto": "When you open your browser, a page appears that looks like the hotel's or the airport's and asks you to \"sign in\" with your email, a social media account, or a card to keep browsing."
+    },
+    {
+      "titulo": "Keeps what you type",
+      "texto": "If you enter your details, they have them. If you don't, they can only see which sites you connect to and the little that travels unencrypted."
+    }
+  ],
+  "atacante": {
+    "puede": [
+      "Get your phone to join their network if you have it saved with auto-join on.",
+      "See which sites and services you connect to if your phone doesn't use encrypted DNS.",
+      "Show you fake Wi-Fi sign-in pages to ask for passwords or payment details.",
+      "Read or change whatever an app sends unencrypted."
+    ],
+    "no_puede": [
+      "Read what you send over HTTPS (banking, email, or most apps) without your browser warning you about an invalid certificate.",
+      "Impersonate your home Wi-Fi or any other password-protected network without knowing that password.",
+      "Learn your passwords unless you type them into their page.",
+      "Stay connected to your phone once you're out of range of their network."
+    ]
+  },
+  "medidas": [
+    {
+      "titulo": "When you get home, forget the open networks",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "3 min",
+      "para": "todos",
+      "texto": "This is the step that removes the problem: if your phone doesn't remember the network, it won't auto-join a copy of it. Keep your home, work, and family networks.",
+      "pasos": {
+        "iPhone / iPad": [
+          "Open **Settings > Wi-Fi** and tap **Edit** in the corner to see known networks.",
+          "Tap the **More Info** button next to the network, then **Forget This Network**, and confirm with **Forget**.",
+          "If you use iCloud Keychain, it's removed from your other Apple devices too."
+        ],
+        "Android": [
+          "Open **Settings > Network & internet > Internet**.",
+          "Touch and hold the saved network and tap **Forget**."
+        ],
+        "Samsung Galaxy": [
+          "Open **Settings > Connections > Wi-Fi**, press and hold the network, and tap **Forget network**."
+        ],
+        "Mac": [
+          "**System Settings > Wi-Fi**, scroll down, and click **Advanced**.",
+          "Next to the network, click **More Options > Remove From List**, then confirm with **Forget**."
+        ]
+      }
+    },
+    {
+      "titulo": "If you'll go back, just turn off Auto-Join",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "1 min",
+      "para": "todos",
+      "texto": "For the gym or library Wi-Fi you use often: your iPhone keeps the network, but only joins when you choose it.",
+      "pasos": {
+        "iPhone / iPad": [
+          "**Settings > Wi-Fi > Edit**, tap **More Info** next to the network, and turn off **Auto-Join**."
+        ],
+        "Mac": [
+          "**System Settings > Wi-Fi > Advanced**, click **More Options** next to the network, and turn off **Auto-Join**."
+        ]
+      }
+    },
+    {
+      "titulo": "No free Wi-Fi needs your email password",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "habit",
+      "para": "todos",
+      "texto": "This is what a fake network really exploits. A hotel may ask for your room number or a printed code, not your Google, Apple, or Instagram password.",
+      "pasos": {
+        "Always": [
+          "If the sign-in page asks you to log in with your email or a social media account, close it.",
+          "If you see a certificate or \"not secure\" warning, don't accept it."
+        ]
+      }
+    },
+    {
+      "titulo": "For anything important, use cellular data",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "habit",
+      "para": "todos",
+      "texto": "With today's plans, checking your bank or paying over cellular usually costs little and saves you second-guessing. The NSA prefers a personal mobile hotspot over public Wi-Fi.",
+      "pasos": {
+        "In a public place": [
+          "Turn off Wi-Fi for that transaction and turn it back on afterward.",
+          "If you need to connect your laptop, use your phone's hotspot instead of the venue's Wi-Fi."
+        ]
+      }
+    },
+    {
+      "titulo": "Keep your private Wi-Fi address on",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "1 min",
+      "para": "avanzado",
+      "texto": "It's on by default. You only need to check that you didn't turn it off for some network, and that open networks use Rotating.",
+      "pasos": {
+        "iPhone / iPad (iOS 18 or later)": [
+          "**Settings > Wi-Fi**, tap **More Info** next to the network (or **Edit** if you aren't connected), then tap **Private Wi-Fi Address**.",
+          "Choose **Rotating** for open networks; **Fixed** is fine for home and work."
+        ],
+        "Android": [
+          "In the network's details, the privacy option should use a randomized MAC address, not the device MAC."
+        ]
+      }
+    },
+    {
+      "titulo": "Don't hide your home Wi-Fi name",
+      "impacto": "bajo",
+      "esfuerzo": "bajo",
+      "tiempo": "5 min",
+      "para": "avanzado",
+      "texto": "It seems safer and it's the opposite: Apple says hiding the name doesn't conceal the network from detection or secure it, and it might expose information that can be used to identify you. What protects your Wi-Fi is WPA3 or WPA2 with a good password.",
+      "pasos": {
+        "On your router": [
+          "In your router's admin page, disable the **hidden network** option and choose **WPA3 Personal** or **WPA2/WPA3** security."
+        ]
+      }
+    },
+    {
+      "titulo": "Turn Wi-Fi off when you're not using it",
+      "impacto": "bajo",
+      "esfuerzo": "medio",
+      "tiempo": "habit",
+      "para": "paranoico",
+      "texto": "The NSA recommends it at a minimum for its audience, along with turning off Bluetooth and NFC. For most people, cleaning up saved open networks is enough.",
+      "pasos": {
+        "Away from home": [
+          "Turn it off in **Settings > Wi-Fi**. On an iPhone, the Control Center button only disconnects you from the network and pauses auto-join until a condition is met, such as a restart or 5 a.m. local time.",
+          "On Android, also turn off the option that turns Wi-Fi on automatically near saved networks, in Network preferences."
+        ]
+      }
+    }
+  ],
+  "comprobar": [
+    {
+      "titulo": "Count your saved open networks",
+      "texto": "On an iPhone, **Settings > Wi-Fi > Edit** shows every known network: look for ones from places you passed through, like hotels, airports, trains, or coffee shops. On Android, in **Settings > Network & internet > Internet**, nearby networks you already have are labeled as saved."
+    },
+    {
+      "titulo": "Check what you're connected to before opening your browser",
+      "texto": "In a public place, check the exact network name the venue gives you. If you see two networks with the same name, or one with an almost identical name, ask before you connect."
+    },
+    {
+      "titulo": "Check your laptop",
+      "texto": "Laptops save networks too. On a Mac, **System Settings > Wi-Fi > Advanced** shows the full list."
+    }
+  ],
+  "innecesario": [
+    {
+      "titulo": "Giving up on hotel Wi-Fi",
+      "texto": "With HTTPS, which is the norm today, browsing on public Wi-Fi is usually safe. Use it sensibly and forget it when you leave."
+    },
+    {
+      "titulo": "Deleting your home or family Wi-Fi",
+      "texto": "Those have passwords: nobody can imitate them without knowing the password. Having them join automatically is exactly what you want."
+    },
+    {
+      "titulo": "Installing an app to \"detect\" fake networks",
+      "texto": "You don't need one. Forgetting open networks and never typing passwords into Wi-Fi sign-in pages covers what matters."
+    },
+    {
+      "titulo": "Resetting your phone's network settings",
+      "texto": "It wipes every saved network, including the good ones, along with other connection settings. Removing the open ones one by one is enough."
+    }
+  ],
+  "mito": {
+    "mito": "\"If the Wi-Fi has the same name as the hotel's, it's the hotel's.\"",
+    "realidad": "A network name is just a label anyone can copy. A malicious actor can set up a fake access point, an evil twin, that mimics the expected public Wi-Fi, which can give that actor access to all data sent over the network.",
+    "fuente": {
+      "titulo": "NSA: Securing Wireless Devices in Public Settings",
+      "url": "https://www.nsa.gov/Press-Room/News-Highlights/Article/Article/2711968/nsa-issues-guidance-on-securing-wireless-devices-in-public-settings"
+    }
+  },
+  "tecnico": [
+    {
+      "titulo": "Why an open network can't be authenticated",
+      "parrafos": [
+        "In WPA2-Personal and WPA3-Personal, client and access point authenticate each other with the shared key (the 4-way handshake in WPA2, SAE in WPA3). An access point that doesn't know the key can't complete the exchange, so it can't impersonate the network. On an open network there is no key: the client identifies the network only by its SSID and security type, which are trivial to copy.",
+        "Watch out for networks whose password is **shared publicly**, like the one printed on your room key card: anyone who knows it can stand up a twin your phone will accept. Real access point authentication only exists with WPA-Enterprise when the client validates the server certificate."
+      ]
+    },
+    {
+      "titulo": "OWE and Wi-Fi Enhanced Open",
+      "parrafos": [
+        "Modern open networks can use OWE (Opportunistic Wireless Encryption, RFC 8110, marketed as Wi-Fi Enhanced Open), which encrypts each client's traffic even without a password. It stops a passive listener from reading traffic, but the RFC itself is clear: it's opportunistic encryption **with no authentication**, so an evil twin can offer OWE too. These networks are also still shown without a lock icon.",
+        "That's why the defense stays on the client: don't keep open networks saved with auto-join, and rely on end-to-end encryption (TLS) in apps and websites."
+      ]
+    },
+    {
+      "titulo": "Scans, hidden networks, and MAC addresses",
+      "parrafos": [
+        "To find networks, your phone listens for access point beacons and sends probe requests. If a saved network is **hidden**, the device has to ask for it by name, which reveals that SSID to anyone listening; hence Apple's warning about hidden networks.",
+        "Since Android 10, Android uses a persistent randomized MAC per network profile by default, and since Android 12 a non-persistent one, re-randomized at the start of a connection under certain conditions, for some open networks. iOS 18 adds Rotating mode, which changes the address every two weeks and is the default on networks with weak or no security."
+      ]
+    }
+  ],
+  "glosario": {
+    "red-abierta": [
+      "Open network",
+      "A Wi-Fi network that doesn't require a password. Your device recognizes it by its name alone."
+    ],
+    "gemelo-malvado": [
+      "Evil twin",
+      "A fake access point that copies the name of a legitimate Wi-Fi network so devices connect to it."
+    ],
+    "ssid": [
+      "SSID",
+      "A Wi-Fi network's name, the one you see in the list of available networks."
+    ],
+    "portal-cautivo": [
+      "Captive portal",
+      "A page that appears when you join some public Wi-Fi networks, where you accept terms or identify yourself before browsing."
+    ],
+    "mac-aleatoria": [
+      "Private Wi-Fi address",
+      "A network (MAC) address your phone makes up for each network instead of using the device's fixed one, so it's harder to track from one network to the next."
+    ]
+  },
+  "fuentes": [
+    {
+      "titulo": "NSA: Securing Wireless Devices in Public Settings",
+      "url": "https://www.nsa.gov/Press-Room/News-Highlights/Article/Article/2711968/nsa-issues-guidance-on-securing-wireless-devices-in-public-settings"
+    },
+    {
+      "titulo": "FTC: Are Public Wi-Fi Networks Safe? What You Need To Know",
+      "url": "https://consumer.ftc.gov/articles/are-public-wi-fi-networks-safe-what-you-need-know"
+    },
+    {
+      "titulo": "Apple: How to forget a Wi-Fi network on iPhone, iPad, Mac, or Apple Vision Pro",
+      "url": "https://support.apple.com/102480"
+    },
+    {
+      "titulo": "Apple: How Apple devices decide which known wireless networks to auto-join",
+      "url": "https://support.apple.com/102169"
+    },
+    {
+      "titulo": "Apple: Use private Wi-Fi addresses on Apple devices",
+      "url": "https://support.apple.com/en-us/102509"
+    },
+    {
+      "titulo": "Apple: Recommended settings for Wi-Fi routers and access points",
+      "url": "https://support.apple.com/102766"
+    },
+    {
+      "titulo": "Apple: Use Bluetooth and Wi-Fi in Control Center",
+      "url": "https://support.apple.com/102412"
+    },
+    {
+      "titulo": "Google: Connect to Wi-Fi networks on your Android device",
+      "url": "https://support.google.com/android/answer/9075847?hl=en"
+    },
+    {
+      "titulo": "Android Open Source Project: MAC randomization behavior",
+      "url": "https://source.android.com/docs/core/connect/wifi-mac-randomization-behavior"
+    },
+    {
+      "titulo": "Samsung: What to do when Wi-Fi appears to be not connecting on your Galaxy device",
+      "url": "https://www.samsung.com/uk/support/mobile-devices/wifi-connection-issue-samsung-galaxy-device/"
+    },
+    {
+      "titulo": "IETF RFC 8110: Opportunistic Wireless Encryption",
+      "url": "https://www.rfc-editor.org/rfc/rfc8110.html"
+    }
+  ]
+}

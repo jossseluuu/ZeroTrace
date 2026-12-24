@@ -6,7 +6,15 @@
   <atom:link href="https://jossseluuu.github.io/ZeroTrace/en/feed.xml" rel="self" type="application/rss+xml"/>
   <description>A daily cybersecurity newsletter: one concrete concept a day, for beginners and for those who want to go deeper.</description>
   <language>en-US</language>
-  <lastBuildDate>Wed, 23 Dec 2026 11:02:16 +0100</lastBuildDate>
+  <lastBuildDate>Thu, 24 Dec 2026 09:39:36 +0100</lastBuildDate>
+  <item>
+    <title>The open hotel or airport Wi-Fi you used this holiday will reconnect on its own: forget it when you get home</title>
+    <link>https://jossseluuu.github.io/ZeroTrace/en/editions/2026/12/2026-12-24.html</link>
+    <guid isPermaLink="true">https://jossseluuu.github.io/ZeroTrace/en/editions/2026/12/2026-12-24.html</guid>
+    <pubDate>Thu, 24 Dec 2026 07:40:00 +0100</pubDate>
+    <category>Smartphones</category>
+    <description>Your phone remembers the networks you join and reconnects as soon as it sees the same name. On an open network, anyone can copy that name. What can really happen, why you don&#x27;t need to fear every public Wi-Fi, and the two-minute cleanup that fixes it. — Heads-up: Keycloak: critical flaw lets an external account log in as an administrator; possible attacks under investigation | Heads-up: LastPass: fake emails about your authenticator or emergency access try to steal your master password and code | Heads-up: Forgejo: critical flaw exposes repository secrets through Forgejo Actions, already exploited</description>
+  </item>
   <item>
     <title>At the airport, charge your phone with your own adapter in a wall outlet: public USB ports carry data too</title>
     <link>https://jossseluuu.github.io/ZeroTrace/en/editions/2026/12/2026-12-23.html</link>
@@ -238,14 +246,6 @@
     <pubDate>Wed, 25 Nov 2026 07:40:00 +0100</pubDate>
     <category>Desktop computers</category>
     <description>What changed in Windows Secure Boot, why your computer still starts the same even if it isn&#x27;t sorted yet, how to check in a minute, and what you don&#x27;t need to touch. — Critical: Drupal: highly critical installer flaw lets attackers take over sites, already exploited | Heads-up: Firefox 161 fixes 110 flaws, 59 of them high impact</description>
-  </item>
-  <item>
-    <title>Your phone carries a number for tracking you across ads (and you can take it away)</title>
-    <link>https://jossseluuu.github.io/ZeroTrace/en/editions/2026/11/2026-11-24.html</link>
-    <guid isPermaLink="true">https://jossseluuu.github.io/ZeroTrace/en/editions/2026/11/2026-11-24.html</guid>
-    <pubDate>Tue, 24 Nov 2026 07:40:00 +0100</pubDate>
-    <category>Habits and privacy</category>
-    <description>Android and iPhone give each phone an advertising identifier that apps share. Deleting or denying it takes two minutes and cuts a big chunk of cross-app tracking, without breaking anything. — Heads-up: Chrome 158 gets an update that fixes a critical flaw</description>
   </item>
 </channel>
 </rss>

@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-fZdrHzD+3EXvMvYRCy3F7Uswl8Pn/SJBLml3OJDHNQM='; script-src 'sha256-oxRmiRzC5fbd4cIYwolb1oCJ0HBxeyts7gXYEEf06dw='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Your phone remembers the networks you join and reconnects as soon as it sees the same name. On an open network, anyone can copy that name. What can really happen, why you don&#x27;t need to fear every public Wi-Fi, and the two-minute cleanup that fixes it.">
+<title>The open hotel or airport Wi-Fi you used this holiday will reconnect on its own: forget it when you get home · ZeroTrace</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%279%27 width=%2714%27 height=%2732%27 rx=%277%27 fill=%27%231a2233%27/%3E%3Ccircle cx=%2716%27 cy=%277%27 r=%274%27 fill=%27%23e0402f%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%274%27 fill=%27%23f0a817%27/%3E%3Ccircle cx=%2716%27 cy=%2725%27 r=%274%27 fill=%27%232fbf78%27/%3E%3C/svg%3E">
+<link rel="alternate" hreflang="es" href="../../../../es/ediciones/2026/12/2026-12-24.html">
+<link rel="alternate" type="application/rss+xml" title="ZeroTrace" href="../../../feed.xml">
+<style>
+:root{--paper:#f2f4f7;--surface:#fff;--sunken:#e8ecf2;--ink:#1a2233;--muted:#5a6578;--line:#d9dee6;
+--accent:#2445c8;--accent-soft:#e3e8fb;--rojo:#c33b2e;--rojo-soft:#fae6e3;--amarillo:#a86d00;--amarillo-soft:#fbefd6;
+--verde:#23855a;--verde-soft:#ddf1e6;--lamp-off:#2b3446;--housing:#1a2233;
+--serif:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;
+--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+--mono:ui-monospace,"SF Mono","Cascadia Mono",Consolas,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0f1626;--surface:#172036;--sunken:#1d2740;
+--ink:#e7ebf3;--muted:#9aa6bc;--line:#2a3552;--accent:#93a8ff;--accent-soft:#1f2b52;--rojo:#ff8577;--rojo-soft:#3b1c22;
+--amarillo:#f2be4e;--amarillo-soft:#3a2d14;--verde:#5fd39a;--verde-soft:#123327;--lamp-off:#243049;--housing:#0a0f1b;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0f1626;--surface:#172036;--sunken:#1d2740;--ink:#e7ebf3;--muted:#9aa6bc;--line:#2a3552;
+--accent:#93a8ff;--accent-soft:#1f2b52;--rojo:#ff8577;--rojo-soft:#3b1c22;--amarillo:#f2be4e;--amarillo-soft:#3a2d14;
+--verde:#5fd39a;--verde-soft:#123327;--lamp-off:#243049;--housing:#0a0f1b;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans)}
+a{color:var(--accent);text-underline-offset:3px}
+code{font:.86em var(--mono);background:var(--sunken);padding:.12em .38em;border-radius:4px;white-space:nowrap}
+strong{font-weight:650}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.measure{max-width:44rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* barra superior */
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 90%,transparent);
+backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:10px;min-height:56px;flex-wrap:wrap;padding-block:6px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.03em;font-size:1.08rem;color:var(--ink);text-decoration:none;margin-right:auto}
+.brand i{display:inline-grid;grid-auto-flow:row;gap:2px;padding:3px;border-radius:5px;background:var(--housing)}
+.brand i b{width:5px;height:5px;border-radius:50%;background:var(--lamp-off)}
+.brand i b.on{background:var(--amarillo)}
+.nav{display:flex;gap:14px;font-size:.88rem;margin-right:6px}
+.nav a{color:var(--muted);text-decoration:none}.nav a:hover,.nav a[aria-current]{color:var(--ink)}
+.controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--surface)}
+.seg button{border:0;background:none;color:var(--muted);font:600 .8rem var(--sans);padding:5px 10px;border-radius:6px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 .8rem var(--sans);
+padding:6px 10px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+
+/* cabecera de la edición */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center;padding:48px 0 28px}
+.hero .date{color:var(--muted);font-size:.92rem;margin:0}
+.hero h1{font-size:clamp(2rem,5.2vw,3.3rem);line-height:1.05;letter-spacing:-.035em;font-weight:800;margin:12px 0 14px;text-wrap:balance}
+.hero .sub{font:1.2rem/1.5 var(--serif);color:var(--muted);margin:0 0 18px;max-width:38rem;text-wrap:pretty}
+.facts{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-size:.88rem;margin:0;padding:0;list-style:none}
+.facts li{display:flex;gap:6px;align-items:center}
+
+/* el semáforo: la pieza característica */
+.light{display:flex;flex-direction:column;align-items:center;gap:12px}
+.housing{background:var(--housing);border-radius:28px;padding:14px;display:grid;gap:12px;
+box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 18px 40px -18px rgba(10,20,40,.55)}
+.lamp{width:46px;height:46px;border-radius:50%;background:var(--lamp-off)}
+.lamp.on.rojo{background:radial-gradient(circle at 35% 35%,#ffb3a8,#e0402f 60%,#a5281c);box-shadow:0 0 22px 4px rgba(224,64,47,.55)}
+.lamp.on.amarillo{background:radial-gradient(circle at 35% 35%,#ffe7a6,#f0a817 60%,#b97800);box-shadow:0 0 22px 4px rgba(240,168,23,.5)}
+.lamp.on.verde{background:radial-gradient(circle at 35% 35%,#b7f5d2,#2fbf78 60%,#1a8150);box-shadow:0 0 22px 4px rgba(47,191,120,.45)}
+.light .label{font-weight:700;font-size:.95rem;text-align:center}
+
+/* secciones */
+main section{padding:30px 0;border-top:1px solid var(--line)}
+main section:first-of-type{border-top:0}
+h2{font-size:1.4rem;letter-spacing:-.02em;line-height:1.2;margin:0 0 6px;font-weight:750}
+.lede{color:var(--muted);margin:0 0 18px;max-width:44rem}
+h3{font-size:1.08rem;letter-spacing:-.01em;margin:24px 0 6px;font-weight:700}
+.prose p{font:1.075rem/1.72 var(--serif);margin:0 0 14px;max-width:44rem;text-wrap:pretty}
+.deep-tag{display:inline-block;font:600 .72rem var(--sans);color:var(--accent);background:var(--accent-soft);
+border-radius:4px;padding:2px 7px;margin-left:8px;vertical-align:3px}
+[data-level="basic"] .deep{display:none!important}
+
+/* alertas */
+.alertas{display:grid;gap:12px}
+.alerta{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:6px 12px 12px 6px;padding:16px 20px}
+.alerta.rojo{border-left-color:var(--rojo)}.alerta.amarillo{border-left-color:var(--amarillo)}.alerta.verde{border-left-color:var(--verde)}
+.alerta header{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;margin-bottom:8px}
+.alerta h3{margin:0;font-size:1.05rem}
+.pill{font:700 .72rem var(--sans);padding:2px 8px;border-radius:99px}
+.pill.rojo{background:var(--rojo-soft);color:var(--rojo)}.pill.amarillo{background:var(--amarillo-soft);color:var(--amarillo)}
+.pill.verde{background:var(--verde-soft);color:var(--verde)}
+.alerta dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0;font-size:.95rem}
+.alerta dt{color:var(--muted)}.alerta dd{margin:0}
+.cves{display:flex;flex-wrap:wrap;gap:4px}
+.src{font-size:.84rem;color:var(--muted);margin:10px 0 0}
+.src a{color:var(--muted)}
+.calma{background:var(--verde-soft);border-radius:12px;padding:18px 20px}
+.calma p{margin:4px 0}
+.nota{font-size:.85rem;color:var(--muted);margin:14px 0 0}
+
+/* en pocas palabras */
+.resumen{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:start}
+.esencial{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.esencial h3{margin:0 0 10px}
+.esencial ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.esencial li{padding-left:28px;position:relative;font-weight:600;line-height:1.45}
+.esencial li::before{content:"";position:absolute;left:0;top:.2em;width:16px;height:16px;border-radius:50%;
+background:var(--verde-soft);box-shadow:inset 0 0 0 5px var(--verde)}
+.riesgo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:22px}
+.medidor{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.medidor .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:700}
+.barras{display:grid;grid-template-columns:repeat(3,22px);gap:3px}
+.barras i{height:8px;border-radius:2px;background:var(--sunken)}
+.barras.bajo i:nth-child(-n+1),.barras.medio i:nth-child(-n+2),.barras.alto i{background:var(--ink)}
+.medidor p{margin:0;font-size:.93rem;color:var(--muted)}
+
+/* ataque paso a paso (es una secuencia real) */
+.pasos-ataque{list-style:none;margin:0;padding:0;counter-reset:p;max-width:44rem}
+.pasos-ataque li{counter-increment:p;position:relative;padding:0 0 20px 52px}
+.pasos-ataque li::before{content:counter(p);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;
+display:grid;place-items:center;font-weight:800;background:var(--surface);border:2px solid var(--rojo);color:var(--rojo)}
+.pasos-ataque li:not(:last-child)::after{content:"";position:absolute;left:15px;top:34px;bottom:2px;width:2px;background:var(--line)}
+.pasos-ataque strong{display:block;margin-bottom:2px}
+.pasos-ataque p{margin:0;font:1rem/1.65 var(--serif)}
+
+.puede{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.puede > div{border-radius:12px;padding:16px 20px}
+.puede .si{background:var(--rojo-soft)}.puede .no{background:var(--verde-soft)}
+.puede h3{margin:0 0 8px}
+.puede ul{margin:0;padding-left:18px;display:grid;gap:6px}
+
+/* medidas */
+.medidas{display:grid;gap:14px}
+.medida{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.medida h3{margin:0 0 6px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:0;list-style:none}
+.badges li{font-size:.78rem;border-radius:4px;padding:2px 8px;background:var(--sunken);color:var(--muted)}
+.badges li.alto{background:var(--accent-soft);color:var(--accent);font-weight:650}
+.medida > p{margin:0 0 12px;max-width:44rem}
+.plataformas{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.plataforma{background:var(--sunken);border-radius:8px;padding:10px 14px}
+.plataforma h4{margin:0 0 4px;font-size:.84rem;color:var(--muted)}
+.plataforma ol{margin:0;padding-left:20px;font-size:.94rem;display:grid;gap:3px}
+
+.filas{display:grid;gap:0;max-width:52rem}
+.fila{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--line)}
+.fila:last-child{border-bottom:0}
+.fila h3{margin:0;font-size:1rem}.fila p{margin:0}
+
+.mito{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.mito > div{border-radius:12px;padding:16px 20px;background:var(--surface);border:1px solid var(--line)}
+.mito h3{margin:0 0 6px;font-size:.9rem;color:var(--muted);font-weight:600}
+.mito .creencia p{font:italic 1.15rem/1.5 var(--serif);margin:0}
+.mito .hecho{border-color:var(--verde)}
+
+.tecnico{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-top:6px}
+.tecnico h3:first-child{margin-top:0}
+
+/* glosario */
+.term{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:help;border-bottom:1.5px dotted var(--accent);line-height:inherit}
+[popover].gl-pop{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;
+padding:16px 18px;max-width:min(360px,calc(100vw - 32px));box-shadow:0 18px 50px rgba(0,0,0,.3);font-size:.96rem;line-height:1.5}
+[popover].gl-pop::backdrop{background:rgba(10,15,27,.2)}
+.gl-pop strong{display:block;margin-bottom:4px}
+dl.glos{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:10px 18px;margin:0;max-width:52rem}
+dl.glos dt{font-weight:700}dl.glos dd{margin:0;color:var(--muted)}
+.fuentes{padding-left:20px;font-size:.93rem;display:grid;gap:4px}
+
+footer{border-top:1px solid var(--line);margin-top:24px;padding:24px 0 44px;font-size:.84rem;color:var(--muted)}
+footer p{margin:4px 0}
+
+/* archivo y registro */
+.page-head{padding:44px 0 18px}
+.page-head h1{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.035em;line-height:1.05;margin:0 0 10px;font-weight:800}
+.page-head p{color:var(--muted);margin:0;max-width:40rem;font:1.1rem/1.5 var(--serif)}
+.contadores{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.contadores li{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:5px 12px 5px 6px;font-size:.88rem}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.dot.rojo{background:var(--rojo)}.dot.amarillo{background:var(--amarillo)}.dot.verde{background:var(--verde)}
+.filters{display:grid;gap:10px;margin:18px 0 8px;grid-template-columns:minmax(0,1fr) auto}
+.filters input,.filters select{width:100%;font:inherit;font-size:.95rem;padding:10px 14px;border-radius:10px;
+border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;grid-column:1/-1}
+.chips button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:99px;
+padding:5px 12px;font:600 .82rem var(--sans);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.lista{display:grid;gap:12px;padding:0;margin:14px 0;list-style:none}
+.lista a.entrada{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;text-decoration:none;color:var(--ink);
+background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.lista a.entrada:hover{border-color:var(--accent)}
+.mini{background:var(--housing);border-radius:10px;padding:5px;display:grid;gap:4px}
+.mini b{width:12px;height:12px;border-radius:50%;background:var(--lamp-off)}
+.mini b.on.rojo{background:#e0402f}.mini b.on.amarillo{background:#f0a817}.mini b.on.verde{background:#2fbf78}
+.lista h2{font-size:1.15rem;margin:2px 0 4px}
+.lista p{margin:0;color:var(--muted);font-size:.94rem}
+.lista .meta{font-size:.84rem;color:var(--muted);display:flex;gap:6px 14px;flex-wrap:wrap}
+.grupo{margin:22px 0 0}
+.grupo > h2{font-size:1rem;color:var(--muted);font-weight:650;margin:0 0 10px}
+.vacio{color:var(--muted);padding:30px 0}
+.langs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:24px 0 40px}
+.langs a{display:block;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.langs a:hover{border-color:var(--accent)}
+.langs strong{font-size:1.5rem;display:block}.langs span{color:var(--muted)}
+
+@media (max-width:760px){.hero{grid-template-columns:1fr;gap:22px;padding-top:28px}
+.light{flex-direction:row;justify-content:flex-start}.housing{grid-auto-flow:column;border-radius:22px;padding:10px}
+.lamp{width:30px;height:30px}.resumen{grid-template-columns:1fr}.fila{grid-template-columns:1fr;gap:4px}
+dl.glos{grid-template-columns:1fr;gap:2px}dl.glos dd{margin-bottom:10px}.filters{grid-template-columns:1fr}
+.nav{order:3;width:100%}.controls{flex-wrap:nowrap;gap:4px;width:100%}.seg button{padding:5px 8px}.btn{padding:6px 8px}.alerta dl{grid-template-columns:1fr}.alerta dd{margin-bottom:6px}}
+@media print{.topbar,.controls,.no-print,[popover],.filters{display:none!important}
+:root{--paper:#fff;--surface:#fff;--sunken:#f1f1f1}body{font-size:10.5pt;color:#000}
+[data-level="basic"] .deep{display:block!important}
+.medida,.alerta,.esencial,.medidor,.puede > div,.mito > div,.tecnico{break-inside:avoid;box-shadow:none}
+.lamp.on{box-shadow:none}a{color:#000}.fuentes a::after,.src a::after{content:" (" attr(href) ")";font-size:8.5pt;word-break:break-all}
+.term{border:0}main section{padding:14px 0}}
+</style>
+</head>
+<body data-level="basic">
+<div class="topbar"><div class="wrap">
+<a class="brand" href="../../../index.html"><i aria-hidden="true"><b></b><b class="on"></b><b></b></i>ZeroTrace</a>
+<nav class="nav" aria-label="ZeroTrace"><a href="../../../index.html">Editions</a>
+<a href="../../../alerts.html">Alert log</a></nav>
+<div class="controls"><div class="seg" role="group" aria-label="Reading level"><button type="button" data-level-btn="basic" aria-pressed="true">Basic</button><button type="button" data-level-btn="deep" aria-pressed="false">Deep dive</button></div>
+<div class="seg" role="group" aria-label="Theme">
+<button type="button" data-theme-btn="auto" aria-pressed="true" title="Automatic">A<span class="sr"> Automatic</span></button>
+<button type="button" data-theme-btn="light" aria-pressed="false" title="Light">☀︎<span class="sr"> Light</span></button>
+<button type="button" data-theme-btn="dark" aria-pressed="false" title="Dark">☾<span class="sr"> Dark</span></button></div>
+<button type="button" class="btn" data-print title="Print">⎙<span class="sr"> Print</span></button>
+<a class="btn" href="../../../../es/ediciones/2026/12/2026-12-24.html" hreflang="es">Español</a>
+</div></div></div>
+<main class="wrap">
+<header class="hero">
+<div><p class="date">Thursday, December 24, 2026 · 📱 Smartphones</p>
+<h1>The open hotel or airport Wi-Fi you used this holiday will reconnect on its own: forget it when you get home</h1><p class="sub">Your phone remembers the networks you join and reconnects as soon as it sees the same name. On an open network, anyone can copy that name. What can really happen, why you don't need to fear every public Wi-Fi, and the two-minute cleanup that fixes it.</p>
+<ul class="facts"><li>Reading time: 3 min · Deep dive: 9 min</li><li>📱 Smartphone</li><li>📲 Tablet</li><li>💻 Laptop</li></ul></div>
+<div class="light" role="img" aria-label="Today's status: Heads-up day"><div class="housing"><div class="lamp rojo"></div><div class="lamp amarillo on"></div><div class="lamp verde"></div></div>
+<div class="label">Heads-up day</div></div>
+</header>
+
+<section aria-labelledby="s-sem"><h2 id="s-sem">Today's status</h2><div class="alertas"><article class="alerta amarillo" id="2026-12-24-keycloak-broker">
+<header><span class="pill amarillo">Heads-up</span><h3>Keycloak: critical flaw lets an external account log in as an administrator; possible attacks under investigation</h3></header>
+<dl><dt>Who it affects</dt><dd>Organizations running <strong>Keycloak</strong> with sign-in through external identity providers (identity brokering): Keycloak 26.8.2, Red Hat build of Keycloak 26.4 and 26.6, and Red Hat Single Sign-On 7.6.</dd>
+<dt>What to do</dt><dd>Update to <strong>Keycloak 26.8.3</strong> or later (the latest is 26.8.4, released December 21). For Red Hat build of Keycloak 26.4, the fixed version is <strong>26.4.19</strong>. Then review recent administrator sign-ins.</dd>
+<dt class="deep">Details</dt><dd class="deep">The flaw (CVSS 9.6) is in the identity provider broker login flow: Keycloak marks the flow as finished without tracking which user completed it. An attacker with a valid account at that provider can switch the session's active user and log in as any local user, including realm administrators, without their password or MFA. Keycloak fixed it on December 15, and CERT-EU issued an advisory on December 17. According to BleepingComputer (December 20), incident responders are investigating attacks where the flaw is suspected of providing initial access, though this hasn't been confirmed.<div class="cves"><code>CVE-2026-127227</code></div></dd></dl>
+<p class="src"><a href="https://www.keycloak.org/2026/12/keycloak-2683-released" rel="noopener noreferrer">Keycloak: Keycloak 26.8.3 released</a> · <a href="https://cert.europa.eu/publications/security-advisories/2026-029" rel="noopener noreferrer">CERT-EU: Security Advisory 2026-029, Critical Vulnerability in Keycloak</a> · <a href="https://access.redhat.com/errata/RHSA-2026:115616" rel="noopener noreferrer">Red Hat: RHSA-2026:115616</a> · <a href="https://bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts" rel="noopener noreferrer">BleepingComputer: Critical Keycloak flaw reportedly exploited to hijack accounts</a></p></article><article class="alerta amarillo" id="2026-12-24-lastpass-phishing">
+<header><span class="pill amarillo">Heads-up</span><h3>LastPass: fake emails about your authenticator or emergency access try to steal your master password and code</h3></header>
+<dl><dt>Who it affects</dt><dd><strong>LastPass</strong> users. Since December 16, emails showing the name "LastPass" have been going out with subjects like "Your authenticator was disconnected" or "Emergency access request pending."</dd>
+<dt>What to do</dt><dd>Don't click the button in the email. Go to LastPass by typing the address yourself or through its app, and check your security, recovery, and Emergency Access settings. If you already entered your master password or a code, change it from a different device, sign out of all sessions, and review your MFA settings.</dd>
+<dt class="deep">Details</dt><dd class="deep">According to LastPass (December 18), the emails come from real email provider accounts that were likely compromised, and lead to a fake "human" check and then to a copy of its sign-in page hosted at <code>lastpass.co.com</code>, not <code>lastpass.com</code>. The page asks for your master password and one-time code and relays them to the real service in real time, so an SMS or app code isn't enough to stop it. LastPass reminds users it will never ask for your master password and recommends passkeys or security keys, which don't work on a fake site.<div class="cves"></div></dd></dl>
+<p class="src"><a href="https://blog.lastpass.com/posts/limolane-phishing-campaign" rel="noopener noreferrer">LastPass: Limolane phishing campaign</a></p></article><article class="alerta amarillo" id="2026-12-24-forgejo-pull-request-target">
+<header><span class="pill amarillo">Heads-up</span><h3>Forgejo: critical flaw exposes repository secrets through Forgejo Actions, already exploited</h3></header>
+<dl><dt>Who it affects</dt><dd>Anyone self-hosting <strong>Forgejo</strong> with Forgejo Actions: versions before 15.0.15 and versions 16.0.0 through 17.0.4.</dd>
+<dt>What to do</dt><dd>Update to <strong>Forgejo 17.0.5</strong> or, on the LTS branch, <strong>15.0.15</strong>, both released December 23. If you have workflows that use <code>pull_request_target</code>, rotate the secrets in those repositories.</dd>
+<dt class="deep">Details</dt><dd class="deep">The flaw (CVSS 9.9) lets a signed-in user open a pull request with an unintended Git reference as its base branch and get their own workflow to run under the <code>pull_request_target</code> event, which has access to repository secrets. The CVE record says it was exploited in the wild in December 2026: according to Codeberg, a Forgejo contributor used it against the Forgejo organization on Codeberg, with no other users affected.<div class="cves"><code>CVE-2026-159194</code></div></dd></dl>
+<p class="src"><a href="https://www.cve.org/CVERecord?id=CVE-2026-159194" rel="noopener noreferrer">CVE: CVE-2026-159194 record</a> · <a href="https://forgejo.org/releases/" rel="noopener noreferrer">Forgejo: Releases</a></p></article></div><p class="nota">The day's color reflects the impact on the general public. Each alert has its own color for the people it affects. <a href="../../../alerts.html">See every alert we've issued</a>.</p></section>
+
+<section aria-labelledby="s-b"><h2 id="s-b">In a nutshell</h2>
+<div class="resumen"><div class="prose"><p>Every time you join a Wi-Fi network, your phone <strong>saves</strong> it so it won't have to ask again. That's handy at home, but it also saves the free airport Wi-Fi, the hotel network, and the coffee shop. And to recognize them, it looks at just one thing: <strong>the network name</strong>.</p><p>The problem is <button type="button" class="term" popovertarget="g-red-abierta">open networks</button>, the ones with no password. Anyone with a phone or a cheap gadget can create a network with exactly the same name as the hotel's. That's called an <button type="button" class="term" popovertarget="g-gemelo-malvado">evil twin</button>. If your phone has that name saved and auto-join is on, <strong>it will connect by itself</strong>, without asking, and everything you send will pass through that person's device. The NSA describes it this way: a fake access point that mimics the public Wi-Fi people expect to find.</p><p>You don't need to fear every public Wi-Fi: almost every website and app encrypts its traffic today, and the FTC says that connecting through public Wi-Fi is usually safe. But encryption doesn't cover everything, and a fake network can show you a page that looks like the hotel's sign-in page and ask for your email and password. So when you get back from your trip, <strong>forget the open networks you used</strong>. It takes two minutes.</p></div>
+<aside class="esencial"><h3>The essentials</h3><ul><li>When you get home from a trip, delete ("forget") the open Wi-Fi networks you won't use again.</li><li>If you'll go back to that place, on an iPhone you can just turn off Auto-Join.</li><li>If free Wi-Fi asks for your email or social media password to "give you access," don't type it.</li><li>For banking or shopping in a public place, use cellular data.</li></ul></aside></div>
+<h3>Real-world risk</h3><div class="riesgo"><div class="medidor"><div class="top"><span>Likelihood: low</span>
+<span class="barras bajo" aria-hidden="true"><i></i><i></i><i></i></span></div><p>Someone has to set up a network with the same name right where you are, and your phone has to have it saved. It's easy to do, but it isn't a mass attack: it happens in specific places with lots of people passing through, like airports, train stations, and hotels.</p></div><div class="medidor"><div class="top"><span>Impact: medium</span>
+<span class="barras medio" aria-hidden="true"><i></i><i></i><i></i></span></div><p>If you connect, the attacker can see which sites you connect to, show you fake sign-in pages, and read whatever an app sends unencrypted. They can't read HTTPS-encrypted traffic, which is most of it, unless you accept a certificate warning or type your details in yourself.</p></div></div></section>
+
+<section class="deep" aria-labelledby="s-c"><h2 id="s-c">How it works</h2><div class="prose"><h3>How your phone decides which Wi-Fi to join</h3><p>Your phone keeps a profile for each network: the name (the <button type="button" class="term" popovertarget="g-ssid">SSID</button>), the security type and, if it has one, the password. When Wi-Fi is on, it scans its surroundings and, if it sees a network whose name and security match a saved profile, it joins on its own. Google puts it this way for Android: when Wi-Fi is on, your device automatically connects to nearby saved networks.</p><p>Apple publishes its criteria: among known networks it prefers the ones you use most, private networks over public ones, and the most secure ones (WPA Enterprise, WPA Personal, WEP, and open networks last). It adds a useful rule: <strong>an iPhone won't auto-join an open network that you haven't joined manually in the past two weeks</strong>. That's why the risk is concentrated in the networks you used on your latest trip.</p><h3>Why an open network is so easy to imitate</h3><p>On a password-protected network (WPA2 or WPA3), your phone and the router prove to each other that they both know the key before they talk. Someone who doesn't know it can't impersonate that network. On an open network there's nothing to prove: <strong>the name is just a label</strong>, and anyone can broadcast it.</p><p>The NSA describes this in its guidance on using devices in public settings: an attacker can set up a fake access point, an evil twin, that mimics the expected public Wi-Fi, and gain access to all data sent over that network. Its recommendations include disabling Wi-Fi auto-connect, "forgetting" the access point when you're done with it, and deleting unused Wi-Fi networks.</p><h3>What encryption protects and what it doesn't</h3><p>Most of what your phone does is encrypted with HTTPS or similar protocols: even if it passes through the attacker's device, they only see unreadable data. That's why the FTC says that, thanks to widespread encryption, connecting through public Wi-Fi is usually safe.</p><p>What's left exposed is smaller, but real: <strong>which sites you connect to</strong> (if your phone doesn't use encrypted DNS), whatever an older app sends unencrypted and, above all, <strong>whatever you type</strong> into a page the attacker controls. The most common trap is a fake <button type="button" class="term" popovertarget="g-portal-cautivo">captive portal</button> that looks like the hotel's and asks you to "sign in with your email" or a social media account.</p><h3>What your phone already does for you</h3><p>Today's phones use a different <button type="button" class="term" popovertarget="g-mac-aleatoria">private Wi-Fi address</button> for each network instead of the device's fixed hardware address. Apple explains that a fixed address allows a kind of tracking of the device's activity and location over time; since iOS 18, on networks with weak or no security, the private address <strong>rotates every two weeks</strong> by default. Android has used randomized addresses by default since Android 10.</p><p>That makes it harder to track you from one network to the next, but it doesn't stop your phone from auto-joining an evil twin. For that, what works is not keeping open networks you don't need.</p></div></section>
+
+<section class="deep" aria-labelledby="s-a"><h2 id="s-a">What an attack looks like</h2><ol class="pasos-ataque"><li><strong>Picks the spot</strong><p>The attacker sets up in an airport, a train station, or a hotel lobby, where lots of people already have the venue's free Wi-Fi saved.</p></li><li><strong>Copies the name</strong><p>They create an open network with the same name as the official one. No password is needed because the real one doesn't have one either.</p></li><li><strong>Your phone joins by itself</strong><p>Your phone, screen off in your pocket, sees a name it knows and connects without asking. From then on, your traffic flows through the attacker's device.</p></li><li><strong>Shows you a sign-in page</strong><p>When you open your browser, a page appears that looks like the hotel's or the airport's and asks you to "sign in" with your email, a social media account, or a card to keep browsing.</p></li><li><strong>Keeps what you type</strong><p>If you enter your details, they have them. If you don't, they can only see which sites you connect to and the little that travels unencrypted.</p></li></ol></section>
+
+<section class="deep" aria-labelledby="s-p"><h2 id="s-p">What an attacker can and can't do</h2>
+<div class="puede"><div class="si"><h3>Can</h3><ul><li>Get your phone to join their network if you have it saved with auto-join on.</li><li>See which sites and services you connect to if your phone doesn't use encrypted DNS.</li><li>Show you fake Wi-Fi sign-in pages to ask for passwords or payment details.</li><li>Read or change whatever an app sends unencrypted.</li></ul></div><div class="no"><h3>Can't</h3><ul><li>Read what you send over HTTPS (banking, email, or most apps) without your browser warning you about an invalid certificate.</li><li>Impersonate your home Wi-Fi or any other password-protected network without knowing that password.</li><li>Learn your passwords unless you type them into their page.</li><li>Stay connected to your phone once you're out of range of their network.</li></ul></div></div></section>
+
+<section aria-labelledby="s-m"><h2 id="s-m">What to do</h2><div class="medidas"><article class="medida"><h3>When you get home, forget the open networks</h3>
+<ul class="badges"><li class="alto">Impact: high</li><li>Effort: low</li>
+<li>⏱ 3 min</li><li>For: everyone</li></ul>
+<p>This is the step that removes the problem: if your phone doesn't remember the network, it won't auto-join a copy of it. Keep your home, work, and family networks.</p><div class="plataformas"><div class="plataforma"><h4>iPhone / iPad</h4><ol><li>Open <strong>Settings &gt; Wi-Fi</strong> and tap <strong>Edit</strong> in the corner to see known networks.</li><li>Tap the <strong>More Info</strong> button next to the network, then <strong>Forget This Network</strong>, and confirm with <strong>Forget</strong>.</li><li>If you use iCloud Keychain, it's removed from your other Apple devices too.</li></ol></div><div class="plataforma"><h4>Android</h4><ol><li>Open <strong>Settings &gt; Network &amp; internet &gt; Internet</strong>.</li><li>Touch and hold the saved network and tap <strong>Forget</strong>.</li></ol></div><div class="plataforma"><h4>Samsung Galaxy</h4><ol><li>Open <strong>Settings &gt; Connections &gt; Wi-Fi</strong>, press and hold the network, and tap <strong>Forget network</strong>.</li></ol></div><div class="plataforma"><h4>Mac</h4><ol><li><strong>System Settings &gt; Wi-Fi</strong>, scroll down, and click <strong>Advanced</strong>.</li><li>Next to the network, click <strong>More Options &gt; Remove From List</strong>, then confirm with <strong>Forget</strong>.</li></ol></div></div></article><article class="medida"><h3>If you'll go back, just turn off Auto-Join</h3>
+<ul class="badges"><li class="medio">Impact: medium</li><li>Effort: low</li>
+<li>⏱ 1 min</li><li>For: everyone</li></ul>
+<p>For the gym or library Wi-Fi you use often: your iPhone keeps the network, but only joins when you choose it.</p><div class="plataformas"><div class="plataforma"><h4>iPhone / iPad</h4><ol><li><strong>Settings &gt; Wi-Fi &gt; Edit</strong>, tap <strong>More Info</strong> next to the network, and turn off <strong>Auto-Join</strong>.</li></ol></div><div class="plataforma"><h4>Mac</h4><ol><li><strong>System Settings &gt; Wi-Fi &gt; Advanced</strong>, click <strong>More Options</strong> next to the network, and turn off <strong>Auto-Join</strong>.</li></ol></div></div></article><article class="medida"><h3>No free Wi-Fi needs your email password</h3>
+<ul class="badges"><li class="alto">Impact: high</li><li>Effort: low</li>
+<li>⏱ habit</li><li>For: everyone</li></ul>
+<p>This is what a fake network really exploits. A hotel may ask for your room number or a printed code, not your Google, Apple, or Instagram password.</p><div class="plataformas"><div class="plataforma"><h4>Always</h4><ol><li>If the sign-in page asks you to log in with your email or a social media account, close it.</li><li>If you see a certificate or "not secure" warning, don't accept it.</li></ol></div></div></article><article class="medida"><h3>For anything important, use cellular data</h3>
+<ul class="badges"><li class="medio">Impact: medium</li><li>Effort: low</li>
+<li>⏱ habit</li><li>For: everyone</li></ul>
+<p>With today's plans, checking your bank or paying over cellular usually costs little and saves you second-guessing. The NSA prefers a personal mobile hotspot over public Wi-Fi.</p><div class="plataformas"><div class="plataforma"><h4>In a public place</h4><ol><li>Turn off Wi-Fi for that transaction and turn it back on afterward.</li><li>If you need to connect your laptop, use your phone's hotspot instead of the venue's Wi-Fi.</li></ol></div></div></article><article class="medida deep"><h3>Keep your private Wi-Fi address on<span class="deep-tag">Deep-dive level</span></h3>
+<ul class="badges"><li class="medio">Impact: medium</li><li>Effort: low</li>
+<li>⏱ 1 min</li><li>For: advanced</li></ul>
+<p>It's on by default. You only need to check that you didn't turn it off for some network, and that open networks use Rotating.</p><div class="plataformas"><div class="plataforma"><h4>iPhone / iPad (iOS 18 or later)</h4><ol><li><strong>Settings &gt; Wi-Fi</strong>, tap <strong>More Info</strong> next to the network (or <strong>Edit</strong> if you aren't connected), then tap <strong>Private Wi-Fi Address</strong>.</li><li>Choose <strong>Rotating</strong> for open networks; <strong>Fixed</strong> is fine for home and work.</li></ol></div><div class="plataforma"><h4>Android</h4><ol><li>In the network's details, the privacy option should use a randomized MAC address, not the device MAC.</li></ol></div></div></article><article class="medida deep"><h3>Don't hide your home Wi-Fi name<span class="deep-tag">Deep-dive level</span></h3>
+<ul class="badges"><li class="bajo">Impact: low</li><li>Effort: low</li>
+<li>⏱ 5 min</li><li>For: advanced</li></ul>
+<p>It seems safer and it's the opposite: Apple says hiding the name doesn't conceal the network from detection or secure it, and it might expose information that can be used to identify you. What protects your Wi-Fi is WPA3 or WPA2 with a good password.</p><div class="plataformas"><div class="plataforma"><h4>On your router</h4><ol><li>In your router's admin page, disable the <strong>hidden network</strong> option and choose <strong>WPA3 Personal</strong> or <strong>WPA2/WPA3</strong> security.</li></ol></div></div></article><article class="medida deep"><h3>Turn Wi-Fi off when you're not using it<span class="deep-tag">Deep-dive level</span></h3>
+<ul class="badges"><li class="bajo">Impact: low</li><li>Effort: medium</li>
+<li>⏱ habit</li><li>For: paranoid</li></ul>
+<p>The NSA recommends it at a minimum for its audience, along with turning off Bluetooth and NFC. For most people, cleaning up saved open networks is enough.</p><div class="plataformas"><div class="plataforma"><h4>Away from home</h4><ol><li>Turn it off in <strong>Settings &gt; Wi-Fi</strong>. On an iPhone, the Control Center button only disconnects you from the network and pauses auto-join until a condition is met, such as a restart or 5 a.m. local time.</li><li>On Android, also turn off the option that turns Wi-Fi on automatically near saved networks, in Network preferences.</li></ol></div></div></article></div></section>
+
+<section aria-labelledby="s-v"><h2 id="s-v">Check it yourself</h2><div class="filas"><div class="fila"><h3>Count your saved open networks</h3><p>On an iPhone, <strong>Settings &gt; Wi-Fi &gt; Edit</strong> shows every known network: look for ones from places you passed through, like hotels, airports, trains, or coffee shops. On Android, in <strong>Settings &gt; Network &amp; internet &gt; Internet</strong>, nearby networks you already have are labeled as saved.</p></div><div class="fila"><h3>Check what you're connected to before opening your browser</h3><p>In a public place, check the exact network name the venue gives you. If you see two networks with the same name, or one with an almost identical name, ask before you connect.</p></div><div class="fila"><h3>Check your laptop</h3><p>Laptops save networks too. On a Mac, <strong>System Settings &gt; Wi-Fi &gt; Advanced</strong> shows the full list.</p></div></div></section>
+
+<section class="innecesario" aria-labelledby="s-n"><h2 id="s-n">What you don't need to do</h2><div class="filas"><div class="fila"><h3>Giving up on hotel Wi-Fi</h3><p>With HTTPS, which is the norm today, browsing on public Wi-Fi is usually safe. Use it sensibly and forget it when you leave.</p></div><div class="fila"><h3>Deleting your home or family Wi-Fi</h3><p>Those have passwords: nobody can imitate them without knowing the password. Having them join automatically is exactly what you want.</p></div><div class="fila"><h3>Installing an app to "detect" fake networks</h3><p>You don't need one. Forgetting open networks and never typing passwords into Wi-Fi sign-in pages covers what matters.</p></div><div class="fila"><h3>Resetting your phone's network settings</h3><p>It wipes every saved network, including the good ones, along with other connection settings. Removing the open ones one by one is enough.</p></div></div></section>
+
+<section aria-labelledby="s-mi"><h2 id="s-mi">Myth and reality</h2>
+<div class="mito"><div class="creencia"><h3>What people think</h3><p>"If the Wi-Fi has the same name as the hotel's, it's the hotel's."</p></div>
+<div class="hecho"><h3>What actually happens</h3><p>A network name is just a label anyone can copy. A malicious actor can set up a fake access point, an evil twin, that mimics the expected public Wi-Fi, which can give that actor access to all data sent over the network.</p><p class="src"><a href="https://www.nsa.gov/Press-Room/News-Highlights/Article/Article/2711968/nsa-issues-guidance-on-securing-wireless-devices-in-public-settings" rel="noopener noreferrer">NSA: Securing Wireless Devices in Public Settings</a></p></div></div></section>
+
+<section class="deep" aria-labelledby="s-t"><h2 id="s-t">For technical readers</h2><div class="tecnico prose"><h3>Why an open network can't be authenticated</h3><p>In WPA2-Personal and WPA3-Personal, client and access point authenticate each other with the shared key (the 4-way handshake in WPA2, SAE in WPA3). An access point that doesn't know the key can't complete the exchange, so it can't impersonate the network. On an open network there is no key: the client identifies the network only by its SSID and security type, which are trivial to copy.</p><p>Watch out for networks whose password is <strong>shared publicly</strong>, like the one printed on your room key card: anyone who knows it can stand up a twin your phone will accept. Real access point authentication only exists with WPA-Enterprise when the client validates the server certificate.</p><h3>OWE and Wi-Fi Enhanced Open</h3><p>Modern open networks can use OWE (Opportunistic Wireless Encryption, RFC 8110, marketed as Wi-Fi Enhanced Open), which encrypts each client's traffic even without a password. It stops a passive listener from reading traffic, but the RFC itself is clear: it's opportunistic encryption <strong>with no authentication</strong>, so an evil twin can offer OWE too. These networks are also still shown without a lock icon.</p><p>That's why the defense stays on the client: don't keep open networks saved with auto-join, and rely on end-to-end encryption (TLS) in apps and websites.</p><h3>Scans, hidden networks, and MAC addresses</h3><p>To find networks, your phone listens for access point beacons and sends probe requests. If a saved network is <strong>hidden</strong>, the device has to ask for it by name, which reveals that SSID to anyone listening; hence Apple's warning about hidden networks.</p><p>Since Android 10, Android uses a persistent randomized MAC per network profile by default, and since Android 12 a non-persistent one, re-randomized at the start of a connection under certain conditions, for some open networks. iOS 18 adds Rotating mode, which changes the address every two weeks and is the default on networks with weak or no security.</p></div></section>
+
+<section class="deep" id="glosario" aria-labelledby="s-g"><h2 id="s-g">Glossary</h2><dl class="glos"><dt>Open network</dt><dd>A Wi-Fi network that doesn&#x27;t require a password. Your device recognizes it by its name alone.</dd><dt>Evil twin</dt><dd>A fake access point that copies the name of a legitimate Wi-Fi network so devices connect to it.</dd><dt>SSID</dt><dd>A Wi-Fi network&#x27;s name, the one you see in the list of available networks.</dd><dt>Captive portal</dt><dd>A page that appears when you join some public Wi-Fi networks, where you accept terms or identify yourself before browsing.</dd><dt>Private Wi-Fi address</dt><dd>A network (MAC) address your phone makes up for each network instead of using the device&#x27;s fixed one, so it&#x27;s harder to track from one network to the next.</dd></dl></section>
+
+<section aria-labelledby="s-s"><h2 id="s-s">Sources</h2><ol class="fuentes"><li><a href="https://www.nsa.gov/Press-Room/News-Highlights/Article/Article/2711968/nsa-issues-guidance-on-securing-wireless-devices-in-public-settings" rel="noopener noreferrer">NSA: Securing Wireless Devices in Public Settings</a></li><li><a href="https://consumer.ftc.gov/articles/are-public-wi-fi-networks-safe-what-you-need-know" rel="noopener noreferrer">FTC: Are Public Wi-Fi Networks Safe? What You Need To Know</a></li><li><a href="https://support.apple.com/102480" rel="noopener noreferrer">Apple: How to forget a Wi-Fi network on iPhone, iPad, Mac, or Apple Vision Pro</a></li><li><a href="https://support.apple.com/102169" rel="noopener noreferrer">Apple: How Apple devices decide which known wireless networks to auto-join</a></li><li><a href="https://support.apple.com/en-us/102509" rel="noopener noreferrer">Apple: Use private Wi-Fi addresses on Apple devices</a></li><li><a href="https://support.apple.com/102766" rel="noopener noreferrer">Apple: Recommended settings for Wi-Fi routers and access points</a></li><li><a href="https://support.apple.com/102412" rel="noopener noreferrer">Apple: Use Bluetooth and Wi-Fi in Control Center</a></li><li><a href="https://support.google.com/android/answer/9075847?hl=en" rel="noopener noreferrer">Google: Connect to Wi-Fi networks on your Android device</a></li><li><a href="https://source.android.com/docs/core/connect/wifi-mac-randomization-behavior" rel="noopener noreferrer">Android Open Source Project: MAC randomization behavior</a></li><li><a href="https://www.samsung.com/uk/support/mobile-devices/wifi-connection-issue-samsung-galaxy-device/" rel="noopener noreferrer">Samsung: What to do when Wi-Fi appears to be not connecting on your Galaxy device</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc8110.html" rel="noopener noreferrer">IETF RFC 8110: Opportunistic Wireless Encryption</a></li></ol></section>
+</main>
+<footer><div class="wrap"><p>ZeroTrace · <a href="../../../index.html">Editions</a> · <a href="../../../alerts.html">Alert log</a> · <a href="../../../feed.xml">RSS</a></p><p>Content under CC BY 4.0. Code under MIT. No cookies, no trackers, and no third-party resources.</p></div></footer>
+<div popover id="g-red-abierta" class="gl-pop"><strong>Open network</strong>A Wi-Fi network that doesn&#x27;t require a password. Your device recognizes it by its name alone.</div><div popover id="g-gemelo-malvado" class="gl-pop"><strong>Evil twin</strong>A fake access point that copies the name of a legitimate Wi-Fi network so devices connect to it.</div><div popover id="g-ssid" class="gl-pop"><strong>SSID</strong>A Wi-Fi network&#x27;s name, the one you see in the list of available networks.</div><div popover id="g-portal-cautivo" class="gl-pop"><strong>Captive portal</strong>A page that appears when you join some public Wi-Fi networks, where you accept terms or identify yourself before browsing.</div><div popover id="g-mac-aleatoria" class="gl-pop"><strong>Private Wi-Fi address</strong>A network (MAC) address your phone makes up for each network instead of using the device&#x27;s fixed one, so it&#x27;s harder to track from one network to the next.</div>
+<script>
+(function(){
+  var d=document.documentElement;
+  function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function tema(t){if(t==="light"||t==="dark"){d.setAttribute("data-theme",t)}else{d.removeAttribute("data-theme")}
+    document.querySelectorAll("[data-theme-btn]").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-theme-btn")===(t||"auto")))})}
+  tema(get("zt-theme")||"auto");
+  document.querySelectorAll("[data-theme-btn]").forEach(function(b){b.addEventListener("click",function(){
+    var t=b.getAttribute("data-theme-btn");set("zt-theme",t);tema(t)})});
+  document.querySelectorAll("[data-print]").forEach(function(b){b.addEventListener("click",function(){window.print()})});
+  window.ZT={get:get,set:set};
+})();
+
+(function(){
+  var b=document.body;
+  function nivel(n){b.setAttribute("data-level",n);
+    document.querySelectorAll("[data-level-btn]").forEach(function(x){x.setAttribute("aria-pressed",String(x.getAttribute("data-level-btn")===n))})}
+  nivel(window.ZT.get("zt-level")==="deep"?"deep":"basic");
+  document.querySelectorAll("[data-level-btn]").forEach(function(x){x.addEventListener("click",function(){
+    var n=x.getAttribute("data-level-btn");window.ZT.set("zt-level",n);nivel(n)})});
+  if(!HTMLElement.prototype.hasOwnProperty("popover")){document.querySelectorAll(".term").forEach(function(t){
+    t.addEventListener("click",function(){nivel("deep");var g=document.getElementById("glosario");if(g)g.scrollIntoView()})})}
+})();
+</script>
+</body>
+</html>

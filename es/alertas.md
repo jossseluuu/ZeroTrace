@@ -4,6 +4,9 @@ Todas las alertas publicadas en el semáforo, por fecha. Cada vulnerabilidad apa
 
 | Fecha | Nivel | Alerta | CVE |
 |---|---|---|---|
+| [24/12/2026](ediciones/2026/12/2026-12-24.md) | Atención | Keycloak: fallo crítico que permite entrar como administrador con una cuenta externa; se investigan posibles ataques | CVE-2026-127227 |
+| [24/12/2026](ediciones/2026/12/2026-12-24.md) | Atención | LastPass: correos falsos sobre tu autenticador o tu acceso de emergencia para robarte la contraseña maestra y el código |  |
+| [24/12/2026](ediciones/2026/12/2026-12-24.md) | Atención | Forgejo: fallo crítico que expone los secretos de los repositorios a través de Forgejo Actions, ya explotado | CVE-2026-159194 |
 | [23/12/2026](ediciones/2026/12/2026-12-23.md) | Crítico | Trellix HX: fallos críticos en los equipos de protección de puestos, con uno ya explotado | CVE-2026-13403, CVE-2026-107105, CVE-2026-107101 |
 | [22/12/2026](ediciones/2026/12/2026-12-22.md) | Crítico | iPhone y iPad: iOS 27.3.1 corrige un fallo ya explotado en ataques dirigidos | CVE-2026-145459, CVE-2026-114015, CVE-2026-145443 |
 | [21/12/2026](ediciones/2026/12/2026-12-21.md) | Crítico | ServiceNow AI Platform: fallo crítico que permite ejecutar código sin iniciar sesión, ya explotado | CVE-2026-138442 |

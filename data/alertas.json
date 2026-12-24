@@ -3198,5 +3198,130 @@
         "url": "https://cyber.gc.ca/en/alerts-advisories/trellix-security-advisory-av26-1293"
       }
     ]
+  },
+  {
+    "id": "2026-12-24-keycloak-broker",
+    "fecha": "2026-12-24",
+    "nivel": "amarillo",
+    "cves": [
+      "CVE-2026-127227"
+    ],
+    "dispositivos": [
+      "servidor",
+      "empresa"
+    ],
+    "es": {
+      "titulo": "Keycloak: fallo crítico que permite entrar como administrador con una cuenta externa; se investigan posibles ataques",
+      "afecta": "Organizaciones que usan **Keycloak** con inicio de sesión a través de proveedores de identidad externos (*identity brokering*): Keycloak 26.8.2, Red Hat build of Keycloak 26.4 y 26.6 y Red Hat Single Sign-On 7.6.",
+      "accion": "Actualiza a **Keycloak 26.8.3** o posterior (la última es la 26.8.4, del 21/12). En Red Hat build of Keycloak 26.4, la versión corregida es la **26.4.19**. Después revisa los inicios de sesión recientes de cuentas de administrador.",
+      "detalle": "El fallo (CVSS 9.6) está en el flujo de inicio de sesión con un proveedor externo: Keycloak marca el flujo como terminado sin registrar qué usuario lo completó. Un atacante con una cuenta válida en ese proveedor puede cambiar el usuario activo de la sesión y entrar como cualquier usuario local, incluidos los administradores del *realm*, sin su contraseña ni su segundo factor. Keycloak lo corrigió el 15/12 y CERT-EU publicó un aviso el 17/12. Según BleepingComputer (20/12), los equipos de respuesta investigan ataques en los que se sospecha que este fallo dio el acceso inicial, aunque no está confirmado."
+    },
+    "en": {
+      "titulo": "Keycloak: critical flaw lets an external account log in as an administrator; possible attacks under investigation",
+      "afecta": "Organizations running **Keycloak** with sign-in through external identity providers (identity brokering): Keycloak 26.8.2, Red Hat build of Keycloak 26.4 and 26.6, and Red Hat Single Sign-On 7.6.",
+      "accion": "Update to **Keycloak 26.8.3** or later (the latest is 26.8.4, released December 21). For Red Hat build of Keycloak 26.4, the fixed version is **26.4.19**. Then review recent administrator sign-ins.",
+      "detalle": "The flaw (CVSS 9.6) is in the identity provider broker login flow: Keycloak marks the flow as finished without tracking which user completed it. An attacker with a valid account at that provider can switch the session's active user and log in as any local user, including realm administrators, without their password or MFA. Keycloak fixed it on December 15, and CERT-EU issued an advisory on December 17. According to BleepingComputer (December 20), incident responders are investigating attacks where the flaw is suspected of providing initial access, though this hasn't been confirmed."
+    },
+    "fuentes": [
+      {
+        "titulo": {
+          "es": "Keycloak: publicada la versión 26.8.3 (en inglés)",
+          "en": "Keycloak: Keycloak 26.8.3 released"
+        },
+        "url": "https://www.keycloak.org/2026/12/keycloak-2683-released"
+      },
+      {
+        "titulo": {
+          "es": "CERT-EU: aviso de seguridad 2026-029, vulnerabilidad crítica en Keycloak (en inglés)",
+          "en": "CERT-EU: Security Advisory 2026-029, Critical Vulnerability in Keycloak"
+        },
+        "url": "https://cert.europa.eu/publications/security-advisories/2026-029"
+      },
+      {
+        "titulo": {
+          "es": "Red Hat: RHSA-2026:115616 (en inglés)",
+          "en": "Red Hat: RHSA-2026:115616"
+        },
+        "url": "https://access.redhat.com/errata/RHSA-2026:115616"
+      },
+      {
+        "titulo": {
+          "es": "BleepingComputer: un fallo crítico de Keycloak, presuntamente explotado para secuestrar cuentas (en inglés)",
+          "en": "BleepingComputer: Critical Keycloak flaw reportedly exploited to hijack accounts"
+        },
+        "url": "https://bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-24-lastpass-phishing",
+    "fecha": "2026-12-24",
+    "nivel": "amarillo",
+    "cves": [],
+    "dispositivos": [
+      "smartphone",
+      "portatil",
+      "sobremesa"
+    ],
+    "es": {
+      "titulo": "LastPass: correos falsos sobre tu autenticador o tu acceso de emergencia para robarte la contraseña maestra y el código",
+      "afecta": "Usuarios de **LastPass**. Desde el 16/12 circulan correos con el nombre «LastPass» y asuntos como «Your authenticator was disconnected» o «Emergency access request pending».",
+      "accion": "No pulses el botón del correo. Entra en LastPass escribiendo tú la dirección o desde su app y revisa la seguridad, la recuperación y el acceso de emergencia. Si ya escribiste la contraseña maestra o un código, cámbiala desde otro dispositivo, cierra todas las sesiones y revisa tu verificación en dos pasos.",
+      "detalle": "Según LastPass (18/12), los correos salen de cuentas reales de proveedores de correo, probablemente robadas, y llevan a una falsa comprobación de «eres humano» y después a una copia de su página de inicio de sesión alojada en `lastpass.co.com`, no en `lastpass.com`. La página pide la contraseña maestra y el código de un solo uso y los reenvía al servicio real en tiempo real, así que un código de SMS o de app no basta para frenarla. LastPass recuerda que nunca te pedirá la contraseña maestra y recomienda llaves de acceso o llaves de seguridad, que no funcionan en una web falsa."
+    },
+    "en": {
+      "titulo": "LastPass: fake emails about your authenticator or emergency access try to steal your master password and code",
+      "afecta": "**LastPass** users. Since December 16, emails showing the name \"LastPass\" have been going out with subjects like \"Your authenticator was disconnected\" or \"Emergency access request pending.\"",
+      "accion": "Don't click the button in the email. Go to LastPass by typing the address yourself or through its app, and check your security, recovery, and Emergency Access settings. If you already entered your master password or a code, change it from a different device, sign out of all sessions, and review your MFA settings.",
+      "detalle": "According to LastPass (December 18), the emails come from real email provider accounts that were likely compromised, and lead to a fake \"human\" check and then to a copy of its sign-in page hosted at `lastpass.co.com`, not `lastpass.com`. The page asks for your master password and one-time code and relays them to the real service in real time, so an SMS or app code isn't enough to stop it. LastPass reminds users it will never ask for your master password and recommends passkeys or security keys, which don't work on a fake site."
+    },
+    "fuentes": [
+      {
+        "titulo": {
+          "es": "LastPass: campaña de phishing Limolane (en inglés)",
+          "en": "LastPass: Limolane phishing campaign"
+        },
+        "url": "https://blog.lastpass.com/posts/limolane-phishing-campaign"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-24-forgejo-pull-request-target",
+    "fecha": "2026-12-24",
+    "nivel": "amarillo",
+    "cves": [
+      "CVE-2026-159194"
+    ],
+    "dispositivos": [
+      "servidor"
+    ],
+    "es": {
+      "titulo": "Forgejo: fallo crítico que expone los secretos de los repositorios a través de Forgejo Actions, ya explotado",
+      "afecta": "Quien aloja su propio **Forgejo** con Forgejo Actions: versiones anteriores a 15.0.15 y versiones 16.0.0 a 17.0.4.",
+      "accion": "Actualiza a **Forgejo 17.0.5** o, en la rama LTS, a **15.0.15**, publicadas el 23/12. Si tienes flujos con `pull_request_target`, rota los secretos de esos repositorios.",
+      "detalle": "El fallo (CVSS 9.9) permite que un usuario con cuenta cree una *pull request* con una referencia de Git inesperada como rama base y consiga ejecutar un flujo de trabajo suyo con el evento `pull_request_target`, que tiene acceso a los secretos del repositorio. El registro del CVE indica que se explotó en diciembre de 2026: según Codeberg, un colaborador de Forgejo lo usó contra la organización de Forgejo en Codeberg, sin afectar a otros usuarios."
+    },
+    "en": {
+      "titulo": "Forgejo: critical flaw exposes repository secrets through Forgejo Actions, already exploited",
+      "afecta": "Anyone self-hosting **Forgejo** with Forgejo Actions: versions before 15.0.15 and versions 16.0.0 through 17.0.4.",
+      "accion": "Update to **Forgejo 17.0.5** or, on the LTS branch, **15.0.15**, both released December 23. If you have workflows that use `pull_request_target`, rotate the secrets in those repositories.",
+      "detalle": "The flaw (CVSS 9.9) lets a signed-in user open a pull request with an unintended Git reference as its base branch and get their own workflow to run under the `pull_request_target` event, which has access to repository secrets. The CVE record says it was exploited in the wild in December 2026: according to Codeberg, a Forgejo contributor used it against the Forgejo organization on Codeberg, with no other users affected."
+    },
+    "fuentes": [
+      {
+        "titulo": {
+          "es": "CVE: registro de CVE-2026-159194 (en inglés)",
+          "en": "CVE: CVE-2026-159194 record"
+        },
+        "url": "https://www.cve.org/CVERecord?id=CVE-2026-159194"
+      },
+      {
+        "titulo": {
+          "es": "Forgejo: versiones publicadas (en inglés)",
+          "en": "Forgejo: Releases"
+        },
+        "url": "https://forgejo.org/releases/"
+      }
+    ]
   }
 ]
