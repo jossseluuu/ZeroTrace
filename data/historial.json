@@ -1,14 +1,14 @@
 {
-  "actualizado": "2026-12-24T09:39:36+01:00",
+  "actualizado": "2026-12-25T09:39:01+01:00",
   "regla": "El foco de cada día se elige al azar entre los que no aparezcan en las 7 ediciones anteriores.",
   "focos_recientes": [
+    "programacion",
     "smartphones",
     "transito",
     "habitos",
     "ingenieria",
     "tablets",
-    "incidentes",
-    "sobremesa"
+    "incidentes"
   ],
   "conceptos_por_foco": {
     "smart-tv": [
@@ -209,6 +209,10 @@
       {
         "fecha": "2026-12-03",
         "concepto": "secretos-fuera-del-repositorio"
+      },
+      {
+        "fecha": "2026-12-25",
+        "concepto": "scripts-de-instalacion-de-npm"
       }
     ],
     "wearables": [
@@ -251,6 +255,16 @@
     ]
   },
   "ediciones": [
+    {
+      "fecha": "2026-12-25",
+      "foco": "programacion",
+      "concepto": "scripts-de-instalacion-de-npm",
+      "semaforo": "amarillo",
+      "alertas": [
+        "2026-12-25-quantum-catdv",
+        "2026-12-25-ivanti-itsm-cloud"
+      ]
+    },
     {
       "fecha": "2026-12-24",
       "foco": "smartphones",

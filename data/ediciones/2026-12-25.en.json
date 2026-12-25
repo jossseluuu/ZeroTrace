@@ -1,0 +1,376 @@
+{
+  "fecha": "2026-12-25",
+  "idioma": "en",
+  "foco": "programacion",
+  "concepto": "npm-install-scripts",
+  "titulo": "Installing an npm package can run its code on your computer: npm 12 stops that, but the npm that ships with Node.js doesn't yet",
+  "subtitulo": "Why a simple `npm install` can launch someone else's programs with your permissions, how to tell whether your npm still allows it, and the settings that make sure only what you approve gets to run.",
+  "dispositivos": [
+    "portatil",
+    "sobremesa"
+  ],
+  "lectura": {
+    "basico": 3,
+    "fondo": 11
+  },
+  "semaforo": {
+    "nivel": "amarillo",
+    "alertas": [
+      "2026-12-25-quantum-catdv",
+      "2026-12-25-ivanti-itsm-cloud"
+    ]
+  },
+  "basico": {
+    "parrafos": [
+      "When you type `npm install`, you're not just downloading files: each package can ship an [[script|install script]] that **runs on its own, on your computer, with your permissions**, before you've looked at a single line of its code. The same goes for your [[dependencia|dependencies']] dependencies, which can number in the hundreds.",
+      "That's how the Shai-Hulud worm spread in September 2025: according to CISA, it compromised **more than 500 npm packages** and stole GitHub tokens and cloud keys from whoever installed them. That's why **npm 12** (July 8, 2026) no longer runs dependency install scripts unless you approve them.",
+      "The important catch: **npm 12 doesn't ship with the Node.js LTS releases**; for now it's only bundled with the Node.js 27 alpha. If you installed Node.js and never touched npm, you most likely have npm 10 or 11, which **still run those scripts by default**. Checking takes five seconds: `npm -v`."
+    ],
+    "esencial": [
+      "Run `npm -v`: with npm 12 or later, dependency scripts are already blocked unless you approve them.",
+      "If you're still on npm 10 or 11, update npm with `npm install -g npm@latest` or, if you can't, add `strict-allow-scripts=true` to your `.npmrc` (npm 11.16 or later).",
+      "Approve only the packages that genuinely need to build something, and keep that list in your `package.json`.",
+      "Before installing a new package, especially one an assistant suggested, confirm it exists and is the one you think with `npm view name`."
+    ]
+  },
+  "riesgo": {
+    "probabilidad": {
+      "nivel": "medio",
+      "texto": "Malicious npm packages show up every day, but the people who get caught are almost always those who install a misspelled name, a made-up one, or a freshly tampered version. In a project with a lockfile and well-known dependencies, the odds drop a lot."
+    },
+    "impacto": {
+      "nivel": "alto",
+      "texto": "The script runs with your permissions: it can read your keys, GitHub and npm tokens, cloud credentials, and `.env` files, and on a CI server, your deployment secrets."
+    }
+  },
+  "fondo": [
+    {
+      "titulo": "What an install script is",
+      "parrafos": [
+        "An npm package can declare scripts with special names in its `package.json`: `preinstall`, `install`, and `postinstall`. npm launches them automatically during installation. They have a legitimate use: packages like `sharp` or `esbuild` use them to build or download the native piece they need.",
+        "If a package includes a `binding.gyp` file, npm also runs a [[nodegyp|node-gyp]] build on its own. All of this happens without asking, with the permissions of whoever typed the command."
+      ]
+    },
+    {
+      "titulo": "What changed with npm 12",
+      "parrafos": [
+        "Starting with npm 12, released July 8, 2026, `npm install` **no longer runs dependency install scripts** or implicit node-gyp builds unless the project allows them. When it finishes, it lists the packages whose scripts it skipped so you can review them.",
+        "The allowlist lives in the `allowScripts` field of `package.json` and is managed with `npm approve-scripts`. By default, each approval is pinned to the installed version (`package@1.2.3`): if a future version changes, you have to approve it again.",
+        "npm 12 also stops resolving dependencies from git repositories or remote URLs unless you allow them with `--allow-git` and `--allow-remote`."
+      ]
+    },
+    {
+      "titulo": "Why you may still be unprotected",
+      "parrafos": [
+        "npm is installed along with Node.js, and each Node.js release bundles its own npm. The Node.js 27 alpha (October 29, 2026) is the first to include npm 12; the LTS releases, which is what almost everyone installs, still come with npm 10 or 11.",
+        "For npm 11, the docs say it plainly: install scripts **still run by default**; since 11.16, npm only prints a list of packages whose scripts you haven't reviewed. It's a notice, not a block."
+      ]
+    },
+    {
+      "titulo": "What npm 12 doesn't fix",
+      "parrafos": [
+        "Blocking scripts removes the automatic trigger, not the code. NodeSource puts it this way: what npm 12 removes is the trigger, not the capability. A malicious package can still run its code **when you import it** with `require` or `import`.",
+        "That's why it still matters not to install the wrong thing. OWASP describes two common tricks: [[typosquatting|typosquatting]], names nearly identical to popular packages, and [[slopsquatting|slopsquatting]], packages an attacker publishes under names that AI assistants make up when suggesting code."
+      ]
+    },
+    {
+      "titulo": "The whole chain counts",
+      "parrafos": [
+        "CISA's guidance after Shai-Hulud starts with reviewing your lockfiles, including nested dependencies, and pinning dependencies to known-safe releases: external packages from public registries can be compromised upstream.",
+        "In practice, the [[lockfile|lockfile]] (`package-lock.json`) and `npm ci` make sure you install exactly what you already reviewed, not the newest version someone published this morning."
+      ]
+    }
+  ],
+  "ataque": [
+    {
+      "titulo": "The trap package",
+      "texto": "The attacker publishes a package with a name close to a popular one, one that assistants tend to make up, or hijacks a maintainer's account and pushes a new version of a legitimate package."
+    },
+    {
+      "titulo": "The `npm install`",
+      "texto": "A developer installs it directly or as a dependency of another package. With npm 10 or 11, the `postinstall` runs immediately, before anyone has looked at the code."
+    },
+    {
+      "titulo": "The looting",
+      "texto": "The script hunts for GitHub and npm tokens, cloud keys, and config files. In Shai-Hulud, according to CERT/CC, a `postinstall` launched a `bundle.js` that used the TruffleHog tool to find secrets."
+    },
+    {
+      "titulo": "The spread",
+      "texto": "With the stolen npm token, the worm published infected versions of the victim's other packages, and every new install became another point of infection."
+    },
+    {
+      "titulo": "What stops it",
+      "texto": "The script not running (npm 12 or `strict-allow-scripts`), the trap package never getting installed (checking names and using the lockfile), and the machine where you install not holding valuable credentials."
+    }
+  ],
+  "atacante": {
+    "puede": [
+      "Run code with your permissions at install time if your npm still runs scripts.",
+      "Read your environment variables, `.env` files, npm and GitHub tokens, and cloud credentials stored on your machine.",
+      "Still run its code when the package is imported, even with scripts blocked.",
+      "Sneak in as a dependency of a dependency, without its name ever appearing in your `package.json`."
+    ],
+    "no_puede": [
+      "Run an install script that npm 12 or `strict-allow-scripts` has blocked and you haven't approved.",
+      "Change the version you install with `npm ci` if your lockfile points to an earlier, clean version.",
+      "Get around your system's permissions: a script launched by a regular user isn't an administrator.",
+      "Take credentials that aren't on the machine or container where you install."
+    ]
+  },
+  "medidas": [
+    {
+      "titulo": "Check which npm you have",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "5 min",
+      "para": "todos",
+      "texto": "This is the most protection for the least effort: with npm 12, dependency scripts stop running without your permission.",
+      "pasos": {
+        "Terminal": [
+          "Run `npm -v`. If it starts with 12 or higher, dependency scripts are already blocked.",
+          "If it's 10 or 11, update with `npm install -g npm@latest` (on Linux or macOS you may need `sudo`).",
+          "Run `npm -v` again to confirm the change."
+        ],
+        "Windows": [
+          "The Node.js installer puts its npm in the Node.js folder, which comes first on your PATH: after updating, `npm -v` may still show the old version.",
+          "If that happens, the npm docs suggest putting the `%APPDATA%\\npm` folder first on your PATH or updating from an administrator command prompt in the Node.js folder."
+        ]
+      }
+    },
+    {
+      "titulo": "If you can't change npm, block scripts yourself",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "5 min",
+      "para": "todos",
+      "texto": "Since npm 11.16 you can get the same behavior as npm 12: unreviewed packages with scripts make the install fail instead of running.",
+      "pasos": {
+        "In your project": [
+          "Add the line `strict-allow-scripts=true` to the project's `.npmrc` file.",
+          "Run `npm install` and approve only what's needed with `npm approve-scripts name`.",
+          "Commit `package.json` with the `allowScripts` field so the whole team uses the same list."
+        ]
+      }
+    },
+    {
+      "titulo": "Check the name before you install",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "tiempo": "1 min",
+      "para": "todos",
+      "texto": "A misspelled or made-up name is the cheapest way to slip you a malicious package, scripts or not.",
+      "pasos": {
+        "Before `npm install`": [
+          "Run `npm view name`: if it doesn't exist or was published a few days ago, be suspicious.",
+          "On npmjs.com, check weekly downloads, a link to a real repository, and the version history.",
+          "If a coding assistant suggested it, always confirm it's the package you were looking for before installing."
+        ]
+      }
+    },
+    {
+      "titulo": "Approve only what needs to build",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "10 min",
+      "para": "avanzado",
+      "texto": "Some legitimate packages need their script. Approve them one at a time, pinned to their version, never all at once.",
+      "pasos": {
+        "npm 11.16 or later": [
+          "`npm approve-scripts --allow-scripts-pending` shows which packages have unreviewed scripts, without changing anything.",
+          "`npm approve-scripts sharp` approves just that version; `npm deny-scripts name` blocks it.",
+          "For global installs or `npx`, use `--allow-scripts=name1,name2`: `approve-scripts` doesn't work with `-g`."
+        ]
+      }
+    },
+    {
+      "titulo": "Install exactly what you reviewed",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "tiempo": "5 min",
+      "para": "avanzado",
+      "texto": "The lockfile pins every version. `npm ci` installs only what it lists and stops if it doesn't match `package.json`.",
+      "pasos": {
+        "CI and deployments": [
+          "Commit `package-lock.json`.",
+          "Use `npm ci` instead of `npm install` in CI and on servers.",
+          "For a buffer against freshly tampered versions, add `min-release-age=7` to `.npmrc`: only versions published more than 7 days ago will be installed."
+        ]
+      }
+    },
+    {
+      "titulo": "Install in an environment without your credentials",
+      "impacto": "medio",
+      "esfuerzo": "alto",
+      "tiempo": "1 h",
+      "para": "paranoico",
+      "texto": "CERT/CC recommends isolating build environments so untrusted code can't reach publishing credentials.",
+      "pasos": {
+        "Always": [
+          "Work in a container or an isolated dev environment that doesn't have your SSH keys or cloud credentials mounted.",
+          "Use npm and GitHub tokens with minimal permissions and an expiration date, and never store tokens in CI that it doesn't need."
+        ]
+      }
+    }
+  ],
+  "comprobar": [
+    {
+      "titulo": "Your npm version",
+      "texto": "`npm -v` tells you the version. With 12 or higher, dependency scripts are blocked unless approved. On Windows, if you just updated and still see the old one, check your PATH."
+    },
+    {
+      "titulo": "Which scripts are still unreviewed",
+      "texto": "`npm approve-scripts --allow-scripts-pending` lists, without changing anything, the packages in your project that have install scripts you haven't approved or denied yet."
+    },
+    {
+      "titulo": "Your current settings",
+      "texto": "`npm config get strict-allow-scripts` and `npm config get ignore-scripts` tell you whether you have blocking or full script disabling turned on."
+    }
+  ],
+  "innecesario": [
+    {
+      "titulo": "Giving up npm or third-party packages",
+      "texto": "The problem isn't npm, it's running unreviewed code without meaning to. With npm 12 or `strict-allow-scripts`, checking names, and a lockfile, the risk drops a lot."
+    },
+    {
+      "titulo": "Reading the code of every dependency",
+      "texto": "It's impossible with hundreds of dependencies. Reviewing the few packages that ask to run scripts and not installing names you don't recognize is enough."
+    },
+    {
+      "titulo": "Turning off all scripts if you already have npm 12",
+      "texto": "`ignore-scripts=true` overrides your allowlist and breaks packages that need to build. With npm 12, the allowlist already does that job."
+    },
+    {
+      "titulo": "Switching to the Node.js 27 alpha to get npm 12",
+      "texto": "An alpha isn't for everyday use. Updating just npm on your Node.js LTS gets you the same thing."
+    }
+  ],
+  "mito": {
+    "mito": "\"If I only install it and don't run it, the package can't do anything.\"",
+    "realidad": "In npm 10 and 11, install scripts run on their own during `npm install`. The npm 11 docs say so directly: install scripts **still run by default**; npm only prints a list of unreviewed packages. That's why npm 12 blocks them unless you approve them.",
+    "fuente": {
+      "titulo": "npm Docs: npm approve-scripts in npm 11",
+      "url": "https://docs.npmjs.com/cli/v11/commands/npm-approve-scripts/"
+    }
+  },
+  "tecnico": [
+    {
+      "titulo": "What exactly npm 12 blocks",
+      "parrafos": [
+        "According to the GitHub changelog, npm 12 blocks by default dependency `preinstall`, `install`, and `postinstall` scripts, implicit `node-gyp rebuild` for packages with a `binding.gyp`, and `prepare` scripts from git, file, and link dependencies. These changes were available as warnings starting with npm 11.16.0.",
+        "`--allow-git` and `--allow-remote` now default to `none`: git dependencies, direct or transitive, and remote URL dependencies won't resolve unless allowed. `--allow-file` and `--allow-directory` keep their behavior."
+      ]
+    },
+    {
+      "titulo": "Why `--ignore-scripts` wasn't enough",
+      "parrafos": [
+        "GitHub explains that blocking git dependencies closes a path where a git dependency's `.npmrc` could override the git executable npm uses, **even with `--ignore-scripts`**. OWASP also warns that on npm 10 and earlier, that flag doesn't cover git dependencies.",
+        "On top of that, `ignore-scripts` is all or nothing: it also disables scripts for packages that genuinely need them. The `allowScripts` list offers a middle ground, approved package by package and version by version."
+      ]
+    },
+    {
+      "titulo": "Code that runs on import",
+      "parrafos": [
+        "A module's top-level code runs when it's imported with `require` or `import`, in CommonJS or ES modules alike. NodeSource stresses that npm 12 removes the automatic trigger, but a malicious package that ends up being used will still run inside your app, your tests, or your dev server.",
+        "That's why script blocking pairs with controls on what enters your dependency tree: the lockfile, `npm ci`, `min-release-age`, and checking names before adding them."
+      ]
+    },
+    {
+      "titulo": "pnpm and Bun got there first",
+      "parrafos": [
+        "pnpm doesn't run dependency build scripts unless they're approved in `allowBuilds` (in `pnpm-workspace.yaml`) or with `pnpm approve-builds`; with `strictDepBuilds`, on by default, the install fails if there are unreviewed scripts.",
+        "Bun doesn't run arbitrary lifecycle scripts either: only those of a curated list of popular npm packages. If you define `trustedDependencies`, that list **replaces** Bun's rather than extending it, and dependencies from `git:`, `github:`, `file:`, or `link:` always have to be added by hand."
+      ]
+    },
+    {
+      "titulo": "npm on Windows: two copies on your PATH",
+      "parrafos": [
+        "The Node.js installer puts its npm in the Node.js folder, while `npm install -g` installs to `%APPDATA%\\npm`. Because the Node.js folder comes first on the PATH, the npm docs warn that the bundled version may keep winning after you update.",
+        "If `npm config get prefix -g` doesn't point to `%APPDATA%\\npm`, npm suggests fixing it with `npm config set prefix %APPDATA%\\npm -g`."
+      ]
+    }
+  ],
+  "glosario": {
+    "script": [
+      "Install script",
+      "A command a package declares in its `package.json` (`preinstall`, `install`, `postinstall`) that npm runs automatically when installing it."
+    ],
+    "dependencia": [
+      "Dependency",
+      "A third-party package your project uses. Transitive dependencies are the ones your dependencies use in turn."
+    ],
+    "nodegyp": [
+      "node-gyp",
+      "A tool that builds the native (C or C++) part of some Node.js packages during installation."
+    ],
+    "typosquatting": [
+      "Typosquatting",
+      "Publishing a package under a name nearly identical to a popular one so someone installs it by mistake."
+    ],
+    "slopsquatting": [
+      "Slopsquatting",
+      "Publishing packages under the nonexistent names AI assistants make up when suggesting code, waiting for someone to install them."
+    ],
+    "lockfile": [
+      "Lockfile",
+      "A file (`package-lock.json` in npm) that pins the exact version of every dependency so every install is identical."
+    ]
+  },
+  "fuentes": [
+    {
+      "titulo": "CISA: Widespread Supply Chain Compromise Impacting npm Ecosystem",
+      "url": "https://www.cisa.gov/news-events/alerts/2025/09/23/widespread-supply-chain-compromise-impacting-npm-ecosystem"
+    },
+    {
+      "titulo": "CERT/CC: Vulnerability Note VU#534320 (Shai-Hulud)",
+      "url": "https://kb.cert.org/vuls/id/534320"
+    },
+    {
+      "titulo": "GitHub: npm install-time security and GAT bypass-2FA deprecation",
+      "url": "https://github.blog/changelog/2026-07-08-npm-install-time-security-and-gat-bypass2fa-deprecation/"
+    },
+    {
+      "titulo": "GitHub: Upcoming breaking changes for npm v12",
+      "url": "https://github.blog/changelog/2026-06-09-upcoming-breaking-changes-for-npm-v12/"
+    },
+    {
+      "titulo": "npm Docs: npm approve-scripts in npm 12",
+      "url": "https://docs.npmjs.com/cli/v12/commands/npm-approve-scripts"
+    },
+    {
+      "titulo": "npm Docs: npm approve-scripts in npm 11",
+      "url": "https://docs.npmjs.com/cli/v11/commands/npm-approve-scripts/"
+    },
+    {
+      "titulo": "npm Docs: npm 11 config options",
+      "url": "https://docs.npmjs.com/cli/v11/using-npm/config"
+    },
+    {
+      "titulo": "npm Docs: Try the latest stable version of npm",
+      "url": "https://docs.npmjs.com/try-the-latest-stable-version-of-npm/"
+    },
+    {
+      "titulo": "Node.js: v27.0.0-alpha.0.0.0 with npm 12.1.0",
+      "url": "https://nodejs.org/en/blog/release/v27.0.0-alpha.0.0.0"
+    },
+    {
+      "titulo": "Node.js: Release issue #1183 on npm 12",
+      "url": "https://github.com/nodejs/Release/issues/1183"
+    },
+    {
+      "titulo": "OWASP: NPM Security Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/NPM_Security_Cheat_Sheet.html"
+    },
+    {
+      "titulo": "NodeSource: npm v12 Blocks Install Scripts. So Why Aren't You Safe Yet?",
+      "url": "https://nodesource.com/blog/npm-v12-blocks-install-scripts-why-youre-not-safe-yet"
+    },
+    {
+      "titulo": "pnpm: Build settings",
+      "url": "https://pnpm.io/settings/build"
+    },
+    {
+      "titulo": "Bun: Lifecycle scripts",
+      "url": "https://bun.com/docs/pm/lifecycle"
+    }
+  ]
+}

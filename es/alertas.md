@@ -4,6 +4,8 @@ Todas las alertas publicadas en el semáforo, por fecha. Cada vulnerabilidad apa
 
 | Fecha | Nivel | Alerta | CVE |
 |---|---|---|---|
+| [25/12/2026](ediciones/2026/12/2026-12-25.md) | Atención | Quantum CatDV Server: fallo crítico que permite crear cuentas de administrador sin contraseña, ya explotado | CVE-2026-156441, CVE-2026-156442 |
+| [25/12/2026](ediciones/2026/12/2026-12-25.md) | Atención | Ivanti ITSM en la nube: robadas las credenciales de integración de sus clientes y usadas para entrar en sus Microsoft 365 |  |
 | [24/12/2026](ediciones/2026/12/2026-12-24.md) | Atención | Keycloak: fallo crítico que permite entrar como administrador con una cuenta externa; se investigan posibles ataques | CVE-2026-127227 |
 | [24/12/2026](ediciones/2026/12/2026-12-24.md) | Atención | LastPass: correos falsos sobre tu autenticador o tu acceso de emergencia para robarte la contraseña maestra y el código |  |
 | [24/12/2026](ediciones/2026/12/2026-12-24.md) | Atención | Forgejo: fallo crítico que expone los secretos de los repositorios a través de Forgejo Actions, ya explotado | CVE-2026-159194 |

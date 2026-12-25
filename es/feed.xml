@@ -6,7 +6,15 @@
   <atom:link href="https://jossseluuu.github.io/ZeroTrace/es/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Newsletter diaria de ciberseguridad: un concepto concreto cada día, para principiantes y para quien quiera profundizar.</description>
   <language>es-ES</language>
-  <lastBuildDate>Thu, 24 Dec 2026 09:39:36 +0100</lastBuildDate>
+  <lastBuildDate>Fri, 25 Dec 2026 09:39:01 +0100</lastBuildDate>
+  <item>
+    <title>Instalar un paquete de npm puede ejecutar su código en tu equipo: npm 12 lo frena, pero el npm que trae Node.js todavía no</title>
+    <link>https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/12/2026-12-25.html</link>
+    <guid isPermaLink="true">https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/12/2026-12-25.html</guid>
+    <pubDate>Fri, 25 Dec 2026 07:40:00 +0100</pubDate>
+    <category>Programación segura</category>
+    <description>Por qué un simple npm install puede lanzar programas ajenos con tus permisos, cómo saber si tu npm aún lo permite y qué ajustes bastan para que solo se ejecute lo que tú apruebes. — Atención: Quantum CatDV Server: fallo crítico que permite crear cuentas de administrador sin contraseña, ya explotado | Atención: Ivanti ITSM en la nube: robadas las credenciales de integración de sus clientes y usadas para entrar en sus Microsoft 365</description>
+  </item>
   <item>
     <title>La wifi abierta del hotel o del aeropuerto que usaste estas fiestas se vuelve a conectar sola: olvídala al volver</title>
     <link>https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/12/2026-12-24.html</link>
@@ -238,14 +246,6 @@
     <pubDate>Thu, 26 Nov 2026 07:40:00 +0100</pubDate>
     <category>Tablets / iPad</category>
     <description>Por qué un iPad o una tablet Android compartida con tu cuenta personal enseña tus mensajes y tus códigos de verificación a quien la coja, cómo separarla en diez minutos y qué no hace falta hacer. — Atención: NGINX: fallo en HTTP/2 con exploit público, ya atacado según el CSA de Singapur</description>
-  </item>
-  <item>
-    <title>Los certificados que protegen el arranque de tu PC caducaron este año: comprueba que tiene los nuevos</title>
-    <link>https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/11/2026-11-25.html</link>
-    <guid isPermaLink="true">https://jossseluuu.github.io/ZeroTrace/es/ediciones/2026/11/2026-11-25.html</guid>
-    <pubDate>Wed, 25 Nov 2026 07:40:00 +0100</pubDate>
-    <category>Ordenadores de sobremesa</category>
-    <description>Qué ha cambiado en el arranque seguro de Windows, por qué tu ordenador sigue encendiendo igual aunque no lo tenga resuelto, cómo mirarlo en un minuto y qué no hace falta tocar. — Crítico: Drupal: fallo muy crítico en el instalador que permite tomar la web, ya explotado | Atención: Firefox 161 corrige 110 fallos, 59 de ellos de impacto alto</description>
   </item>
 </channel>
 </rss>

@@ -6,7 +6,15 @@
   <atom:link href="https://jossseluuu.github.io/ZeroTrace/en/feed.xml" rel="self" type="application/rss+xml"/>
   <description>A daily cybersecurity newsletter: one concrete concept a day, for beginners and for those who want to go deeper.</description>
   <language>en-US</language>
-  <lastBuildDate>Thu, 24 Dec 2026 09:39:36 +0100</lastBuildDate>
+  <lastBuildDate>Fri, 25 Dec 2026 09:39:01 +0100</lastBuildDate>
+  <item>
+    <title>Installing an npm package can run its code on your computer: npm 12 stops that, but the npm that ships with Node.js doesn&#x27;t yet</title>
+    <link>https://jossseluuu.github.io/ZeroTrace/en/editions/2026/12/2026-12-25.html</link>
+    <guid isPermaLink="true">https://jossseluuu.github.io/ZeroTrace/en/editions/2026/12/2026-12-25.html</guid>
+    <pubDate>Fri, 25 Dec 2026 07:40:00 +0100</pubDate>
+    <category>Secure coding</category>
+    <description>Why a simple npm install can launch someone else&#x27;s programs with your permissions, how to tell whether your npm still allows it, and the settings that make sure only what you approve gets to run. — Heads-up: Quantum CatDV Server: critical flaw lets anyone create admin accounts without a password, already exploited | Heads-up: Ivanti ITSM cloud: customers&#x27; integration credentials stolen and used to break into their Microsoft 365</description>
+  </item>
   <item>
     <title>The open hotel or airport Wi-Fi you used this holiday will reconnect on its own: forget it when you get home</title>
     <link>https://jossseluuu.github.io/ZeroTrace/en/editions/2026/12/2026-12-24.html</link>
@@ -238,14 +246,6 @@
     <pubDate>Thu, 26 Nov 2026 07:40:00 +0100</pubDate>
     <category>Tablets / iPad</category>
     <description>Why a shared iPad or Android tablet signed in to your personal account shows your messages and verification codes to whoever picks it up, how to separate it in ten minutes, and what you don&#x27;t need to do. — Heads-up: NGINX: HTTP/2 flaw with public exploit code, now under attack per Singapore&#x27;s CSA</description>
-  </item>
-  <item>
-    <title>The certificates that protect your PC&#x27;s startup expired this year: make sure it has the new ones</title>
-    <link>https://jossseluuu.github.io/ZeroTrace/en/editions/2026/11/2026-11-25.html</link>
-    <guid isPermaLink="true">https://jossseluuu.github.io/ZeroTrace/en/editions/2026/11/2026-11-25.html</guid>
-    <pubDate>Wed, 25 Nov 2026 07:40:00 +0100</pubDate>
-    <category>Desktop computers</category>
-    <description>What changed in Windows Secure Boot, why your computer still starts the same even if it isn&#x27;t sorted yet, how to check in a minute, and what you don&#x27;t need to touch. — Critical: Drupal: highly critical installer flaw lets attackers take over sites, already exploited | Heads-up: Firefox 161 fixes 110 flaws, 59 of them high impact</description>
   </item>
 </channel>
 </rss>

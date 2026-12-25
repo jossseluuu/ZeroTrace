@@ -3323,5 +3323,83 @@
         "url": "https://forgejo.org/releases/"
       }
     ]
+  },
+  {
+    "id": "2026-12-25-quantum-catdv",
+    "fecha": "2026-12-25",
+    "nivel": "amarillo",
+    "cves": [
+      "CVE-2026-156441",
+      "CVE-2026-156442"
+    ],
+    "dispositivos": [
+      "servidor",
+      "empresa"
+    ],
+    "es": {
+      "titulo": "Quantum CatDV Server: fallo crítico que permite crear cuentas de administrador sin contraseña, ya explotado",
+      "afecta": "Productoras, televisiones y equipos de vídeo que usan **Quantum CatDV Server** (antes Square Box CatDV) en versiones anteriores a la 10.8.1.",
+      "accion": "Actualiza a **CatDV Server 10.8.1**, disponible desde el 04/12. Si no puedes hacerlo ya, Quantum recomienda desconectar el servidor. Revisa las cuentas de administrador y los registros, y no lo dejes accesible desde internet.",
+      "detalle": "El primer fallo (CVSS 9.1) permite a cualquiera por red crear una cuenta, por ejemplo de administrador, sin autenticarse; el segundo es una inyección SQL que necesita una cuenta con privilegios altos. CISA añadió ambos al catálogo de vulnerabilidades explotadas el 23/12. Quantum informa de un caso confirmado en la versión 10.8.0 en el que los atacantes crearon administradores y usaron la función de informes para escribir archivos en el servidor; no consta borrado ni alteración de datos."
+    },
+    "en": {
+      "titulo": "Quantum CatDV Server: critical flaw lets anyone create admin accounts without a password, already exploited",
+      "afecta": "Production companies, broadcasters, and video teams running **Quantum CatDV Server** (formerly Square Box CatDV) versions before 10.8.1.",
+      "accion": "Update to **CatDV Server 10.8.1**, available since December 4. If you can't right away, Quantum recommends taking the server offline. Review admin accounts and logs, and don't leave it reachable from the internet.",
+      "detalle": "The first flaw (CVSS 9.1) lets anyone on the network create an account, such as an administrator, without authenticating; the second is a SQL injection that requires a highly privileged account. CISA added both to its Known Exploited Vulnerabilities catalog on December 23. Quantum reports a confirmed case on version 10.8.0 where attackers created admin accounts and used the reporting feature to write files to the server; no data deletion or tampering has been reported."
+    },
+    "fuentes": [
+      {
+        "titulo": {
+          "es": "Quantum: boletín de seguridad sobre CatDV (en inglés)",
+          "en": "Quantum: Zero-day CatDV vulnerability bulletin"
+        },
+        "url": "https://www.quantum.com/en/service-support/security-bulletins/december-2026-zero-day-catdv-vulnerability?hsLang=en"
+      },
+      {
+        "titulo": {
+          "es": "CVE: registro de CVE-2026-156441 (en inglés)",
+          "en": "CVE: CVE-2026-156441 record"
+        },
+        "url": "https://www.cve.org/CVERecord?id=CVE-2026-156441"
+      },
+      {
+        "titulo": {
+          "es": "CISA: catálogo de vulnerabilidades explotadas (en inglés)",
+          "en": "CISA: Known Exploited Vulnerabilities Catalog"
+        },
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-156441"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-25-ivanti-itsm-cloud",
+    "fecha": "2026-12-25",
+    "nivel": "amarillo",
+    "cves": [],
+    "dispositivos": [
+      "empresa"
+    ],
+    "es": {
+      "titulo": "Ivanti ITSM en la nube: robadas las credenciales de integración de sus clientes y usadas para entrar en sus Microsoft 365",
+      "afecta": "Organizaciones que usan **Ivanti IT Service Management en la nube** y le dieron credenciales de integración, en especial con Microsoft Entra ID (aplicaciones como «Ivanti Entra ID Connector» o «Ivanti ITSM Email»).",
+      "accion": "Desactiva el inicio de sesión de esas aplicaciones en Entra ID (sin borrarlas), sustituye sus secretos y certificados y rota las credenciales guardadas en Ivanti ITSM, empezando por las de correo, colaboración e identidad. Revisa los registros desde el 17/12.",
+      "detalle": "Ivanti confirmó que se accedió a la base de datos donde guarda las credenciales que sus clientes comparten con ITSM y suspendió su servicio en la nube. Según Microsoft, que llama al grupo Storm-3429, los atacantes entraron con esas credenciales como las aplicaciones de Ivanti en los inquilinos de los clientes, sin usuario ni MFA: listaron el directorio, añadieron secretos a otras aplicaciones y buscaron en buzones palabras como «password» o «vpn». La primera entrada observada fue el 18/12."
+    },
+    "en": {
+      "titulo": "Ivanti ITSM cloud: customers' integration credentials stolen and used to break into their Microsoft 365",
+      "afecta": "Organizations using **Ivanti IT Service Management cloud** that gave it integration credentials, especially for Microsoft Entra ID (apps such as \"Ivanti Entra ID Connector\" or \"Ivanti ITSM Email\").",
+      "accion": "Disable sign-in for those apps in Entra ID (don't delete them), replace their secrets and certificates, and rotate the credentials stored in Ivanti ITSM, starting with email, collaboration, and identity integrations. Review logs from December 17 on.",
+      "detalle": "Ivanti confirmed that the database where it stores the credentials customers share with ITSM was accessed, and it suspended its cloud service. According to Microsoft, which tracks the group as Storm-3429, the attackers used those credentials to sign in as the Ivanti apps in customers' tenants, with no user or MFA involved: they mapped the directory, added secrets to other apps, and searched mailboxes for terms like \"password\" or \"vpn.\" The earliest sign-in observed was December 18."
+    },
+    "fuentes": [
+      {
+        "titulo": {
+          "es": "Microsoft: Storm-3429 y las credenciales de integración de Ivanti (en inglés)",
+          "en": "Microsoft: Storm-3429 targets Ivanti integration credentials"
+        },
+        "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+      }
+    ]
   }
 ]

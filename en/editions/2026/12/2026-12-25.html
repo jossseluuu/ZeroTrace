@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-fZdrHzD+3EXvMvYRCy3F7Uswl8Pn/SJBLml3OJDHNQM='; script-src 'sha256-oxRmiRzC5fbd4cIYwolb1oCJ0HBxeyts7gXYEEf06dw='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Why a simple npm install can launch someone else&#x27;s programs with your permissions, how to tell whether your npm still allows it, and the settings that make sure only what you approve gets to run.">
+<title>Installing an npm package can run its code on your computer: npm 12 stops that, but the npm that ships with Node.js doesn&#x27;t yet · ZeroTrace</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%279%27 width=%2714%27 height=%2732%27 rx=%277%27 fill=%27%231a2233%27/%3E%3Ccircle cx=%2716%27 cy=%277%27 r=%274%27 fill=%27%23e0402f%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%274%27 fill=%27%23f0a817%27/%3E%3Ccircle cx=%2716%27 cy=%2725%27 r=%274%27 fill=%27%232fbf78%27/%3E%3C/svg%3E">
+<link rel="alternate" hreflang="es" href="../../../../es/ediciones/2026/12/2026-12-25.html">
+<link rel="alternate" type="application/rss+xml" title="ZeroTrace" href="../../../feed.xml">
+<style>
+:root{--paper:#f2f4f7;--surface:#fff;--sunken:#e8ecf2;--ink:#1a2233;--muted:#5a6578;--line:#d9dee6;
+--accent:#2445c8;--accent-soft:#e3e8fb;--rojo:#c33b2e;--rojo-soft:#fae6e3;--amarillo:#a86d00;--amarillo-soft:#fbefd6;
+--verde:#23855a;--verde-soft:#ddf1e6;--lamp-off:#2b3446;--housing:#1a2233;
+--serif:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;
+--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+--mono:ui-monospace,"SF Mono","Cascadia Mono",Consolas,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0f1626;--surface:#172036;--sunken:#1d2740;
+--ink:#e7ebf3;--muted:#9aa6bc;--line:#2a3552;--accent:#93a8ff;--accent-soft:#1f2b52;--rojo:#ff8577;--rojo-soft:#3b1c22;
+--amarillo:#f2be4e;--amarillo-soft:#3a2d14;--verde:#5fd39a;--verde-soft:#123327;--lamp-off:#243049;--housing:#0a0f1b;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0f1626;--surface:#172036;--sunken:#1d2740;--ink:#e7ebf3;--muted:#9aa6bc;--line:#2a3552;
+--accent:#93a8ff;--accent-soft:#1f2b52;--rojo:#ff8577;--rojo-soft:#3b1c22;--amarillo:#f2be4e;--amarillo-soft:#3a2d14;
+--verde:#5fd39a;--verde-soft:#123327;--lamp-off:#243049;--housing:#0a0f1b;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans)}
+a{color:var(--accent);text-underline-offset:3px}
+code{font:.86em var(--mono);background:var(--sunken);padding:.12em .38em;border-radius:4px;white-space:nowrap}
+strong{font-weight:650}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.measure{max-width:44rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* barra superior */
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 90%,transparent);
+backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:10px;min-height:56px;flex-wrap:wrap;padding-block:6px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.03em;font-size:1.08rem;color:var(--ink);text-decoration:none;margin-right:auto}
+.brand i{display:inline-grid;grid-auto-flow:row;gap:2px;padding:3px;border-radius:5px;background:var(--housing)}
+.brand i b{width:5px;height:5px;border-radius:50%;background:var(--lamp-off)}
+.brand i b.on{background:var(--amarillo)}
+.nav{display:flex;gap:14px;font-size:.88rem;margin-right:6px}
+.nav a{color:var(--muted);text-decoration:none}.nav a:hover,.nav a[aria-current]{color:var(--ink)}
+.controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--surface)}
+.seg button{border:0;background:none;color:var(--muted);font:600 .8rem var(--sans);padding:5px 10px;border-radius:6px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 .8rem var(--sans);
+padding:6px 10px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+
+/* cabecera de la edición */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center;padding:48px 0 28px}
+.hero .date{color:var(--muted);font-size:.92rem;margin:0}
+.hero h1{font-size:clamp(2rem,5.2vw,3.3rem);line-height:1.05;letter-spacing:-.035em;font-weight:800;margin:12px 0 14px;text-wrap:balance}
+.hero .sub{font:1.2rem/1.5 var(--serif);color:var(--muted);margin:0 0 18px;max-width:38rem;text-wrap:pretty}
+.facts{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-size:.88rem;margin:0;padding:0;list-style:none}
+.facts li{display:flex;gap:6px;align-items:center}
+
+/* el semáforo: la pieza característica */
+.light{display:flex;flex-direction:column;align-items:center;gap:12px}
+.housing{background:var(--housing);border-radius:28px;padding:14px;display:grid;gap:12px;
+box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 18px 40px -18px rgba(10,20,40,.55)}
+.lamp{width:46px;height:46px;border-radius:50%;background:var(--lamp-off)}
+.lamp.on.rojo{background:radial-gradient(circle at 35% 35%,#ffb3a8,#e0402f 60%,#a5281c);box-shadow:0 0 22px 4px rgba(224,64,47,.55)}
+.lamp.on.amarillo{background:radial-gradient(circle at 35% 35%,#ffe7a6,#f0a817 60%,#b97800);box-shadow:0 0 22px 4px rgba(240,168,23,.5)}
+.lamp.on.verde{background:radial-gradient(circle at 35% 35%,#b7f5d2,#2fbf78 60%,#1a8150);box-shadow:0 0 22px 4px rgba(47,191,120,.45)}
+.light .label{font-weight:700;font-size:.95rem;text-align:center}
+
+/* secciones */
+main section{padding:30px 0;border-top:1px solid var(--line)}
+main section:first-of-type{border-top:0}
+h2{font-size:1.4rem;letter-spacing:-.02em;line-height:1.2;margin:0 0 6px;font-weight:750}
+.lede{color:var(--muted);margin:0 0 18px;max-width:44rem}
+h3{font-size:1.08rem;letter-spacing:-.01em;margin:24px 0 6px;font-weight:700}
+.prose p{font:1.075rem/1.72 var(--serif);margin:0 0 14px;max-width:44rem;text-wrap:pretty}
+.deep-tag{display:inline-block;font:600 .72rem var(--sans);color:var(--accent);background:var(--accent-soft);
+border-radius:4px;padding:2px 7px;margin-left:8px;vertical-align:3px}
+[data-level="basic"] .deep{display:none!important}
+
+/* alertas */
+.alertas{display:grid;gap:12px}
+.alerta{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:6px 12px 12px 6px;padding:16px 20px}
+.alerta.rojo{border-left-color:var(--rojo)}.alerta.amarillo{border-left-color:var(--amarillo)}.alerta.verde{border-left-color:var(--verde)}
+.alerta header{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;margin-bottom:8px}
+.alerta h3{margin:0;font-size:1.05rem}
+.pill{font:700 .72rem var(--sans);padding:2px 8px;border-radius:99px}
+.pill.rojo{background:var(--rojo-soft);color:var(--rojo)}.pill.amarillo{background:var(--amarillo-soft);color:var(--amarillo)}
+.pill.verde{background:var(--verde-soft);color:var(--verde)}
+.alerta dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0;font-size:.95rem}
+.alerta dt{color:var(--muted)}.alerta dd{margin:0}
+.cves{display:flex;flex-wrap:wrap;gap:4px}
+.src{font-size:.84rem;color:var(--muted);margin:10px 0 0}
+.src a{color:var(--muted)}
+.calma{background:var(--verde-soft);border-radius:12px;padding:18px 20px}
+.calma p{margin:4px 0}
+.nota{font-size:.85rem;color:var(--muted);margin:14px 0 0}
+
+/* en pocas palabras */
+.resumen{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:start}
+.esencial{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.esencial h3{margin:0 0 10px}
+.esencial ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.esencial li{padding-left:28px;position:relative;font-weight:600;line-height:1.45}
+.esencial li::before{content:"";position:absolute;left:0;top:.2em;width:16px;height:16px;border-radius:50%;
+background:var(--verde-soft);box-shadow:inset 0 0 0 5px var(--verde)}
+.riesgo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:22px}
+.medidor{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.medidor .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:700}
+.barras{display:grid;grid-template-columns:repeat(3,22px);gap:3px}
+.barras i{height:8px;border-radius:2px;background:var(--sunken)}
+.barras.bajo i:nth-child(-n+1),.barras.medio i:nth-child(-n+2),.barras.alto i{background:var(--ink)}
+.medidor p{margin:0;font-size:.93rem;color:var(--muted)}
+
+/* ataque paso a paso (es una secuencia real) */
+.pasos-ataque{list-style:none;margin:0;padding:0;counter-reset:p;max-width:44rem}
+.pasos-ataque li{counter-increment:p;position:relative;padding:0 0 20px 52px}
+.pasos-ataque li::before{content:counter(p);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;
+display:grid;place-items:center;font-weight:800;background:var(--surface);border:2px solid var(--rojo);color:var(--rojo)}
+.pasos-ataque li:not(:last-child)::after{content:"";position:absolute;left:15px;top:34px;bottom:2px;width:2px;background:var(--line)}
+.pasos-ataque strong{display:block;margin-bottom:2px}
+.pasos-ataque p{margin:0;font:1rem/1.65 var(--serif)}
+
+.puede{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.puede > div{border-radius:12px;padding:16px 20px}
+.puede .si{background:var(--rojo-soft)}.puede .no{background:var(--verde-soft)}
+.puede h3{margin:0 0 8px}
+.puede ul{margin:0;padding-left:18px;display:grid;gap:6px}
+
+/* medidas */
+.medidas{display:grid;gap:14px}
+.medida{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.medida h3{margin:0 0 6px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:0;list-style:none}
+.badges li{font-size:.78rem;border-radius:4px;padding:2px 8px;background:var(--sunken);color:var(--muted)}
+.badges li.alto{background:var(--accent-soft);color:var(--accent);font-weight:650}
+.medida > p{margin:0 0 12px;max-width:44rem}
+.plataformas{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.plataforma{background:var(--sunken);border-radius:8px;padding:10px 14px}
+.plataforma h4{margin:0 0 4px;font-size:.84rem;color:var(--muted)}
+.plataforma ol{margin:0;padding-left:20px;font-size:.94rem;display:grid;gap:3px}
+
+.filas{display:grid;gap:0;max-width:52rem}
+.fila{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--line)}
+.fila:last-child{border-bottom:0}
+.fila h3{margin:0;font-size:1rem}.fila p{margin:0}
+
+.mito{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.mito > div{border-radius:12px;padding:16px 20px;background:var(--surface);border:1px solid var(--line)}
+.mito h3{margin:0 0 6px;font-size:.9rem;color:var(--muted);font-weight:600}
+.mito .creencia p{font:italic 1.15rem/1.5 var(--serif);margin:0}
+.mito .hecho{border-color:var(--verde)}
+
+.tecnico{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-top:6px}
+.tecnico h3:first-child{margin-top:0}
+
+/* glosario */
+.term{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:help;border-bottom:1.5px dotted var(--accent);line-height:inherit}
+[popover].gl-pop{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;
+padding:16px 18px;max-width:min(360px,calc(100vw - 32px));box-shadow:0 18px 50px rgba(0,0,0,.3);font-size:.96rem;line-height:1.5}
+[popover].gl-pop::backdrop{background:rgba(10,15,27,.2)}
+.gl-pop strong{display:block;margin-bottom:4px}
+dl.glos{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:10px 18px;margin:0;max-width:52rem}
+dl.glos dt{font-weight:700}dl.glos dd{margin:0;color:var(--muted)}
+.fuentes{padding-left:20px;font-size:.93rem;display:grid;gap:4px}
+
+footer{border-top:1px solid var(--line);margin-top:24px;padding:24px 0 44px;font-size:.84rem;color:var(--muted)}
+footer p{margin:4px 0}
+
+/* archivo y registro */
+.page-head{padding:44px 0 18px}
+.page-head h1{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.035em;line-height:1.05;margin:0 0 10px;font-weight:800}
+.page-head p{color:var(--muted);margin:0;max-width:40rem;font:1.1rem/1.5 var(--serif)}
+.contadores{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.contadores li{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:5px 12px 5px 6px;font-size:.88rem}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.dot.rojo{background:var(--rojo)}.dot.amarillo{background:var(--amarillo)}.dot.verde{background:var(--verde)}
+.filters{display:grid;gap:10px;margin:18px 0 8px;grid-template-columns:minmax(0,1fr) auto}
+.filters input,.filters select{width:100%;font:inherit;font-size:.95rem;padding:10px 14px;border-radius:10px;
+border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;grid-column:1/-1}
+.chips button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:99px;
+padding:5px 12px;font:600 .82rem var(--sans);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.lista{display:grid;gap:12px;padding:0;margin:14px 0;list-style:none}
+.lista a.entrada{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;text-decoration:none;color:var(--ink);
+background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.lista a.entrada:hover{border-color:var(--accent)}
+.mini{background:var(--housing);border-radius:10px;padding:5px;display:grid;gap:4px}
+.mini b{width:12px;height:12px;border-radius:50%;background:var(--lamp-off)}
+.mini b.on.rojo{background:#e0402f}.mini b.on.amarillo{background:#f0a817}.mini b.on.verde{background:#2fbf78}
+.lista h2{font-size:1.15rem;margin:2px 0 4px}
+.lista p{margin:0;color:var(--muted);font-size:.94rem}
+.lista .meta{font-size:.84rem;color:var(--muted);display:flex;gap:6px 14px;flex-wrap:wrap}
+.grupo{margin:22px 0 0}
+.grupo > h2{font-size:1rem;color:var(--muted);font-weight:650;margin:0 0 10px}
+.vacio{color:var(--muted);padding:30px 0}
+.langs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:24px 0 40px}
+.langs a{display:block;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.langs a:hover{border-color:var(--accent)}
+.langs strong{font-size:1.5rem;display:block}.langs span{color:var(--muted)}
+
+@media (max-width:760px){.hero{grid-template-columns:1fr;gap:22px;padding-top:28px}
+.light{flex-direction:row;justify-content:flex-start}.housing{grid-auto-flow:column;border-radius:22px;padding:10px}
+.lamp{width:30px;height:30px}.resumen{grid-template-columns:1fr}.fila{grid-template-columns:1fr;gap:4px}
+dl.glos{grid-template-columns:1fr;gap:2px}dl.glos dd{margin-bottom:10px}.filters{grid-template-columns:1fr}
+.nav{order:3;width:100%}.controls{flex-wrap:nowrap;gap:4px;width:100%}.seg button{padding:5px 8px}.btn{padding:6px 8px}.alerta dl{grid-template-columns:1fr}.alerta dd{margin-bottom:6px}}
+@media print{.topbar,.controls,.no-print,[popover],.filters{display:none!important}
+:root{--paper:#fff;--surface:#fff;--sunken:#f1f1f1}body{font-size:10.5pt;color:#000}
+[data-level="basic"] .deep{display:block!important}
+.medida,.alerta,.esencial,.medidor,.puede > div,.mito > div,.tecnico{break-inside:avoid;box-shadow:none}
+.lamp.on{box-shadow:none}a{color:#000}.fuentes a::after,.src a::after{content:" (" attr(href) ")";font-size:8.5pt;word-break:break-all}
+.term{border:0}main section{padding:14px 0}}
+</style>
+</head>
+<body data-level="basic">
+<div class="topbar"><div class="wrap">
+<a class="brand" href="../../../index.html"><i aria-hidden="true"><b></b><b class="on"></b><b></b></i>ZeroTrace</a>
+<nav class="nav" aria-label="ZeroTrace"><a href="../../../index.html">Editions</a>
+<a href="../../../alerts.html">Alert log</a></nav>
+<div class="controls"><div class="seg" role="group" aria-label="Reading level"><button type="button" data-level-btn="basic" aria-pressed="true">Basic</button><button type="button" data-level-btn="deep" aria-pressed="false">Deep dive</button></div>
+<div class="seg" role="group" aria-label="Theme">
+<button type="button" data-theme-btn="auto" aria-pressed="true" title="Automatic">A<span class="sr"> Automatic</span></button>
+<button type="button" data-theme-btn="light" aria-pressed="false" title="Light">☀︎<span class="sr"> Light</span></button>
+<button type="button" data-theme-btn="dark" aria-pressed="false" title="Dark">☾<span class="sr"> Dark</span></button></div>
+<button type="button" class="btn" data-print title="Print">⎙<span class="sr"> Print</span></button>
+<a class="btn" href="../../../../es/ediciones/2026/12/2026-12-25.html" hreflang="es">Español</a>
+</div></div></div>
+<main class="wrap">
+<header class="hero">
+<div><p class="date">Friday, December 25, 2026 · 👨‍💻 Secure coding</p>
+<h1>Installing an npm package can run its code on your computer: npm 12 stops that, but the npm that ships with Node.js doesn't yet</h1><p class="sub">Why a simple <code>npm install</code> can launch someone else's programs with your permissions, how to tell whether your npm still allows it, and the settings that make sure only what you approve gets to run.</p>
+<ul class="facts"><li>Reading time: 3 min · Deep dive: 11 min</li><li>💻 Laptop</li><li>🖥️ Desktop</li></ul></div>
+<div class="light" role="img" aria-label="Today's status: Heads-up day"><div class="housing"><div class="lamp rojo"></div><div class="lamp amarillo on"></div><div class="lamp verde"></div></div>
+<div class="label">Heads-up day</div></div>
+</header>
+
+<section aria-labelledby="s-sem"><h2 id="s-sem">Today's status</h2><div class="alertas"><article class="alerta amarillo" id="2026-12-25-quantum-catdv">
+<header><span class="pill amarillo">Heads-up</span><h3>Quantum CatDV Server: critical flaw lets anyone create admin accounts without a password, already exploited</h3></header>
+<dl><dt>Who it affects</dt><dd>Production companies, broadcasters, and video teams running <strong>Quantum CatDV Server</strong> (formerly Square Box CatDV) versions before 10.8.1.</dd>
+<dt>What to do</dt><dd>Update to <strong>CatDV Server 10.8.1</strong>, available since December 4. If you can't right away, Quantum recommends taking the server offline. Review admin accounts and logs, and don't leave it reachable from the internet.</dd>
+<dt class="deep">Details</dt><dd class="deep">The first flaw (CVSS 9.1) lets anyone on the network create an account, such as an administrator, without authenticating; the second is a SQL injection that requires a highly privileged account. CISA added both to its Known Exploited Vulnerabilities catalog on December 23. Quantum reports a confirmed case on version 10.8.0 where attackers created admin accounts and used the reporting feature to write files to the server; no data deletion or tampering has been reported.<div class="cves"><code>CVE-2026-156441</code><code>CVE-2026-156442</code></div></dd></dl>
+<p class="src"><a href="https://www.quantum.com/en/service-support/security-bulletins/december-2026-zero-day-catdv-vulnerability?hsLang=en" rel="noopener noreferrer">Quantum: Zero-day CatDV vulnerability bulletin</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2026-156441" rel="noopener noreferrer">CVE: CVE-2026-156441 record</a> · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-156441" rel="noopener noreferrer">CISA: Known Exploited Vulnerabilities Catalog</a></p></article><article class="alerta amarillo" id="2026-12-25-ivanti-itsm-cloud">
+<header><span class="pill amarillo">Heads-up</span><h3>Ivanti ITSM cloud: customers' integration credentials stolen and used to break into their Microsoft 365</h3></header>
+<dl><dt>Who it affects</dt><dd>Organizations using <strong>Ivanti IT Service Management cloud</strong> that gave it integration credentials, especially for Microsoft Entra ID (apps such as "Ivanti Entra ID Connector" or "Ivanti ITSM Email").</dd>
+<dt>What to do</dt><dd>Disable sign-in for those apps in Entra ID (don't delete them), replace their secrets and certificates, and rotate the credentials stored in Ivanti ITSM, starting with email, collaboration, and identity integrations. Review logs from December 17 on.</dd>
+<dt class="deep">Details</dt><dd class="deep">Ivanti confirmed that the database where it stores the credentials customers share with ITSM was accessed, and it suspended its cloud service. According to Microsoft, which tracks the group as Storm-3429, the attackers used those credentials to sign in as the Ivanti apps in customers' tenants, with no user or MFA involved: they mapped the directory, added secrets to other apps, and searched mailboxes for terms like "password" or "vpn." The earliest sign-in observed was December 18.<div class="cves"></div></dd></dl>
+<p class="src"><a href="https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/" rel="noopener noreferrer">Microsoft: Storm-3429 targets Ivanti integration credentials</a></p></article></div><p class="nota">The day's color reflects the impact on the general public. Each alert has its own color for the people it affects. <a href="../../../alerts.html">See every alert we've issued</a>.</p></section>
+
+<section aria-labelledby="s-b"><h2 id="s-b">In a nutshell</h2>
+<div class="resumen"><div class="prose"><p>When you type <code>npm install</code>, you're not just downloading files: each package can ship an <button type="button" class="term" popovertarget="g-script">install script</button> that <strong>runs on its own, on your computer, with your permissions</strong>, before you've looked at a single line of its code. The same goes for your <button type="button" class="term" popovertarget="g-dependencia">dependencies'</button> dependencies, which can number in the hundreds.</p><p>That's how the Shai-Hulud worm spread in September 2025: according to CISA, it compromised <strong>more than 500 npm packages</strong> and stole GitHub tokens and cloud keys from whoever installed them. That's why <strong>npm 12</strong> (July 8, 2026) no longer runs dependency install scripts unless you approve them.</p><p>The important catch: <strong>npm 12 doesn't ship with the Node.js LTS releases</strong>; for now it's only bundled with the Node.js 27 alpha. If you installed Node.js and never touched npm, you most likely have npm 10 or 11, which <strong>still run those scripts by default</strong>. Checking takes five seconds: <code>npm -v</code>.</p></div>
+<aside class="esencial"><h3>The essentials</h3><ul><li>Run <code>npm -v</code>: with npm 12 or later, dependency scripts are already blocked unless you approve them.</li><li>If you're still on npm 10 or 11, update npm with <code>npm install -g npm@latest</code> or, if you can't, add <code>strict-allow-scripts=true</code> to your <code>.npmrc</code> (npm 11.16 or later).</li><li>Approve only the packages that genuinely need to build something, and keep that list in your <code>package.json</code>.</li><li>Before installing a new package, especially one an assistant suggested, confirm it exists and is the one you think with <code>npm view name</code>.</li></ul></aside></div>
+<h3>Real-world risk</h3><div class="riesgo"><div class="medidor"><div class="top"><span>Likelihood: medium</span>
+<span class="barras medio" aria-hidden="true"><i></i><i></i><i></i></span></div><p>Malicious npm packages show up every day, but the people who get caught are almost always those who install a misspelled name, a made-up one, or a freshly tampered version. In a project with a lockfile and well-known dependencies, the odds drop a lot.</p></div><div class="medidor"><div class="top"><span>Impact: high</span>
+<span class="barras alto" aria-hidden="true"><i></i><i></i><i></i></span></div><p>The script runs with your permissions: it can read your keys, GitHub and npm tokens, cloud credentials, and <code>.env</code> files, and on a CI server, your deployment secrets.</p></div></div></section>
+
+<section class="deep" aria-labelledby="s-c"><h2 id="s-c">How it works</h2><div class="prose"><h3>What an install script is</h3><p>An npm package can declare scripts with special names in its <code>package.json</code>: <code>preinstall</code>, <code>install</code>, and <code>postinstall</code>. npm launches them automatically during installation. They have a legitimate use: packages like <code>sharp</code> or <code>esbuild</code> use them to build or download the native piece they need.</p><p>If a package includes a <code>binding.gyp</code> file, npm also runs a <button type="button" class="term" popovertarget="g-nodegyp">node-gyp</button> build on its own. All of this happens without asking, with the permissions of whoever typed the command.</p><h3>What changed with npm 12</h3><p>Starting with npm 12, released July 8, 2026, <code>npm install</code> <strong>no longer runs dependency install scripts</strong> or implicit node-gyp builds unless the project allows them. When it finishes, it lists the packages whose scripts it skipped so you can review them.</p><p>The allowlist lives in the <code>allowScripts</code> field of <code>package.json</code> and is managed with <code>npm approve-scripts</code>. By default, each approval is pinned to the installed version (<code>package@1.2.3</code>): if a future version changes, you have to approve it again.</p><p>npm 12 also stops resolving dependencies from git repositories or remote URLs unless you allow them with <code>--allow-git</code> and <code>--allow-remote</code>.</p><h3>Why you may still be unprotected</h3><p>npm is installed along with Node.js, and each Node.js release bundles its own npm. The Node.js 27 alpha (October 29, 2026) is the first to include npm 12; the LTS releases, which is what almost everyone installs, still come with npm 10 or 11.</p><p>For npm 11, the docs say it plainly: install scripts <strong>still run by default</strong>; since 11.16, npm only prints a list of packages whose scripts you haven't reviewed. It's a notice, not a block.</p><h3>What npm 12 doesn't fix</h3><p>Blocking scripts removes the automatic trigger, not the code. NodeSource puts it this way: what npm 12 removes is the trigger, not the capability. A malicious package can still run its code <strong>when you import it</strong> with <code>require</code> or <code>import</code>.</p><p>That's why it still matters not to install the wrong thing. OWASP describes two common tricks: <button type="button" class="term" popovertarget="g-typosquatting">typosquatting</button>, names nearly identical to popular packages, and <button type="button" class="term" popovertarget="g-slopsquatting">slopsquatting</button>, packages an attacker publishes under names that AI assistants make up when suggesting code.</p><h3>The whole chain counts</h3><p>CISA's guidance after Shai-Hulud starts with reviewing your lockfiles, including nested dependencies, and pinning dependencies to known-safe releases: external packages from public registries can be compromised upstream.</p><p>In practice, the <button type="button" class="term" popovertarget="g-lockfile">lockfile</button> (<code>package-lock.json</code>) and <code>npm ci</code> make sure you install exactly what you already reviewed, not the newest version someone published this morning.</p></div></section>
+
+<section class="deep" aria-labelledby="s-a"><h2 id="s-a">What an attack looks like</h2><ol class="pasos-ataque"><li><strong>The trap package</strong><p>The attacker publishes a package with a name close to a popular one, one that assistants tend to make up, or hijacks a maintainer's account and pushes a new version of a legitimate package.</p></li><li><strong>The <code>npm install</code></strong><p>A developer installs it directly or as a dependency of another package. With npm 10 or 11, the <code>postinstall</code> runs immediately, before anyone has looked at the code.</p></li><li><strong>The looting</strong><p>The script hunts for GitHub and npm tokens, cloud keys, and config files. In Shai-Hulud, according to CERT/CC, a <code>postinstall</code> launched a <code>bundle.js</code> that used the TruffleHog tool to find secrets.</p></li><li><strong>The spread</strong><p>With the stolen npm token, the worm published infected versions of the victim's other packages, and every new install became another point of infection.</p></li><li><strong>What stops it</strong><p>The script not running (npm 12 or <code>strict-allow-scripts</code>), the trap package never getting installed (checking names and using the lockfile), and the machine where you install not holding valuable credentials.</p></li></ol></section>
+
+<section class="deep" aria-labelledby="s-p"><h2 id="s-p">What an attacker can and can't do</h2>
+<div class="puede"><div class="si"><h3>Can</h3><ul><li>Run code with your permissions at install time if your npm still runs scripts.</li><li>Read your environment variables, <code>.env</code> files, npm and GitHub tokens, and cloud credentials stored on your machine.</li><li>Still run its code when the package is imported, even with scripts blocked.</li><li>Sneak in as a dependency of a dependency, without its name ever appearing in your <code>package.json</code>.</li></ul></div><div class="no"><h3>Can't</h3><ul><li>Run an install script that npm 12 or <code>strict-allow-scripts</code> has blocked and you haven't approved.</li><li>Change the version you install with <code>npm ci</code> if your lockfile points to an earlier, clean version.</li><li>Get around your system's permissions: a script launched by a regular user isn't an administrator.</li><li>Take credentials that aren't on the machine or container where you install.</li></ul></div></div></section>
+
+<section aria-labelledby="s-m"><h2 id="s-m">What to do</h2><div class="medidas"><article class="medida"><h3>Check which npm you have</h3>
+<ul class="badges"><li class="alto">Impact: high</li><li>Effort: low</li>
+<li>⏱ 5 min</li><li>For: everyone</li></ul>
+<p>This is the most protection for the least effort: with npm 12, dependency scripts stop running without your permission.</p><div class="plataformas"><div class="plataforma"><h4>Terminal</h4><ol><li>Run <code>npm -v</code>. If it starts with 12 or higher, dependency scripts are already blocked.</li><li>If it's 10 or 11, update with <code>npm install -g npm@latest</code> (on Linux or macOS you may need <code>sudo</code>).</li><li>Run <code>npm -v</code> again to confirm the change.</li></ol></div><div class="plataforma"><h4>Windows</h4><ol><li>The Node.js installer puts its npm in the Node.js folder, which comes first on your PATH: after updating, <code>npm -v</code> may still show the old version.</li><li>If that happens, the npm docs suggest putting the <code>%APPDATA%\npm</code> folder first on your PATH or updating from an administrator command prompt in the Node.js folder.</li></ol></div></div></article><article class="medida"><h3>If you can't change npm, block scripts yourself</h3>
+<ul class="badges"><li class="alto">Impact: high</li><li>Effort: low</li>
+<li>⏱ 5 min</li><li>For: everyone</li></ul>
+<p>Since npm 11.16 you can get the same behavior as npm 12: unreviewed packages with scripts make the install fail instead of running.</p><div class="plataformas"><div class="plataforma"><h4>In your project</h4><ol><li>Add the line <code>strict-allow-scripts=true</code> to the project's <code>.npmrc</code> file.</li><li>Run <code>npm install</code> and approve only what's needed with <code>npm approve-scripts name</code>.</li><li>Commit <code>package.json</code> with the <code>allowScripts</code> field so the whole team uses the same list.</li></ol></div></div></article><article class="medida"><h3>Check the name before you install</h3>
+<ul class="badges"><li class="alto">Impact: high</li><li>Effort: low</li>
+<li>⏱ 1 min</li><li>For: everyone</li></ul>
+<p>A misspelled or made-up name is the cheapest way to slip you a malicious package, scripts or not.</p><div class="plataformas"><div class="plataforma"><h4>Before `npm install`</h4><ol><li>Run <code>npm view name</code>: if it doesn't exist or was published a few days ago, be suspicious.</li><li>On npmjs.com, check weekly downloads, a link to a real repository, and the version history.</li><li>If a coding assistant suggested it, always confirm it's the package you were looking for before installing.</li></ol></div></div></article><article class="medida deep"><h3>Approve only what needs to build<span class="deep-tag">Deep-dive level</span></h3>
+<ul class="badges"><li class="medio">Impact: medium</li><li>Effort: low</li>
+<li>⏱ 10 min</li><li>For: advanced</li></ul>
+<p>Some legitimate packages need their script. Approve them one at a time, pinned to their version, never all at once.</p><div class="plataformas"><div class="plataforma"><h4>npm 11.16 or later</h4><ol><li><code>npm approve-scripts --allow-scripts-pending</code> shows which packages have unreviewed scripts, without changing anything.</li><li><code>npm approve-scripts sharp</code> approves just that version; <code>npm deny-scripts name</code> blocks it.</li><li>For global installs or <code>npx</code>, use <code>--allow-scripts=name1,name2</code>: <code>approve-scripts</code> doesn't work with <code>-g</code>.</li></ol></div></div></article><article class="medida deep"><h3>Install exactly what you reviewed<span class="deep-tag">Deep-dive level</span></h3>
+<ul class="badges"><li class="medio">Impact: medium</li><li>Effort: low</li>
+<li>⏱ 5 min</li><li>For: advanced</li></ul>
+<p>The lockfile pins every version. <code>npm ci</code> installs only what it lists and stops if it doesn't match <code>package.json</code>.</p><div class="plataformas"><div class="plataforma"><h4>CI and deployments</h4><ol><li>Commit <code>package-lock.json</code>.</li><li>Use <code>npm ci</code> instead of <code>npm install</code> in CI and on servers.</li><li>For a buffer against freshly tampered versions, add <code>min-release-age=7</code> to <code>.npmrc</code>: only versions published more than 7 days ago will be installed.</li></ol></div></div></article><article class="medida deep"><h3>Install in an environment without your credentials<span class="deep-tag">Deep-dive level</span></h3>
+<ul class="badges"><li class="medio">Impact: medium</li><li>Effort: high</li>
+<li>⏱ 1 h</li><li>For: paranoid</li></ul>
+<p>CERT/CC recommends isolating build environments so untrusted code can't reach publishing credentials.</p><div class="plataformas"><div class="plataforma"><h4>Always</h4><ol><li>Work in a container or an isolated dev environment that doesn't have your SSH keys or cloud credentials mounted.</li><li>Use npm and GitHub tokens with minimal permissions and an expiration date, and never store tokens in CI that it doesn't need.</li></ol></div></div></article></div></section>
+
+<section aria-labelledby="s-v"><h2 id="s-v">Check it yourself</h2><div class="filas"><div class="fila"><h3>Your npm version</h3><p><code>npm -v</code> tells you the version. With 12 or higher, dependency scripts are blocked unless approved. On Windows, if you just updated and still see the old one, check your PATH.</p></div><div class="fila"><h3>Which scripts are still unreviewed</h3><p><code>npm approve-scripts --allow-scripts-pending</code> lists, without changing anything, the packages in your project that have install scripts you haven't approved or denied yet.</p></div><div class="fila"><h3>Your current settings</h3><p><code>npm config get strict-allow-scripts</code> and <code>npm config get ignore-scripts</code> tell you whether you have blocking or full script disabling turned on.</p></div></div></section>
+
+<section class="innecesario" aria-labelledby="s-n"><h2 id="s-n">What you don't need to do</h2><div class="filas"><div class="fila"><h3>Giving up npm or third-party packages</h3><p>The problem isn't npm, it's running unreviewed code without meaning to. With npm 12 or <code>strict-allow-scripts</code>, checking names, and a lockfile, the risk drops a lot.</p></div><div class="fila"><h3>Reading the code of every dependency</h3><p>It's impossible with hundreds of dependencies. Reviewing the few packages that ask to run scripts and not installing names you don't recognize is enough.</p></div><div class="fila"><h3>Turning off all scripts if you already have npm 12</h3><p><code>ignore-scripts=true</code> overrides your allowlist and breaks packages that need to build. With npm 12, the allowlist already does that job.</p></div><div class="fila"><h3>Switching to the Node.js 27 alpha to get npm 12</h3><p>An alpha isn't for everyday use. Updating just npm on your Node.js LTS gets you the same thing.</p></div></div></section>
+
+<section aria-labelledby="s-mi"><h2 id="s-mi">Myth and reality</h2>
+<div class="mito"><div class="creencia"><h3>What people think</h3><p>"If I only install it and don't run it, the package can't do anything."</p></div>
+<div class="hecho"><h3>What actually happens</h3><p>In npm 10 and 11, install scripts run on their own during <code>npm install</code>. The npm 11 docs say so directly: install scripts <strong>still run by default</strong>; npm only prints a list of unreviewed packages. That's why npm 12 blocks them unless you approve them.</p><p class="src"><a href="https://docs.npmjs.com/cli/v11/commands/npm-approve-scripts/" rel="noopener noreferrer">npm Docs: npm approve-scripts in npm 11</a></p></div></div></section>
+
+<section class="deep" aria-labelledby="s-t"><h2 id="s-t">For technical readers</h2><div class="tecnico prose"><h3>What exactly npm 12 blocks</h3><p>According to the GitHub changelog, npm 12 blocks by default dependency <code>preinstall</code>, <code>install</code>, and <code>postinstall</code> scripts, implicit <code>node-gyp rebuild</code> for packages with a <code>binding.gyp</code>, and <code>prepare</code> scripts from git, file, and link dependencies. These changes were available as warnings starting with npm 11.16.0.</p><p><code>--allow-git</code> and <code>--allow-remote</code> now default to <code>none</code>: git dependencies, direct or transitive, and remote URL dependencies won't resolve unless allowed. <code>--allow-file</code> and <code>--allow-directory</code> keep their behavior.</p><h3>Why <code>--ignore-scripts</code> wasn't enough</h3><p>GitHub explains that blocking git dependencies closes a path where a git dependency's <code>.npmrc</code> could override the git executable npm uses, <strong>even with <code>--ignore-scripts</code></strong>. OWASP also warns that on npm 10 and earlier, that flag doesn't cover git dependencies.</p><p>On top of that, <code>ignore-scripts</code> is all or nothing: it also disables scripts for packages that genuinely need them. The <code>allowScripts</code> list offers a middle ground, approved package by package and version by version.</p><h3>Code that runs on import</h3><p>A module's top-level code runs when it's imported with <code>require</code> or <code>import</code>, in CommonJS or ES modules alike. NodeSource stresses that npm 12 removes the automatic trigger, but a malicious package that ends up being used will still run inside your app, your tests, or your dev server.</p><p>That's why script blocking pairs with controls on what enters your dependency tree: the lockfile, <code>npm ci</code>, <code>min-release-age</code>, and checking names before adding them.</p><h3>pnpm and Bun got there first</h3><p>pnpm doesn't run dependency build scripts unless they're approved in <code>allowBuilds</code> (in <code>pnpm-workspace.yaml</code>) or with <code>pnpm approve-builds</code>; with <code>strictDepBuilds</code>, on by default, the install fails if there are unreviewed scripts.</p><p>Bun doesn't run arbitrary lifecycle scripts either: only those of a curated list of popular npm packages. If you define <code>trustedDependencies</code>, that list <strong>replaces</strong> Bun's rather than extending it, and dependencies from <code>git:</code>, <code>github:</code>, <code>file:</code>, or <code>link:</code> always have to be added by hand.</p><h3>npm on Windows: two copies on your PATH</h3><p>The Node.js installer puts its npm in the Node.js folder, while <code>npm install -g</code> installs to <code>%APPDATA%\npm</code>. Because the Node.js folder comes first on the PATH, the npm docs warn that the bundled version may keep winning after you update.</p><p>If <code>npm config get prefix -g</code> doesn't point to <code>%APPDATA%\npm</code>, npm suggests fixing it with <code>npm config set prefix %APPDATA%\npm -g</code>.</p></div></section>
+
+<section class="deep" id="glosario" aria-labelledby="s-g"><h2 id="s-g">Glossary</h2><dl class="glos"><dt>Install script</dt><dd>A command a package declares in its `package.json` (`preinstall`, `install`, `postinstall`) that npm runs automatically when installing it.</dd><dt>Dependency</dt><dd>A third-party package your project uses. Transitive dependencies are the ones your dependencies use in turn.</dd><dt>node-gyp</dt><dd>A tool that builds the native (C or C++) part of some Node.js packages during installation.</dd><dt>Typosquatting</dt><dd>Publishing a package under a name nearly identical to a popular one so someone installs it by mistake.</dd><dt>Slopsquatting</dt><dd>Publishing packages under the nonexistent names AI assistants make up when suggesting code, waiting for someone to install them.</dd><dt>Lockfile</dt><dd>A file (`package-lock.json` in npm) that pins the exact version of every dependency so every install is identical.</dd></dl></section>
+
+<section aria-labelledby="s-s"><h2 id="s-s">Sources</h2><ol class="fuentes"><li><a href="https://www.cisa.gov/news-events/alerts/2025/09/23/widespread-supply-chain-compromise-impacting-npm-ecosystem" rel="noopener noreferrer">CISA: Widespread Supply Chain Compromise Impacting npm Ecosystem</a></li><li><a href="https://kb.cert.org/vuls/id/534320" rel="noopener noreferrer">CERT/CC: Vulnerability Note VU#534320 (Shai-Hulud)</a></li><li><a href="https://github.blog/changelog/2026-07-08-npm-install-time-security-and-gat-bypass2fa-deprecation/" rel="noopener noreferrer">GitHub: npm install-time security and GAT bypass-2FA deprecation</a></li><li><a href="https://github.blog/changelog/2026-06-09-upcoming-breaking-changes-for-npm-v12/" rel="noopener noreferrer">GitHub: Upcoming breaking changes for npm v12</a></li><li><a href="https://docs.npmjs.com/cli/v12/commands/npm-approve-scripts" rel="noopener noreferrer">npm Docs: npm approve-scripts in npm 12</a></li><li><a href="https://docs.npmjs.com/cli/v11/commands/npm-approve-scripts/" rel="noopener noreferrer">npm Docs: npm approve-scripts in npm 11</a></li><li><a href="https://docs.npmjs.com/cli/v11/using-npm/config" rel="noopener noreferrer">npm Docs: npm 11 config options</a></li><li><a href="https://docs.npmjs.com/try-the-latest-stable-version-of-npm/" rel="noopener noreferrer">npm Docs: Try the latest stable version of npm</a></li><li><a href="https://nodejs.org/en/blog/release/v27.0.0-alpha.0.0.0" rel="noopener noreferrer">Node.js: v27.0.0-alpha.0.0.0 with npm 12.1.0</a></li><li><a href="https://github.com/nodejs/Release/issues/1183" rel="noopener noreferrer">Node.js: Release issue #1183 on npm 12</a></li><li><a href="https://cheatsheetseries.owasp.org/cheatsheets/NPM_Security_Cheat_Sheet.html" rel="noopener noreferrer">OWASP: NPM Security Cheat Sheet</a></li><li><a href="https://nodesource.com/blog/npm-v12-blocks-install-scripts-why-youre-not-safe-yet" rel="noopener noreferrer">NodeSource: npm v12 Blocks Install Scripts. So Why Aren&#x27;t You Safe Yet?</a></li><li><a href="https://pnpm.io/settings/build" rel="noopener noreferrer">pnpm: Build settings</a></li><li><a href="https://bun.com/docs/pm/lifecycle" rel="noopener noreferrer">Bun: Lifecycle scripts</a></li></ol></section>
+</main>
+<footer><div class="wrap"><p>ZeroTrace · <a href="../../../index.html">Editions</a> · <a href="../../../alerts.html">Alert log</a> · <a href="../../../feed.xml">RSS</a></p><p>Content under CC BY 4.0. Code under MIT. No cookies, no trackers, and no third-party resources.</p></div></footer>
+<div popover id="g-script" class="gl-pop"><strong>Install script</strong>A command a package declares in its `package.json` (`preinstall`, `install`, `postinstall`) that npm runs automatically when installing it.</div><div popover id="g-dependencia" class="gl-pop"><strong>Dependency</strong>A third-party package your project uses. Transitive dependencies are the ones your dependencies use in turn.</div><div popover id="g-nodegyp" class="gl-pop"><strong>node-gyp</strong>A tool that builds the native (C or C++) part of some Node.js packages during installation.</div><div popover id="g-typosquatting" class="gl-pop"><strong>Typosquatting</strong>Publishing a package under a name nearly identical to a popular one so someone installs it by mistake.</div><div popover id="g-slopsquatting" class="gl-pop"><strong>Slopsquatting</strong>Publishing packages under the nonexistent names AI assistants make up when suggesting code, waiting for someone to install them.</div><div popover id="g-lockfile" class="gl-pop"><strong>Lockfile</strong>A file (`package-lock.json` in npm) that pins the exact version of every dependency so every install is identical.</div>
+<script>
+(function(){
+  var d=document.documentElement;
+  function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function tema(t){if(t==="light"||t==="dark"){d.setAttribute("data-theme",t)}else{d.removeAttribute("data-theme")}
+    document.querySelectorAll("[data-theme-btn]").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-theme-btn")===(t||"auto")))})}
+  tema(get("zt-theme")||"auto");
+  document.querySelectorAll("[data-theme-btn]").forEach(function(b){b.addEventListener("click",function(){
+    var t=b.getAttribute("data-theme-btn");set("zt-theme",t);tema(t)})});
+  document.querySelectorAll("[data-print]").forEach(function(b){b.addEventListener("click",function(){window.print()})});
+  window.ZT={get:get,set:set};
+})();
+
+(function(){
+  var b=document.body;
+  function nivel(n){b.setAttribute("data-level",n);
+    document.querySelectorAll("[data-level-btn]").forEach(function(x){x.setAttribute("aria-pressed",String(x.getAttribute("data-level-btn")===n))})}
+  nivel(window.ZT.get("zt-level")==="deep"?"deep":"basic");
+  document.querySelectorAll("[data-level-btn]").forEach(function(x){x.addEventListener("click",function(){
+    var n=x.getAttribute("data-level-btn");window.ZT.set("zt-level",n);nivel(n)})});
+  if(!HTMLElement.prototype.hasOwnProperty("popover")){document.querySelectorAll(".term").forEach(function(t){
+    t.addEventListener("click",function(){nivel("deep");var g=document.getElementById("glosario");if(g)g.scrollIntoView()})})}
+})();
+</script>
+</body>
+</html>

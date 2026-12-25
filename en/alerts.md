@@ -4,6 +4,8 @@ Every alert published in the daily status, by date. Each vulnerability appears o
 
 | Date | Level | Alert | CVE |
 |---|---|---|---|
+| [12/25/2026](editions/2026/12/2026-12-25.md) | Heads-up | Quantum CatDV Server: critical flaw lets anyone create admin accounts without a password, already exploited | CVE-2026-156441, CVE-2026-156442 |
+| [12/25/2026](editions/2026/12/2026-12-25.md) | Heads-up | Ivanti ITSM cloud: customers' integration credentials stolen and used to break into their Microsoft 365 |  |
 | [12/24/2026](editions/2026/12/2026-12-24.md) | Heads-up | Keycloak: critical flaw lets an external account log in as an administrator; possible attacks under investigation | CVE-2026-127227 |
 | [12/24/2026](editions/2026/12/2026-12-24.md) | Heads-up | LastPass: fake emails about your authenticator or emergency access try to steal your master password and code |  |
 | [12/24/2026](editions/2026/12/2026-12-24.md) | Heads-up | Forgejo: critical flaw exposes repository secrets through Forgejo Actions, already exploited | CVE-2026-159194 |
